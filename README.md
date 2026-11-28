@@ -40,6 +40,8 @@ Desde una carpeta temporal con `wrangler.toml`, `functions/` y el sitio copiado 
 npx wrangler pages deploy --branch=main
 ```
 
+`functions/_middleware.js` redirige todo `http://` a `https://` (301) y agrega HSTS. Si usas un dominio propio, activa también **SSL/TLS → Edge Certificates → Always Use HTTPS** en Cloudflare.
+
 ## Registros del formulario
 
 Los registros se guardan en Workers KV (`se-pay-leads`). Para descargarlos:
