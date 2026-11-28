@@ -111,7 +111,7 @@ def nav(active):
                  ('lanza-tu-proyecto.html','◆','Lanza tu proyecto','Revisión experta y campañas a 100.000 personas'),
                  ('tesoreria.html','◎','Tesorería','Nuestro dinero en OKX, en vivo'),
                  ('credito.html#pedir','◆','Crédito','Línea de crédito de la tarjeta INKUBY'),
-                 ('economia-apps.html','◔','Economía de las apps','Flujo por suscripción y runway de la red'),
+                 ('economia-apps.html','◔','Economía de las apps','Flujo por suscripción y runway de la comunidad'),
                  ('tecnologia.html','⛓','Tecnología','Avalanche, contratos ERC-6960 y repositorio'),
                  ('safe.html','⛨','Multisig Safe','Cómo protegemos el dinero con 2 de 3 firmas'),
                  ('negocio.html','$','Cómo ganamos','Modelo de negocio y todas las comisiones')]),
@@ -164,7 +164,7 @@ CTAS={
   'proyectos.html':('proyectos', 'Las rondas tienen cupo', 'Cuando llega al hard cap,<br><em>la ronda se cierra.</em>', 'No es una táctica: es una regla escrita en el contrato. Déjanos tu contacto y te avisamos antes de que abra o se llene la próxima ronda.', 'Avisarme de las rondas', ('proyectos.html#caps','Cómo funcionan las rondas')),
   'proyecto.html':('proyectos', 'Las rondas tienen cupo', 'Cuando llega al hard cap,<br><em>la ronda se cierra.</em>', 'No es una táctica: es una regla escrita en el contrato. Déjanos tu contacto y te avisamos de esta ronda y de las próximas.', 'Avisarme de esta ronda', ('proyectos.html','Ver otros proyectos')),
   'trading.html':('quant', 'Para quienes miden el riesgo', 'Tú cobras primero.<br><em>Nosotros, solo si llegas al 30 %.</em>', 'Si prefieres un socio que gane contigo y no a costa tuya, empieza por conocer tu Safe y los límites del bot. Te escribimos cuando haya cupo.', 'Quiero activar SE Quant', ('safe.html','Cómo se protege mi dinero')),
-  'red.html':('vox', 'Gente que recomienda lo que usa', 'Si ya lo recomiendas,<br><em>que tu red también te pague.</em>', 'Vox Populi es para quienes comparten lo que les funciona. Tu código llega con tu acceso, sin aportar un dólar.', 'Obtener mi código Vox Populi', ('red.html#simulador','Calcular mis ingresos')),
+  'red.html':('vox', 'Gente que recomienda lo que usa', 'Si ya lo recomiendas,<br><em>que tu comunidad también te pague.</em>', 'Vox Populi es para quienes comparten lo que les funciona. Tu código llega con tu acceso, sin aportar un dólar.', 'Obtener mi código Vox Populi', ('red.html#simulador','Calcular mis ingresos')),
   'vox-populi.html':('vox', 'La voz de la gente', 'Cuenta proyectos en los que crees.<br><em>Cobra por cada acción real.</em>', 'Para quienes ya hablan de lo que les gusta. Te enviamos las campañas que encajan contigo, cuando las haya.', 'Unirme a Vox Populi', ('vox-populi.html#para-proyectos','Tengo un proyecto')),
   'credito.html':('credito', 'Tu dinero, trabajando', 'Presta a quien mueve dinero real,<br><em>con dos capas antes que tú.</em>', 'Para quienes quieren un retorno claro y saber exactamente a quién le prestan: titulares de la tarjeta o empresas de remesas. Te avisamos cuando haya cupo.', 'Quiero prestar y ganar intereses', ('credito.html#pedir','Quiero mi línea de crédito')),
   'remesas.html':('tarjeta', 'Para quienes cuidan cada dólar', 'Tu familia recibe más.<br><em>Tú ves cada centavo.</em>', 'Déjanos tu contacto y te avisamos cuando las remesas estén disponibles en tu país, por el canal que elijas.', 'Quiero enviar con INKUBY', ('#rm-sim','Calcular otro envío')),
@@ -173,7 +173,7 @@ CTAS={
   'tecnologia.html':('explorar', 'Ya viste cómo funciona', 'Ahora decide con calma.<br><em>Nosotros te acompañamos.</em>', 'Cuéntanos qué te interesa y te escribimos solo para eso, por el canal y con la frecuencia que elijas.', 'Empezar en 2 minutos', ('safe.html','Cómo funciona la multisig')),
   'safe.html':('explorar', 'Ya viste cómo se protege', 'Tu dinero, en tu Safe.<br><em>Tus reglas, en el contrato.</em>', 'Cuéntanos qué te interesa y te escribimos solo para eso, por el canal y con la frecuencia que elijas.', 'Empezar en 2 minutos', ('trading.html','Ver SE Quant')),
   'negocio.html':('explorar', 'Sin letra pequeña', 'Ya sabes cómo ganamos.<br><em>Ahora decide tú.</em>', 'Cuéntanos qué te interesa y te escribimos solo para eso, por el canal y con la frecuencia que elijas.', 'Empezar en 2 minutos', ('negocio.html#comisiones','Ver todas las comisiones')),
-  'economia-apps.html':('vox', 'Números a la vista', 'Cada suscripción, contada.<br><em>Cada comisión, pagada al instante.</em>', 'Si quieres ser parte de la red que recomienda estas apps, tu código Vox Populi llega con tu acceso.', 'Obtener mi código Vox Populi', (None,None)),
+  'economia-apps.html':('vox', 'Números a la vista', 'Cada suscripción, contada.<br><em>Cada comisión, pagada al instante.</em>', 'Si quieres ser parte de la comunidad que recomienda estas apps, tu código Vox Populi llega con tu acceso.', 'Obtener mi código Vox Populi', (None,None)),
 }
 def cta_block(fn):
     if fn not in CTAS: return ''
@@ -234,7 +234,7 @@ rj("  if(lbDemo)document.getElementById('lbsrc').innerHTML='<span class=\"dot\" 
 rj("  const SUB=[.25,.10,.07,.05,.03]","  if(!document.getElementById('n1'))return;\n  const SUB=[.25,.10,.07,.05,.03]")
 rj("  const msgs=document.getElementById('msgs');","  const msgs=document.getElementById('msgs');if(!msgs)return;")
 rj("document.querySelectorAll('.calc input')","document.querySelectorAll('#simulador input')")
-rj("[/red|refer|nivel|ganar|invit/i,","[/vox|populi|campa|promo|marketing/i,'<b>Vox Populi</b> es nuestro programa de marketing de comunidad. Cada proyecto aprobado paga US$15.000 y el 40 % (US$6.000) se reparte en la red, en garantía on-chain: cobras por cada acción verificada: contenido, personas registradas y eventos. Además ganas hasta 5 niveles sobre la actividad de tu equipo (10 %, 6 %, 4 %, 3 % y 2 %). En proyectos tokenizados nunca se paga por el monto aportado.'],\n    [/red|refer|nivel|ganar|invit/i,")
+rj("[/red|refer|nivel|ganar|invit/i,","[/vox|populi|campa|promo|marketing/i,'<b>Vox Populi</b> es nuestro programa de marketing de comunidad. Cada proyecto aprobado paga US$15.000 y el 40 % (US$6.000) se reparte en la comunidad, en garantía on-chain: cobras por cada acción verificada: contenido, personas registradas y eventos. Además ganas hasta 5 niveles sobre la actividad de tu equipo (10 %, 6 %, 4 %, 3 % y 2 %). En proyectos tokenizados nunca se paga por el monto aportado.'],\n    [/red|refer|nivel|ganar|invit/i,")
 js+='''
 /* Menú móvil */
 (function(){
@@ -249,7 +249,7 @@ js+='''
 /* Vox Populi simulator */
 (function(){
   if(!document.getElementById('vx-c'))return;
-  const OV=[.10,.06,.04,.03,.02], names=['Enlace','Conector','Red','Red Pro','Embajador'];
+  const OV=[.10,.06,.04,.03,.02], names=['Enlace','Conector','Comunidad','Comunidad Pro','Embajador'];
   const $=id=>document.getElementById(id), fmt=n=>'US$'+Math.round(n).toLocaleString('de-DE');
   function calc(){
     const c=+$('vx-c').value,l=+$('vx-l').value,e=+$('vx-e').value,n1=+$('vx-1').value,d=+$('vx-d').value,a=+$('vx-a').value;
@@ -269,14 +269,14 @@ js+='''
 })();
 '''
 js=re.sub(r"\[/cobra\|comisi\|fee\|cuota\|costo\|precio/i,'.*?'\],","[/cobra|comisi|fee|cuota|costo|precio/i,'Al depositar cobramos <b>1,5 %</b> y al retirar <b>1,5 %</b>. En proyectos: <b>2 % anual</b> de administración y <b>20 % del excedente</b> solo si superas el 8 % anual. El proyecto paga una comisión de desembolso de 3 %. Si una ronda no alcanza su soft cap, te devolvemos el 100 %, fee incluido. Todo está en la página Cómo ganamos.'],",js,count=1,flags=re.S)
-js=re.sub(r"/\* Red ⇄ calculator \*/.*?(?=/\* Agente SE)",lambda m:NEWCALC,js,count=1,flags=re.S)
-js=js.replace("const names=['Enlace','Conector','Red','Red Pro','Embajador'], names2=0;","")
-js=js.replace("const OV=[.10,.06,.04,.03,.02], names=['Enlace','Conector','Red','Red Pro','Embajador'];","const OV=[.10,.06,.04,.03,.02], names=['Conector','Red','Esmeralda','Rubí','Diamante'];")
-for a,b2 in [("'Embajador',184","'Embajador Corona',184"),("'Embajador',152","'Diamante',152"),("'Red Pro',97","'Rubí',97"),("'Red Pro',81","'Rubí',81"),("'Red',46","'Esmeralda',46"),("'Red',39","'Esmeralda',39"),("'Conector',21","'Red',21")]:
+js=re.sub(r"/\* Comunidad ⇄ calculator \*/.*?(?=/\* Agente SE)",lambda m:NEWCALC,js,count=1,flags=re.S)
+js=js.replace("const names=['Enlace','Conector','Comunidad','Comunidad Pro','Embajador'], names2=0;","")
+js=js.replace("const OV=[.10,.06,.04,.03,.02], names=['Enlace','Conector','Comunidad','Comunidad Pro','Embajador'];","const OV=[.10,.06,.04,.03,.02], names=['Conector','Comunidad','Esmeralda','Rubí','Diamante'];")
+for a,b2 in [("'Embajador',184","'Embajador Corona',184"),("'Embajador',152","'Diamante',152"),("'Comunidad Pro',97","'Rubí',97"),("'Comunidad Pro',81","'Rubí',81"),("'Comunidad',46","'Esmeralda',46"),("'Comunidad',39","'Esmeralda',39"),("'Conector',21","'Comunidad',21")]:
     js=js.replace(a,b2)
-js=re.sub(r"\[/red\|refer\|nivel\|ganar\|invit/i,'.*?'\],","[/red|refer|nivel|ganar|invit|rango/i,'Vox Populi te paga por tres caminos y <b>no necesitas aportar</b>: 1) hasta el 18 % del ingreso neto de cada suscripción a nuestras apps (5 niveles: 18, 7, 5, 3 y 2 %), y 2) hasta el 15 % del success fee que INKUBY cobra cuando los aportes de tu red generan ganancias (15, 6, 4, 3 y 2 %), y 3) un bonus del 50 % del excedente de SE Quant sobre 39 % (20, 12, 8, 6 y 4 %). Todo se paga al instante en USDC, y INKUBY se reserva su parte antes de repartir. Nunca pagamos sobre el dinero depositado. Rangos: Conector, Red, Esmeralda, Rubí, Diamante y Embajador Corona.'],",js,count=1,flags=re.S)
+js=re.sub(r"\[/red\|refer\|nivel\|ganar\|invit/i,'.*?'\],","[/red|refer|nivel|ganar|invit|rango/i,'Vox Populi te paga por tres caminos y <b>no necesitas aportar</b>: 1) hasta el 18 % del ingreso neto de cada suscripción a nuestras apps (5 niveles: 18, 7, 5, 3 y 2 %), y 2) hasta el 15 % del success fee que INKUBY cobra cuando los aportes de tu comunidad generan ganancias (15, 6, 4, 3 y 2 %), y 3) un bonus del 50 % del excedente de SE Quant sobre 39 % (20, 12, 8, 6 y 4 %). Todo se paga al instante en USDC, y INKUBY se reserva su parte antes de repartir. Nunca pagamos sobre el dinero depositado. Rangos: Conector, Comunidad, Esmeralda, Rubí, Diamante y Embajador Corona.'],",js,count=1,flags=re.S)
 js=re.sub(r"/\* SE Quant terminal.*?(?=/\* Prueba social)",lambda m:open(SP+'quant_js.js').read(),js,count=1,flags=re.S)
-js=re.sub(r"\[/trading\|\\bea\\b.*?'\],","[/trading|\\bea\\b|bot|algoritm|forex|quant|multisig|safe/i,'SE Quant es opcional y opera desde tu propia <b>Safe multisig</b> en Avalanche. El reparto anual va en este orden: <b>tú cobras primero</b> hasta 30 % anual; después INKUBY cobra 30 % sobre ese 30 % (9 puntos); lo que supere 39 % se divide 50 % para INKUBY y 50 % como bonus para la red Vox Populi. Sin cuota de administración. Límites: 1 % de riesgo por operación, −3 % diario, freno a −15 %. El 30 % es un objetivo, no una garantía: es operación cripto de alto riesgo.'],",js,count=1,flags=re.S)
+js=re.sub(r"\[/trading\|\\bea\\b.*?'\],","[/trading|\\bea\\b|bot|algoritm|forex|quant|multisig|safe/i,'SE Quant es opcional y opera desde tu propia <b>Safe multisig</b> en Avalanche. El reparto anual va en este orden: <b>tú cobras primero</b> hasta 30 % anual; después INKUBY cobra 30 % sobre ese 30 % (9 puntos); lo que supere 39 % se divide 50 % para INKUBY y 50 % como bonus para la comunidad Vox Populi. Sin cuota de administración. Límites: 1 % de riesgo por operación, −3 % diario, freno a −15 %. El 30 % es un objetivo, no una garantía: es operación cripto de alto riesgo.'],",js,count=1,flags=re.S)
 js=js.replace("  ];\n  function answer(q){","    [/cr[eé]dito|prest|lending|borrow|pr[eé]stamo|tarjeta|remesa/i,'Puedes prestar en dos pools. <b>Tarjeta INKUBY:</b> recibes 15 % anual; los titulares pagan 1,8 % mensual y están evaluados en buró y con garantía. <b>Empresas de remesas:</b> recibes 1,3 % mensual (≈15,6 % anual); las empresas pagan 2,7 % mensual por liquidez de corto plazo y INKUBY toma el resto. Ambos pools tienen fondo de protección y el respaldo del capital de INKUBY. No es un depósito bancario: si las pérdidas superan esas protecciones, podrías recibir menos.'],\n  ];\n  function answer(q){",1)
 js=js.replace("  ];\n  function answer(q){","    [/remesa|enviar dinero|env[ií]o|transfer/i,'Las remesas de INKUBY cuestan desde <b>1,2 %</b>: EE. UU. 1,2 %, Colombia 1,9 %, Brasil 2,2 %, Asia 2,5 % y resto del mundo 3,5 %, con un mínimo por envío. La comisión no depende del tipo de cambio: la cotización es la del mercado, sin recargo. Prueba la calculadora en la página de Remesas.'],\n    [/tesorer|okx|nuestro dinero/i,'La tesorería de INKUBY es dinero propio (las comisiones que cobramos) y se opera en OKX solo en BTC/USD y AVAX/USD. En la página de Tesorería ves cada posición y cada resultado, leídos del exchange con una clave de solo lectura. Nunca operamos con dinero de clientes.'],\n    [/lanzar|aplicar|mi proyecto|fundador|revisi[oó]n/i,'Para lanzar tu proyecto en INKUBY pagas <b>US$15.000</b>: nuestro agente experto revisa negocio, runway y finanzas, con informe completo aunque no se apruebe. Si se aprueba, sin costo adicional, mejoramos el proyecto, la landing, los anuncios y las redes, activamos un bot de atención 24/7 y hacemos 4 campañas por email y WhatsApp a un mínimo de 100.000 personas con permiso.'],\n  ];\n  function answer(q){",1)
 js+=open(SP+'pages.js').read()
@@ -362,15 +362,15 @@ page('proyecto.html','Proyecto — INKUBY','Ficha del proyecto: ronda, soft cap,
      '<section class="pd"><div class="wrap" id="pd"></div></section>\n')
 page('trading.html','SE Quant — INKUBY','Trading algorítmico cripto opcional desde tu propia wallet multisig, con terminal transparente de ganancias y pérdidas.',
      trading)
-page('red.html','Vox Populi · Red — INKUBY','Programa de referidos de INKUBY: cobra cada mes por los clientes de tu red, hasta 5 niveles, pagado en USDC on-chain.',
+page('red.html','Vox Populi · Comunidad — INKUBY','Programa de referidos de INKUBY: cobra cada mes por los clientes de tu comunidad, hasta 5 niveles, pagado en USDC on-chain.',
      links(red))
-page('vox-populi.html','Vox Populi · Campañas — INKUBY','Marketing de comunidad en blockchain: los proyectos pagan por darse a conocer y la red cobra por cada acción verificada.',
+page('vox-populi.html','Vox Populi · Campañas — INKUBY','Marketing de comunidad en blockchain: los proyectos pagan por darse a conocer y la comunidad cobra por cada acción verificada.',
      vox)
 page('tecnologia.html','Tecnología — INKUBY','Cómo funcionan la blockchain y los smart contracts de INKUBY: arquitectura, ERC-6960, ciclo de una ronda y repositorio.',
      rd('tecnologia_body.html'))
 page('negocio.html','Cómo ganamos dinero — INKUBY','Todas las comisiones de INKUBY: depósito, retiro, administración, desembolso, remesas, rampas fiat, banca y tarjetas.',
      rd('negocio_body.html'))
-page('economia-apps.html','Economía de las apps — INKUBY','Flujo económico de las apps de bienestar a US$29,99 al mes y runway de la reserva de comisiones de la red.',
+page('economia-apps.html','Economía de las apps — INKUBY','Flujo económico de las apps de bienestar a US$29,99 al mes y runway de la reserva de comisiones de la comunidad.',
      rd('apps_body.html'))
 page('credito.html','Crédito y lending — INKUBY','Presta en dos pools: tarjeta INKUBY (15 % anual) y empresas de remesas (1,3 % mensual).',
      rd('credito_body.html'))

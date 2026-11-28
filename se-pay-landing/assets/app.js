@@ -59,7 +59,7 @@ function quantSplit(r,D){
       ['Ganancias de operaciones',D.grossProfit,'up'],['Pérdidas de operaciones',-D.grossLoss,'down'],['Resultado bruto '+pct(r*100),trading,'',1],
       ['1 · Para participantes (hasta 30 %)',inv,'up'],
       [fee>0?'2 · Fee del fondo (30 % sobre el 30 %)':'2 · Fee del fondo: 0 (no se llegó a 30 %)',-fee,''],
-      [exec>0?'3 · Excedente: 50 % INKUBY · 50 % bonus red':'3 · Excedente sobre 39 %: 0',-exec,''],
+      [exec>0?'3 · Excedente: 50 % INKUBY · 50 % bonus comunidad':'3 · Excedente sobre 39 %: 0',-exec,''],
       ['Neto para participantes',inv,'up',1]
     ].map(([k,v,c,t])=>`<div class="r${t?' t':''}"><span>${k}</span><span class="${c}">${usd(v)}</span></div>`).join('');
   }
@@ -98,7 +98,7 @@ function quantSplit(r,D){
       ['2 · Fee del fondo ('+pc(s.fee)+')',-s.fee*cap,''],
       ['3 · Excedente ('+pc(s.exec)+')',-s.exec*cap,''],
       ['   ↳ 50 % para INKUBY',s.co*cap,'mute'],
-      ['   ↳ 50 % bonus para la red Vox Populi',s.net*cap,'mute'],
+      ['   ↳ 50 % bonus para la comunidad Vox Populi',s.net*cap,'mute'],
     ];
     if(s.res>0)rows.push(['   ↳ de la parte de INKUBY, a la reserva',s.res*cap,'mute']);
     $('qs-rows').innerHTML=rows.map(([k,v,c])=>`<div class="res-row"><span>${k}</span><b class="${c}">${usd(v)}</b></div>`).join('');
@@ -124,7 +124,7 @@ const DEMO_FEED=[
 ];
 const DEMO_LB=[
   ['🇲🇽','Rodrigo A.','Embajador Corona',184,4210],['🇨🇴','Natalia V.','Diamante',152,3680],['🇪🇸','Pablo M.','Rubí',97,2140],
-  ['🇦🇷','Florencia D.','Rubí',81,1795],['🇨🇱','Tomás R.','Esmeralda',46,960],['🇵🇪','Mariana Q.','Esmeralda',39,815],['🇺🇸','Kevin O.','Red',21,430],
+  ['🇦🇷','Florencia D.','Rubí',81,1795],['🇨🇱','Tomás R.','Esmeralda',46,960],['🇵🇪','Mariana Q.','Esmeralda',39,815],['🇺🇸','Kevin O.','Comunidad',21,430],
 ];
 (async function(){
   const usd=n=>'US$'+Math.round(n).toLocaleString('de-DE');
@@ -160,7 +160,7 @@ const DEMO_LB=[
 (function(){
   if(!document.getElementById('n1'))return;
   const PCT=[.18,.07,.05,.03,.02], INV=[.15,.06,.04,.03,.02], SF_RATE=.01;
-  const names=['Conector','Red','Esmeralda','Rubí','Diamante','Embajador Corona'];
+  const names=['Conector','Comunidad','Esmeralda','Rubí','Diamante','Embajador Corona'];
   const $=id=>document.getElementById(id);
   const fmt=n=>'US$'+Math.round(n).toLocaleString('de-DE');
   function calc(){
@@ -177,14 +177,14 @@ const DEMO_LB=[
       else html+=`<div class="res-row lock"><span>N${k+1} · bloqueado</span><b>requiere ${names[k]}</b></div>`;
     });
     if(corona)rank=5;
-    $('rows').innerHTML=html;$('tot').textContent=fmt(tot);$('totm').textContent='≈ '+fmt(tot*12)+' al año · suscripciones + success fee · '+team+' personas en tu red';
+    $('rows').innerHTML=html;$('tot').textContent=fmt(tot);$('totm').textContent='≈ '+fmt(tot*12)+' al año · suscripciones + success fee · '+team+' personas en tu comunidad';
     const cls=['g-con','g-red','g-esm','g-rub','g-dia','g-cor'][rank];
     $('rank').innerHTML=`<span class="gem ${cls}"></span> Rango: ${names[rank]}`;
     const nxt=unlocked.indexOf(false);
-    if(nxt<0){$('next').innerHTML=corona?'⇄ Eres <b>Embajador Corona</b>: el rango máximo de la red.':`⇄ Tienes los 5 niveles. Con ${Math.max(0,25-n[0])} directos y ${Math.max(0,300-team)} suscriptores más en tu red llegas a <b>Embajador Corona</b>.`;return}
+    if(nxt<0){$('next').innerHTML=corona?'⇄ Eres <b>Embajador Corona</b>: el rango máximo de la comunidad.':`⇄ Tienes los 5 niveles. Con ${Math.max(0,25-n[0])} directos y ${Math.max(0,300-team)} suscriptores más en tu comunidad llegas a <b>Embajador Corona</b>.`;return}
     const need=[0,3,5,8,10][nxt], needNet=[0,0,0,25,60][nxt], extra=n[nxt]*net*PCT[nxt];
-    const parts=[]; if(n[0]<need)parts.push(`${need-n[0]} directos más`); if(team<needNet)parts.push(`${needNet-team} suscriptores más en tu red`);
-    $('next').innerHTML=`⇄ Con ${parts.join(' y ')} llegas a <b>${names[nxt]}</b> y desbloqueas N${nxt+1}: <b style="color:var(--lime)">+${fmt(extra+n[nxt]*inv*SF_RATE/12*INV[nxt])}</b> al mes con tu red actual.`;
+    const parts=[]; if(n[0]<need)parts.push(`${need-n[0]} directos más`); if(team<needNet)parts.push(`${needNet-team} suscriptores más en tu comunidad`);
+    $('next').innerHTML=`⇄ Con ${parts.join(' y ')} llegas a <b>${names[nxt]}</b> y desbloqueas N${nxt+1}: <b style="color:var(--lime)">+${fmt(extra+n[nxt]*inv*SF_RATE/12*INV[nxt])}</b> al mes con tu comunidad actual.`;
   }
   document.querySelectorAll('#simulador input').forEach(el=>el.addEventListener('input',calc));calc();
 })();
@@ -197,12 +197,12 @@ const DEMO_LB=[
     [/cobra|comisi|fee|cuota|costo|precio/i,'Al depositar cobramos <b>1,5 %</b> y al retirar <b>1,5 %</b>. En proyectos: <b>2 % anual</b> de administración y <b>20 % del excedente</b> solo si superas el 8 % anual. El proyecto paga una comisión de desembolso de 3 %. Si una ronda no alcanza su soft cap, te devolvemos el 100 %, fee incluido. Todo está en la página Cómo ganamos.'],
     [/riesgo|perder|seguro|garant/i,'Son participaciones de <b>alto riesgo</b>: un proyecto puede rendir menos de lo esperado o fracasar, y podrías perder parte o todo tu capital. Por eso cada ficha muestra el nivel de riesgo, los supuestos y la contabilidad completa. La regla de oro: diversifica y aporta solo lo que puedas permitirte perder.'],
     [/retir|salir|liquidez|vender|antes/i,'Tu capital queda comprometido durante el plazo del proyecto. Si necesitas salir antes, puedes vender tus tokens en el <b>mercado secundario</b> (0,75 % por operación), siempre que haya un comprador interesado.'],
-    [/vox|populi|campa|promo|marketing/i,'<b>Vox Populi</b> es nuestro programa de marketing de comunidad. Cada proyecto aprobado paga US$15.000 y el 40 % (US$6.000) se reparte en la red, en garantía on-chain: cobras por cada acción verificada: contenido, personas registradas y eventos. Además ganas hasta 5 niveles sobre la actividad de tu equipo (10 %, 6 %, 4 %, 3 % y 2 %). En proyectos tokenizados nunca se paga por el monto aportado.'],
-    [/red|refer|nivel|ganar|invit|rango/i,'Vox Populi te paga por tres caminos y <b>no necesitas aportar</b>: 1) hasta el 18 % del ingreso neto de cada suscripción a nuestras apps (5 niveles: 18, 7, 5, 3 y 2 %), y 2) hasta el 15 % del success fee que INKUBY cobra cuando los aportes de tu red generan ganancias (15, 6, 4, 3 y 2 %), y 3) un bonus del 50 % del excedente de SE Quant sobre 39 % (20, 12, 8, 6 y 4 %). Todo se paga al instante en USDC, y INKUBY se reserva su parte antes de repartir. Nunca pagamos sobre el dinero depositado. Rangos: Conector, Red, Esmeralda, Rubí, Diamante y Embajador Corona.'],
+    [/vox|populi|campa|promo|marketing/i,'<b>Vox Populi</b> es nuestro programa de marketing de comunidad. Cada proyecto aprobado paga US$15.000 y el 40 % (US$6.000) se reparte en la comunidad, en garantía on-chain: cobras por cada acción verificada: contenido, personas registradas y eventos. Además ganas hasta 5 niveles sobre la actividad de tu equipo (10 %, 6 %, 4 %, 3 % y 2 %). En proyectos tokenizados nunca se paga por el monto aportado.'],
+    [/red|refer|nivel|ganar|invit|rango/i,'Vox Populi te paga por tres caminos y <b>no necesitas aportar</b>: 1) hasta el 18 % del ingreso neto de cada suscripción a nuestras apps (5 niveles: 18, 7, 5, 3 y 2 %), y 2) hasta el 15 % del success fee que INKUBY cobra cuando los aportes de tu comunidad generan ganancias (15, 6, 4, 3 y 2 %), y 3) un bonus del 50 % del excedente de SE Quant sobre 39 % (20, 12, 8, 6 y 4 %). Todo se paga al instante en USDC, y INKUBY se reserva su parte antes de repartir. Nunca pagamos sobre el dinero depositado. Rangos: Conector, Comunidad, Esmeralda, Rubí, Diamante y Embajador Corona.'],
     [/token/i,'Un token representa una fracción de los derechos económicos del proyecto. Queda en tu wallet y el contrato te envía automáticamente tu parte de cada distribución en USDC.'],
     [/m[ií]nimo|cu[aá]nto necesito|empezar/i,'Puedes empezar desde <b>US$100</b> según el proyecto. La cuenta Explorador es gratis.'],
     [/contab|transparen|audit|hash/i,'Cada ingreso, gasto y distribución se registra en blockchain con un hash verificable, y auditores externos revisan cada proyecto cada trimestre. Puedes verlo en la sección Transparencia de cada ficha.'],
-    [/trading|ea|bot|algoritm|forex|quant|multisig|safe/i,'SE Quant es opcional y opera desde tu propia <b>Safe multisig</b> en Avalanche. El reparto anual va en este orden: <b>tú cobras primero</b> hasta 30 % anual; después INKUBY cobra 30 % sobre ese 30 % (9 puntos); lo que supere 39 % se divide 50 % para INKUBY y 50 % como bonus para la red Vox Populi. Sin cuota de administración. Límites: 1 % de riesgo por operación, −3 % diario, freno a −15 %. El 30 % es un objetivo, no una garantía: es operación cripto de alto riesgo.'],
+    [/trading|ea|bot|algoritm|forex|quant|multisig|safe/i,'SE Quant es opcional y opera desde tu propia <b>Safe multisig</b> en Avalanche. El reparto anual va en este orden: <b>tú cobras primero</b> hasta 30 % anual; después INKUBY cobra 30 % sobre ese 30 % (9 puntos); lo que supere 39 % se divide 50 % para INKUBY y 50 % como bonus para la comunidad Vox Populi. Sin cuota de administración. Límites: 1 % de riesgo por operación, −3 % diario, freno a −15 %. El 30 % es un objetivo, no una garantía: es operación cripto de alto riesgo.'],
     [/cr[eé]dito|prest|lending|borrow|pr[eé]stamo|tarjeta|remesa/i,'Puedes prestar en dos pools. <b>Tarjeta INKUBY:</b> recibes 15 % anual; los titulares pagan 1,8 % mensual y están evaluados en buró y con garantía. <b>Empresas de remesas:</b> recibes 1,3 % mensual (≈15,6 % anual); las empresas pagan 2,7 % mensual por liquidez de corto plazo y INKUBY toma el resto. Ambos pools tienen fondo de protección y el respaldo del capital de INKUBY. No es un depósito bancario: si las pérdidas superan esas protecciones, podrías recibir menos.'],
     [/remesa|enviar dinero|env[ií]o|transfer/i,'Las remesas de INKUBY cuestan desde <b>1,2 %</b>: EE. UU. 1,2 %, Colombia 1,9 %, Brasil 2,2 %, Asia 2,5 % y resto del mundo 3,5 %, con un mínimo por envío. La comisión no depende del tipo de cambio: la cotización es la del mercado, sin recargo. Prueba la calculadora en la página de Remesas.'],
     [/tesorer|okx|nuestro dinero/i,'La tesorería de INKUBY es dinero propio (las comisiones que cobramos) y se opera en OKX solo en BTC/USD y AVAX/USD. En la página de Tesorería ves cada posición y cada resultado, leídos del exchange con una clave de solo lectura. Nunca operamos con dinero de clientes.'],
@@ -230,7 +230,7 @@ const DEMO_LB=[
 /* Vox Populi simulator */
 (function(){
   if(!document.getElementById('vx-c'))return;
-  const OV=[.10,.06,.04,.03,.02], names=['Conector','Red','Esmeralda','Rubí','Diamante'];
+  const OV=[.10,.06,.04,.03,.02], names=['Conector','Comunidad','Esmeralda','Rubí','Diamante'];
   const $=id=>document.getElementById(id), fmt=n=>'US$'+Math.round(n).toLocaleString('de-DE');
   function calc(){
     const c=+$('vx-c').value,l=+$('vx-l').value,e=+$('vx-e').value,n1=+$('vx-1').value,d=+$('vx-d').value,a=+$('vx-a').value;
@@ -530,7 +530,7 @@ const FORM = { endpoint: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 
     $('ap-rows').innerHTML=[
       ['Ingreso bruto',m.gross,'up'],['Comisión de la tienda',-m.st,''],['Ingreso neto',m.net,'',1],
       ['Comisiones Vox Populi ('+pc(m.red/m.net*100)+' del neto)',-m.red,''],['Costos de operación',-m.op,''],
-      ['Marketing: '+Math.round(m.newSubs*(1-m.ref)).toLocaleString('de-DE')+' altas fuera de la red',-m.mkt,'']
+      ['Marketing: '+Math.round(m.newSubs*(1-m.ref)).toLocaleString('de-DE')+' altas fuera de la comunidad',-m.mkt,'']
     ].map(([k,v,c,t])=>`<div class="res-row"${t?' style="font-weight:600"':''}><span>${k}</span><b class="${c}">${usd(v)}</b></div>`).join('');
     $('ap-profit').textContent=usd(m.profit); $('ap-profit').style.color=m.profit<0?'var(--red)':'var(--lime)';
     $('ap-profit-sub').textContent=pc(m.profit/m.gross*100)+' del bruto · '+usd(m.profit*12)+' al año · se reparte en el proyecto con los participantes primero';
@@ -550,7 +550,7 @@ const FORM = { endpoint: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 
     const float=m.red*lm*Math.pow(1+g,lm), rec=float*1.5, cover=float>0?res/float:99, months=m.red>0?res/m.red:99, topUp=m.net*.65*top, gap=Math.max(0,rec-res), fill=gap<=0?0:(topUp>0?gap/topUp:Infinity);
     const st=cover>=1.5?['Holgada','up']:cover>=1?['Justa','']:['Insuficiente: pagos en cola','down'];
     $('rw-rows').innerHTML=[
-      ['Comisiones a la red al mes',usd(m.red)],['Dinero que la red cobra antes de que pague la tienda',usd(float)],
+      ['Comisiones a la comunidad al mes',usd(m.red)],['Dinero que la comunidad cobra antes de que pague la tienda',usd(float)],
       ['Reserva recomendada (1,5 veces)',usd(rec)],['Cobertura de la reserva',(Math.round(cover*100)/100).toString().replace('.',',')+'x'],
       ['Aporte mensual de INKUBY a la reserva',usd(topUp)+' <small class="mute">('+pc(topUp/m.net*100)+' del neto)</small>'],
       ['Tiempo para llegar a la reserva recomendada',gap<=0?'<span class="up">Meta cubierta · aporte en pausa</span>':(fill===Infinity?'<span class="down">Sin aporte</span>':fill.toFixed(1).replace('.',',')+' meses')],
@@ -611,7 +611,7 @@ const FORM = { endpoint: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 
     proyectos:['Mientras tanto, revisa los proyectos abiertos y usa la calculadora de cada uno.',[['proyectos.html','Ver proyectos abiertos →',1],['tecnologia.html#avalanche','Cómo verificarlo en la blockchain']]],
     quant:['Mientras tanto, mira el reparto y los límites de riesgo de SE Quant.',[['trading.html#reparto','Ver cómo se reparte →',1],['safe.html','Cómo funciona tu Safe']]],
     credito:['Mientras tanto, calcula lo que generaría tu dinero en cada pool.',[['credito.html#prestar','Abrir el simulador →',1],['credito.html#pedir','Cómo funciona la línea de crédito']]],
-    vox:['Tu código de Vox Populi llega con tu acceso. Mientras tanto, calcula lo que podría generar tu red.',[['vox-populi.html#campanas','Ver campañas activas']]],
+    vox:['Tu código de Vox Populi llega con tu acceso. Mientras tanto, calcula lo que podría generar tu comunidad.',[['vox-populi.html#campanas','Ver campañas activas']]],
     tarjeta:['Mientras tanto, conoce la tarjeta y cuánto cuestan las remesas.',[['negocio.html#tarjeta','Ver la tarjeta →',1],['negocio.html#comisiones','Todas las comisiones']]],
     financiar:['Nuestro equipo te escribe para entender tu proyecto.',[['vox-populi.html#para-proyectos','Lanzar una campaña →',1],['proyectos.html#caps','Cómo funcionan las rondas']]],
     explorar:['Empieza por aquí: tres páginas que explican todo.',[['tecnologia.html','Cómo funciona →',1],['safe.html','Cómo se protege el dinero'],['negocio.html','Cómo ganamos dinero']]]

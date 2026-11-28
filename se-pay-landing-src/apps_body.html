@@ -3,7 +3,7 @@
   <div class="wrap" style="text-align:center">
     <span class="pill"><span class="dot"></span> Economía de las apps de bienestar</span>
     <h1 class="page-title">Cada suscripción, contada<br><em>de principio a fin.</em></h1>
-    <p class="lead" style="margin:0 auto">Pausa, Nutre y Fuerza Libre cobran US$29,99 al mes. Aquí ves a dónde va cada dólar: la tienda de apps, la red Vox Populi, la operación y la utilidad que se reparte en el proyecto. Y cuánta reserva hace falta para pagar comisiones al instante.</p>
+    <p class="lead" style="margin:0 auto">Pausa, Nutre y Fuerza Libre cobran US$29,99 al mes. Aquí ves a dónde va cada dólar: la tienda de apps, la comunidad Vox Populi, la operación y la utilidad que se reparte en el proyecto. Y cuánta reserva hace falta para pagar comisiones al instante.</p>
   </div>
 </section>
 
@@ -24,7 +24,7 @@
     <div class="sec-head reveal">
       <span class="eyebrow">Una suscripción de US$29,99</span>
       <h2>A dónde va cada dólar.</h2>
-      <p class="lead">Escenario base: 22 % de comisión promedio de la tienda, 60 % de suscriptores llegados por la red y 20 % de costos de operación.</p>
+      <p class="lead">Escenario base: 22 % de comisión promedio de la tienda, 60 % de suscriptores llegados por la comunidad y 20 % de costos de operación.</p>
     </div>
     <div class="card reveal" style="padding:28px">
       <div class="dollar" id="dollar"></div>
@@ -45,11 +45,11 @@
         <div class="field"><label>Suscriptores de pago <b id="ap-subs-v"></b></label><input type="range" id="ap-subs" min="10000" max="400000" step="5000" value="200000"></div>
         <div class="field"><label>Precio mensual <b id="ap-price-v"></b></label><input type="range" id="ap-price" min="4.99" max="39.99" step="1" value="29.99"></div>
         <div class="field"><label>Comisión promedio de la tienda <b id="ap-store-v"></b></label><input type="range" id="ap-store" min="0" max="30" step="1" value="22"></div>
-        <div class="field"><label>Suscriptores que llegan por la red Vox Populi <b id="ap-ref-v"></b></label><input type="range" id="ap-ref" min="0" max="100" step="5" value="60"></div>
+        <div class="field"><label>Suscriptores que llegan por la comunidad Vox Populi <b id="ap-ref-v"></b></label><input type="range" id="ap-ref" min="0" max="100" step="5" value="60"></div>
         <div class="field"><label>Niveles desbloqueados en promedio <b id="ap-eff-v"></b></label><input type="range" id="ap-eff" min="20" max="100" step="5" value="75"></div>
         <div class="field"><label>Costos de operación (% del bruto) <b id="ap-opex-v"></b></label><input type="range" id="ap-opex" min="5" max="50" step="1" value="20"></div>
         <div class="field"><label>Cancelación mensual <b id="ap-churn-v"></b></label><input type="range" id="ap-churn" min="1" max="15" step="0.5" value="6"></div>
-        <div class="field"><label>Costo por suscriptor fuera de la red <b id="ap-cac-v"></b></label><input type="range" id="ap-cac" min="0" max="150" step="5" value="40"></div>
+        <div class="field"><label>Costo por suscriptor fuera de la comunidad <b id="ap-cac-v"></b></label><input type="range" id="ap-cac" min="0" max="150" step="5" value="40"></div>
       </div>
       <div class="out">
         <div id="ap-rows"></div>
@@ -64,9 +64,9 @@
 <section id="runway" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">Runway de la red</span>
+      <span class="eyebrow">Runway de la comunidad</span>
       <h2>¿Cuánto aguanta el pago inmediato de comisiones?</h2>
-      <p class="lead">La red cobra al instante, pero las tiendas de apps pagan con retraso. La diferencia la cubre la reserva de comisiones. Estos números dicen cuánta reserva hace falta y cuántos meses cubre.</p>
+      <p class="lead">La comunidad cobra al instante, pero las tiendas de apps pagan con retraso. La diferencia la cubre la reserva de comisiones. Estos números dicen cuánta reserva hace falta y cuántos meses cubre.</p>
     </div>
     <div class="card calc reveal" id="runway-sim">
       <div class="in">
@@ -83,10 +83,10 @@
     </div>
 
     <div class="rules" style="margin-top:22px">
-      <div class="card reveal"><b>La red no puede quebrar a la empresa</b>Las comisiones salen del ingreso neto real y tienen tope (35 %). Si la reserva se agota, los pagos esperan en cola: se retrasan, nunca se pagan con deuda.</div>
+      <div class="card reveal"><b>La comunidad no puede quebrar a la empresa</b>Las comisiones salen del ingreso neto real y tienen tope (35 %). Si la reserva se agota, los pagos esperan en cola: se retrasan, nunca se pagan con deuda.</div>
       <div class="card reveal"><b>El tope de 24 meses casi no se usa</b>Con 6 % de cancelación mensual, un suscriptor dura unos 17 meses en promedio. Solo el 23 % sigue activo al mes 24: desde ahí, todo su ingreso neto queda en el proyecto.</div>
-      <div class="card reveal"><b>La reserva se recarga sola</b>El 12 % de cada ronda arranca la reserva y después INKUBY aporta el 15 % de su 65 % hasta cubrir 1,5 veces lo que la red cobra por adelantado. Al llegar a la meta el aporte se detiene; si la reserva baja, vuelve a activarse.</div>
-      <div class="card reveal"><b>Sin pago por reclutar</b>La red gana solo cuando alguien paga una suscripción real. No hay cuota de entrada ni pago por sumar personas: si la app no retiene suscriptores, la red no cobra.</div>
+      <div class="card reveal"><b>La reserva se recarga sola</b>El 12 % de cada ronda arranca la reserva y después INKUBY aporta el 15 % de su 65 % hasta cubrir 1,5 veces lo que la comunidad cobra por adelantado. Al llegar a la meta el aporte se detiene; si la reserva baja, vuelve a activarse.</div>
+      <div class="card reveal"><b>Sin pago por reclutar</b>La comunidad gana solo cuando alguien paga una suscripción real. No hay cuota de entrada ni pago por sumar personas: si la app no retiene suscriptores, la comunidad no cobra.</div>
       <div class="card reveal"><b>Lo que gana un miembro</b>Por cada suscriptor directo a US$29,99, un Conector recibe unos US$4,21 al mes. Con 50 suscriptores directos activos son ≈US$210 al mes.</div>
       <div class="card reveal"><b>Riesgo de precio</b>US$29,99 al mes es un precio premium: entre 2 y 5 veces lo que cobran las apps globales más conocidas. Si la cancelación sube a 10 %, la reserva y la utilidad cambian: pruébalo en el simulador.</div>
     </div>

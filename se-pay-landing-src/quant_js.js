@@ -32,7 +32,7 @@ function quantSplit(r,D){
       ['Ganancias de operaciones',D.grossProfit,'up'],['Pérdidas de operaciones',-D.grossLoss,'down'],['Resultado bruto '+pct(r*100),trading,'',1],
       ['1 · Para participantes (hasta 30 %)',inv,'up'],
       [fee>0?'2 · Fee del fondo (30 % sobre el 30 %)':'2 · Fee del fondo: 0 (no se llegó a 30 %)',-fee,''],
-      [exec>0?'3 · Excedente: 50 % INKUBY · 50 % bonus red':'3 · Excedente sobre 39 %: 0',-exec,''],
+      [exec>0?'3 · Excedente: 50 % INKUBY · 50 % bonus comunidad':'3 · Excedente sobre 39 %: 0',-exec,''],
       ['Neto para participantes',inv,'up',1]
     ].map(([k,v,c,t])=>`<div class="r${t?' t':''}"><span>${k}</span><span class="${c}">${usd(v)}</span></div>`).join('');
   }
@@ -71,7 +71,7 @@ function quantSplit(r,D){
       ['2 · Fee del fondo ('+pc(s.fee)+')',-s.fee*cap,''],
       ['3 · Excedente ('+pc(s.exec)+')',-s.exec*cap,''],
       ['   ↳ 50 % para INKUBY',s.co*cap,'mute'],
-      ['   ↳ 50 % bonus para la red Vox Populi',s.net*cap,'mute'],
+      ['   ↳ 50 % bonus para la comunidad Vox Populi',s.net*cap,'mute'],
     ];
     if(s.res>0)rows.push(['   ↳ de la parte de INKUBY, a la reserva',s.res*cap,'mute']);
     $('qs-rows').innerHTML=rows.map(([k,v,c])=>`<div class="res-row"><span>${k}</span><b class="${c}">${usd(v)}</b></div>`).join('');
