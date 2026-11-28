@@ -129,7 +129,7 @@ def nav(active):
     return f"""<nav>
   <div class="wrap">
     <a href="index.html" class="logo" aria-label="INKUBY">
-      <svg width="34" height="34" viewBox="0 0 100 100"><use href="#s-top" color="#f2f3ee"/><use href="#s-bot" color="#d4ff1e"/></svg>
+      <svg width="34" height="34" viewBox="0 0 100 100"><use href="#s-logo" color="#d4ff1e"/></svg>
       <span><b>INKUBY</b></span>
     </a>
     <div class="links" id="links">{html}
@@ -203,6 +203,7 @@ def page(fn,title,desc,body,sub=True):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
+<link rel="icon" type="image/png" href="assets/img/inkuby-logo.png">
 <meta name="description" content="{desc}">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
