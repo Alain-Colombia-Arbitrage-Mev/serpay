@@ -1,6 +1,6 @@
-# SE pay — sitio web
+# INKUBY — sitio web
 
-Sitio de SE pay: banca de proyectos tokenizados en Avalanche, SE Quant, la red Vox Populi y crédito con la tarjeta SE pay.
+Sitio de INKUBY: banca de proyectos tokenizados en Avalanche, SE Quant, la red Vox Populi y crédito con la tarjeta INKUBY.
 
 Publicado en **https://se-pay.pages.dev** (Cloudflare Pages).
 
@@ -39,6 +39,8 @@ Desde una carpeta temporal con `wrangler.toml`, `functions/` y el sitio copiado 
 ```bash
 npx wrangler pages deploy --branch=main
 ```
+
+`functions/_middleware.js` redirige todo `http://` a `https://` (301) y agrega HSTS. Si usas un dominio propio, activa también **SSL/TLS → Edge Certificates → Always Use HTTPS** en Cloudflare.
 
 ## Registros del formulario
 

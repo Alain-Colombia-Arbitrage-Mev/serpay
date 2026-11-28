@@ -42,7 +42,7 @@
     $('rw-rows').innerHTML=[
       ['Comisiones a la red al mes',usd(m.red)],['Dinero que la red cobra antes de que pague la tienda',usd(float)],
       ['Reserva recomendada (1,5 veces)',usd(rec)],['Cobertura de la reserva',(Math.round(cover*100)/100).toString().replace('.',',')+'x'],
-      ['Aporte mensual de SE pay a la reserva',usd(topUp)+' <small class="mute">('+pc(topUp/m.net*100)+' del neto)</small>'],
+      ['Aporte mensual de INKUBY a la reserva',usd(topUp)+' <small class="mute">('+pc(topUp/m.net*100)+' del neto)</small>'],
       ['Tiempo para llegar a la reserva recomendada',gap<=0?'<span class="up">Meta cubierta · aporte en pausa</span>':(fill===Infinity?'<span class="down">Sin aporte</span>':fill.toFixed(1).replace('.',',')+' meses')],
       ['Estado',`<span class="${st[1]}">${st[0]}</span>`]
     ].map(([k,v])=>`<div class="res-row"><span>${k}</span><b>${v}</b></div>`).join('');

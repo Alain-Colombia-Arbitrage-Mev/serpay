@@ -64,7 +64,7 @@ const SE = {
   const root = document.getElementById('pd'); if (!root || !window.PROJECTS) return;
   const slug = new URLSearchParams(location.search).get('p');
   const p = PROJECTS.find(x => x.slug === slug) || PROJECTS[0];
-  document.title = p.name + ' — SE pay';
+  document.title = p.name + ' — INKUBY';
   const [rl, rc] = SE.riskLabel(p.risk), pct = p.raised / p.hardcap * 100, days = SE.daysLeft(p.deadline);
   const cta = p.status === 'Abierto' ? `<a href="registro.html?p=${p.slug}" class="btn btn-lime" style="justify-content:center;width:100%">Participar en este proyecto →</a>`
     : p.status === 'Próximamente' ? `<a href="registro.html?p=${p.slug}" class="btn btn-lime" style="justify-content:center;width:100%">Avisarme cuando abra →</a>`
@@ -190,7 +190,7 @@ const SE = {
       const e = sc[1][2];
       document.getElementById('rc-flow').innerHTML = [
         ['Aportas', SE.usd(a)], ['Fee de depósito 1,5 %', '− ' + SE.usd(e.fee)], ['Tokens que recibes', Math.round(e.cap).toLocaleString('de-DE') + ' tokens'],
-        ['Ganancia del proyecto en ' + p.term + ' meses (escenario estimado)', '+ ' + SE.usd(e.grossAmt)], ['Success fee de SE pay (20 % sobre el 8 % anual)', '− ' + SE.usd(e.sf)],
+        ['Ganancia del proyecto en ' + p.term + ' meses (escenario estimado)', '+ ' + SE.usd(e.grossAmt)], ['Success fee de INKUBY (20 % sobre el 8 % anual)', '− ' + SE.usd(e.sf)],
         ['Fee de retiro 1,5 %', '− ' + SE.usd(e.wfee)], ['Recibes al final', SE.usd(e.back)]
       ].map(([k, v], i, arr) => `<div class="r${i === arr.length - 1 ? ' t' : ''}"><span>${k}</span><span${i === arr.length - 1 ? ' class="up"' : ''}>${v}</span></div>`).join('');
     }
