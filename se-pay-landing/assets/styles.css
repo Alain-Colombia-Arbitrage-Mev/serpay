@@ -434,7 +434,7 @@
   .page-title{font-size:clamp(40px,6.2vw,76px);font-weight:600;letter-spacing:-.045em;line-height:1.03;margin:22px auto 22px;max-width:960px}
   .page-title em{font-style:normal;color:var(--lime)}
   .vox-hero{padding-bottom:60px!important;background:radial-gradient(60% 60% at 50% 0%,rgba(212,255,30,.10),transparent 70%)}
-  .paths{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .paths{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .path{padding:26px;display:flex;flex-direction:column;gap:12px;transition:.2s}
   .path:hover{border-color:rgba(212,255,30,.45);transform:translateY(-3px)}
   .path .ic{width:44px;height:44px;border-radius:12px;background:var(--panel-2);display:grid;place-items:center;color:var(--lime);font-size:20px}

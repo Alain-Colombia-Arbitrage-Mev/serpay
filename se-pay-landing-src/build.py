@@ -21,7 +21,7 @@ css+='''
   .page-title{font-size:clamp(40px,6.2vw,76px);font-weight:600;letter-spacing:-.045em;line-height:1.03;margin:22px auto 22px;max-width:960px}
   .page-title em{font-style:normal;color:var(--lime)}
   .vox-hero{padding-bottom:60px!important;background:radial-gradient(60% 60% at 50% 0%,rgba(212,255,30,.10),transparent 70%)}
-  .paths{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .paths{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .path{padding:26px;display:flex;flex-direction:column;gap:12px;transition:.2s}
   .path:hover{border-color:rgba(212,255,30,.45);transform:translateY(-3px)}
   .path .ic{width:44px;height:44px;border-radius:12px;background:var(--panel-2);display:grid;place-items:center;color:var(--lime);font-size:20px}
@@ -67,7 +67,7 @@ def links(h):
                 ('href="#red"','href="red.html"'),('href="#agente"','href="index.html#agente"')]:
         h=h.replace(a,b)
     return h
-footer=links(footer).replace('<div><b>Legal</b>','<div><b>Código</b><a href="https://github.com/Alain-Colombia-Arbitrage-Mev/serpay" target="_blank" rel="noopener">GitHub ↗</a><a href="safe.html">Multisig Safe</a><a href="tecnologia.html#avalanche">Avalanche</a></div><div><b>Legal</b>').replace('<div><b>Plataforma</b><a href="proyectos.html">Proyectos</a><a href="tecnologia.html">Transparencia</a><a href="negocio.html#comisiones">Comisiones</a></div>','<div><b>Plataforma</b><a href="proyectos.html">Proyectos</a><a href="tecnologia.html">Tecnología</a><a href="negocio.html">Cómo ganamos</a><a href="registro.html">Empezar</a></div>').replace('<div><b>Programa</b><a href="red.html">Vox Populi</a>','<div><b>Programas</b><a href="red.html">Vox Populi · Red</a><a href="vox-populi.html">Vox Populi · Campañas</a><a href="trading.html">SE Quant</a>').replace('<a href="#" class="logo">','<a href="index.html" class="logo">')
+footer=links(footer).replace('<div><b>Legal</b>','<div><b>Código</b><a href="https://github.com/Alain-Colombia-Arbitrage-Mev/serpay" target="_blank" rel="noopener">GitHub ↗</a><a href="safe.html">Multisig Safe</a><a href="tecnologia.html#avalanche">Avalanche</a></div><div><b>Legal</b>').replace('<div><b>Plataforma</b><a href="proyectos.html">Proyectos</a><a href="tecnologia.html">Transparencia</a><a href="negocio.html#comisiones">Comisiones</a></div>','<div><b>Plataforma</b><a href="proyectos.html">Proyectos</a><a href="tecnologia.html">Tecnología</a><a href="negocio.html">Cómo ganamos</a><a href="registro.html">Empezar</a></div>').replace('<div><b>Programa</b><a href="red.html">Vox Populi</a>','<div><b>Programas</b><a href="vox-populi.html">Vox Populi · Campañas</a><a href="trading.html">SE Quant</a>').replace('<a href="#" class="logo">','<a href="index.html" class="logo">')
 footer=footer.replace('y el programa Vox Populi están sujetos','y el programa Vox Populi están sujetos')
 footer=footer.replace('© 2026 INKUBY.','INKUBY tiene en trámite su registro como Money Services Business (MSB); hasta su aprobación, los servicios de remesas y conversión de dinero se prestan a través de socios regulados. © 2026 INKUBY.')
 final=open(SP+'form_final.html').read()
@@ -84,14 +84,14 @@ paths='''<!-- PATHS -->
 <section>
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">Un ecosistema, cuatro caminos</span>
+      <span class="eyebrow">Un ecosistema, tres caminos</span>
       <h2>Elige cómo quieres<br>que trabaje tu dinero.</h2>
       <p class="lead">Aporta, diversifica o gana construyendo comunidad. Todo con la misma regla: cada movimiento, visible en la cadena.</p>
     </div>
     <div class="paths">
       <a href="proyectos.html" class="card path reveal"><span class="ic">▦</span><h3>Proyectos tokenizados</h3><p>Energía, logística, agro. Participa desde US$100 en activos reales con contabilidad abierta.</p><span class="go">Explorar proyectos →</span></a>
       <a href="trading.html" class="card path reveal"><span class="ic">⌁</span><h3>SE Quant</h3><p>Trading algorítmico cripto opcional desde tu propia wallet multisig. Objetivo 30 % anual, alto riesgo.</p><span class="go">Ver el terminal →</span></a>
-      <a href="red.html" class="card path reveal"><span class="ic">⇄</span><h3>Vox Populi · Red</h3><p>Cobra por las suscripciones a nuestras apps y por el éxito de los aportes de tu red, hasta 5 niveles. Sin aportar.</p><span class="go">Calcular ingresos →</span></a>
+
       <a href="vox-populi.html" class="card path reveal"><span class="ic">◉</span><h3>Vox Populi · Campañas</h3><p>Gana promoviendo proyectos que necesitan darse a conocer. Pago por acción verificada.</p><span class="go">Ver campañas →</span></a>
     </div>
   </div>
@@ -105,8 +105,7 @@ def nav(active):
       ('Participar',[('proyectos.html','▦','Proyectos','Rondas tokenizadas con soft cap y hard cap'),
                    ('trading.html','⌁','SE Quant','Trading algorítmico cripto, objetivo 30 % anual'),
                    ('credito.html#prestar','%','Lending','Tarjeta 15 % anual · remesas 1,3 % mensual')]),
-      ('Ganar',[('red.html','⇄','Vox Populi · Red','Comisiones por recomendar, hasta 5 niveles'),
-                ('vox-populi.html','◉','Vox Populi · Campañas','Cobra por promover proyectos')]),
+      ('Ganar',[('vox-populi.html','◉','Vox Populi · Campañas','Cobra por promover proyectos')]),
       ('INKUBY',[('negocio.html#tarjeta','▭','Cuenta y tarjeta','Cuenta en dólares digitales y tarjeta de débito'),
                  ('remesas.html','✈','Remesas','Desde 1,2 %, cotización del mercado sin recargo'),
                  ('lanza-tu-proyecto.html','◆','Lanza tu proyecto','Revisión experta y campañas a 100.000 personas'),
@@ -174,7 +173,7 @@ CTAS={
   'tecnologia.html':('explorar', 'Ya viste cómo funciona', 'Ahora decide con calma.<br><em>Nosotros te acompañamos.</em>', 'Cuéntanos qué te interesa y te escribimos solo para eso, por el canal y con la frecuencia que elijas.', 'Empezar en 2 minutos', ('safe.html','Cómo funciona la multisig')),
   'safe.html':('explorar', 'Ya viste cómo se protege', 'Tu dinero, en tu Safe.<br><em>Tus reglas, en el contrato.</em>', 'Cuéntanos qué te interesa y te escribimos solo para eso, por el canal y con la frecuencia que elijas.', 'Empezar en 2 minutos', ('trading.html','Ver SE Quant')),
   'negocio.html':('explorar', 'Sin letra pequeña', 'Ya sabes cómo ganamos.<br><em>Ahora decide tú.</em>', 'Cuéntanos qué te interesa y te escribimos solo para eso, por el canal y con la frecuencia que elijas.', 'Empezar en 2 minutos', ('negocio.html#comisiones','Ver todas las comisiones')),
-  'economia-apps.html':('vox', 'Números a la vista', 'Cada suscripción, contada.<br><em>Cada comisión, pagada al instante.</em>', 'Si quieres ser parte de la red que recomienda estas apps, tu código Vox Populi llega con tu acceso.', 'Obtener mi código Vox Populi', ('red.html','Cómo funciona Vox Populi')),
+  'economia-apps.html':('vox', 'Números a la vista', 'Cada suscripción, contada.<br><em>Cada comisión, pagada al instante.</em>', 'Si quieres ser parte de la red que recomienda estas apps, tu código Vox Populi llega con tu acceso.', 'Obtener mi código Vox Populi', (None,None)),
 }
 def cta_block(fn):
     if fn not in CTAS: return ''
@@ -187,7 +186,7 @@ def cta_block(fn):
       <span class="eyebrow">{k}</span>
       <h2>{t}</h2>
       <p class="lead">{s}</p>
-      <div class="cta-row"><a href="{href}" class="btn btn-lime btn-lg">{p} →</a><a href="{sh}" class="btn btn-ghost btn-lg">{sl}</a></div>
+      <div class="cta-row"><a href="{href}" class="btn btn-lime btn-lg">{p} →</a>{f'<a href="{sh}" class="btn btn-ghost btn-lg">{sl}</a>' if sh else ''}</div>
       <ul class="cta-trust"><li>2 minutos</li><li>Sin compromiso de aportar</li><li>Tú eliges canal y frecuencia</li></ul>
     </div>
   </div>
