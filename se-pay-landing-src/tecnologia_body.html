@@ -230,7 +230,7 @@ splitter.on(<span class="s">"Commission"</span>, (to, subscriber, level, amount)
         <div class="arrow">→</div>
         <div class="node"><small>Origen del dinero</small><b>USDC directo o reserva</b><span>Pago en la app o CommissionReserve</span></div>
         <div class="arrow">→</div>
-        <div class="node hl"><small>CommissionSplitter</small><b>65 % INKUBY primero</b><span>35 % máximo para la red</span></div>
+        <div class="node hl"><small>CommissionSplitter</small><b>65 % INKUBY primero</b><span>35 % máximo para la comunidad</span></div>
         <div class="arrow">→</div>
         <div class="node"><small>Destino</small><b>Wallet o banco</b><span>Wallet al instante · banco en &lt; 5 min</span></div>
       </div>
@@ -240,8 +240,8 @@ splitter.on(<span class="s">"Commission"</span>, (to, subscriber, level, amount)
         <div class="rules" style="grid-template-columns:1fr;margin-top:0">
           <div class="card"><b>Pagos dentro de la app</b>Si la suscripción se paga en USDC o con tarjeta en INKUBY, el dinero entra al contrato y se reparte en el mismo bloque: 65 % a INKUBY y el resto a los niveles desbloqueados.</div>
           <div class="card"><b>Pagos por el App Store</b>Apple avisa cada compra o renovación al servidor de INKUBY al momento (App Store Server Notifications). Un oráculo firma el evento y el contrato paga desde CommissionReserve, una reserva que solo se llena con ingresos ya cobrados.</div>
-          <div class="card"><b>Cómo se llena la reserva</b>Sale de la parte de INKUBY, nunca de la red ni de los participantes: el 15 % del 65 % de INKUBY (≈9,75 % del ingreso neto) va a CommissionReserve hasta que cubre 1,5 veces lo que la red cobra antes de que pague la tienda. Al llegar a esa meta, el aporte se detiene solo, y se reactiva si la reserva baja.</div>
-          <div class="card"><b>Si la reserva no alcanza</b>El pago queda en cola y se ejecuta en cuanto entra el siguiente ingreso. El contrato nunca paga más de lo que hay: INKUBY no se endeuda con la red.</div>
+          <div class="card"><b>Cómo se llena la reserva</b>Sale de la parte de INKUBY, nunca de la comunidad ni de los participantes: el 15 % del 65 % de INKUBY (≈9,75 % del ingreso neto) va a CommissionReserve hasta que cubre 1,5 veces lo que la comunidad cobra antes de que pague la tienda. Al llegar a esa meta, el aporte se detiene solo, y se reactiva si la reserva baja.</div>
+          <div class="card"><b>Si la reserva no alcanza</b>El pago queda en cola y se ejecuta en cuanto entra el siguiente ingreso. El contrato nunca paga más de lo que hay: INKUBY no se endeuda con la comunidad.</div>
           <div class="card"><b>A tu wallet o a tu banco</b>Por defecto la comisión llega en USDC a tu wallet en segundos. Si eliges cobro bancario, se convierte y se envía automáticamente a tu cuenta local en menos de 5 minutos por transferencia instantánea, con el fee de retiro de 1,5 %.</div>
           <div class="card"><b>Reembolsos</b>Si una suscripción se reembolsa, el contrato descuenta esa comisión de los siguientes pagos de cada nivel.</div>
         </div>

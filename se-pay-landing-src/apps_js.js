@@ -20,7 +20,7 @@
     $('ap-rows').innerHTML=[
       ['Ingreso bruto',m.gross,'up'],['Comisión de la tienda',-m.st,''],['Ingreso neto',m.net,'',1],
       ['Comisiones Vox Populi ('+pc(m.red/m.net*100)+' del neto)',-m.red,''],['Costos de operación',-m.op,''],
-      ['Marketing: '+Math.round(m.newSubs*(1-m.ref)).toLocaleString('de-DE')+' altas fuera de la red',-m.mkt,'']
+      ['Marketing: '+Math.round(m.newSubs*(1-m.ref)).toLocaleString('de-DE')+' altas fuera de la comunidad',-m.mkt,'']
     ].map(([k,v,c,t])=>`<div class="res-row"${t?' style="font-weight:600"':''}><span>${k}</span><b class="${c}">${usd(v)}</b></div>`).join('');
     $('ap-profit').textContent=usd(m.profit); $('ap-profit').style.color=m.profit<0?'var(--red)':'var(--lime)';
     $('ap-profit-sub').textContent=pc(m.profit/m.gross*100)+' del bruto · '+usd(m.profit*12)+' al año · se reparte en el proyecto con los participantes primero';
@@ -40,7 +40,7 @@
     const float=m.red*lm*Math.pow(1+g,lm), rec=float*1.5, cover=float>0?res/float:99, months=m.red>0?res/m.red:99, topUp=m.net*.65*top, gap=Math.max(0,rec-res), fill=gap<=0?0:(topUp>0?gap/topUp:Infinity);
     const st=cover>=1.5?['Holgada','up']:cover>=1?['Justa','']:['Insuficiente: pagos en cola','down'];
     $('rw-rows').innerHTML=[
-      ['Comisiones a la red al mes',usd(m.red)],['Dinero que la red cobra antes de que pague la tienda',usd(float)],
+      ['Comisiones a la comunidad al mes',usd(m.red)],['Dinero que la comunidad cobra antes de que pague la tienda',usd(float)],
       ['Reserva recomendada (1,5 veces)',usd(rec)],['Cobertura de la reserva',(Math.round(cover*100)/100).toString().replace('.',',')+'x'],
       ['Aporte mensual de INKUBY a la reserva',usd(topUp)+' <small class="mute">('+pc(topUp/m.net*100)+' del neto)</small>'],
       ['Tiempo para llegar a la reserva recomendada',gap<=0?'<span class="up">Meta cubierta · aporte en pausa</span>':(fill===Infinity?'<span class="down">Sin aporte</span>':fill.toFixed(1).replace('.',',')+' meses')],
