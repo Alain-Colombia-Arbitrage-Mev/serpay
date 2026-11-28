@@ -43,7 +43,7 @@ const MARKET_AVG=.062;
     $('rm-save').innerHTML=a?`Ahorras <b class="up">${usd(Math.max(0,mkt-q.fee))}</b> frente al promedio mundial`:'';
     $('rm-cmp-amt').textContent=a.toLocaleString('de-DE'); $('rm-cmp-dest').textContent=r.name;
     const max=Math.max(mkt,q.fee)||1;
-    $('rm-bars').innerHTML=[['SE pay',q.fee,'lime'],['Promedio mundial (≈6 %)',mkt,'gray']]
+    $('rm-bars').innerHTML=[['INKUBY',q.fee,'lime'],['Promedio mundial (≈6 %)',mkt,'gray']]
       .map(([k,v,cl])=>`<div class="rm-bar"><div><span>${k}</span><b>${usd(v)}</b></div><i class="${cl}" style="width:${Math.max(2,v/max*100)}%"></i></div>`).join('');
   }
   $('rm-amt').addEventListener('input',calc); calc();

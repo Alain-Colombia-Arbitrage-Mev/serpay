@@ -1,6 +1,6 @@
-# SE pay — sitio web
+# INKUBY — sitio web
 
-Sitio de SE pay: banca de proyectos tokenizados en Avalanche, SE Quant, la red Vox Populi y crédito con la tarjeta SE pay.
+Sitio de INKUBY: banca de proyectos tokenizados en Avalanche, SE Quant, la red Vox Populi y crédito con la tarjeta INKUBY.
 
 Publicado en **https://se-pay.pages.dev** (Cloudflare Pages).
 

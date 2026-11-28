@@ -1,5 +1,5 @@
 /* SE Quant (demo). Reemplazar EA_DATA con el historial real auditado.
-   Reparto anual: 0–30 % para el participante · 30–39 % fee del fondo (30 % sobre el 30 %) · >39 % prima de ejecución SE pay. */
+   Reparto anual: 0–30 % para el participante · 30–39 % fee del fondo (30 % sobre el 30 %) · >39 % prima de ejecución INKUBY. */
 const EA_DATA={
   capital:1000000,
   grossProfit:402300, grossLoss:215300,
@@ -32,7 +32,7 @@ function quantSplit(r,D){
       ['Ganancias de operaciones',D.grossProfit,'up'],['Pérdidas de operaciones',-D.grossLoss,'down'],['Resultado bruto '+pct(r*100),trading,'',1],
       ['1 · Para participantes (hasta 30 %)',inv,'up'],
       [fee>0?'2 · Fee del fondo (30 % sobre el 30 %)':'2 · Fee del fondo: 0 (no se llegó a 30 %)',-fee,''],
-      [exec>0?'3 · Excedente: 50 % SE pay · 50 % bonus red':'3 · Excedente sobre 39 %: 0',-exec,''],
+      [exec>0?'3 · Excedente: 50 % INKUBY · 50 % bonus red':'3 · Excedente sobre 39 %: 0',-exec,''],
       ['Neto para participantes',inv,'up',1]
     ].map(([k,v,c,t])=>`<div class="r${t?' t':''}"><span>${k}</span><span class="${c}">${usd(v)}</span></div>`).join('');
   }
@@ -70,13 +70,13 @@ function quantSplit(r,D){
       ['1 · Tu parte ('+pc(s.inv)+')',s.inv*cap,s.inv>=0?'up':'down'],
       ['2 · Fee del fondo ('+pc(s.fee)+')',-s.fee*cap,''],
       ['3 · Excedente ('+pc(s.exec)+')',-s.exec*cap,''],
-      ['   ↳ 50 % para SE pay',s.co*cap,'mute'],
+      ['   ↳ 50 % para INKUBY',s.co*cap,'mute'],
       ['   ↳ 50 % bonus para la red Vox Populi',s.net*cap,'mute'],
     ];
-    if(s.res>0)rows.push(['   ↳ de la parte de SE pay, a la reserva',s.res*cap,'mute']);
+    if(s.res>0)rows.push(['   ↳ de la parte de INKUBY, a la reserva',s.res*cap,'mute']);
     $('qs-rows').innerHTML=rows.map(([k,v,c])=>`<div class="res-row"><span>${k}</span><b class="${c}">${usd(v)}</b></div>`).join('');
     $('qs-tot').textContent=usd(cap*(1+s.inv)); $('qs-tot').style.color=s.inv<0?'var(--red)':'var(--lime)';
-    $('qs-sub').textContent=r<=0?'Año negativo: SE pay no cobra. El freno automático limita la caída a −15 %.':r<=D.target?'Todo el rendimiento es tuyo. SE pay no cobra este año.':'Recibiste tu 30 % completo antes de que SE pay cobrara.';
+    $('qs-sub').textContent=r<=0?'Año negativo: INKUBY no cobra. El freno automático limita la caída a −15 %.':r<=D.target?'Todo el rendimiento es tuyo. INKUBY no cobra este año.':'Recibiste tu 30 % completo antes de que INKUBY cobrara.';
     const w=x=>Math.max(0,x)/Math.max(r,.3001)*100;
     $('qs-bar').innerHTML=r>0?`<i class="b1" style="width:${w(s.inv)}%"></i><i class="b2" style="width:${w(s.fee)}%"></i><i class="b3" style="width:${w(s.co)}%"></i><i class="b4" style="width:${w(s.net)}%"></i>`:`<i class="bneg" style="width:${Math.abs(r)/.15*100}%"></i>`;
   }

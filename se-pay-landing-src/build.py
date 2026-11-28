@@ -69,11 +69,11 @@ def links(h):
     return h
 footer=links(footer).replace('<div><b>Legal</b>','<div><b>Código</b><a href="https://github.com/Alain-Colombia-Arbitrage-Mev/serpay" target="_blank" rel="noopener">GitHub ↗</a><a href="safe.html">Multisig Safe</a><a href="tecnologia.html#avalanche">Avalanche</a></div><div><b>Legal</b>').replace('<div><b>Plataforma</b><a href="proyectos.html">Proyectos</a><a href="tecnologia.html">Transparencia</a><a href="negocio.html#comisiones">Comisiones</a></div>','<div><b>Plataforma</b><a href="proyectos.html">Proyectos</a><a href="tecnologia.html">Tecnología</a><a href="negocio.html">Cómo ganamos</a><a href="registro.html">Empezar</a></div>').replace('<div><b>Programa</b><a href="red.html">Vox Populi</a>','<div><b>Programas</b><a href="red.html">Vox Populi · Red</a><a href="vox-populi.html">Vox Populi · Campañas</a><a href="trading.html">SE Quant</a>').replace('<a href="#" class="logo">','<a href="index.html" class="logo">')
 footer=footer.replace('y el programa Vox Populi están sujetos','y el programa Vox Populi están sujetos')
-footer=footer.replace('© 2026 SE pay.','SE pay tiene en trámite su registro como Money Services Business (MSB); hasta su aprobación, los servicios de remesas y conversión de dinero se prestan a través de socios regulados. © 2026 SE pay.')
+footer=footer.replace('© 2026 INKUBY.','INKUBY tiene en trámite su registro como Money Services Business (MSB); hasta su aprobación, los servicios de remesas y conversión de dinero se prestan a través de socios regulados. © 2026 INKUBY.')
 final=open(SP+'form_final.html').read()
 # hero copy polish
-hero=hero.replace('<p class="lead">SE pay tokeniza proyectos productivos y registra cada entrada, gasto y distribución en blockchain. Sabes dónde está tu capital, qué cobramos y cuándo, en tiempo real.</p>',
- '<p class="lead">SE pay convierte proyectos productivos en tokens y registra cada ingreso, gasto y distribución en blockchain, a la vista de todos.</p>')
+hero=hero.replace('<p class="lead">INKUBY tokeniza proyectos productivos y registra cada entrada, gasto y distribución en blockchain. Sabes dónde está tu capital, qué cobramos y cuándo, en tiempo real.</p>',
+ '<p class="lead">INKUBY convierte proyectos productivos en tokens y registra cada ingreso, gasto y distribución en blockchain, a la vista de todos.</p>')
 hero=links(hero)
 hero=hero.replace('<a href="proyectos.html" class="btn btn-lime">Explorar proyectos →</a>\n      <a href="index.html#agente" class="btn btn-ghost">Preguntar al Agente SE</a>',
   '<a href="registro.html" class="btn btn-lime btn-lg">Empezar en 2 minutos →</a>\n      <a href="proyectos.html" class="btn btn-ghost btn-lg">Explorar proyectos</a>')
@@ -107,11 +107,11 @@ def nav(active):
                    ('credito.html#prestar','%','Lending','Tarjeta 15 % anual · remesas 1,3 % mensual')]),
       ('Ganar',[('red.html','⇄','Vox Populi · Red','Comisiones por recomendar, hasta 5 niveles'),
                 ('vox-populi.html','◉','Vox Populi · Campañas','Cobra por promover proyectos')]),
-      ('SE pay',[('negocio.html#tarjeta','▭','Cuenta y tarjeta','Cuenta en dólares digitales y tarjeta de débito'),
+      ('INKUBY',[('negocio.html#tarjeta','▭','Cuenta y tarjeta','Cuenta en dólares digitales y tarjeta de débito'),
                  ('remesas.html','✈','Remesas','Desde 1,2 %, cotización del mercado sin recargo'),
                  ('lanza-tu-proyecto.html','◆','Lanza tu proyecto','Revisión experta y campañas a 100.000 personas'),
                  ('tesoreria.html','◎','Tesorería','Nuestro dinero en OKX, en vivo'),
-                 ('credito.html#pedir','◆','Crédito','Línea de crédito de la tarjeta SE pay'),
+                 ('credito.html#pedir','◆','Crédito','Línea de crédito de la tarjeta INKUBY'),
                  ('economia-apps.html','◔','Economía de las apps','Flujo por suscripción y runway de la red'),
                  ('tecnologia.html','⛓','Tecnología','Avalanche, contratos ERC-6960 y repositorio'),
                  ('safe.html','⛨','Multisig Safe','Cómo protegemos el dinero con 2 de 3 firmas'),
@@ -128,9 +128,9 @@ def nav(active):
     html+=NL+'<a href="registro.html" class="menu-cta">Empezar en 2 minutos →</a>'
     return f"""<nav>
   <div class="wrap">
-    <a href="index.html" class="logo" aria-label="SE pay">
+    <a href="index.html" class="logo" aria-label="INKUBY">
       <svg width="34" height="34" viewBox="0 0 100 100"><use href="#s-top" color="#f2f3ee"/><use href="#s-bot" color="#d4ff1e"/></svg>
-      <span><b>SE</b> <span>pay</span></span>
+      <span><b>INKUBY</b></span>
     </a>
     <div class="links" id="links">{html}
     </div>
@@ -147,11 +147,11 @@ css+=open(SP+'design.css').read()
 hero=hero.replace('<div class="arc">','''<div class="chip c1"><span class="ci">✓</span><div><b>Soft cap alcanzado</b><small>Hub Logístico Bajío · hace 2 h</small></div></div>
   <div class="chip c2"><span class="ci">⇄</span><div><b>+US$31.900 distribuidos</b><small>Atacama II · 1.284 wallets</small></div></div>
   <div class="arc">''',1)
-footer=footer.replace('</footer>','<div class="wordmark" aria-hidden="true">SE pay</div>\n</footer>',1) if 'wordmark' not in footer else footer
+footer=footer.replace('</footer>','<div class="wordmark" aria-hidden="true">INKUBY</div>\n</footer>',1) if 'wordmark' not in footer else footer
 import time as _t
 VER=str(int(_t.time()))
 COMMUNITY='''<div class="comm" id="comm">
-  <div class="comm-panel" id="comm-panel" role="dialog" aria-label="Comunidad SE pay">
+  <div class="comm-panel" id="comm-panel" role="dialog" aria-label="Comunidad INKUBY">
     <div class="comm-h"><b>Únete a la comunidad</b><small>Resuelve dudas y conoce a otros miembros de la red.</small></div>
     <a class="comm-i wa" data-net="whatsapp" target="_blank" rel="noopener"><span class="comm-ic">✆</span><span><b>WhatsApp</b><small>Canal de novedades y soporte</small></span><em>→</em></a>
     <a class="comm-i dc" data-net="discord" target="_blank" rel="noopener"><span class="comm-ic">◈</span><span><b>Discord</b><small>Comunidad, rangos y eventos</small></span><em>→</em></a>
@@ -168,7 +168,7 @@ CTAS={
   'red.html':('vox', 'Gente que recomienda lo que usa', 'Si ya lo recomiendas,<br><em>que tu red también te pague.</em>', 'Vox Populi es para quienes comparten lo que les funciona. Tu código llega con tu acceso, sin aportar un dólar.', 'Obtener mi código Vox Populi', ('red.html#simulador','Calcular mis ingresos')),
   'vox-populi.html':('vox', 'La voz de la gente', 'Cuenta proyectos en los que crees.<br><em>Cobra por cada acción real.</em>', 'Para quienes ya hablan de lo que les gusta. Te enviamos las campañas que encajan contigo, cuando las haya.', 'Unirme a Vox Populi', ('vox-populi.html#para-proyectos','Tengo un proyecto')),
   'credito.html':('credito', 'Tu dinero, trabajando', 'Presta a quien mueve dinero real,<br><em>con dos capas antes que tú.</em>', 'Para quienes quieren un retorno claro y saber exactamente a quién le prestan: titulares de la tarjeta o empresas de remesas. Te avisamos cuando haya cupo.', 'Quiero prestar y ganar intereses', ('credito.html#pedir','Quiero mi línea de crédito')),
-  'remesas.html':('tarjeta', 'Para quienes cuidan cada dólar', 'Tu familia recibe más.<br><em>Tú ves cada centavo.</em>', 'Déjanos tu contacto y te avisamos cuando las remesas estén disponibles en tu país, por el canal que elijas.', 'Quiero enviar con SE pay', ('#rm-sim','Calcular otro envío')),
+  'remesas.html':('tarjeta', 'Para quienes cuidan cada dólar', 'Tu familia recibe más.<br><em>Tú ves cada centavo.</em>', 'Déjanos tu contacto y te avisamos cuando las remesas estén disponibles en tu país, por el canal que elijas.', 'Quiero enviar con INKUBY', ('#rm-sim','Calcular otro envío')),
   'lanza-tu-proyecto.html':('financiar', 'Para fundadores que quieren hacerlo bien', 'Primero la verdad sobre tus números.<br><em>Después, 100.000 personas.</em>', 'Cuéntanos tu proyecto y te escribimos para coordinar la revisión.', 'Aplicar con mi proyecto', ('proyectos.html','Ver proyectos aprobados')),
   'tesoreria.html':('explorar', 'Nada que esconder', 'Si mostramos nuestro dinero,<br><em>imagina cómo cuidamos el tuyo.</em>', 'Cuéntanos qué te interesa y te escribimos solo para eso, por el canal y con la frecuencia que elijas.', 'Empezar en 2 minutos', ('safe.html','Cómo protegemos el dinero de clientes')),
   'tecnologia.html':('explorar', 'Ya viste cómo funciona', 'Ahora decide con calma.<br><em>Nosotros te acompañamos.</em>', 'Cuéntanos qué te interesa y te escribimos solo para eso, por el canal y con la frecuencia que elijas.', 'Empezar en 2 minutos', ('safe.html','Cómo funciona la multisig')),
@@ -274,11 +274,11 @@ js=js.replace("const names=['Enlace','Conector','Red','Red Pro','Embajador'], na
 js=js.replace("const OV=[.10,.06,.04,.03,.02], names=['Enlace','Conector','Red','Red Pro','Embajador'];","const OV=[.10,.06,.04,.03,.02], names=['Conector','Red','Esmeralda','Rubí','Diamante'];")
 for a,b2 in [("'Embajador',184","'Embajador Corona',184"),("'Embajador',152","'Diamante',152"),("'Red Pro',97","'Rubí',97"),("'Red Pro',81","'Rubí',81"),("'Red',46","'Esmeralda',46"),("'Red',39","'Esmeralda',39"),("'Conector',21","'Red',21")]:
     js=js.replace(a,b2)
-js=re.sub(r"\[/red\|refer\|nivel\|ganar\|invit/i,'.*?'\],","[/red|refer|nivel|ganar|invit|rango/i,'Vox Populi te paga por tres caminos y <b>no necesitas aportar</b>: 1) hasta el 18 % del ingreso neto de cada suscripción a nuestras apps (5 niveles: 18, 7, 5, 3 y 2 %), y 2) hasta el 15 % del success fee que SE pay cobra cuando los aportes de tu red generan ganancias (15, 6, 4, 3 y 2 %), y 3) un bonus del 50 % del excedente de SE Quant sobre 39 % (20, 12, 8, 6 y 4 %). Todo se paga al instante en USDC, y SE pay se reserva su parte antes de repartir. Nunca pagamos sobre el dinero depositado. Rangos: Conector, Red, Esmeralda, Rubí, Diamante y Embajador Corona.'],",js,count=1,flags=re.S)
+js=re.sub(r"\[/red\|refer\|nivel\|ganar\|invit/i,'.*?'\],","[/red|refer|nivel|ganar|invit|rango/i,'Vox Populi te paga por tres caminos y <b>no necesitas aportar</b>: 1) hasta el 18 % del ingreso neto de cada suscripción a nuestras apps (5 niveles: 18, 7, 5, 3 y 2 %), y 2) hasta el 15 % del success fee que INKUBY cobra cuando los aportes de tu red generan ganancias (15, 6, 4, 3 y 2 %), y 3) un bonus del 50 % del excedente de SE Quant sobre 39 % (20, 12, 8, 6 y 4 %). Todo se paga al instante en USDC, y INKUBY se reserva su parte antes de repartir. Nunca pagamos sobre el dinero depositado. Rangos: Conector, Red, Esmeralda, Rubí, Diamante y Embajador Corona.'],",js,count=1,flags=re.S)
 js=re.sub(r"/\* SE Quant terminal.*?(?=/\* Prueba social)",lambda m:open(SP+'quant_js.js').read(),js,count=1,flags=re.S)
-js=re.sub(r"\[/trading\|\\bea\\b.*?'\],","[/trading|\\bea\\b|bot|algoritm|forex|quant|multisig|safe/i,'SE Quant es opcional y opera desde tu propia <b>Safe multisig</b> en Avalanche. El reparto anual va en este orden: <b>tú cobras primero</b> hasta 30 % anual; después SE pay cobra 30 % sobre ese 30 % (9 puntos); lo que supere 39 % se divide 50 % para SE pay y 50 % como bonus para la red Vox Populi. Sin cuota de administración. Límites: 1 % de riesgo por operación, −3 % diario, freno a −15 %. El 30 % es un objetivo, no una garantía: es operación cripto de alto riesgo.'],",js,count=1,flags=re.S)
-js=js.replace("  ];\n  function answer(q){","    [/cr[eé]dito|prest|lending|borrow|pr[eé]stamo|tarjeta|remesa/i,'Puedes prestar en dos pools. <b>Tarjeta SE pay:</b> recibes 15 % anual; los titulares pagan 1,8 % mensual y están evaluados en buró y con garantía. <b>Empresas de remesas:</b> recibes 1,3 % mensual (≈15,6 % anual); las empresas pagan 2,7 % mensual por liquidez de corto plazo y SE pay toma el resto. Ambos pools tienen fondo de protección y el respaldo del capital de SE pay. No es un depósito bancario: si las pérdidas superan esas protecciones, podrías recibir menos.'],\n  ];\n  function answer(q){",1)
-js=js.replace("  ];\n  function answer(q){","    [/remesa|enviar dinero|env[ií]o|transfer/i,'Las remesas de SE pay cuestan desde <b>1,2 %</b>: EE. UU. 1,2 %, Colombia 1,9 %, Brasil 2,2 %, Asia 2,5 % y resto del mundo 3,5 %, con un mínimo por envío. La comisión no depende del tipo de cambio: la cotización es la del mercado, sin recargo. Prueba la calculadora en la página de Remesas.'],\n    [/tesorer|okx|nuestro dinero/i,'La tesorería de SE pay es dinero propio (las comisiones que cobramos) y se opera en OKX solo en BTC/USD y AVAX/USD. En la página de Tesorería ves cada posición y cada resultado, leídos del exchange con una clave de solo lectura. Nunca operamos con dinero de clientes.'],\n    [/lanzar|aplicar|mi proyecto|fundador|revisi[oó]n/i,'Para lanzar tu proyecto en SE pay pagas <b>US$15.000</b>: nuestro agente experto revisa negocio, runway y finanzas, con informe completo aunque no se apruebe. Si se aprueba, sin costo adicional, mejoramos el proyecto, la landing, los anuncios y las redes, activamos un bot de atención 24/7 y hacemos 4 campañas por email y WhatsApp a un mínimo de 100.000 personas con permiso.'],\n  ];\n  function answer(q){",1)
+js=re.sub(r"\[/trading\|\\bea\\b.*?'\],","[/trading|\\bea\\b|bot|algoritm|forex|quant|multisig|safe/i,'SE Quant es opcional y opera desde tu propia <b>Safe multisig</b> en Avalanche. El reparto anual va en este orden: <b>tú cobras primero</b> hasta 30 % anual; después INKUBY cobra 30 % sobre ese 30 % (9 puntos); lo que supere 39 % se divide 50 % para INKUBY y 50 % como bonus para la red Vox Populi. Sin cuota de administración. Límites: 1 % de riesgo por operación, −3 % diario, freno a −15 %. El 30 % es un objetivo, no una garantía: es operación cripto de alto riesgo.'],",js,count=1,flags=re.S)
+js=js.replace("  ];\n  function answer(q){","    [/cr[eé]dito|prest|lending|borrow|pr[eé]stamo|tarjeta|remesa/i,'Puedes prestar en dos pools. <b>Tarjeta INKUBY:</b> recibes 15 % anual; los titulares pagan 1,8 % mensual y están evaluados en buró y con garantía. <b>Empresas de remesas:</b> recibes 1,3 % mensual (≈15,6 % anual); las empresas pagan 2,7 % mensual por liquidez de corto plazo y INKUBY toma el resto. Ambos pools tienen fondo de protección y el respaldo del capital de INKUBY. No es un depósito bancario: si las pérdidas superan esas protecciones, podrías recibir menos.'],\n  ];\n  function answer(q){",1)
+js=js.replace("  ];\n  function answer(q){","    [/remesa|enviar dinero|env[ií]o|transfer/i,'Las remesas de INKUBY cuestan desde <b>1,2 %</b>: EE. UU. 1,2 %, Colombia 1,9 %, Brasil 2,2 %, Asia 2,5 % y resto del mundo 3,5 %, con un mínimo por envío. La comisión no depende del tipo de cambio: la cotización es la del mercado, sin recargo. Prueba la calculadora en la página de Remesas.'],\n    [/tesorer|okx|nuestro dinero/i,'La tesorería de INKUBY es dinero propio (las comisiones que cobramos) y se opera en OKX solo en BTC/USD y AVAX/USD. En la página de Tesorería ves cada posición y cada resultado, leídos del exchange con una clave de solo lectura. Nunca operamos con dinero de clientes.'],\n    [/lanzar|aplicar|mi proyecto|fundador|revisi[oó]n/i,'Para lanzar tu proyecto en INKUBY pagas <b>US$15.000</b>: nuestro agente experto revisa negocio, runway y finanzas, con informe completo aunque no se apruebe. Si se aprueba, sin costo adicional, mejoramos el proyecto, la landing, los anuncios y las redes, activamos un bot de atención 24/7 y hacemos 4 campañas por email y WhatsApp a un mínimo de 100.000 personas con permiso.'],\n  ];\n  function answer(q){",1)
 js+=open(SP+'pages.js').read()
 js+=open(SP+'apps_js.js').read()
 js+=open(SP+'credit_js.js').read()
@@ -331,7 +331,7 @@ HOMECARD='''<!-- HOME CARD -->
   <div class="wrap">
     <div class="card homecard reveal">
       <div>
-        <span class="eyebrow">Cuenta y tarjeta SE pay</span>
+        <span class="eyebrow">Cuenta y tarjeta INKUBY</span>
         <h2>Gana en la red.<br>Gasta en la calle.</h2>
         <p class="lead">Tus comisiones y ganancias llegan a tu cuenta en dólares digitales. Úsalas con tu tarjeta de débito o envíalas a tu familia en minutos.</p>
         <div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap"><a href="negocio.html#tarjeta" class="btn btn-lime">Conocer la tarjeta →</a><a href="negocio.html" class="btn btn-ghost">Remesas y comisiones</a></div>
@@ -354,34 +354,34 @@ FEATURED='''<!-- FEATURED -->
 </section>
 
 '''
-page('index.html','SE pay — Banca de proyectos tokenizados','Participa en proyectos reales tokenizados en blockchain, con contabilidad abierta en tiempo real y comisiones transparentes.',
+page('index.html','INKUBY — Banca de proyectos tokenizados','Participa en proyectos reales tokenizados en blockchain, con contabilidad abierta en tiempo real y comisiones transparentes.',
      hero+pillars+VERIFY+paths+FEATURED+HOMECARD+links(steps)+plans+agent+risk+faq, sub=False)
-page('proyectos.html','Proyectos — SE pay','Catálogo de proyectos tokenizados con soft cap, hard cap y contabilidad on-chain.',
+page('proyectos.html','Proyectos — INKUBY','Catálogo de proyectos tokenizados con soft cap, hard cap y contabilidad on-chain.',
      rd('proyectos_body.html'))
-page('proyecto.html','Proyecto — SE pay','Ficha del proyecto: ronda, soft cap, hard cap, uso de fondos, hitos, contrato ERC-6960 y contabilidad.',
+page('proyecto.html','Proyecto — INKUBY','Ficha del proyecto: ronda, soft cap, hard cap, uso de fondos, hitos, contrato ERC-6960 y contabilidad.',
      '<section class="pd"><div class="wrap" id="pd"></div></section>\n')
-page('trading.html','SE Quant — SE pay','Trading algorítmico cripto opcional desde tu propia wallet multisig, con terminal transparente de ganancias y pérdidas.',
+page('trading.html','SE Quant — INKUBY','Trading algorítmico cripto opcional desde tu propia wallet multisig, con terminal transparente de ganancias y pérdidas.',
      trading)
-page('red.html','Vox Populi · Red — SE pay','Programa de referidos de SE pay: cobra cada mes por los clientes de tu red, hasta 5 niveles, pagado en USDC on-chain.',
+page('red.html','Vox Populi · Red — INKUBY','Programa de referidos de INKUBY: cobra cada mes por los clientes de tu red, hasta 5 niveles, pagado en USDC on-chain.',
      links(red))
-page('vox-populi.html','Vox Populi · Campañas — SE pay','Marketing de comunidad en blockchain: los proyectos pagan por darse a conocer y la red cobra por cada acción verificada.',
+page('vox-populi.html','Vox Populi · Campañas — INKUBY','Marketing de comunidad en blockchain: los proyectos pagan por darse a conocer y la red cobra por cada acción verificada.',
      vox)
-page('tecnologia.html','Tecnología — SE pay','Cómo funcionan la blockchain y los smart contracts de SE pay: arquitectura, ERC-6960, ciclo de una ronda y repositorio.',
+page('tecnologia.html','Tecnología — INKUBY','Cómo funcionan la blockchain y los smart contracts de INKUBY: arquitectura, ERC-6960, ciclo de una ronda y repositorio.',
      rd('tecnologia_body.html'))
-page('negocio.html','Cómo ganamos dinero — SE pay','Todas las comisiones de SE pay: depósito, retiro, administración, desembolso, remesas, rampas fiat, banca y tarjetas.',
+page('negocio.html','Cómo ganamos dinero — INKUBY','Todas las comisiones de INKUBY: depósito, retiro, administración, desembolso, remesas, rampas fiat, banca y tarjetas.',
      rd('negocio_body.html'))
-page('economia-apps.html','Economía de las apps — SE pay','Flujo económico de las apps de bienestar a US$29,99 al mes y runway de la reserva de comisiones de la red.',
+page('economia-apps.html','Economía de las apps — INKUBY','Flujo económico de las apps de bienestar a US$29,99 al mes y runway de la reserva de comisiones de la red.',
      rd('apps_body.html'))
-page('credito.html','Crédito y lending — SE pay','Presta en dos pools: tarjeta SE pay (15 % anual) y empresas de remesas (1,3 % mensual).',
+page('credito.html','Crédito y lending — INKUBY','Presta en dos pools: tarjeta INKUBY (15 % anual) y empresas de remesas (1,3 % mensual).',
      rd('credito_body.html'))
-page('safe.html','Multisig Safe — SE pay','Cómo funcionan las wallets multisig Safe de SE pay en Avalanche: 2 de 3 firmas, permisos limitados para el bot y qué pasa si algo sale mal.',
+page('safe.html','Multisig Safe — INKUBY','Cómo funcionan las wallets multisig Safe de INKUBY en Avalanche: 2 de 3 firmas, permisos limitados para el bot y qué pasa si algo sale mal.',
      rd('safe_body.html'))
-page('remesas.html','Remesas — SE pay','Envía dinero desde 1,2 %: una comisión clara y la cotización del mercado, sin recargo.',
+page('remesas.html','Remesas — INKUBY','Envía dinero desde 1,2 %: una comisión clara y la cotización del mercado, sin recargo.',
      rd('remesas_body.html'))
-page('lanza-tu-proyecto.html','Lanza tu proyecto — SE pay','US$15.000: revisión experta de negocio, runway y finanzas y, si se aprueba, programa de lanzamiento incluido con 4 campañas a 100.000 personas.',
+page('lanza-tu-proyecto.html','Lanza tu proyecto — INKUBY','US$15.000: revisión experta de negocio, runway y finanzas y, si se aprueba, programa de lanzamiento incluido con 4 campañas a 100.000 personas.',
      rd('lanza_body.html'))
-page('tesoreria.html','Tesorería — SE pay','La tesorería de SE pay en OKX, en vivo: solo BTC/USD y AVAX/USD, con cada posición y resultado a la vista.',
+page('tesoreria.html','Tesorería — INKUBY','La tesorería de INKUBY en OKX, en vivo: solo BTC/USD y AVAX/USD, con cada posición y resultado a la vista.',
      rd('tesoreria_body.html'))
-page('registro.html','Empieza en 2 minutos — SE pay','Cuéntanos qué te interesa y cómo quieres que te contactemos. Sin compromiso.',
+page('registro.html','Empieza en 2 minutos — INKUBY','Cuéntanos qué te interesa y cómo quieres que te contactemos. Sin compromiso.',
      rd('onboarding_body.html'))
 print('ok')

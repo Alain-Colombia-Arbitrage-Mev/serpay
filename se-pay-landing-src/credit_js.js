@@ -1,5 +1,5 @@
 
-/* ===== Crédito con la tarjeta SE pay ===== */
+/* ===== Crédito con la tarjeta INKUBY ===== */
 (function(){
   if(!document.getElementById('lend-sim'))return;
   const $=id=>document.getElementById(id);
@@ -10,9 +10,9 @@
   function lend(){
     const a=+$('ld-amt').value, m=+$('ld-m').value, fee=a*.015, lent=a-fee, rem=pool==='remesas', int=rem?lent*REM*m:lent*LEND*m/12;
     $('ld-amt-v').textContent=usd(a); $('ld-m-v').textContent=m+(m===1?' mes':' meses');
-    $('ld-rows').innerHTML=[['Depósito',usd(a)],['Fee de depósito 1,5 %','− '+usd(fee)],['Prestado en el pool',usd(lent)],['Retorno',rem?'1,3 % mensual (≈15,6 % anual)':'15 % anual'],['Destino',rem?'Empresas de remesas':'Tarjeta SE pay']]
+    $('ld-rows').innerHTML=[['Depósito',usd(a)],['Fee de depósito 1,5 %','− '+usd(fee)],['Prestado en el pool',usd(lent)],['Retorno',rem?'1,3 % mensual (≈15,6 % anual)':'15 % anual'],['Destino',rem?'Empresas de remesas':'Tarjeta INKUBY']]
       .map(([k,v])=>`<div class="res-row"><span>${k}</span><b>${v}</b></div>`).join('');
-    $('ld-tot').textContent=usd(int); $('ld-sub').textContent='≈ '+usd(int/m)+' al mes · respaldado por el fondo de protección y el capital de SE pay';
+    $('ld-tot').textContent=usd(int); $('ld-sub').textContent='≈ '+usd(int/m)+' al mes · respaldado por el fondo de protección y el capital de INKUBY';
   }
   function borrow(){
     // Cuotas iguales con 1,8 % mensual sobre el saldo pendiente.

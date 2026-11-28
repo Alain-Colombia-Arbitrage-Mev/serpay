@@ -1,4 +1,4 @@
-// GET /api/tesoreria — estado público de la tesorería de SE pay en OKX (solo lectura).
+// GET /api/tesoreria — estado público de la tesorería de INKUBY en OKX (solo lectura).
 // Requiere secretos en Cloudflare Pages: OKX_API_KEY, OKX_API_SECRET, OKX_API_PASSPHRASE
 // (una API key de OKX con permiso de SOLO LECTURA). Sin ellos responde { configured: false }.
 // Opcional: OKX_INST_TYPE = SWAP (perpetuos, por defecto) o SPOT, según cómo operen los bots.

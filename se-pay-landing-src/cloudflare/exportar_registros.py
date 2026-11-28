@@ -1,4 +1,4 @@
-"""Descarga los registros del formulario de SE pay (Workers KV) a registros.csv.
+"""Descarga los registros del formulario de INKUBY (Workers KV) a registros.csv.
 Uso: python3 exportar_registros.py   (requiere wrangler con sesión iniciada)"""
 import csv, json, subprocess, sys
 

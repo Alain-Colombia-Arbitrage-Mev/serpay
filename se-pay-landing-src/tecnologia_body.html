@@ -3,7 +3,7 @@
   <div class="wrap" style="text-align:center">
     <span class="pill"><span class="dot"></span> Tecnología · smart contracts · código abierto</span>
     <h1 class="page-title">Reglas escritas en código.<br><em>Que nadie puede cambiar a escondidas.</em></h1>
-    <p class="lead" style="margin:0 auto">En un banco tradicional, las reglas viven en un contrato de papel y en sistemas que no ves. En SE pay viven en smart contracts públicos: cualquiera puede leerlos, auditarlos y comprobar que se cumplen.</p>
+    <p class="lead" style="margin:0 auto">En un banco tradicional, las reglas viven en un contrato de papel y en sistemas que no ves. En INKUBY viven en smart contracts públicos: cualquiera puede leerlos, auditarlos y comprobar que se cumplen.</p>
     <div style="display:flex;gap:12px;justify-content:center;margin-top:34px;flex-wrap:wrap">
       <a href="#avalanche" class="btn btn-lime">Ver en Avalanche →</a>
       <a href="https://github.com/Alain-Colombia-Arbitrage-Mev/serpay" target="_blank" rel="noopener" class="btn btn-ghost">Repositorio en GitHub ↗</a>
@@ -20,7 +20,7 @@
       <h2>Cuatro piezas. Eso es todo.</h2>
     </div>
     <div class="steps">
-      <div class="card step reveal"><span class="n">01 · Wallet</span><h3>Tu cuenta, tu llave</h3><p>Tus tokens y tu saldo en USDC viven en una wallet a tu nombre. SE pay no puede moverlos sin las reglas del contrato.</p></div>
+      <div class="card step reveal"><span class="n">01 · Wallet</span><h3>Tu cuenta, tu llave</h3><p>Tus tokens y tu saldo en USDC viven en una wallet a tu nombre. INKUBY no puede moverlos sin las reglas del contrato.</p></div>
       <div class="card step reveal"><span class="n">02 · Smart contract</span><h3>Un programa que cumple</h3><p>Código publicado en la blockchain que ejecuta las reglas: cobra comisiones pactadas, bloquea fondos, reparte ganancias.</p></div>
       <div class="card step reveal"><span class="n">03 · Token</span><h3>Tu participación</h3><p>Cada token representa una fracción de los derechos económicos de un proyecto. Se registra a tu nombre y se puede transferir.</p></div>
       <div class="card step reveal"><span class="n">04 · Libro público</span><h3>Todo queda registrado</h3><p>Cada movimiento tiene un hash. Cualquiera puede verificarlo en un explorador de bloques, sin pedir permiso.</p></div>
@@ -56,7 +56,7 @@
               <tr><td class="mono up">WentLive</td><td>El proyecto sale al aire, con su fecha comprometida</td></tr>
               <tr><td class="mono up">Distribution</td><td>Se reparten ganancias a los tenedores</td></tr>
               <tr><td class="mono up">Commission</td><td>Se paga una comisión de Vox Populi</td></tr>
-              <tr><td class="mono up">FeeCollected</td><td>SE pay cobra una comisión</td></tr>
+              <tr><td class="mono up">FeeCollected</td><td>INKUBY cobra una comisión</td></tr>
               <tr><td class="mono up">AdminTransfer</td><td>Sale dinero de una wallet administrativa</td></tr>
             </tbody>
           </table>
@@ -82,13 +82,13 @@ splitter.on(<span class="s">"Commission"</span>, (to, subscriber, level, amount)
     <div class="card reveal" style="overflow:hidden;margin-top:22px">
       <div style="padding:26px 26px 6px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end">
         <div><span class="eyebrow">Wallets administrativas</span><h3 style="font-size:24px;font-weight:600;letter-spacing:-.02em;margin-top:8px">Una wallet separada por proyecto.</h3></div>
-        <p style="font-size:13px;color:var(--mute);max-width:460px">El dinero de un proyecto nunca se mezcla con el de otro ni con el de SE pay. Cada wallet es multisig y su saldo e historial son públicos.</p>
+        <p style="font-size:13px;color:var(--mute);max-width:460px">El dinero de un proyecto nunca se mezcla con el de otro ni con el de INKUBY. Cada wallet es multisig y su saldo e historial son públicos.</p>
       </div>
       <div class="tscroll">
         <table class="wallets">
           <thead><tr><th>Wallet</th><th>Para qué sirve</th><th>Firmas</th><th>Dirección</th></tr></thead>
           <tbody id="wallet-rows">
-            <tr><td><b>Tesorería SE pay</b></td><td>Comisiones cobradas por SE pay</td><td>3 de 5</td><td class="mono mute">Se publica al desplegar</td></tr>
+            <tr><td><b>Tesorería INKUBY</b></td><td>Comisiones cobradas por INKUBY</td><td>3 de 5</td><td class="mono mute">Se publica al desplegar</td></tr>
             <tr><td><b>Reserva de comisiones</b></td><td>Pago inmediato de Vox Populi</td><td>Contrato</td><td class="mono mute">Se publica al desplegar</td></tr>
             <tr><td><b>Reserva de riesgo SE Quant</b></td><td>Amortigua meses negativos de los participantes</td><td>3 de 5</td><td class="mono mute">Se publica al desplegar</td></tr>
             <tr><td><b>Saldo operativo de remesas</b></td><td>Pagos instantáneos en cada país</td><td>2 de 3</td><td class="mono mute">Se publica al desplegar</td></tr>
@@ -104,7 +104,7 @@ splitter.on(<span class="s">"Commission"</span>, (to, subscriber, level, amount)
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">Arquitectura</span>
-      <h2>Cómo se mueve un dólar dentro de SE pay.</h2>
+      <h2>Cómo se mueve un dólar dentro de INKUBY.</h2>
       <p class="lead">Cada contrato hace una sola cosa. Así es más fácil de auditar y más difícil de romper.</p>
     </div>
     <div class="card arch reveal">
@@ -148,7 +148,7 @@ splitter.on(<span class="s">"Commission"</span>, (to, subscriber, level, amount)
       <p class="lead">ERC-6960, o Dual Layer Token, organiza los tokens en dos capas: una principal y una secundaria. Es ideal para tokenizar activos reales que se dividen en series, tramos o lotes.</p>
       <div class="card" style="margin-top:26px;overflow:hidden">
         <table>
-          <thead><tr><th>Capa</th><th>En SE pay</th><th>Ejemplo</th></tr></thead>
+          <thead><tr><th>Capa</th><th>En INKUBY</th><th>Ejemplo</th></tr></thead>
           <tbody>
             <tr><td class="mono">mainId</td><td>El proyecto</td><td>1 = Atacama II</td></tr>
             <tr><td class="mono">subId</td><td>La serie de la ronda</td><td>1 = Serie A</td></tr>
@@ -222,7 +222,7 @@ splitter.on(<span class="s">"Commission"</span>, (to, subscriber, level, amount)
     <div class="sec-head reveal">
       <span class="eyebrow">Comisiones al instante</span>
       <h2>Se confirma un pago.<br>Cinco wallets cobran en el mismo segundo.</h2>
-      <p class="lead">Las comisiones de Vox Populi no esperan a fin de mes. Un contrato las reparte en la misma transacción en que se confirma cada suscripción o acción verificada, y SE pay cobra su parte primero.</p>
+      <p class="lead">Las comisiones de Vox Populi no esperan a fin de mes. Un contrato las reparte en la misma transacción en que se confirma cada suscripción o acción verificada, y INKUBY cobra su parte primero.</p>
     </div>
     <div class="card arch reveal">
       <div class="arch-row">
@@ -230,7 +230,7 @@ splitter.on(<span class="s">"Commission"</span>, (to, subscriber, level, amount)
         <div class="arrow">→</div>
         <div class="node"><small>Origen del dinero</small><b>USDC directo o reserva</b><span>Pago en la app o CommissionReserve</span></div>
         <div class="arrow">→</div>
-        <div class="node hl"><small>CommissionSplitter</small><b>65 % SE pay primero</b><span>35 % máximo para la red</span></div>
+        <div class="node hl"><small>CommissionSplitter</small><b>65 % INKUBY primero</b><span>35 % máximo para la red</span></div>
         <div class="arrow">→</div>
         <div class="node"><small>Destino</small><b>Wallet o banco</b><span>Wallet al instante · banco en &lt; 5 min</span></div>
       </div>
@@ -238,10 +238,10 @@ splitter.on(<span class="s">"Commission"</span>, (to, subscriber, level, amount)
     <div class="split" style="margin-top:16px;align-items:start">
       <div class="reveal">
         <div class="rules" style="grid-template-columns:1fr;margin-top:0">
-          <div class="card"><b>Pagos dentro de la app</b>Si la suscripción se paga en USDC o con tarjeta en SE pay, el dinero entra al contrato y se reparte en el mismo bloque: 65 % a SE pay y el resto a los niveles desbloqueados.</div>
-          <div class="card"><b>Pagos por el App Store</b>Apple avisa cada compra o renovación al servidor de SE pay al momento (App Store Server Notifications). Un oráculo firma el evento y el contrato paga desde CommissionReserve, una reserva que solo se llena con ingresos ya cobrados.</div>
-          <div class="card"><b>Cómo se llena la reserva</b>Sale de la parte de SE pay, nunca de la red ni de los participantes: el 15 % del 65 % de SE pay (≈9,75 % del ingreso neto) va a CommissionReserve hasta que cubre 1,5 veces lo que la red cobra antes de que pague la tienda. Al llegar a esa meta, el aporte se detiene solo, y se reactiva si la reserva baja.</div>
-          <div class="card"><b>Si la reserva no alcanza</b>El pago queda en cola y se ejecuta en cuanto entra el siguiente ingreso. El contrato nunca paga más de lo que hay: SE pay no se endeuda con la red.</div>
+          <div class="card"><b>Pagos dentro de la app</b>Si la suscripción se paga en USDC o con tarjeta en INKUBY, el dinero entra al contrato y se reparte en el mismo bloque: 65 % a INKUBY y el resto a los niveles desbloqueados.</div>
+          <div class="card"><b>Pagos por el App Store</b>Apple avisa cada compra o renovación al servidor de INKUBY al momento (App Store Server Notifications). Un oráculo firma el evento y el contrato paga desde CommissionReserve, una reserva que solo se llena con ingresos ya cobrados.</div>
+          <div class="card"><b>Cómo se llena la reserva</b>Sale de la parte de INKUBY, nunca de la red ni de los participantes: el 15 % del 65 % de INKUBY (≈9,75 % del ingreso neto) va a CommissionReserve hasta que cubre 1,5 veces lo que la red cobra antes de que pague la tienda. Al llegar a esa meta, el aporte se detiene solo, y se reactiva si la reserva baja.</div>
+          <div class="card"><b>Si la reserva no alcanza</b>El pago queda en cola y se ejecuta en cuanto entra el siguiente ingreso. El contrato nunca paga más de lo que hay: INKUBY no se endeuda con la red.</div>
           <div class="card"><b>A tu wallet o a tu banco</b>Por defecto la comisión llega en USDC a tu wallet en segundos. Si eliges cobro bancario, se convierte y se envía automáticamente a tu cuenta local en menos de 5 minutos por transferencia instantánea, con el fee de retiro de 1,5 %.</div>
           <div class="card"><b>Reembolsos</b>Si una suscripción se reembolsa, el contrato descuenta esa comisión de los siguientes pagos de cada nivel.</div>
         </div>
@@ -249,12 +249,12 @@ splitter.on(<span class="s">"Commission"</span>, (to, subscriber, level, amount)
       <div class="code card reveal"><div class="code-h"><span class="lights"><i></i><i></i><i></i></span><span class="mono">CommissionSplitter.sol · ejemplo simplificado</span></div><pre class="mono"><code><span class="t">uint16</span>[<span class="n">5</span>] LEVEL_BPS = [<span class="n">1800</span>, <span class="n">700</span>, <span class="n">500</span>, <span class="n">300</span>, <span class="n">200</span>]; <span class="c">// 35 %</span>
 
 <span class="k">function</span> payout(<span class="t">address</span> subscriber, <span class="t">uint256</span> netAmount) <span class="k">external</span> onlyTrusted {
-  <span class="c">// 1. SE pay primero: 65 %. Si la reserva está bajo su meta,</span>
+  <span class="c">// 1. INKUBY primero: 65 %. Si la reserva está bajo su meta,</span>
   <span class="c">//    el 15 % de esa parte la recarga automáticamente</span>
-  <span class="t">uint256</span> sePay = netAmount * <span class="n">6500</span> / <span class="n">10_000</span>;
-  <span class="t">uint256</span> topUp = reserve.belowTarget() ? sePay * <span class="n">1500</span> / <span class="n">10_000</span> : <span class="n">0</span>;
+  <span class="t">uint256</span> inkuby = netAmount * <span class="n">6500</span> / <span class="n">10_000</span>;
+  <span class="t">uint256</span> topUp = reserve.belowTarget() ? inkuby * <span class="n">1500</span> / <span class="n">10_000</span> : <span class="n">0</span>;
   usdc.transfer(<span class="k">address</span>(reserve), topUp);
-  usdc.transfer(treasury, sePay - topUp);
+  usdc.transfer(treasury, inkuby - topUp);
 
   <span class="c">// 2. Sube por el árbol de referidos, hasta 5 niveles</span>
   <span class="t">address</span> up = referrerOf[subscriber];
@@ -300,7 +300,7 @@ splitter.on(<span class="s">"Commission"</span>, (to, subscriber, level, amount)
     <div class="reveal">
       <span class="eyebrow">Repositorio</span>
       <h2>Código abierto. Revísalo tú mismo.</h2>
-      <p class="lead">El código de SE pay es público en GitHub. Los contratos se despliegan en Avalanche C-Chain y se publican con su código fuente verificado, sus pruebas y los informes de auditoría; se suman al repositorio a medida que terminan su auditoría.</p>
+      <p class="lead">El código de INKUBY es público en GitHub. Los contratos se despliegan en Avalanche C-Chain y se publican con su código fuente verificado, sus pruebas y los informes de auditoría; se suman al repositorio a medida que terminan su auditoría.</p>
       <div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap">
         <a href="https://github.com/Alain-Colombia-Arbitrage-Mev/serpay" target="_blank" rel="noopener" class="btn btn-lime">Ver en GitHub ↗</a>
         <a href="#" class="btn btn-ghost">Contratos verificados en Snowtrace ↗</a>
@@ -308,11 +308,11 @@ splitter.on(<span class="s">"Commission"</span>, (to, subscriber, level, amount)
       <div class="rules" style="grid-template-columns:1fr 1fr;margin-top:26px">
         <div class="card"><b>Auditoría externa</b>Informe publicado antes de cada despliegue a producción.</div>
         <div class="card"><b>Bug bounty</b>Recompensas para quien reporte vulnerabilidades de forma responsable.</div>
-        <div class="card"><b>Límites en el código</b>Ninguna comisión puede superar su máximo, ni siquiera por decisión de SE pay.</div>
+        <div class="card"><b>Límites en el código</b>Ninguna comisión puede superar su máximo, ni siquiera por decisión de INKUBY.</div>
         <div class="card"><b>Pausa de emergencia</b>Multisig con retraso público: cualquier cambio se anuncia antes de aplicarse.</div>
       </div>
     </div>
-    <div class="code card reveal"><div class="code-h"><span class="lights"><i></i><i></i><i></i></span><span class="mono">Estructura prevista de los contratos</span></div><pre class="mono"><code><span class="c">sepay-contracts/</span>
+    <div class="code card reveal"><div class="code-h"><span class="lights"><i></i><i></i><i></i></span><span class="mono">Estructura prevista de los contratos</span></div><pre class="mono"><code><span class="c">inkuby-contracts/</span>
 ├── contracts/
 │   ├── token/
 │   │   ├── <span class="t">SEProjectToken.sol</span>   <span class="c">// ERC-6960</span>

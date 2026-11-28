@@ -66,7 +66,7 @@ window.PROJECTS = [
     milestones: [['Jun 2026', 'Hard cap alcanzado', true], ['Jul 2026', 'Desembolso', true], ['Ago 2026', 'Flota en operación', true], ['Oct 2026', 'Primera distribución', false]],
     risks: ['Robo o daño de vehículos.', 'Dependencia de las plataformas de delivery.', 'Duración real de las baterías.'],
     docs: ['Memorando de participación', 'Contratos de arriendo', 'Pólizas de seguro', 'Reportes mensuales de operación'],
-    ledger: [['30 sep', 'Arriendos de septiembre', 31200], ['25 sep', 'Mantenimiento de flota', -4700], ['15 sep', 'Cuota de administración SE pay', -1083], ['01 sep', 'Arriendos de agosto', 29800]]
+    ledger: [['30 sep', 'Arriendos de septiembre', 31200], ['25 sep', 'Mantenimiento de flota', -4700], ['15 sep', 'Cuota de administración INKUBY', -1083], ['01 sep', 'Arriendos de agosto', 29800]]
   },
   {
     slug: 'orquesta-ia', golive: 3, name: 'Orquesta IA', sector: 'Agentes de IA', country: 'México', flag: '🇲🇽',

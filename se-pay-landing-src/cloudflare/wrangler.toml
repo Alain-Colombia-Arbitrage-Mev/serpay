@@ -1,4 +1,4 @@
-# Configuración de Cloudflare Pages para SE pay.
+# Configuración de Cloudflare Pages para INKUBY.
 # Publicar: copiar el sitio a ./public y correr `npx wrangler pages deploy --branch=main` desde esta carpeta.
 name = "se-pay"
 pages_build_output_dir = "./public"
