@@ -76,6 +76,31 @@
     draw();
   }
 
+  /* Portada de la plataforma: proyectos destacados y agente de ejemplo */
+  var pf = $('#pfeat');
+  if (pf && P.length) {
+    pf.innerHTML = ['hub-bajio', 'atacama-ii', 'credito-vecino'].map(function (s) { return P.filter(function (x) { return x.slug === s; })[0]; }).filter(Boolean).map(card).join('');
+    $$('[data-count]').forEach(function (n) { n.textContent = P.length; });
+  }
+  var chat = $('#chat');
+  if (chat) {
+    var log = $('.log', chat), A = [
+      [/cobra|fee|cuesta|precio/i, 'El fee administrativo es de US$9,99 al mes y puede descontarse de las comisiones pendientes. Las comisiones por aporte, liberación de fondos y utilidades se detallan en las condiciones de cada proyecto.'],
+      [/riesgo|perder|segur/i, 'Puedes perder parte o todo el capital aportado, la liquidez es limitada durante el plazo y conviene diversificar. Cada ficha de proyecto lista sus riesgos principales.'],
+      [/retir|salir|antes|liquidez/i, 'Tu capital queda comprometido durante el plazo del proyecto. Salir antes depende de que exista un mecanismo de venta y un comprador.'],
+      [/comisi|calcul|utilidad|reparto/i, 'Hay tres bases de comisión: el aporte confirmado, el capital liberado contra un hito y el resultado neto elegible. En la ficha de cada proyecto puedes simularlas con la calculadora.']
+    ];
+    var say = function (q) {
+      if (!q) return;
+      var r = A.filter(function (x) { return x[0].test(q); })[0];
+      var m = document.createElement('p'); m.className = 'me'; m.textContent = q; log.appendChild(m);
+      var b = document.createElement('p'); b.textContent = r ? r[1] : 'Esta es una demostración con respuestas de ejemplo. Prueba con una de las preguntas sugeridas o revisa la ficha del proyecto.'; log.appendChild(b);
+      log.scrollTop = log.scrollHeight;
+    };
+    $('.qs', chat).addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) say(b.textContent); });
+    $('form', chat).addEventListener('submit', function (e) { e.preventDefault(); var i = $('input', chat); say(i.value.trim()); i.value = ''; });
+  }
+
   /* Ficha de proyecto */
   var root = $('#pd');
   if (!root || !P.length) return;

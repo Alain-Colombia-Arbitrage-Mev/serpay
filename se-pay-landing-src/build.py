@@ -161,7 +161,7 @@ COMMUNITY='''<div class="comm" id="comm">
 </div>
 '''
 CTAS={
-  'plataforma.html':('', 'Esto no es para todos', 'Es para quienes quieren ver<br><em>cada dólar antes de decidir.</em>', 'Si lees la letra pequeña, revisas los números y prefieres verificar antes que creer, aquí vas a estar cómodo. Empieza por lo que te interesa y nosotros hacemos el resto.', 'Empezar en 2 minutos', ('proyectos.html','Ver proyectos primero')),
+  'plataforma-clasica.html':('', 'Esto no es para todos', 'Es para quienes quieren ver<br><em>cada dólar antes de decidir.</em>', 'Si lees la letra pequeña, revisas los números y prefieres verificar antes que creer, aquí vas a estar cómodo. Empieza por lo que te interesa y nosotros hacemos el resto.', 'Empezar en 2 minutos', ('proyectos.html','Ver proyectos primero')),
   'proyectos.html':('proyectos', 'Las rondas tienen cupo', 'Cuando llega al hard cap,<br><em>la ronda se cierra.</em>', 'No es una táctica: es una regla escrita en el contrato. Déjanos tu contacto y te avisamos antes de que abra o se llene la próxima ronda.', 'Avisarme de las rondas', ('proyectos.html#caps','Cómo funcionan las rondas')),
   'proyecto.html':('proyectos', 'Las rondas tienen cupo', 'Cuando llega al hard cap,<br><em>la ronda se cierra.</em>', 'No es una táctica: es una regla escrita en el contrato. Déjanos tu contacto y te avisamos de esta ronda y de las próximas.', 'Avisarme de esta ronda', ('proyectos.html','Ver otros proyectos')),
   'trading.html':('quant', 'Para quienes miden el riesgo', 'Tú cobras primero.<br><em>Nosotros, solo si llegas al 30 %.</em>', 'Si prefieres un socio que gane contigo y no a costa tuya, empieza por conocer tu Safe y los límites del bot. Te escribimos cuando haya cupo.', 'Quiero activar SE Quant', ('safe.html','Cómo se protege mi dinero')),
@@ -355,7 +355,7 @@ FEATURED='''<!-- FEATURED -->
 </section>
 
 '''
-page('plataforma.html','INKUBY — Banca de proyectos tokenizados','Participa en proyectos reales tokenizados en blockchain, con contabilidad abierta en tiempo real y comisiones transparentes.',
+page('plataforma-clasica.html','INKUBY — Banca de proyectos tokenizados','Participa en proyectos reales tokenizados en blockchain, con contabilidad abierta en tiempo real y comisiones transparentes.',
      hero+pillars+VERIFY+paths+FEATURED+HOMECARD+links(steps)+plans+agent+risk+faq, sub=False)
 page('proyectos.html','Proyectos — INKUBY','Catálogo de proyectos tokenizados con soft cap, hard cap y contabilidad on-chain.',
      rd('proyectos_body.html'))
@@ -440,6 +440,7 @@ open(D+'assets/inkuby.css','w').write(rd('inkuby.css'))
 open(D+'assets/inkuby.js','w').write(rd('inkuby.js'))
 npage('proyectos.html','Proyectos — inkuby','Catálogo de proyectos con soft cap, hard cap, plazo y tasa E.A. estimada por categoría.',rd('nx_proyectos_body.html'),'proyectos.html',projects=True)
 npage('proyecto.html','Ficha de inversión — inkuby','Ficha del proyecto: métricas, calculadora de inversión, contrato inteligente, soft cap, hard cap, tiempo de espera y factores de riesgo.',rd('nx_proyecto_body.html'),'proyectos.html',projects=True)
+npage('plataforma.html','inkuby — Proyectos reales, cada dólar visible','Plataforma de proyectos con smart wallet: catálogo, flujo económico, comisiones y riesgos.',rd('nx_plataforma_body.html'),over=True,projects=True)
 npage('marketing.html','Marketing — inkuby','Campañas mixtas: tu negocio ante inversionistas privados y nuevos clientes con creadores de contenido.',rd('nx_marketing_body.html'),'marketing.html',over=True)
 
 # Portada: landing de la incubadora (diseño S0rXl). Es una página independiente con su propio CSS.

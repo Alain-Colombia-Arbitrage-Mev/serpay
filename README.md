@@ -33,7 +33,7 @@ cd se-pay-landing-src
 python3 build.py
 ```
 
-La portada `index.html` se copia tal cual desde `incubadora.html` (diseño de Pencil, nodo S0rXl); sus imágenes están en `se-pay-landing/assets/img/inicio/`. La antigua portada de la banca de proyectos ahora se genera como `plataforma.html`.
+La portada `index.html` se copia tal cual desde `incubadora.html` (diseño de Pencil, nodo S0rXl); sus imágenes están en `se-pay-landing/assets/img/inicio/`. `plataforma.html` es la portada completa de la plataforma (nodo a8QVw, cuerpo en `nx_plataforma_body.html`); la antigua portada oscura de la banca de proyectos se conserva como `plataforma-clasica.html`.
 
 Para agregar o editar un proyecto, modifica `se-pay-landing/assets/projects.js` (no se regenera con `build.py`).
 
