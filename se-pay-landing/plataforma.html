@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>inkuby — Proyectos reales, cada dólar visible</title>
+<meta name="description" content="Plataforma de proyectos con smart wallet: catálogo, flujo económico, comisiones y riesgos.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="assets/img/inkuby-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/inkuby.css?v=1796239883">
+<link rel="stylesheet" href="assets/fx.css?v=1796239883">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="iso" viewBox="0 0 32 32"><g fill="currentColor"><path transform="translate(1.7467 2.955) scale(.125)" d="M0 0.04l18.77333 0c21.22667-0.05333 42.77334-0.05333 63.89334 0l9.12 0 31.62667 30.82667 0 34.18666-12.90667 0-31.73334-30.34667c-12.37333-0.05333-27.25333-0.10666-40.21333 0l0 140.26668c11.78667 0.16001 24.95999 0 36.58666 0.10666l35.62667-35.73334c4.16001 0 9.01334-0.10665 12.64001 0l0 37.28-31.89334 31.89334-91.52 0 0-208.48z"/><path transform="translate(17.2067 2.9667) scale(.125)" d="M67.78667 0l36.96 0 0 24.10667-77.81334 77.01333c-9.33333-9.06667-19.09332-18.98667-26.93333-27.35999l0-5.54668 67.78667-68.21333z"/><path transform="translate(11.6267 12.7733) scale(.125)" d="M0 0l43.14667 0 0 45.6-43.14667 0 0-45.6z"/><path transform="translate(17.2067 15.9267) scale(.125)" d="M26.93333 0l77.81334 76.80002 0 27.94665-31.57335 0-73.17332-74.29333 0-2.93334 26.93333-27.52z"/></g></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-d" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h16M16 4l4 4-4 4M20 16H4M8 12l-4 4 4 4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 9M22 21a7 7 0 0 0-4-6.3"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<header class="hdr over">
+  <a href="index.html" class="brand" aria-label="inkuby, inicio"><svg><use href="#iso"/></svg>inkuby</a>
+  <nav class="navpill" id="navpill" aria-label="Principal"><a href="index.html">La incubadora</a><a href="index.html#programa">Programa</a><a href="proyectos.html">Inversionistas</a><a href="marketing.html">Marketing</a></nav>
+  <div class="hdr-r">
+    <div class="lang"><button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false"><img src="assets/img/inicio/bandera-es.webp" alt="">ES<svg class="ico"><use href="#i-chev"/></svg></button>
+      <ul class="lang-menu"><li class="on">Español<small>Actual</small></li><li>English<small>Próximamente</small></li><li>Português<small>Próximamente</small></li></ul></div>
+    <a href="index.html#presenta" class="btn btn-lime">Presentar proyecto <svg class="ico"><use href="#i-arrow-ur"/></svg></a>
+    <a href="proyectos.html#catalogo" class="search" aria-label="Buscar proyectos"><svg class="ico" style="width:20px;height:20px"><use href="#i-search"/></svg></a>
+    <button class="menu-btn" id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="navpill"><svg class="ico"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+<main>
+<section class="pl-hero"><div class="ph"><div class="wrap">
+  <div>
+    <span class="kicker">PROYECTOS CON SMART WALLET</span>
+    <h1>Proyectos reales.<br>Cada dólar visible.</h1>
+    <p>En inkuby tokenizamos proyectos con Lightning Network, Ethereum y Avalanche. Con tu smart wallet defines las reglas, recibes aportes y gestionas pagos por Lightning. Cada movimiento queda registrado con sus condiciones.</p>
+    <div class="row"><a href="proyectos.html" class="btn btn-lime">Explorar proyectos</a><a href="registro.html" class="btn btn-glass">Empezar en 2 minutos <svg class="ico"><use href="#i-arrow-r"/></svg></a></div>
+    <small>Sin compromiso de aportar. Tú decides cuándo dar el siguiente paso.</small>
+    <small style="color:#fff">Cada pago, con su comprobante.</small>
+  </div>
+  <div class="lbook" aria-label="Libro contable de ejemplo">
+    <div class="h"><b>Libro contable</b><span class="demo">DEMO</span></div>
+    <div class="sum"><div><small>PROYECTO · EJEMPLO</small><b>Atacama II</b></div><div style="text-align:right"><small>SALDO ILUSTRATIVO</small><strong>700,00</strong> <span style="font-size:12px;color:#CCCCCE">USD ref.</span></div></div>
+    <div class="hd"><span>MOVIMIENTO</span><span>IMPORTE · USD REF.</span></div>
+    <div class="mv"><div>Depósito recibido<small>Pago LN · demo 01</small></div><div><b class="in">+1.200,00</b><small>Confirmada</small></div></div>
+    <div class="mv"><div>Pago a proveedor<small>Pago LN · demo 02</small></div><div><b>−180,00</b><small>Confirmada</small></div></div>
+    <div class="mv"><div>Distribución a wallets<small>Pago LN · demo 03</small></div><div><b>−320,00</b><small>Confirmada</small></div></div>
+    <p class="nt">Ejemplo ilustrativo. Importes en USD e identificadores de demostración.</p>
+  </div>
+</div></div></section>
+
+<section class="sec mint" style="padding:24px 0 0"><div class="wrap four">
+  <div><b>Trazable</b><p>registro del origen, destino y estado de cada operación</p></div>
+  <div><b>Tres eventos</b><p>venta, liberación de fondos y distribución de utilidades</p></div>
+  <div><b>Por evento</b><p>una base de cálculo y beneficiarios identificados</p></div>
+  <div><b>Con reglas</b><p>condiciones económicas visibles antes de participar</p></div>
+</div></section>
+
+<section class="sec mint"><div class="wrap">
+  <div class="cat-head"><div><h2>Explora proyectos<br>y sus condiciones.</h2><span class="eyebrow" style="color:var(--ink-2)">Catálogo / proyectos ilustrativos</span></div>
+    <a href="proyectos.html" class="btn btn-line" style="background:#fff">Ver los <span data-count>12</span> proyectos <svg class="ico"><use href="#i-arrow-r"/></svg></a></div>
+  <div class="grid3" id="pfeat" style="margin-top:32px"></div>
+</div></section>
+
+<section class="sec verify" style="background:var(--mint)"><div class="wrap">
+  <h2>Tú no tienes que creernos.<br>Puedes verificarlo.</h2>
+  <div class="three"><div><b>Cada movimiento</b><span>con su comprobante de pago</span></div><div><b>Cada comisión</b><span>base, tasa y tope definidos</span></div><div><b>Cada wallet</b><span>administrativa, pública y separada</span></div></div>
+  <div class="row"><a href="tecnologia.html" class="btn btn-pet">Ver movimientos <svg class="ico"><use href="#i-arrow-r"/></svg></a><a href="negocio.html" class="btn btn-line" style="background:#fff">Cómo ganamos dinero</a></div>
+</div></section>
+
+<section class="sec" style="background:var(--pet);color:#fff"><div class="wrap">
+  <div class="cat-head"><div><h2>Del capital al proyecto.<br>Del resultado al reparto.</h2><p class="sub" style="font-size:16px;color:#CCCCCE;max-width:820px">Tres momentos, tres bases de comisión. El registro conecta el pago de la venta, el capital liberado y la utilidad elegible sin confundir sus importes.</p></div><span class="chip eyebrow" style="color:#DBFE66;border-color:rgba(219,254,102,.45);background:transparent">Flujo económico / por proyecto</span></div>
+  <div class="flow3">
+    <div class="c c1"><span class="eyebrow">Etapa / 01</span><h3>Aporte al proyecto</h3><p>El pago se confirma y se concilia con la operación.</p><div class="b"><b>Comisión por aporte</b><span>Sobre la base elegible del aporte.</span></div></div>
+    <span class="ar"><svg class="ico"><use href="#i-arrow-r"/></svg></span>
+    <div class="c c2"><span class="eyebrow">Etapa / 02</span><h3>Capital al proyecto</h3><p>Se valida el hito y se ejecuta el desembolso.</p><div class="b"><b>Comisión por liberación</b><span>Sobre el capital efectivamente liberado.</span></div></div>
+    <span class="ar"><svg class="ico"><use href="#i-arrow-r"/></svg></span>
+    <div class="c c3"><span class="eyebrow">Etapa / 03</span><h3>Resultado y reparto</h3><p>Membresías, regalías y ventas generan ingresos. El cierre determina la utilidad.</p><div class="b"><b>Comisión por utilidades</b><span>Sobre el resultado neto elegible.</span></div></div>
+  </div>
+  <p class="fine" style="margin-top:24px;color:#E2E2E2">Los derechos de participación, las comisiones y los beneficiarios se definen en cada proyecto. La smart wallet organiza los pagos; los documentos establecen las condiciones.</p>
+</div></section>
+
+<section class="sec white"><div class="wrap">
+  <div class="verify"><h2 style="font-size:clamp(34px,5vw,72px)">Proyectos, cobros y comisiones.<br>Una misma plataforma.</h2><p class="sub" style="margin:22px auto 0;max-width:760px;color:#485651">Consulta oportunidades, acompaña el uso del capital y revisa cada operación. La información del proyecto reúne sus documentos, sus riesgos y sus condiciones económicas.</p></div>
+  <div class="svc">
+    <a href="proyectos.html"><h3>Proyectos con wallet</h3><p>Energía, logística, agro. Participa desde US$100 en activos reales con contabilidad abierta.</p><span>Explorar proyectos <svg class="ico"><use href="#i-arrow-r"/></svg></span></a>
+    <a href="trading.html"><h3>inkuby Quant</h3><p>EA en la cuenta MQL5 del cliente. Fee de activación y porcentaje de utilidades con factura mensual.</p><span>Ver el terminal <svg class="ico"><use href="#i-arrow-r"/></svg></span></a>
+    <a href="negocio.html#comisiones"><h3>Comisiones por operación</h3><p>Consulta cómo se registran y liquidan las comisiones por ventas, liberación de fondos y utilidades del proyecto.</p><span>Ver condiciones <svg class="ico"><use href="#i-arrow-r"/></svg></span></a>
+    <a href="vox-populi.html"><h3>Comercialización de proyectos</h3><p>Presenta proyectos y registra ventas atribuidas. La comisión se liquida según las condiciones acordadas.</p><span>Ver comercialización <svg class="ico"><use href="#i-arrow-r"/></svg></span></a>
+  </div>
+</div></section>
+
+<section class="sec" style="background:#E5EFE8"><div class="wrap"><div class="acct">
+  <div><span class="eyebrow" style="color:var(--lime)">— Cuenta inkuby / movimientos</span><h2>Cada cobro.<br>Cada reparto.<br>En un solo lugar.</h2><p>Consulta ventas confirmadas, capital liberado y utilidades. Cada movimiento conserva su origen, su beneficiario y sus condiciones de comisión.</p>
+    <div class="row"><a href="tesoreria.html" class="btn btn-lime">Ver tesorería <svg class="ico"><use href="#i-arrow-r"/></svg></a><a href="remesas.html" class="btn btn-glass">Consultar remesas</a></div></div>
+  <div class="cards" aria-hidden="true">
+    <div class="k1"><span class="t"><svg style="color:#DBFE66"><use href="#iso"/></svg>DÉBITO</span><span class="n">•••• •••• •••• 4552</span><span class="f"><span>TITULAR<br>ANA PÉREZ</span><b>inkuby</b></span></div>
+    <div class="k2"><span class="t"><svg><use href="#iso"/></svg>VIRTUAL</span><span class="n">•••• •••• •••• 0917</span><span class="f"><span>TITULAR<br>ANA PÉREZ</span><b>inkuby</b></span></div>
+  </div>
+</div></div></section>
+
+<section class="sec white"><div class="wrap">
+  <div class="cat-head"><h2>De la evaluación<br>al seguimiento del proyecto.</h2></div>
+  <div class="how">
+    <div><small>01</small><h3>Verifica tu cuenta</h3><p>Completa tus datos y la verificación requerida para las operaciones que quieras realizar.</p></div>
+    <div><small>02</small><h3>Elige un proyecto</h3><p>Revisa el análisis, los riesgos y la contabilidad completa antes de decidir.</p></div>
+    <div><small>03</small><h3>Configura tu wallet</h3><p>Revisa responsables, límites, destinos y condiciones. Tu aporte queda asociado al proyecto.</p></div>
+    <div><small>04</small><h3>Sigue el proyecto</h3><p>Consulta el capital liberado, el resultado y las distribuciones previstas en las condiciones.</p></div>
+  </div>
+</div></section>
+
+<section class="sec mint"><div class="wrap">
+  <div class="cat-head"><h2>Administración clara.<br>Un solo fee mensual.</h2></div>
+  <div class="fee">
+    <div class="f1"><h3>Fee administrativo</h3><span class="big">US$9,99</span><span style="color:#E2E2E2">por mes</span><p>Puede descontarse de las comisiones pendientes por pagar.</p></div>
+    <div class="f2"><h3>El fee puede descontarse del pago pendiente.</h3><span class="eyebrow" style="display:block;margin:14px 0 8px;color:var(--lime)">Ejemplo ilustrativo / un mes</span>
+      <div class="ln"><span>Comisiones pendientes</span><b>US$100,00</b></div><div class="ln"><span>Fee administrativo mensual</span><b>− US$9,99</b></div><div class="ln t"><span>Saldo tras el descuento</span><b>US$90,01</b></div></div>
+  </div>
+  <p class="fine" style="margin-top:22px;color:var(--mute);font-size:16px">El fee administrativo es mensual. Puede descontarse de las comisiones pendientes por pagar y se identifica en el detalle de la liquidación. Las demás comisiones aplicables se definen en las condiciones de cada servicio.</p>
+</div></section>
+
+<section class="sec" id="agente" style="background:#191919;color:#fff"><div class="wrap agent">
+  <div><h2 class="h2" style="color:#fff">Entiende el proyecto.<br>Antes de decidir.</h2><p class="sub" style="font-size:16px;color:#CCCCCE">Consulta documentos, movimientos y riesgos en un mismo lugar. El Agente inkuby te ayuda a interpretar la información del proyecto en lenguaje claro.</p>
+    <ul><li><svg class="ico"><use href="#i-doc"/></svg>Explica cada proyecto, sus números y sus riesgos.</li><li><svg class="ico"><use href="#i-doc"/></svg>Explica las bases de comisión y las condiciones de reparto.</li><li><svg class="ico"><use href="#i-info"/></svg>Te avisa si algo cambia en la contabilidad de tus proyectos.</li></ul>
+    <p class="fine" style="margin-top:20px;font-size:14px;color:#E2E2E2">El Agente inkuby ofrece información general, no asesoramiento financiero personalizado.</p></div>
+  <div class="chat" id="chat">
+    <div class="ch"><svg><use href="#iso"/></svg><div><b>Agente inkuby</b><small>Consulta de proyectos</small></div></div>
+    <div class="log" aria-live="polite"><p>Hola. Puedo ayudarte a consultar la información de un proyecto, sus movimientos y sus condiciones. ¿Qué quieres revisar?</p></div>
+    <div class="qs"><button type="button">¿Cuánto cobra inkuby?</button><button type="button">¿Qué riesgos tiene?</button><button type="button">¿Puedo retirar antes?</button><button type="button">¿Cómo se calculan las comisiones?</button></div>
+    <form><label class="sr" for="chat-q">Escribe tu pregunta</label><input id="chat-q" placeholder="Escribe tu pregunta…" autocomplete="off"><button type="submit" aria-label="Enviar"><svg class="ico"><use href="#i-arrow-r"/></svg></button></form>
+  </div>
+</div></section>
+
+<section class="sec" style="background:var(--mint)"><div class="wrap">
+  <h2 class="h2">Conoce los riesgos.<br>Decide con contexto.</h2>
+  <div class="risk3"><div><h3>Puedes perder capital</h3><p>El desempeño puede ser inferior al previsto. Puedes perder parte o todo el capital aportado.</p></div><div><h3>Liquidez limitada</h3><p>Tu capital queda comprometido durante el plazo. Vender antes depende de que exista un comprador.</p></div><div><h3>Diversifica</h3><p>Reparte entre varios proyectos y no concentres una parte relevante de tu patrimonio en esta clase de activos.</p></div></div>
+</div></section>
+
+<section class="sec" style="background:#191919;color:#fff"><div class="wrap faq">
+  <h2>Respuestas para decidir con información.</h2>
+  <div>
+    <details><summary>¿Cómo funciona la smart wallet?</summary><p>Con tu smart wallet defines las reglas, recibes aportes y gestionas pagos por Lightning. Cada movimiento queda registrado con su origen, su destino y sus condiciones.</p></details>
+    <details><summary>¿Cómo sé que la contabilidad es real?</summary><p>Cada movimiento tiene su comprobante de pago y cada wallet administrativa es pública y está separada. Puedes revisar el registro antes de participar.</p></details>
+    <details open><summary>¿Qué comisiones aplican a cada operación?</summary><p>El fee administrativo es de US$9,99 al mes y puede descontarse de las comisiones pendientes por pagar. Las comisiones por venta, liberación de fondos y utilidades se detallan en las condiciones de cada proyecto. Quant tiene un fee de activación y un porcentaje de utilidades facturado al cierre del mes.</p></details>
+    <details><summary>¿Cómo se calculan y liquidan las utilidades?</summary><p>Los ingresos del proyecto se registran y, al cierre, se determina la utilidad. La comisión por utilidades se calcula sobre el resultado neto elegible y el reparto sigue las condiciones de cada proyecto.</p></details>
+    <details><summary>¿Qué evento genera una comisión?</summary><p>Hay tres: el aporte confirmado, la liberación de capital contra un hito y la distribución de utilidades. Cada uno tiene su propia base de cálculo.</p></details>
+    <details><summary>¿Qué pasa si inkuby deja de operar?</summary><p>Los derechos de participación y las condiciones de cada proyecto están en sus documentos, y los movimientos quedan registrados. Revisa en esos documentos qué ocurre con la administración del proyecto en ese caso.</p></details>
+  </div>
+</div></section>
+
+<section class="sec mint"><div class="wrap"><div class="endcta">
+  <h2>Es para quienes quieren ver cada dólar antes de decidir.</h2>
+  <p>Si lees la letra pequeña, revisas los números y prefieres verificar antes que creer, aquí vas a estar cómodo. Empieza por lo que te interesa y nosotros hacemos el resto.</p>
+  <div class="row"><a href="registro.html" class="btn btn-lime">Empezar en 2 minutos <svg class="ico"><use href="#i-arrow-r"/></svg></a><a href="proyectos.html" class="btn btn-glass">Ver proyectos primero</a></div>
+  <ul><li>2 minutos</li><li>Sin compromiso de aportar</li><li>Tú eliges canal y frecuencia</li></ul>
+</div></div></section>
+</main>
+<footer class="ftr"><div class="wrap">
+  <div class="ftr-g">
+    <div><a href="index.html" class="brand" aria-label="inkuby"><svg><use href="#iso"/></svg>inkuby</a><p class="tag">Incubadora y plataforma tecnológica para el financiamiento de proyectos.</p></div>
+    <div><h4>Plataforma</h4><ul><li><a href="proyectos.html">Proyectos</a></li><li><a href="tecnologia.html">Tecnología</a></li><li><a href="negocio.html">Cómo ganamos</a></li><li><a href="registro.html">Empezar</a></li></ul></div>
+    <div><h4>Incubadora</h4><ul><li><a href="index.html#programa">Programa</a></li><li><a href="marketing.html">Marketing</a></li><li><a href="index.html#inversionistas">Comunidad Abundantes</a></li><li><a href="index.html#presenta">Presentar mi proyecto</a></li></ul></div>
+    <div><h4>Código</h4><ul><li><a href="https://github.com/Alain-Colombia-Arbitrage-Mev/serpay" target="_blank" rel="noopener">GitHub</a></li><li><a href="safe.html">Smart wallet</a></li><li><a href="tecnologia.html#avalanche">Avalanche</a></li></ul></div>
+    <div><h4>Más</h4><ul><li><a href="plataforma.html">Banca de proyectos</a></li><li><a href="trading.html">inkuby Quant</a></li><li><a href="remesas.html">Remesas</a></li></ul></div>
+  </div>
+  <p class="legal">inkuby es una plataforma de proyectos y servicios fintech. Participar implica riesgo, baja liquidez y posible pérdida del capital. Los datos de ejemplo son ilustrativos y la información no constituye asesoramiento financiero, legal ni fiscal. © 2026 inkuby.</p>
+</div></footer>
+<script src="assets/projects.js?v=1796239883"></script>
+<script src="assets/inkuby.js?v=1796239883"></script><script src="assets/fx.js?v=1796239883" defer></script>
+</body>
+</html>

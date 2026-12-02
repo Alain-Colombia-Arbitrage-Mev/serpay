@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>inkuby — La incubadora</title>
+<meta name="description" content="inkuby te conecta con socios inversionistas para poner en marcha tu idea, ampliar tu operación o llegar a nuevos mercados.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="assets/img/inkuby-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8F8F8;--ink:#191919;--ink-2:#373538;--mute:#535254;--lime:#DBFE66;--black:#000;--line:#E2E2E2;--w:1200px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Urbanist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+.wrap{width:min(var(--w),100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 20px;border-radius:999px;font:600 16px/1 Urbanist,system-ui,sans-serif;border:0;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-lime{background:var(--lime);color:var(--ink)}
+.btn-dark{background:var(--black);color:#fff}
+.btn-dark .ico{color:var(--lime)}
+.btn-glass{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(6px)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+
+/* HEADER */
+.hdr{position:absolute;top:10px;left:12px;right:12px;z-index:20;display:flex;align-items:center;justify-content:space-between;height:83px;padding:0 26px}
+.brand{display:flex;align-items:center;gap:6px;flex:1;color:#fff;font-weight:600;font-size:32px;letter-spacing:-1px}
+.brand svg{width:32px;height:32px}
+.navpill{display:flex;gap:1px;padding:4px;background:#fff;border-radius:24px}
+.navpill a{height:40px;display:flex;align-items:center;padding:0 15px;border-radius:20px;font-weight:600;font-size:15px;color:var(--ink-2)}
+.navpill a.on,.navpill a:hover{background:var(--lime);color:#000}
+.hdr-r{display:flex;gap:8px;align-items:center;flex:1;justify-content:flex-end}
+.lang{display:flex;align-items:center;gap:6px;height:44px;padding:0 14px 0 9px;background:#fff;border:1px solid var(--line);border-radius:22px;font-weight:600;font-size:15px;color:#242326}
+.lang img{width:26px;height:26px;border-radius:50%}
+.hdr .btn-lime{height:44px;padding:0 17px;font-size:15px}
+.search{width:44px;height:44px;border-radius:50%;background:var(--ink-2);display:grid;place-items:center;color:#fff}
+.search .ico{width:20px;height:20px}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);cursor:pointer;place-items:center}
+
+/* HERO */
+.hero{position:relative;padding:10px 12px 15px}
+.hero-ph{position:relative;height:650px;border-radius:32px;overflow:hidden;background:#20322f url(assets/img/inicio/hero.webp) center/cover no-repeat}
+.hero-ph::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1321268C 0%,#12242B8A 35%,#1023288F 68%,#101C1A30 100%)}
+.hero-c{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:83px 20px 120px;color:#fff}
+.hero h1{font-size:clamp(40px,5vw,72px);font-weight:500;letter-spacing:-.035em;line-height:1.03;max-width:780px}
+.hero p{margin-top:28px;max-width:600px;font-size:20px;font-weight:500;line-height:1.45}
+.hero-cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;justify-content:center}
+.hero-cta .btn{height:54px;padding:0 26px;font-size:17px}
+.cta-note{margin-top:14px;font-size:14px;color:rgba(255,255,255,.85)}
+.refs{position:absolute;right:12px;bottom:15px;z-index:2;display:flex;align-items:center;gap:10px;background:var(--bg);padding:20px 8px 6px 20px;border-top-left-radius:32px}
+.refs::before,.refs::after{content:"";position:absolute;width:32px;height:32px;background:radial-gradient(circle at 0 0,transparent 31.5px,var(--bg) 32px)}
+.refs::before{top:-32px;right:0}
+.refs::after{bottom:0;left:-32px}
+.refs b{font-size:16px;font-weight:600;line-height:1.15;color:var(--ink-2);margin-right:30px}
+.refs ul{display:flex;gap:11px;list-style:none;margin:0;padding:0}
+.refs li{width:78px;height:78px;border-radius:50%;background:#373538;display:grid;place-items:center}
+.refs li img{max-width:66px;height:auto}
+
+/* SECTORES */
+.sect{padding:80px 0 80px}
+.sect-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:56px}
+.sect-head h2{font-size:clamp(34px,3.6vw,51px);font-weight:500;letter-spacing:-.036em;line-height:1.08}
+.sect-head p{font-size:19px;font-weight:500;line-height:1.48;color:var(--mute);letter-spacing:-.02em;max-width:520px;justify-self:end}
+.bento{display:grid;grid-template-columns:356px 1fr;gap:14px}
+.b-ind{position:relative;min-height:538px;border-radius:24px;overflow:hidden;background:#373538 url(assets/img/inicio/industria.webp) center/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 26px 30px;color:#F8F8F8}
+.b-ind::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,#0b3a3fd9 62%,#0b3237 100%)}
+.b-ind>*{position:relative}
+.b-ind h3{font-size:37px;font-weight:600;letter-spacing:-.036em;line-height:1.05}
+.b-ind p{margin-top:22px;font-size:16px;line-height:1.45;color:#F3F7F4}
+.b-right{display:grid;grid-template-rows:314px 210px;gap:14px}
+.b-top{display:grid;grid-template-columns:304px 1fr;gap:14px}
+.b-serv{background:#E7F0EF;border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.b-serv .ph{height:147px;background:url(assets/img/inicio/servicios.webp) center/cover}
+.b-serv .tx{padding:18px 20px 22px}
+.b-serv h3{font-size:25px;font-weight:600;letter-spacing:-.03em;color:#162A2B}
+.b-serv p{margin-top:12px;font-size:16px;line-height:1.38;color:#334C4D}
+.b-ti{background:var(--lime);border-radius:24px;padding:20px 20px 12px;display:flex;flex-direction:column;overflow:hidden}
+.b-ti h3{font-size:29px;font-weight:600;letter-spacing:-.034em}
+.b-ti p{margin-top:12px;font-size:16px;line-height:1.38;color:#2E3824;max-width:430px}
+.b-ti .ph{margin-top:auto;height:148px;border-radius:14px;background:#081a10 url(assets/img/inicio/ti.webp) center/cover}
+.b-br{border-radius:24px;background:#0e5d63 url(assets/img/inicio/bienes-raices.webp) center/cover;padding:35px 20px;display:flex;align-items:flex-start}
+.b-br .tx{background:#0b3a40e6;border-radius:16px;padding:18px 20px;max-width:276px;color:#fff}
+.b-br h3{font-size:27px;font-weight:600;letter-spacing:-.04em}
+.b-br p{margin-top:10px;font-size:16px;line-height:1.4;color:#ECF4F3}
+
+/* PROGRAMA */
+.prog{padding:36px 0 96px}
+.prog-g{display:grid;grid-template-columns:397px 1fr 1fr;grid-template-rows:236px 236px;gap:14px}
+.prog-intro{grid-row:span 2;position:relative;border-radius:24px;overflow:hidden;background:#192326;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:27px 27px 38px}
+.prog-intro::before{content:"";position:absolute;left:0;right:0;top:0;height:349px;background:url(assets/img/inicio/programa.webp) center/cover}
+.prog-intro::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#101B2000 0%,#101B2000 29%,#172326BD 48%,#172326 69%,#172326 100%)}
+.prog-intro>*{position:relative;z-index:1}
+.kicker{font-size:15px;font-weight:600;color:var(--lime);letter-spacing:.01em}
+.prog-intro h2{margin-top:12px;font-size:52px;font-weight:700;letter-spacing:-.046em;line-height:1.02}
+.prog-intro p{margin-top:22px;font-size:16px;line-height:1.43;color:#EEE}
+.step{border-radius:24px;background:#fff;padding:22px 21px 20px;display:flex;flex-direction:column}
+.step.alt{background:#F2F2F2}
+.step.dark{background:#000;color:#fff}
+.step .n{font-size:20px;font-weight:600;color:var(--mute);letter-spacing:-.035em}
+.step.dark .n{color:var(--lime)}
+.step h3{margin-top:auto;font-size:23px;font-weight:700;letter-spacing:-.03em}
+.step p{margin-top:8px;font-size:16px;line-height:1.4;color:var(--mute)}
+.step.dark p{color:#EEE}
+
+/* CIFRAS */
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-bottom:44px}
+.fig{position:relative;border-radius:24px;padding:28px 32px 26px;overflow:hidden}
+.fig.dark{background:#000;color:#EEE}
+.fig.light{background:#fff;color:var(--ink)}
+.fig h3{font-size:19px;font-weight:600}
+.fig .amt{display:flex;align-items:baseline;gap:12px;margin-top:22px;padding-bottom:18px;border-bottom:1px solid #2d2d2d}
+.fig.light .amt{border-color:var(--line)}
+.fig .amt b{font-size:clamp(44px,5vw,68px);font-weight:600;letter-spacing:-.038em;line-height:1.1}
+.fig .amt span{font-size:23px;font-weight:600}
+.fig.dark .amt b,.fig.dark .amt span{color:var(--lime)}
+.fig.light .amt b{color:var(--ink-2)}
+.fig.light .amt span{color:var(--mute)}
+.fig p{margin-top:12px;font-size:17px;font-weight:500}
+.fig.light p{color:var(--mute)}
+.dots{position:absolute;top:23px;right:32px;width:85px;height:63px;background:radial-gradient(circle,#777478 45%,transparent 50%) 0 0/12px 12px;-webkit-mask:linear-gradient(90deg,transparent,#000);mask:linear-gradient(90deg,transparent,#000)}
+
+/* ABUNDANTES */
+.abun{background:#000;color:#fff}
+.abun .wrap{display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px;min-height:220px;padding:44px 0}
+.abun b.num{font-size:clamp(64px,9vw,126px);font-weight:600;letter-spacing:-.038em;line-height:1.05;color:var(--lime)}
+.abun .nm{text-align:center;padding-right:60px}
+.abun .nm span{display:block;font-size:28px;font-weight:500;letter-spacing:-.02em;color:#F5F6F2}
+.abun .nm strong{display:block;font-size:51px;font-weight:600;letter-spacing:-.035em;margin-top:2px}
+.faces{display:grid;grid-template-columns:194px repeat(5,1fr) 194px;grid-template-rows:154px 154px;gap:6px;max-width:1069px;margin:28px auto 0;padding:0 20px 42px}
+.faces img{width:100%;height:100%;object-fit:cover}
+.faces .tall{grid-row:span 2}
+.faces .tall:last-child{grid-column:7;grid-row:1/span 2}
+
+/* INFO INVERSIONISTAS */
+.info{border-top:1px solid #DDDEDA;padding:34px 0}
+.info .wrap{display:flex;align-items:center;gap:48px;justify-content:space-between}
+.info h2{font-size:30px;font-weight:700;letter-spacing:-.033em;color:var(--ink-2)}
+.info p{margin-top:8px;font-size:16px;line-height:1.42;color:var(--mute)}
+.mini{width:447px;flex:none}
+.mini label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+.mini .row{display:flex;gap:8px}
+.mini input{flex:1;min-width:0;height:50px;border-radius:25px;border:1px solid #C9C9C9;background:#fff;padding:0 12px;font:14px Urbanist,system-ui,sans-serif;color:var(--ink)}
+.mini .btn{height:50px;background:#191919;color:#fff;font-size:15px;font-weight:700;padding:0 14px}
+.msg{margin-top:8px;font-size:14px;min-height:1em;color:var(--mute)}
+.msg.ok{color:#216047}.msg.err{color:#B83C32}
+
+/* CRECIMIENTO */
+.grow{background:#fff;padding:64px 0}
+.grow .wrap{display:grid;grid-template-columns:450px 1fr;gap:70px;align-items:center}
+.port{position:relative;height:420px;border-radius:28px;background:#2a5a74 url(assets/img/inicio/puerto.webp) center/cover;overflow:hidden}
+.pay{position:absolute;left:18px;bottom:18px;width:259px;background:#fff;border-radius:18px;padding:20px 18px}
+.pay small{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--mute)}
+.pay b{display:block;margin-top:12px;font-size:21px;font-weight:600;letter-spacing:-.04em;line-height:1.06;color:var(--ink-2)}
+.grow h2{font-size:clamp(40px,4.2vw,57px);font-weight:500;letter-spacing:-.038em;line-height:1.04}
+.grow h2 span{color:var(--ink-2);display:block}
+.grow p{margin-top:28px;font-size:19px;line-height:1.46;color:var(--mute)}
+
+/* MARKETING */
+.mkt{background:#000;color:#fff;padding:58px 0}
+.mkt .wrap{display:grid;grid-template-columns:401px 1fr;gap:54px;align-items:center}
+.mkt h2{margin-top:12px;font-size:59px;font-weight:500;letter-spacing:-.044em;line-height:1.03}
+.mkt .kicker{font-size:19px}
+.modes{display:grid;gap:20px}
+.mode{display:grid;grid-template-columns:42px 1fr;gap:16px}
+.mode .ic{width:42px;height:42px;border-radius:50%;background:#373538;display:grid;place-items:center;color:var(--lime)}
+.mode h3{font-size:23px;font-weight:600;letter-spacing:-.026em}
+.mode p{margin-top:6px;font-size:17px;font-weight:500;line-height:1.4;color:#E1E0E2}
+
+/* LIBRO */
+.ledger{background:#D9FD66;padding:56px 0}
+.ledger .wrap{display:grid;grid-template-columns:1fr 468px;gap:70px;align-items:center}
+.ledger h2{font-size:clamp(40px,4.2vw,58px);font-weight:500;letter-spacing:-.041em;line-height:1.02;max-width:500px}
+.ledger .intro p{margin-top:24px;font-size:18px;line-height:1.5;color:var(--ink-2);max-width:640px}
+.book{background:#fff;border-radius:33px;padding:22px 22px 20px}
+.book-h{display:flex;justify-content:space-between;align-items:center}
+.book-h b{font-size:22px;font-weight:700;color:var(--ink-2)}
+.tag{font-size:12px;font-weight:600;color:#49416C;background:var(--line);border-radius:12px;padding:5px 9px}
+.pct{display:flex;align-items:center;gap:16px;margin-top:16px;background:#F5F5F5;border-radius:20px;padding:12px 16px}
+.pct svg{width:68px;height:68px;flex:none}
+.pct b{font-size:26px;font-weight:600;letter-spacing:-.04em;color:var(--ink-2)}
+.pct p{font-size:15px;line-height:1.4;color:var(--mute)}
+.sum{display:flex;justify-content:space-between;align-items:center;margin-top:14px;background:#000;color:#fff;border-radius:20px;padding:20px 16px}
+.sum small{display:block;font-size:13px;color:#EEE}
+.sum strong{display:block;margin-top:4px;font-size:19px;font-weight:600}
+.sum .r{text-align:right}
+.sum .r strong{font-size:32px;color:var(--lime);letter-spacing:-.03em}
+.sum .r strong em{font-style:normal;font-size:13px;color:#fff;font-weight:400;margin-left:6px;letter-spacing:0}
+.tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.tbl th{font-size:13px;font-weight:600;color:var(--mute);text-align:left;padding:8px 0 8px 12px;border-bottom:2px solid var(--line)}
+.tbl th:not(:first-child),.tbl td:not(:first-child){text-align:right;white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{padding-left:0}
+.tbl td{padding:14px 0 14px 12px;border-bottom:1px solid var(--line);font-weight:600}
+.tbl td:first-child{font-weight:500}
+.tbl .mv{display:flex;align-items:center;gap:8px}
+.tbl .dir{width:26px;height:26px;border-radius:6px;background:#F2F2F2;display:grid;place-items:center;color:#535254}
+.tbl .dir .ico{width:12px;height:12px}
+.tbl .in{color:#216047}
+.note{display:flex;gap:6px;align-items:center;margin-top:12px;font-size:13px;color:var(--mute)}
+.note .ico{width:13px;height:13px}
+
+/* ACCESO */
+.access{background:#fff;padding:52px 0 30px}
+.access .wrap{display:grid;grid-template-columns:336px 1fr;gap:36px;align-items:center}
+.access h2{font-size:50px;font-weight:500;letter-spacing:-.04em;line-height:1.03;margin-bottom:20px}
+.pass{display:flex;min-height:216px;border-radius:24px;overflow:hidden;background:#000;color:#fff;position:relative}
+.pass .body{flex:1;padding:34px 30px;display:flex;flex-direction:column;justify-content:center}
+.pass .body>span{font-size:20px;font-weight:500;color:#E5E4E5;letter-spacing:-.03em}
+.pass .price{display:flex;align-items:center;gap:10px;margin:6px 0}
+.pass .price b{font-size:clamp(56px,6vw,86px);font-weight:500;letter-spacing:-.047em;line-height:1.03}
+.pass .price em{font-style:normal;font-size:18px;font-weight:600;color:var(--lime);background:#373538;border-radius:8px;padding:3px 9px}
+.pass p{font-size:17px;font-weight:500;color:#DEDDDF}
+.perf{width:14px;flex:none;background:repeating-linear-gradient(180deg,#858287 0 4px,transparent 4px 9px) 0 0/1.5px 100% no-repeat,var(--lime)}
+.stub{width:91px;flex:none;background:var(--lime);display:grid;place-items:center;color:var(--ink-2)}
+.stub svg{width:32px;height:32px}
+.pass::before,.pass::after{content:"";position:absolute;right:98px;width:22px;height:22px;border-radius:50%;background:#fff}
+.pass::before{top:-11px}.pass::after{bottom:-11px}
+
+/* PRESENTA */
+.apply{background:#fff;padding:60px 0 70px}
+.apply .wrap{display:grid;grid-template-columns:676px 1fr;gap:64px;align-items:center}
+.apply h2{font-size:52px;font-weight:500;letter-spacing:-.033em;line-height:1.02}
+.apply .lead{margin-top:20px;font-size:18px;line-height:1.46;color:var(--mute)}
+.form{margin-top:30px;display:grid;gap:12px}
+.form label{font-size:15px;font-weight:600;color:var(--ink-2)}
+.form input,.form textarea{width:100%;border:1px solid transparent;border-radius:12px;background:#F2F2F2;padding:16px;font:15px Urbanist,system-ui,sans-serif;color:var(--ink);margin-top:8px}
+.form textarea{min-height:74px;resize:vertical}
+.form input:focus,.form textarea:focus{outline:none;border-color:#191919;background:#fff}
+.form .btn{margin-top:6px;height:52px;width:100%;font-size:18px;font-weight:700}
+.form .btn .ico{color:#fff}
+.hp{position:absolute;left:-9999px}
+.meeting{height:480px;border-radius:24px;background:#ddd url(assets/img/inicio/reunion.webp) center/cover}
+
+/* FOOTER */
+.ftr{background:#000;color:#fff;padding:22px 0}
+.ftr .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.ftr .brand{flex:none}
+.ftr nav{display:flex;gap:26px;flex-wrap:wrap;font-size:16px;font-weight:500}
+.ftr nav a:hover{color:var(--lime)}
+.legal{background:#000;color:#8c8a8e;font-size:13px;line-height:1.5;padding:0 0 26px}
+.legal a{text-decoration:underline}
+
+/* RESPONSIVE */
+@media (max-width:1180px){
+  .navpill{display:none}
+  .navpill.open{display:flex;flex-direction:column;position:absolute;top:78px;left:14px;right:14px;border-radius:20px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+  .navpill.open a{height:46px}
+  .menu-btn{display:grid}
+  .bento{grid-template-columns:1fr}
+  .b-ind{min-height:420px}
+  .prog-g{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .prog-intro{grid-column:span 2;grid-row:auto;min-height:480px}
+  .step{min-height:220px}
+  .grow .wrap,.ledger .wrap,.apply .wrap,.mkt .wrap{grid-template-columns:1fr;gap:40px}
+  .access .wrap{grid-template-columns:1fr}
+  .info .wrap{flex-direction:column;align-items:flex-start}
+  .abun .nm{padding-right:0}
+  .meeting{height:380px}
+}
+@media (max-width:860px){
+  .hdr{padding:0 14px}
+  .lang,.hdr .btn-lime{display:none}
+  .hero-ph{height:auto;min-height:640px}
+  .hero-c{padding:110px 18px 150px}
+  .hero p{font-size:18px}
+  .refs{left:12px;flex-wrap:wrap;border-top-right-radius:32px;justify-content:center;padding:16px 10px 10px}
+  .refs::before{display:none}
+  .refs::after{display:none}
+  .refs b{margin:0 0 4px;width:100%;text-align:center}
+  .refs b br{display:none}
+  .refs ul{gap:6px}
+  .refs li{width:56px;height:56px}
+  .refs li img{max-width:46px}
+  .sect{padding:56px 0}
+  .sect-head{grid-template-columns:1fr;gap:16px;margin-bottom:32px}
+  .sect-head p{justify-self:start}
+  .b-right{grid-template-rows:auto}
+  .b-top{grid-template-columns:1fr}
+  .b-ti .ph{margin-top:20px}
+  .b-br{min-height:260px}
+  .prog-g{grid-template-columns:1fr}
+  .prog-intro{grid-column:auto}
+  .prog-intro h2{font-size:42px}
+  .figs{grid-template-columns:1fr}
+  .abun .wrap{grid-template-columns:1fr;text-align:center;gap:10px}
+  .abun .nm span{font-size:22px}.abun .nm strong{font-size:40px}
+  .faces{grid-template-columns:repeat(4,1fr);grid-template-rows:none;grid-auto-rows:120px}
+  .faces .tall,.faces .tall:last-child{grid-column:auto;grid-row:auto}
+  .mini{width:100%}
+  .mini .row{flex-direction:column}
+  .mini input{flex:none;width:100%}
+  .port{height:360px}
+  .mkt h2{font-size:46px}
+  .book{padding:18px 14px}
+  .pass{flex-wrap:nowrap}
+  .pass .body{padding:28px 20px}
+  .stub{width:60px}
+  .pass::before,.pass::after{right:67px}
+  .apply h2,.access h2{font-size:42px}
+  .meeting{height:300px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+<link rel="stylesheet" href="assets/fx.css?v=2">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="iso" viewBox="0 0 32 32"><g fill="currentColor"><path transform="translate(1.7467 2.955) scale(.125)" d="M0 0.04l18.77333 0c21.22667-0.05333 42.77334-0.05333 63.89334 0l9.12 0 31.62667 30.82667 0 34.18666-12.90667 0-31.73334-30.34667c-12.37333-0.05333-27.25333-0.10666-40.21333 0l0 140.26668c11.78667 0.16001 24.95999 0 36.58666 0.10666l35.62667-35.73334c4.16001 0 9.01334-0.10665 12.64001 0l0 37.28-31.89334 31.89334-91.52 0 0-208.48z"/><path transform="translate(17.2067 2.9667) scale(.125)" d="M67.78667 0l36.96 0 0 24.10667-77.81334 77.01333c-9.33333-9.06667-19.09332-18.98667-26.93333-27.35999l0-5.54668 67.78667-68.21333z"/><path transform="translate(11.6267 12.7733) scale(.125)" d="M0 0l43.14667 0 0 45.6-43.14667 0 0-45.6z"/><path transform="translate(17.2067 15.9267) scale(.125)" d="M26.93333 0l77.81334 76.80002 0 27.94665-31.57335 0-73.17332-74.29333 0-2.93334 26.93333-27.52z"/></g></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-d" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h16M16 4l4 4-4 4M20 16H4M8 12l-4 4 4 4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 9M22 21a7 7 0 0 0-4-6.3"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+
+<header class="hdr">
+  <a href="index.html" class="brand" aria-label="inkuby, inicio"><svg style="color:#DBFE66"><use href="#iso"/></svg>inkuby</a>
+  <nav class="navpill" id="navpill" aria-label="Principal">
+    <a href="#incubadora" class="on">La incubadora</a>
+    <a href="#programa">Programa</a>
+    <a href="#inversionistas">Inversionistas</a>
+    <a href="#recursos">Recursos</a>
+    <a href="proyectos.html">Proyectos</a>
+    <a href="marketing.html">Marketing</a>
+  </nav>
+  <div class="hdr-r">
+    <span class="lang" title="Idioma: español"><img src="assets/img/inicio/bandera-es.webp" alt="">ES</span>
+    <a href="#presenta" class="btn btn-lime">Presentar proyecto <svg class="ico"><use href="#i-arrow-ur"/></svg></a>
+    <a href="proyectos.html" class="search" aria-label="Buscar proyectos"><svg class="ico"><use href="#i-search"/></svg></a>
+    <button class="menu-btn" id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="navpill"><svg class="ico"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="incubadora">
+  <div class="hero-ph" role="img" aria-label="Dos personas caminan por un sendero de montaña bajo un arco de roca">
+    <div class="hero-c">
+      <h1>El próximo ícono mundial puede ser tu negocio.</h1>
+      <p>Te conectamos con socios inversionistas para que puedas poner en marcha tu idea, ampliar tu operación o llegar a nuevos mercados.</p>
+      <div class="hero-cta">
+        <a href="#presenta" class="btn btn-lime">Presentar mi proyecto <svg class="ico"><use href="#i-arrow-r"/></svg></a>
+        <a href="#inversionistas" class="btn btn-glass">Quiero invertir <svg class="ico"><use href="#i-arrow-d"/></svg></a>
+      </div>
+      <p class="cta-note">Solo necesitas tu correo y una descripción breve.</p>
+    </div>
+  </div>
+  <div class="refs">
+    <b>Referentes <br>de inversión</b>
+    <ul>
+      <li><img src="assets/img/inicio/ref-paradigm.webp" alt="Paradigm" width="65" height="18"></li>
+      <li><img src="assets/img/inicio/ref-pantera.webp" alt="Pantera Capital" width="67" height="12"></li>
+      <li><img src="assets/img/inicio/ref-usv.webp" alt="Union Square Ventures" width="32" height="32"></li>
+      <li><img src="assets/img/inicio/ref-kirkbi.webp" alt="KIRKBI" width="58" height="16"></li>
+      <li><img src="assets/img/inicio/ref-kirk-kapital.webp" alt="Kirk Kapital" width="66" height="15"></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sect">
+  <div class="wrap">
+    <div class="sect-head">
+      <h2>Haz que tu negocio sea<br>el más grande de la zona.</h2>
+      <p>Buscamos empresas con clientes, una operación en marcha y un plan concreto de expansión.</p>
+    </div>
+    <div class="bento">
+      <article class="b-ind"><h3>Industria y<br>distribución</h3><p>Aumentar la capacidad de producción, modernizar una línea o distribuir el producto en nuevas regiones.</p></article>
+      <div class="b-right">
+        <div class="b-top">
+          <article class="b-serv"><div class="ph" role="img" aria-label="Consultoría revisando un prototipo"></div><div class="tx"><h3>Servicios empresariales</h3><p>Amplía tu equipo para atender más contratos o abre una sede cerca de tus nuevos clientes.</p></div></article>
+          <article class="b-ti"><h3>TI, AI o SaaS</h3><p>Escala tu infraestructura, despliega modelos de IA o lleva tu plataforma a nuevos mercados.</p><div class="ph" role="img" aria-label="Infraestructura de servidores"></div></article>
+        </div>
+        <article class="b-br"><div class="tx"><h3>Bienes raíces</h3><p>Desarrolla una nueva etapa de tu proyecto o prepara inmuebles para su venta o alquiler.</p></div></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prog" id="programa">
+  <div class="wrap prog-g">
+    <div class="prog-intro">
+      <span class="kicker">Programa de incubación</span>
+      <h2>De la idea<br>al mercado.</h2>
+      <p>Trabaja con un especialista en mercadeo para probar tu oferta con clientes reales y decidir qué lanzar.</p>
+    </div>
+    <article class="step"><span class="n">01</span><h3>Define tu oferta</h3><p>Define a quién quieres ayudar y qué problema vas a resolver. Resume tu propuesta en una frase y ponla a prueba.</p></article>
+    <article class="step alt"><span class="n">02</span><h3>Valida la demanda</h3><p>Muestra tu oferta a posibles clientes. Averigua qué valoran, qué dudas tienen y qué problema pagarían por resolver.</p></article>
+    <article class="step"><span class="n">03</span><h3>Diseña el lanzamiento</h3><p>Fija un precio, elige un canal de venta y define cómo entregarás lo que prometes.</p></article>
+    <article class="step dark"><span class="n">04</span><h3>Mide y ajusta</h3><p>Compara consultas, pedidos y ventas. Elige un cambio para tu próxima prueba y define cómo medirlo.</p></article>
+  </div>
+</section>
+
+<section id="inversionistas">
+  <div class="wrap figs">
+    <div class="fig dark"><span class="dots" aria-hidden="true"></span><h3>Capital fondeado</h3><div class="amt"><b>900 millones</b><span>USD</span></div><p>Total de los últimos cuatro años</p></div>
+    <div class="fig light"><h3>Inversión promedio</h3><div class="amt"><b>12,000</b><span>USD</span></div><p>Por inversionista, al año</p></div>
+  </div>
+  <div class="abun">
+    <div class="wrap">
+      <b class="num">300.000</b>
+      <div class="nm"><span>inversionistas forman parte de</span><strong>Abundantes.</strong></div>
+    </div>
+  </div>
+  <div class="faces" aria-label="Miembros de la comunidad Abundantes">
+    <img class="tall" src="assets/img/inicio/retrato-a.webp" alt="">
+    <img src="assets/img/inicio/retrato-1.webp" alt="">
+    <img src="assets/img/inicio/retrato-2.webp" alt="">
+    <img src="assets/img/inicio/retrato-3.webp" alt="">
+    <img src="assets/img/inicio/retrato-4.webp" alt="">
+    <img src="assets/img/inicio/retrato-5.webp" alt="">
+    <img src="assets/img/inicio/retrato-6.webp" alt="">
+    <img src="assets/img/inicio/retrato-7.webp" alt="">
+    <img src="assets/img/inicio/retrato-8.webp" alt="">
+    <img src="assets/img/inicio/retrato-9.webp" alt="">
+    <img src="assets/img/inicio/retrato-10.webp" alt="">
+    <img class="tall" src="assets/img/inicio/retrato-b.webp" alt="">
+  </div>
+  <div class="info">
+    <div class="wrap">
+      <div>
+        <h2>Conoce los proyectos antes de invertir</h2>
+        <p>Solicita información sobre cada proyecto, sus riesgos y las condiciones para participar o retirarte.</p>
+      </div>
+      <form class="mini js-lead" data-kind="inversionista" novalidate>
+        <label for="inv-email">Tu correo</label>
+        <div class="row">
+          <input id="inv-email" name="email" type="email" placeholder="nombre@correo.com" autocomplete="email" required>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn" type="submit">Recibir oportunidades <svg class="ico"><use href="#i-arrow-r"/></svg></button>
+        </div>
+        <p class="msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="grow">
+  <div class="wrap">
+    <div class="port" role="img" aria-label="Vista aérea de un puerto de contenedores">
+      <div class="pay"><small><svg class="ico"><use href="#i-swap"/></svg>Fintech</small><b>Recibe y envía pagos sin fronteras.</b></div>
+    </div>
+    <div>
+      <h2>Lleva tu negocio<span>más lejos.</span></h2>
+      <p>Nuestros especialistas te ayudan a captar clientes con campañas locales, abrir canales de venta con socios comerciales y coordinar la logística de cada envío.</p>
+    </div>
+  </div>
+</section>
+
+<section class="mkt">
+  <div class="wrap">
+    <div><span class="kicker">Marketing</span><h2>Campañas mixtas</h2><a href="marketing.html" class="btn btn-lime" style="margin-top:22px">Ver marketing <svg class="ico"><use href="#i-arrow-r"/></svg></a></div>
+    <div class="modes">
+      <div class="mode"><span class="ic"><svg class="ico"><use href="#i-users"/></svg></span><div><h3>Campañas internas</h3><p>Presentamos tu negocio y tus planes de expansión a inversionistas privados de nuestra comunidad.</p></div></div>
+      <div class="mode"><span class="ic"><svg class="ico"><use href="#i-video"/></svg></span><div><h3>Campañas en redes sociales</h3><p>Con aliados como Wunk.agency, creamos videos que muestran lo que haces y ayudan a que más personas conozcan tu marca.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ledger" id="recursos">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Sigue el dinero de tu negocio.</h2>
+      <p>¿Cuánto queda después de una venta? Observa cómo cambia el saldo cuando cobras una venta, pagas a un proveedor y cubres los gastos de envío.</p>
+    </div>
+    <div class="book">
+      <div class="book-h"><b>Libro de movimientos</b><span class="tag">Ejemplo</span></div>
+      <div class="pct">
+        <svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="29.4" fill="none" stroke="#E2E2E2" stroke-width="9.2"/><circle cx="34" cy="34" r="29.4" fill="none" stroke="#F5813B" stroke-width="9.2" stroke-dasharray="107.7 184.7" transform="rotate(-90 34 34)"/></svg>
+        <div><b>58,3 %</b><p>del cobro queda en el saldo del ejemplo.</p></div>
+      </div>
+      <div class="sum">
+        <div><small>Negocio</small><strong>Taller Norte</strong></div>
+        <div class="r"><small>Saldo final</small><strong>700,00<em>USD</em></strong></div>
+      </div>
+      <table class="tbl">
+        <thead><tr><th scope="col">Movimiento</th><th scope="col">Importe</th><th scope="col">Saldo</th></tr></thead>
+        <tbody>
+          <tr><td><span class="mv"><span class="dir"><svg class="ico" style="transform:rotate(180deg)"><use href="#i-arrow-ur"/></svg></span>Cobro por ventas</span></td><td class="in">+1.200,00</td><td>1.200,00</td></tr>
+          <tr><td><span class="mv"><span class="dir"><svg class="ico"><use href="#i-arrow-ur"/></svg></span>Pago a un proveedor</span></td><td>−180,00</td><td>1.020,00</td></tr>
+          <tr><td><span class="mv"><span class="dir"><svg class="ico"><use href="#i-arrow-ur"/></svg></span>Pago de envíos</span></td><td>−320,00</td><td>700,00</td></tr>
+        </tbody>
+      </table>
+      <p class="note"><svg class="ico"><use href="#i-info"/></svg>El saldo inicial es de 0,00 USD. Todos los importes son ilustrativos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="access">
+  <div class="wrap">
+    <div>
+      <h2>Acceso al<br>programa</h2>
+      <a href="#presenta" class="btn btn-dark">Presentar mi proyecto <svg class="ico"><use href="#i-arrow-d"/></svg></a>
+    </div>
+    <div class="pass">
+      <div class="body">
+        <span>Tarifa de entrada</span>
+        <div class="price"><b>15.000</b><em>USD</em></div>
+        <p>Pago único por proyecto</p>
+      </div>
+      <span class="perf" aria-hidden="true"></span>
+      <span class="stub" aria-hidden="true"><svg><use href="#iso"/></svg></span>
+    </div>
+  </div>
+</section>
+
+<section class="apply" id="presenta">
+  <div class="wrap">
+    <div>
+      <h2>¿Qué sigue para<br>tu negocio?</h2>
+      <p class="lead">Cuéntanos qué quieres lanzar o cómo te gustaría ampliar tu operación con socios inversionistas.</p>
+      <form class="form js-lead" data-kind="proyecto" novalidate>
+        <label>Tu correo<input name="email" type="email" placeholder="nombre@correo.com" autocomplete="email" required></label>
+        <label>Tu proyecto<textarea name="project" placeholder="Describe tu idea o tu plan de expansión" maxlength="1500" required></textarea></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-dark" type="submit">Enviar mi proyecto <svg class="ico"><use href="#i-arrow-r"/></svg></button>
+        <p class="msg" role="status"></p>
+      </form>
+    </div>
+    <div class="meeting" role="img" aria-label="Una emprendedora presenta su proyecto en una reunión"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="ftr">
+    <div class="wrap">
+      <a href="index.html" class="brand" aria-label="inkuby"><svg style="color:#DBFE66"><use href="#iso"/></svg>inkuby</a>
+      <nav aria-label="Pie de página">
+        <a href="#programa">Programa</a>
+        <a href="#inversionistas">Comunidad Abundantes</a>
+        <a href="proyectos.html">Proyectos</a>
+        <a href="marketing.html">Marketing</a>
+        <a href="#presenta">Presentar mi proyecto</a>
+      </nav>
+    </div>
+  </div>
+  <div class="legal"><div class="wrap">Invertir en proyectos privados implica riesgo, incluida la pérdida del capital. Los importes del libro de movimientos son ilustrativos. ¿Buscas la banca de proyectos tokenizados? <a href="plataforma.html">Ir a la plataforma INKUBY</a>.</div></div>
+</footer>
+
+<script>
+(function(){
+  var b=document.getElementById('menu'),n=document.getElementById('navpill');
+  function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
+  b.addEventListener('click',function(){set(!n.classList.contains('open'))});
+  n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+  var links=[].slice.call(n.querySelectorAll('a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function spy(){var y=scrollY+140,i=0;secs.forEach(function(s,k){if(s&&s.offsetTop<=y)i=k});links.forEach(function(a,k){a.classList.toggle('on',k===i)})}
+  addEventListener('scroll',spy,{passive:true});spy();
+  var re=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  document.querySelectorAll('.js-lead').forEach(function(f){
+    var m=f.querySelector('.msg'),btn=f.querySelector('button[type=submit]');
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var d={form:'incubadora',kind:f.dataset.kind,email:f.email.value.trim(),project:f.project?f.project.value.trim():'',website:f.website.value,page:location.pathname};
+      m.className='msg';
+      if(!re.test(d.email)){m.textContent='Escribe un correo válido.';m.classList.add('err');f.email.focus();return}
+      if(f.project&&!d.project){m.textContent='Cuéntanos brevemente tu proyecto.';m.classList.add('err');f.project.focus();return}
+      btn.disabled=true;m.textContent='Enviando…';
+      fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+        .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||!j.ok)throw 0})})
+        .then(function(){f.reset();m.textContent=f.dataset.kind==='proyecto'?'Recibimos tu proyecto. Te escribiremos a tu correo.':'Listo. Te enviaremos la información a tu correo.';m.classList.add('ok')})
+        .catch(function(){m.textContent='No pudimos enviar el formulario. Inténtalo de nuevo en un momento.';m.classList.add('err')})
+        .then(function(){btn.disabled=false});
+    });
+  });
+})();
+</script>
+<script src="assets/fx.js?v=2" defer></script>
+</body>
+</html>

@@ -64,7 +64,7 @@ js=s[s.index('<script>')+8:s.index('</script>')]
 def links(h):
     for a,b in [('href="#proyectos"','href="proyectos.html"'),('href="#transparencia"','href="tecnologia.html"'),
                 ('href="#comisiones"','href="negocio.html#comisiones"'),('href="#trading"','href="trading.html"'),
-                ('href="#red"','href="red.html"'),('href="#agente"','href="index.html#agente"')]:
+                ('href="#red"','href="red.html"'),('href="#agente"','href="plataforma.html#agente"')]:
         h=h.replace(a,b)
     return h
 footer=links(footer).replace('<div><b>Legal</b>','<div><b>Código</b><a href="https://github.com/Alain-Colombia-Arbitrage-Mev/serpay" target="_blank" rel="noopener">GitHub ↗</a><a href="safe.html">Multisig Safe</a><a href="tecnologia.html#avalanche">Avalanche</a></div><div><b>Legal</b>').replace('<div><b>Plataforma</b><a href="proyectos.html">Proyectos</a><a href="tecnologia.html">Transparencia</a><a href="negocio.html#comisiones">Comisiones</a></div>','<div><b>Plataforma</b><a href="proyectos.html">Proyectos</a><a href="tecnologia.html">Tecnología</a><a href="negocio.html">Cómo ganamos</a><a href="registro.html">Empezar</a></div>').replace('<div><b>Programa</b><a href="red.html">Vox Populi</a>','<div><b>Programas</b><a href="vox-populi.html">Vox Populi · Campañas</a><a href="trading.html">SE Quant</a>').replace('<a href="#" class="logo">','<a href="index.html" class="logo">')
@@ -75,7 +75,7 @@ final=open(SP+'form_final.html').read()
 hero=hero.replace('<p class="lead">INKUBY tokeniza proyectos productivos y registra cada entrada, gasto y distribución en blockchain. Sabes dónde está tu capital, qué cobramos y cuándo, en tiempo real.</p>',
  '<p class="lead">INKUBY convierte proyectos productivos en tokens y registra cada ingreso, gasto y distribución en blockchain, a la vista de todos.</p>')
 hero=links(hero)
-hero=hero.replace('<a href="proyectos.html" class="btn btn-lime">Explorar proyectos →</a>\n      <a href="index.html#agente" class="btn btn-ghost">Preguntar al Agente SE</a>',
+hero=hero.replace('<a href="proyectos.html" class="btn btn-lime">Explorar proyectos →</a>\n      <a href="plataforma.html#agente" class="btn btn-ghost">Preguntar al Agente SE</a>',
   '<a href="registro.html" class="btn btn-lime btn-lg">Empezar en 2 minutos →</a>\n      <a href="proyectos.html" class="btn btn-ghost btn-lg">Explorar proyectos</a>')
 hero=hero.replace('<div class="trust">','<p class="hero-micro">Sin compromiso de aportar · Tú eliges cómo y cada cuánto te contactamos</p>\n    <div class="trust">',1)
 plans=links(plans)
@@ -102,7 +102,8 @@ paths='''<!-- PATHS -->
 def nav(active):
     active={'proyecto.html':'proyectos.html'}.get(active,active)
     groups=[
-      ('Participar',[('proyectos.html','▦','Proyectos','Rondas tokenizadas con soft cap y hard cap'),
+      ('Participar',[('plataforma.html','◇','Banca de proyectos','La plataforma INKUBY de proyectos tokenizados'),
+                   ('proyectos.html','▦','Proyectos','Rondas tokenizadas con soft cap y hard cap'),
                    ('trading.html','⌁','SE Quant','Trading algorítmico cripto, objetivo 30 % anual'),
                    ('credito.html#prestar','%','Lending','Tarjeta 15 % anual · remesas 1,3 % mensual')]),
       ('Ganar',[('vox-populi.html','◉','Vox Populi · Campañas','Cobra por promover proyectos')]),
@@ -160,7 +161,7 @@ COMMUNITY='''<div class="comm" id="comm">
 </div>
 '''
 CTAS={
-  'index.html':('', 'Esto no es para todos', 'Es para quienes quieren ver<br><em>cada dólar antes de decidir.</em>', 'Si lees la letra pequeña, revisas los números y prefieres verificar antes que creer, aquí vas a estar cómodo. Empieza por lo que te interesa y nosotros hacemos el resto.', 'Empezar en 2 minutos', ('proyectos.html','Ver proyectos primero')),
+  'plataforma-clasica.html':('', 'Esto no es para todos', 'Es para quienes quieren ver<br><em>cada dólar antes de decidir.</em>', 'Si lees la letra pequeña, revisas los números y prefieres verificar antes que creer, aquí vas a estar cómodo. Empieza por lo que te interesa y nosotros hacemos el resto.', 'Empezar en 2 minutos', ('proyectos.html','Ver proyectos primero')),
   'proyectos.html':('proyectos', 'Las rondas tienen cupo', 'Cuando llega al hard cap,<br><em>la ronda se cierra.</em>', 'No es una táctica: es una regla escrita en el contrato. Déjanos tu contacto y te avisamos antes de que abra o se llene la próxima ronda.', 'Avisarme de las rondas', ('proyectos.html#caps','Cómo funcionan las rondas')),
   'proyecto.html':('proyectos', 'Las rondas tienen cupo', 'Cuando llega al hard cap,<br><em>la ronda se cierra.</em>', 'No es una táctica: es una regla escrita en el contrato. Déjanos tu contacto y te avisamos de esta ronda y de las próximas.', 'Avisarme de esta ronda', ('proyectos.html','Ver otros proyectos')),
   'trading.html':('quant', 'Para quienes miden el riesgo', 'Tú cobras primero.<br><em>Nosotros, solo si llegas al 30 %.</em>', 'Si prefieres un socio que gane contigo y no a costa tuya, empieza por conocer tu Safe y los límites del bot. Te escribimos cuando haya cupo.', 'Quiero activar SE Quant', ('safe.html','Cómo se protege mi dinero')),
@@ -354,7 +355,7 @@ FEATURED='''<!-- FEATURED -->
 </section>
 
 '''
-page('index.html','INKUBY — Banca de proyectos tokenizados','Participa en proyectos reales tokenizados en blockchain, con contabilidad abierta en tiempo real y comisiones transparentes.',
+page('plataforma-clasica.html','INKUBY — Banca de proyectos tokenizados','Participa en proyectos reales tokenizados en blockchain, con contabilidad abierta en tiempo real y comisiones transparentes.',
      hero+pillars+VERIFY+paths+FEATURED+HOMECARD+links(steps)+plans+agent+risk+faq, sub=False)
 page('proyectos.html','Proyectos — INKUBY','Catálogo de proyectos tokenizados con soft cap, hard cap y contabilidad on-chain.',
      rd('proyectos_body.html'))
@@ -384,4 +385,67 @@ page('tesoreria.html','Tesorería — INKUBY','La tesorería de INKUBY en OKX, e
      rd('tesoreria_body.html'))
 page('registro.html','Empieza en 2 minutos — INKUBY','Cuéntanos qué te interesa y cómo quieres que te contactemos. Sin compromiso.',
      rd('onboarding_body.html'))
+# --- Páginas nuevas de inkuby (diseños de Pencil): catálogo, ficha de proyecto y marketing.
+_inc=open(SP+'incubadora.html').read()
+NX_DEFS=_inc[_inc.index('<svg width="0" height="0"'):_inc.index('<header class="hdr">')].replace('</svg>\n\n','  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></symbol>\n  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>\n</svg>\n\n',1)
+def nx_nav(active,over=False):
+    items=[('index.html','La incubadora'),('index.html#programa','Programa'),('proyectos.html','Inversionistas'),('marketing.html','Marketing')]
+    links=''.join(f'<a href="{h}"{" class=\"on\"" if h==active else ""}>{t}</a>' for h,t in items)
+    return f'''<header class="hdr{" over" if over else ""}">
+  <a href="index.html" class="brand" aria-label="inkuby, inicio"><svg><use href="#iso"/></svg>inkuby</a>
+  <nav class="navpill" id="navpill" aria-label="Principal">{links}</nav>
+  <div class="hdr-r">
+    <div class="lang"><button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false"><img src="assets/img/inicio/bandera-es.webp" alt="">ES<svg class="ico"><use href="#i-chev"/></svg></button>
+      <ul class="lang-menu"><li class="on">Español<small>Actual</small></li><li>English<small>Próximamente</small></li><li>Português<small>Próximamente</small></li></ul></div>
+    <a href="index.html#presenta" class="btn btn-lime">Presentar proyecto <svg class="ico"><use href="#i-arrow-ur"/></svg></a>
+    <a href="proyectos.html#catalogo" class="search" aria-label="Buscar proyectos"><svg class="ico" style="width:20px;height:20px"><use href="#i-search"/></svg></a>
+    <button class="menu-btn" id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="navpill"><svg class="ico"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+'''
+NX_FOOT='''<footer class="ftr"><div class="wrap">
+  <div class="ftr-g">
+    <div><a href="index.html" class="brand" aria-label="inkuby"><svg><use href="#iso"/></svg>inkuby</a><p class="tag">Incubadora y plataforma tecnológica para el financiamiento de proyectos.</p></div>
+    <div><h4>Plataforma</h4><ul><li><a href="proyectos.html">Proyectos</a></li><li><a href="tecnologia.html">Tecnología</a></li><li><a href="negocio.html">Cómo ganamos</a></li><li><a href="registro.html">Empezar</a></li></ul></div>
+    <div><h4>Incubadora</h4><ul><li><a href="index.html#programa">Programa</a></li><li><a href="marketing.html">Marketing</a></li><li><a href="index.html#inversionistas">Comunidad Abundantes</a></li><li><a href="index.html#presenta">Presentar mi proyecto</a></li></ul></div>
+    <div><h4>Código</h4><ul><li><a href="https://github.com/Alain-Colombia-Arbitrage-Mev/serpay" target="_blank" rel="noopener">GitHub</a></li><li><a href="safe.html">Smart wallet</a></li><li><a href="tecnologia.html#avalanche">Avalanche</a></li></ul></div>
+    <div><h4>Más</h4><ul><li><a href="plataforma.html">Banca de proyectos</a></li><li><a href="trading.html">inkuby Quant</a></li><li><a href="remesas.html">Remesas</a></li></ul></div>
+  </div>
+  <p class="legal">inkuby es una plataforma de proyectos y servicios fintech. Participar implica riesgo, baja liquidez y posible pérdida del capital. Los datos de ejemplo son ilustrativos y la información no constituye asesoramiento financiero, legal ni fiscal. © 2026 inkuby.</p>
+</div></footer>
+'''
+def npage(fn,title,desc,body,active='',over=False,projects=False):
+    open(D+fn,'w').write(f'''<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="assets/img/inkuby-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/inkuby.css?v={VER}">
+<link rel="stylesheet" href="assets/fx.css?v={VER}">
+</head>
+<body>
+{NX_DEFS}{nx_nav(active,over)}<main>
+{body}</main>
+{NX_FOOT}{'<script src="assets/projects.js?v='+VER+'"></script>'+chr(10) if projects else ''}<script src="assets/inkuby.js?v={VER}"></script><script src="assets/fx.js?v={VER}" defer></script>
+</body>
+</html>
+''')
+open(D+'assets/inkuby.css','w').write(rd('inkuby.css'))
+open(D+'assets/inkuby.js','w').write(rd('inkuby.js'))
+open(D+'assets/fx.css','w').write(rd('fx.css'))
+open(D+'assets/fx.js','w').write(rd('fx.js'))
+npage('proyectos.html','Proyectos — inkuby','Catálogo de proyectos con soft cap, hard cap, plazo y tasa E.A. estimada por categoría.',rd('nx_proyectos_body.html'),'proyectos.html',projects=True)
+npage('proyecto.html','Ficha de inversión — inkuby','Ficha del proyecto: métricas, calculadora de inversión, contrato inteligente, soft cap, hard cap, tiempo de espera y factores de riesgo.',rd('nx_proyecto_body.html'),'proyectos.html',projects=True)
+npage('plataforma.html','inkuby — Proyectos reales, cada dólar visible','Plataforma de proyectos con smart wallet: catálogo, flujo económico, comisiones y riesgos.',rd('nx_plataforma_body.html'),over=True,projects=True)
+npage('marketing.html','Marketing — inkuby','Campañas mixtas: tu negocio ante inversionistas privados y nuevos clientes con creadores de contenido.',rd('nx_marketing_body.html'),'marketing.html',over=True)
+
+# Portada: landing de la incubadora (diseño S0rXl). Es una página independiente con su propio CSS.
+open(D+'index.html','w').write(open(SP+'incubadora.html').read())
 print('ok')

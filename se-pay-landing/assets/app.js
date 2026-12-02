@@ -123,8 +123,8 @@ const DEMO_FEED=[
   ['🇩🇴','Carlos T.','Rep. Dominicana',2000,'SE Quant'],['🇻🇪','Gabriela N.','Venezuela',900,'Parque Solar Atacama II'],
 ];
 const DEMO_LB=[
-  ['🇲🇽','Rodrigo A.','Embajador Corona',184,4210],['🇨🇴','Natalia V.','Diamante',152,3680],['🇪🇸','Pablo M.','Rubí',97,2140],
-  ['🇦🇷','Florencia D.','Rubí',81,1795],['🇨🇱','Tomás R.','Esmeralda',46,960],['🇵🇪','Mariana Q.','Esmeralda',39,815],['🇺🇸','Kevin O.','Comunidad',21,430],
+  ['🇲🇽','Rodrigo A.','Embajador Corona',184,4210],['🇨🇴','Natalia V.','Diamante',152,3680],['🇪🇸','Pablo M.','Red Pro',97,2140],
+  ['🇦🇷','Florencia D.','Red Pro',81,1795],['🇨🇱','Tomás R.','Red',46,960],['🇵🇪','Mariana Q.','Red',39,815],['🇺🇸','Kevin O.','Comunidad',21,430],
 ];
 (async function(){
   const usd=n=>'US$'+Math.round(n).toLocaleString('de-DE');
@@ -156,35 +156,32 @@ const DEMO_LB=[
   setTimeout(()=>{show();setInterval(show,FEED.interval)},4000);
 })();
 
-/* Red ⇄ calculator (suscripciones a las apps) */
+/* Red ⇄ calculator */
 (function(){
   if(!document.getElementById('n1'))return;
-  const PCT=[.18,.07,.05,.03,.02], INV=[.15,.06,.04,.03,.02], SF_RATE=.01;
-  const names=['Conector','Comunidad','Esmeralda','Rubí','Diamante','Embajador Corona'];
+  const SUB=[.25,.10,.07,.05,.03], MGMT=[.15,.06,.04,.03,.02];
+  const names=['Enlace','Conector','Red','Red Pro','Embajador'];
+  const PRO_YEAR=240, FEE=.02;
   const $=id=>document.getElementById(id);
   const fmt=n=>'US$'+Math.round(n).toLocaleString('de-DE');
   function calc(){
-    const n=[1,2,3,4,5].map(k=>+$('n'+k).value), price=+$('price').value, store=+$('store').value/100, inv=+$('inv').value;
-    $('vinv').textContent=fmt(inv);
-    n.forEach((v,k)=>$('v'+(k+1)).textContent=v);
-    $('vprice').textContent='US$'+price.toFixed(2).replace('.',','); $('vstore').textContent=Math.round(store*100)+' %';
-    const net=price*(1-store), team=n.reduce((a,b)=>a+b,0);
-    const unlocked=[true,n[0]>=3,n[0]>=5,n[0]>=8&&team>=25,n[0]>=10&&team>=60];
-    const corona=n[0]>=25&&team>=300;
+    const n=[1,2,3,4,5].map(k=>+$('n'+k).value), cap=+$('cap').value, pro=+$('pro').value/100;
+    n.forEach((v,k)=>$('v'+(k+1)).textContent=v); $('vc').textContent=fmt(cap); $('vp').textContent=Math.round(pro*100)+' %';
+    const net=n.reduce((a,b)=>a+b,0), mg=cap*FEE, sb=pro*PRO_YEAR;
+    const unlocked=[true,n[0]>=3,n[0]>=5,n[0]>=8&&net>=25,n[0]>=10&&net>=60];
     let tot=0,html='',rank=0;
     n.forEach((v,k)=>{
-      if(unlocked[k]){rank=k;const c=v*net*PCT[k], ci=v*inv*SF_RATE/12*INV[k];tot+=c+ci;html+=`<div class="res-row"><span>N${k+1} · ${v} personas</span><b>${fmt(c+ci)}</b></div>`}
+      if(unlocked[k]){rank=k;const c=v*(mg*MGMT[k]+sb*SUB[k]);tot+=c;html+=`<div class="res-row"><span>N${k+1} · ${v} clientes</span><b>${fmt(c)}</b></div>`}
       else html+=`<div class="res-row lock"><span>N${k+1} · bloqueado</span><b>requiere ${names[k]}</b></div>`;
     });
-    if(corona)rank=5;
-    $('rows').innerHTML=html;$('tot').textContent=fmt(tot);$('totm').textContent='≈ '+fmt(tot*12)+' al año · suscripciones + success fee · '+team+' personas en tu comunidad';
-    const cls=['g-con','g-red','g-esm','g-rub','g-dia','g-cor'][rank];
-    $('rank').innerHTML=`<span class="gem ${cls}"></span> Rango: ${names[rank]}`;
+    $('rows').innerHTML=html;$('tot').textContent=fmt(tot);$('totm').textContent='≈ '+fmt(tot/12)+' al mes · '+net+' clientes en tu red';
+    $('rank').innerHTML='<span class="dot"></span> Rango: '+names[rank];
     const nxt=unlocked.indexOf(false);
-    if(nxt<0){$('next').innerHTML=corona?'⇄ Eres <b>Embajador Corona</b>: el rango máximo de la comunidad.':`⇄ Tienes los 5 niveles. Con ${Math.max(0,25-n[0])} directos y ${Math.max(0,300-team)} suscriptores más en tu comunidad llegas a <b>Embajador Corona</b>.`;return}
-    const need=[0,3,5,8,10][nxt], needNet=[0,0,0,25,60][nxt], extra=n[nxt]*net*PCT[nxt];
-    const parts=[]; if(n[0]<need)parts.push(`${need-n[0]} directos más`); if(team<needNet)parts.push(`${needNet-team} suscriptores más en tu comunidad`);
-    $('next').innerHTML=`⇄ Con ${parts.join(' y ')} llegas a <b>${names[nxt]}</b> y desbloqueas N${nxt+1}: <b style="color:var(--lime)">+${fmt(extra+n[nxt]*inv*SF_RATE/12*INV[nxt])}</b> al mes con tu comunidad actual.`;
+    if(nxt<0){$('next').innerHTML='⇄ Tienes los <b>5 niveles</b> desbloqueados.';return}
+    const need=[0,3,5,8,10][nxt], needNet=[0,0,0,25,60][nxt];
+    const extra=n[nxt]*(mg*MGMT[nxt]+sb*SUB[nxt]);
+    const parts=[]; if(n[0]<need)parts.push(`${need-n[0]} directos más`); if(net<needNet)parts.push(`${needNet-net} clientes más en tu red`);
+    $('next').innerHTML=`⇄ Con ${parts.join(' y ')} llegas a <b>${names[nxt]}</b> y desbloqueas N${nxt+1}: <b style="color:var(--lime)">+${fmt(extra)}</b> al año con tu red actual.`;
   }
   document.querySelectorAll('#simulador input').forEach(el=>el.addEventListener('input',calc));calc();
 })();
