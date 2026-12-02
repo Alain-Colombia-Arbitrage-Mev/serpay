@@ -51,7 +51,7 @@
       '<div class="trio"><div><small>Desde</small><b>US$' + p.ticket + '</b></div><div><small>Plazo</small><b>' + p.term + ' meses</b></div><div><small>Tasa E.A.</small><b>' + p.target + '</b></div></div>' +
       '<div class="rz"><div class="t"><span>RECAUDADO</span><b>' + compact(p.raised) + '</b></div><div class="bar"><i style="width:' + pct + '%"></i><s style="left:' + soft + '%" title="Soft cap"></s></div>' +
       '<div class="t"><span>Soft cap ' + compact(p.softcap) + ' · Hard cap ' + compact(p.hardcap) + '</span><span>' + pc(pct) + '</span></div></div>' +
-      '<span class="go">' + (p.slug === 'atacama-ii' ? 'Ver ficha de inversión' : 'Consultar proyecto') + arrow + '</span></div></a>';
+      '<span class="go">Ver ficha y simular mi inversión' + arrow + '</span></div></a>';
   }
 
   /* Catálogo */
@@ -167,6 +167,7 @@
         '<div class="chart" id="c-chart" role="img" aria-label="Valor estimado de la inversión por año"></div><div class="xs" id="c-xs"></div>' +
         '<div class="lg"><span>Capital</span><span class="l2">Intereses acumulados</span>' + (p.golive ? '<span class="l3">Espera sin rendimiento</span>' : '') + '</div>' +
         '<div class="brk" id="c-brk"></div>' +
+        '<div class="calc-cta"><a id="c-go" href="registro.html?p=' + p.slug + '" class="btn btn-lime"></a><p>Sin compromiso de aportar. Antes de decidir, solicita los documentos del proyecto.</p></div>' +
       '</div></div>' +
       '<div class="tscroll"><table class="scn"><thead><tr><th scope="col">Escenario</th><th scope="col">Tasa E.A.</th><th scope="col">Ganancia o pérdida</th><th scope="col">Total recibido</th><th scope="col">ROI a ' + p.term + ' meses</th></tr></thead><tbody id="c-scn"></tbody></table></div>' +
       '<p class="fine" style="margin-top:16px">Total = aporte × (1 + tasa E.A.)^años en operación. ' + (p.golive ? 'De los ' + p.term + ' meses, ' + mes(p.golive) + ' son de espera hasta que el proyecto esté en marcha y no generan rendimiento. ' : '') + 'Comisiones: 1,5 % al depositar, 2 % anual de administración, 20 % de la ganancia que supere el 8 % anual y 1,5 % al retirar. Es una estimación, no una promesa: puedes recibir menos de lo aportado o perderlo todo. ¹ Se recupera solo el aporte. ² Se pierde todo el capital.</p>' +
@@ -234,6 +235,7 @@
     $('#o-int').textContent = (o.gain >= 0 ? '+' : '') + usd(o.gain); $('#o-int').className = o.gain < 0 ? 'neg' : '';
     $('#o-int2').textContent = wf ? 'después de comisiones' : 'antes de comisiones';
     $('#o-tot').textContent = usd(o.total); $('#o-tot2').textContent = 'ROI ' + pc(o.gain / A * 100) + ' · ' + pc((Math.pow(Math.max(o.total, .01) / A, 1 / years) - 1) * 100) + ' anual neto';
+    $('#c-go').innerHTML = (p.status === 'Abierto' ? 'Quiero participar con ' + usd(A) : 'Avisarme cuando abra la ronda') + ' <svg class="ico"><use href="#i-arrow-r"/></svg>';
     var n = Math.ceil(years), cols = [], top = 0, i;
     for (i = 1; i <= n; i++) { var m = Math.min(12 * i, p.term), s = sim(A, ea, m, wf), cap = Math.min(A, s.total); cols.push([cap, s.total - cap, m <= p.golive, m]); top = Math.max(top, s.total, A); }
     $('#c-chart').innerHTML = cols.map(function (c) { return '<div class="col"><span>' + (c[0] + c[1] < 1e5 ? usd(c[0] + c[1]) : compact(Math.round(c[0] + c[1]))) + '</span><u style="height:' + (c[1] / top * 150) + 'px"></u><i class="' + (c[2] ? 'wait' : '') + '" style="height:' + (c[0] / top * 150) + 'px"></i></div>'; }).join('');

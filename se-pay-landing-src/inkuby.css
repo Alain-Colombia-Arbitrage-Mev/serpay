@@ -530,3 +530,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   .fee .big{font-size:46px}.fee .f2 h3{font-size:26px}
   .svc h3,.flow3 h3{font-size:25px}
 }
+.calc-cta{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.calc-cta .btn{height:54px;padding:0 26px;font-size:17px}
+.calc-cta p{font-size:14px;line-height:1.4;opacity:.8;max-width:300px}

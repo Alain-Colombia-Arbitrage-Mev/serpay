@@ -428,16 +428,19 @@ def npage(fn,title,desc,body,active='',over=False,projects=False):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/inkuby.css?v={VER}">
+<link rel="stylesheet" href="assets/fx.css?v={VER}">
 </head>
 <body>
 {NX_DEFS}{nx_nav(active,over)}<main>
 {body}</main>
-{NX_FOOT}{'<script src="assets/projects.js?v='+VER+'"></script>'+chr(10) if projects else ''}<script src="assets/inkuby.js?v={VER}"></script>
+{NX_FOOT}{'<script src="assets/projects.js?v='+VER+'"></script>'+chr(10) if projects else ''}<script src="assets/inkuby.js?v={VER}"></script><script src="assets/fx.js?v={VER}" defer></script>
 </body>
 </html>
 ''')
 open(D+'assets/inkuby.css','w').write(rd('inkuby.css'))
 open(D+'assets/inkuby.js','w').write(rd('inkuby.js'))
+open(D+'assets/fx.css','w').write(rd('fx.css'))
+open(D+'assets/fx.js','w').write(rd('fx.js'))
 npage('proyectos.html','Proyectos — inkuby','Catálogo de proyectos con soft cap, hard cap, plazo y tasa E.A. estimada por categoría.',rd('nx_proyectos_body.html'),'proyectos.html',projects=True)
 npage('proyecto.html','Ficha de inversión — inkuby','Ficha del proyecto: métricas, calculadora de inversión, contrato inteligente, soft cap, hard cap, tiempo de espera y factores de riesgo.',rd('nx_proyecto_body.html'),'proyectos.html',projects=True)
 npage('plataforma.html','inkuby — Proyectos reales, cada dólar visible','Plataforma de proyectos con smart wallet: catálogo, flujo económico, comisiones y riesgos.',rd('nx_plataforma_body.html'),over=True,projects=True)

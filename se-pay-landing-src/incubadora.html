@@ -52,7 +52,8 @@ h1,h2,h3,p{margin:0}
 .hero h1{font-size:clamp(40px,5vw,72px);font-weight:500;letter-spacing:-.035em;line-height:1.03;max-width:780px}
 .hero p{margin-top:28px;max-width:600px;font-size:20px;font-weight:500;line-height:1.45}
 .hero-cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;justify-content:center}
-.hero-cta .btn{height:50px}
+.hero-cta .btn{height:54px;padding:0 26px;font-size:17px}
+.cta-note{margin-top:14px;font-size:14px;color:rgba(255,255,255,.85)}
 .refs{position:absolute;right:12px;bottom:15px;z-index:2;display:flex;align-items:center;gap:10px;background:var(--bg);padding:20px 8px 6px 20px;border-top-left-radius:32px}
 .refs::before,.refs::after{content:"";position:absolute;width:32px;height:32px;background:radial-gradient(circle at 0 0,transparent 31.5px,var(--bg) 32px)}
 .refs::before{top:-32px;right:0}
@@ -306,6 +307,7 @@ h1,h2,h3,p{margin:0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
+<link rel="stylesheet" href="assets/fx.css?v=2">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -347,8 +349,9 @@ h1,h2,h3,p{margin:0}
       <p>Te conectamos con socios inversionistas para que puedas poner en marcha tu idea, ampliar tu operación o llegar a nuevos mercados.</p>
       <div class="hero-cta">
         <a href="#presenta" class="btn btn-lime">Presentar mi proyecto <svg class="ico"><use href="#i-arrow-r"/></svg></a>
-        <a href="#inversionistas" class="btn btn-glass">Invertir <svg class="ico"><use href="#i-arrow-d"/></svg></a>
+        <a href="#inversionistas" class="btn btn-glass">Quiero invertir <svg class="ico"><use href="#i-arrow-d"/></svg></a>
       </div>
+      <p class="cta-note">Solo necesitas tu correo y una descripción breve.</p>
     </div>
   </div>
   <div class="refs">
@@ -432,7 +435,7 @@ h1,h2,h3,p{margin:0}
         <div class="row">
           <input id="inv-email" name="email" type="email" placeholder="nombre@correo.com" autocomplete="email" required>
           <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn" type="submit">Solicitar información</button>
+          <button class="btn" type="submit">Recibir oportunidades <svg class="ico"><use href="#i-arrow-r"/></svg></button>
         </div>
         <p class="msg" role="status"></p>
       </form>
@@ -518,7 +521,7 @@ h1,h2,h3,p{margin:0}
         <label>Tu correo<input name="email" type="email" placeholder="nombre@correo.com" autocomplete="email" required></label>
         <label>Tu proyecto<textarea name="project" placeholder="Describe tu idea o tu plan de expansión" maxlength="1500" required></textarea></label>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn btn-dark" type="submit">Presentar mi proyecto <svg class="ico"><use href="#i-arrow-r"/></svg></button>
+        <button class="btn btn-dark" type="submit">Enviar mi proyecto <svg class="ico"><use href="#i-arrow-r"/></svg></button>
         <p class="msg" role="status"></p>
       </form>
     </div>
@@ -573,5 +576,6 @@ h1,h2,h3,p{margin:0}
   });
 })();
 </script>
+<script src="assets/fx.js?v=2" defer></script>
 </body>
 </html>
