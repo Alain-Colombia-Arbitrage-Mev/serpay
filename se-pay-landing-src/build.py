@@ -385,6 +385,63 @@ page('tesoreria.html','Tesorería — INKUBY','La tesorería de INKUBY en OKX, e
      rd('tesoreria_body.html'))
 page('registro.html','Empieza en 2 minutos — INKUBY','Cuéntanos qué te interesa y cómo quieres que te contactemos. Sin compromiso.',
      rd('onboarding_body.html'))
+# --- Páginas nuevas de inkuby (diseños de Pencil): catálogo, ficha de proyecto y marketing.
+_inc=open(SP+'incubadora.html').read()
+NX_DEFS=_inc[_inc.index('<svg width="0" height="0"'):_inc.index('<header class="hdr">')].replace('</svg>\n\n','  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></symbol>\n  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>\n</svg>\n\n',1)
+def nx_nav(active,over=False):
+    items=[('index.html','La incubadora'),('index.html#programa','Programa'),('proyectos.html','Inversionistas'),('marketing.html','Marketing')]
+    links=''.join(f'<a href="{h}"{" class=\"on\"" if h==active else ""}>{t}</a>' for h,t in items)
+    return f'''<header class="hdr{" over" if over else ""}">
+  <a href="index.html" class="brand" aria-label="inkuby, inicio"><svg><use href="#iso"/></svg>inkuby</a>
+  <nav class="navpill" id="navpill" aria-label="Principal">{links}</nav>
+  <div class="hdr-r">
+    <div class="lang"><button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false"><img src="assets/img/inicio/bandera-es.webp" alt="">ES<svg class="ico"><use href="#i-chev"/></svg></button>
+      <ul class="lang-menu"><li class="on">Español<small>Actual</small></li><li>English<small>Próximamente</small></li><li>Português<small>Próximamente</small></li></ul></div>
+    <a href="index.html#presenta" class="btn btn-lime">Presentar proyecto <svg class="ico"><use href="#i-arrow-ur"/></svg></a>
+    <a href="proyectos.html#catalogo" class="search" aria-label="Buscar proyectos"><svg class="ico" style="width:20px;height:20px"><use href="#i-search"/></svg></a>
+    <button class="menu-btn" id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="navpill"><svg class="ico"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+'''
+NX_FOOT='''<footer class="ftr"><div class="wrap">
+  <div class="ftr-g">
+    <div><a href="index.html" class="brand" aria-label="inkuby"><svg><use href="#iso"/></svg>inkuby</a><p class="tag">Incubadora y plataforma tecnológica para el financiamiento de proyectos.</p></div>
+    <div><h4>Plataforma</h4><ul><li><a href="proyectos.html">Proyectos</a></li><li><a href="tecnologia.html">Tecnología</a></li><li><a href="negocio.html">Cómo ganamos</a></li><li><a href="registro.html">Empezar</a></li></ul></div>
+    <div><h4>Incubadora</h4><ul><li><a href="index.html#programa">Programa</a></li><li><a href="marketing.html">Marketing</a></li><li><a href="index.html#inversionistas">Comunidad Abundantes</a></li><li><a href="index.html#presenta">Presentar mi proyecto</a></li></ul></div>
+    <div><h4>Código</h4><ul><li><a href="https://github.com/Alain-Colombia-Arbitrage-Mev/serpay" target="_blank" rel="noopener">GitHub</a></li><li><a href="safe.html">Smart wallet</a></li><li><a href="tecnologia.html#avalanche">Avalanche</a></li></ul></div>
+    <div><h4>Más</h4><ul><li><a href="plataforma.html">Banca de proyectos</a></li><li><a href="trading.html">inkuby Quant</a></li><li><a href="remesas.html">Remesas</a></li></ul></div>
+  </div>
+  <p class="legal">inkuby es una plataforma de proyectos y servicios fintech. Participar implica riesgo, baja liquidez y posible pérdida del capital. Los datos de ejemplo son ilustrativos y la información no constituye asesoramiento financiero, legal ni fiscal. © 2026 inkuby.</p>
+</div></footer>
+'''
+def npage(fn,title,desc,body,active='',over=False,projects=False):
+    open(D+fn,'w').write(f'''<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="assets/img/inkuby-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/inkuby.css?v={VER}">
+</head>
+<body>
+{NX_DEFS}{nx_nav(active,over)}<main>
+{body}</main>
+{NX_FOOT}{'<script src="assets/projects.js?v='+VER+'"></script>'+chr(10) if projects else ''}<script src="assets/inkuby.js?v={VER}"></script>
+</body>
+</html>
+''')
+open(D+'assets/inkuby.css','w').write(rd('inkuby.css'))
+open(D+'assets/inkuby.js','w').write(rd('inkuby.js'))
+npage('proyectos.html','Proyectos — inkuby','Catálogo de proyectos con soft cap, hard cap, plazo y tasa E.A. estimada por categoría.',rd('nx_proyectos_body.html'),'proyectos.html',projects=True)
+npage('proyecto.html','Ficha de inversión — inkuby','Ficha del proyecto: métricas, calculadora de inversión, contrato inteligente, soft cap, hard cap, tiempo de espera y factores de riesgo.',rd('nx_proyecto_body.html'),'proyectos.html',projects=True)
+npage('marketing.html','Marketing — inkuby','Campañas mixtas: tu negocio ante inversionistas privados y nuevos clientes con creadores de contenido.',rd('nx_marketing_body.html'),'marketing.html',over=True)
+
 # Portada: landing de la incubadora (diseño S0rXl). Es una página independiente con su propio CSS.
 open(D+'index.html','w').write(open(SP+'incubadora.html').read())
 print('ok')

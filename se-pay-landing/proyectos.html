@@ -3,161 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Proyectos — INKUBY</title>
-<link rel="icon" type="image/png" href="assets/img/inkuby-logo.png">
-<meta name="description" content="Catálogo de proyectos tokenizados con soft cap, hard cap y contabilidad on-chain.">
+<title>Proyectos — inkuby</title>
+<meta name="description" content="Catálogo de proyectos con soft cap, hard cap, plazo y tasa E.A. estimada por categoría.">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="assets/img/inkuby-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=1796237224">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/inkuby.css?v=1796238134">
 </head>
 <body>
-
-<svg width="0" height="0" style="position:absolute">
-  <defs>
-    <symbol id="s-top" viewBox="0 0 100 100"><path d="M65.6 23 A18 18 0 1 0 42.4 48.3" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><path d="M56.9 28 L74.3 18 L71.6 33.4 Z" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol>
-    <symbol id="s-bot" viewBox="0 0 100 100"><path d="M57.6 51.7 A18 18 0 1 1 34.4 77" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><path d="M43.1 72 L25.7 82 L28.4 66.6 Z" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol><symbol id="s-logo" viewBox="13 29 351 318"><path fill="currentColor" d="M21 35H156L202 81V130H181L137 86H77V292H132L184 239H202V293L155 341H21Z M137 150H200V217H137Z M301 35H356V70L242 184L202 144V135Z M242 187L356 301V341H310L202 232V227Z"/></symbol>
-  </defs>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="iso" viewBox="0 0 32 32"><g fill="currentColor"><path transform="translate(1.7467 2.955) scale(.125)" d="M0 0.04l18.77333 0c21.22667-0.05333 42.77334-0.05333 63.89334 0l9.12 0 31.62667 30.82667 0 34.18666-12.90667 0-31.73334-30.34667c-12.37333-0.05333-27.25333-0.10666-40.21333 0l0 140.26668c11.78667 0.16001 24.95999 0 36.58666 0.10666l35.62667-35.73334c4.16001 0 9.01334-0.10665 12.64001 0l0 37.28-31.89334 31.89334-91.52 0 0-208.48z"/><path transform="translate(17.2067 2.9667) scale(.125)" d="M67.78667 0l36.96 0 0 24.10667-77.81334 77.01333c-9.33333-9.06667-19.09332-18.98667-26.93333-27.35999l0-5.54668 67.78667-68.21333z"/><path transform="translate(11.6267 12.7733) scale(.125)" d="M0 0l43.14667 0 0 45.6-43.14667 0 0-45.6z"/><path transform="translate(17.2067 15.9267) scale(.125)" d="M26.93333 0l77.81334 76.80002 0 27.94665-31.57335 0-73.17332-74.29333 0-2.93334 26.93333-27.52z"/></g></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-d" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h16M16 4l4 4-4 4M20 16H4M8 12l-4 4 4 4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 9M22 21a7 7 0 0 0-4-6.3"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </svg>
 
-<nav>
-  <div class="wrap">
-    <a href="index.html" class="logo" aria-label="INKUBY">
-      <svg width="34" height="34" viewBox="0 0 100 100"><use href="#s-logo" color="#d4ff1e"/></svg>
-      <span><b>INKUBY</b></span>
-    </a>
-    <div class="links" id="links">
-      <a href="index.html" class="top-link">Inicio</a>
-      <div class="ng on"><button type="button" class="ng-btn" aria-haspopup="true">Participar <span class="car">▾</span></button><div class="dd"><small class="dd-h">Participar</small><a href="plataforma.html" class="dd-i"><span class="dd-ic">◇</span><span><b>Banca de proyectos</b><small>La plataforma INKUBY de proyectos tokenizados</small></span></a><a href="proyectos.html" class="dd-i on"><span class="dd-ic">▦</span><span><b>Proyectos</b><small>Rondas tokenizadas con soft cap y hard cap</small></span></a><a href="trading.html" class="dd-i"><span class="dd-ic">⌁</span><span><b>SE Quant</b><small>Trading algorítmico cripto, objetivo 30 % anual</small></span></a><a href="credito.html#prestar" class="dd-i"><span class="dd-ic">%</span><span><b>Lending</b><small>Tarjeta 15 % anual · remesas 1,3 % mensual</small></span></a></div></div>
-      <div class="ng"><button type="button" class="ng-btn" aria-haspopup="true">Ganar <span class="car">▾</span></button><div class="dd"><small class="dd-h">Ganar</small><a href="vox-populi.html" class="dd-i"><span class="dd-ic">◉</span><span><b>Vox Populi · Campañas</b><small>Cobra por promover proyectos</small></span></a></div></div>
-      <div class="ng"><button type="button" class="ng-btn" aria-haspopup="true">INKUBY <span class="car">▾</span></button><div class="dd"><small class="dd-h">INKUBY</small><a href="negocio.html#tarjeta" class="dd-i"><span class="dd-ic">▭</span><span><b>Cuenta y tarjeta</b><small>Cuenta en dólares digitales y tarjeta de débito</small></span></a><a href="remesas.html" class="dd-i"><span class="dd-ic">✈</span><span><b>Remesas</b><small>Desde 1,2 %, cotización del mercado sin recargo</small></span></a><a href="lanza-tu-proyecto.html" class="dd-i"><span class="dd-ic">◆</span><span><b>Lanza tu proyecto</b><small>Revisión experta y campañas a 100.000 personas</small></span></a><a href="tesoreria.html" class="dd-i"><span class="dd-ic">◎</span><span><b>Tesorería</b><small>Nuestro dinero en OKX, en vivo</small></span></a><a href="credito.html#pedir" class="dd-i"><span class="dd-ic">◆</span><span><b>Crédito</b><small>Línea de crédito de la tarjeta INKUBY</small></span></a><a href="economia-apps.html" class="dd-i"><span class="dd-ic">◔</span><span><b>Economía de las apps</b><small>Flujo por suscripción y runway de la comunidad</small></span></a><a href="tecnologia.html" class="dd-i"><span class="dd-ic">⛓</span><span><b>Tecnología</b><small>Avalanche, contratos ERC-6960 y repositorio</small></span></a><a href="safe.html" class="dd-i"><span class="dd-ic">⛨</span><span><b>Multisig Safe</b><small>Cómo protegemos el dinero con 2 de 3 firmas</small></span></a><a href="negocio.html" class="dd-i"><span class="dd-ic">$</span><span><b>Cómo ganamos</b><small>Modelo de negocio y todas las comisiones</small></span></a></div></div>
-      <a href="registro.html" class="menu-cta">Empezar en 2 minutos →</a>
-    </div>
-    <div class="nav-r">
-      <a href="registro.html?goal=proyectos" class="btn btn-lime">Empezar</a>
-      <button class="menu-btn" id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="links">☰</button>
-    </div>
+<header class="hdr">
+  <a href="index.html" class="brand" aria-label="inkuby, inicio"><svg><use href="#iso"/></svg>inkuby</a>
+  <nav class="navpill" id="navpill" aria-label="Principal"><a href="index.html">La incubadora</a><a href="index.html#programa">Programa</a><a href="proyectos.html" class="on">Inversionistas</a><a href="marketing.html">Marketing</a></nav>
+  <div class="hdr-r">
+    <div class="lang"><button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false"><img src="assets/img/inicio/bandera-es.webp" alt="">ES<svg class="ico"><use href="#i-chev"/></svg></button>
+      <ul class="lang-menu"><li class="on">Español<small>Actual</small></li><li>English<small>Próximamente</small></li><li>Português<small>Próximamente</small></li></ul></div>
+    <a href="index.html#presenta" class="btn btn-lime">Presentar proyecto <svg class="ico"><use href="#i-arrow-ur"/></svg></a>
+    <a href="proyectos.html#catalogo" class="search" aria-label="Buscar proyectos"><svg class="ico" style="width:20px;height:20px"><use href="#i-search"/></svg></a>
+    <button class="menu-btn" id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="navpill"><svg class="ico"><use href="#i-menu"/></svg></button>
   </div>
-</nav>
-
-<main class="sub">
-<!-- CATALOG -->
-<section class="vox-hero">
-  <div class="wrap" style="text-align:center">
-    <span class="pill"><span class="dot"></span> Proyectos tokenizados</span>
-    <h1 class="page-title">Proyectos reales.<br><em>Rondas con reglas claras.</em></h1>
-    <p class="lead" style="margin:0 auto">Cada proyecto tiene su página, su contabilidad on-chain, un mínimo para arrancar (soft cap) y un máximo que no se puede superar (hard cap). Si no llega al mínimo, te devolvemos todo.</p>
+</header>
+<main>
+<section class="cat-hero"><div class="wrap">
+  <div>
+    <h1>Proyectos reales.<br>Capital con destino.</h1>
+    <p>Compara oportunidades por sector, plazo y estado de ronda. Revisa los documentos, el uso del capital y las condiciones de participación de cada proyecto.</p>
+    <div class="row"><a href="#catalogo" class="btn btn-lime" style="height:44px;font-size:14px">Explorar proyectos <svg class="ico"><use href="#i-arrow-d"/></svg></a><span><span data-count>12</span> fichas ilustrativas</span></div>
   </div>
-</section>
+  <a class="feat" href="proyecto.html?p=atacama-ii">
+    <div class="ph" style="background-image:url(assets/img/atacama-ii.jpg)" role="img" aria-label="Parque Solar Atacama II"></div>
+    <div class="tx"><h3>Parque Solar Atacama II</h3><span class="eyebrow">Energía / Chile · Ficha ilustrativa</span>
+      <dl><div><dt>Participación desde</dt><dd>US$250</dd></div><div><dt>Plazo</dt><dd>48 meses</dd></div><svg class="ico"><use href="#i-arrow-ur"/></svg></dl></div>
+  </a>
+</div></section>
 
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="filters reveal" id="filters">
-      <button class="on" data-f="all">Todos</button>
-      <button data-f="Abierto">Abiertos</button>
-      <button data-f="Próximamente">Próximamente</button>
-      <button data-f="Financiado">Financiados</button>
-      <button data-f="app">Apps de bienestar</button>
-    </div>
-    <div class="projects" id="catalog"></div>
-    <p class="note">Proyectos de ejemplo con fines ilustrativos. El retorno estimado es una estimación, no una promesa: puedes recibir menos de lo aportado o perderlo por completo.</p>
+<section class="sec mint" id="catalogo"><div class="wrap">
+  <div class="cat-head">
+    <div><h2>Encuentra el proyecto.<br>Revisa sus condiciones.</h2><span class="eyebrow">Explorar / <span data-count>12</span> fichas ilustrativas</span></div>
+    <label class="sbox"><svg class="ico"><use href="#i-search"/></svg><span class="sr">Buscar proyecto</span><input id="pq" type="search" placeholder="Buscar proyecto"></label>
   </div>
-</section>
+  <div class="fbar"><div class="tabs" id="ptabs" role="group" aria-label="Estado de la ronda"></div><label><span class="sr">Sector</span><select id="psector"></select></label></div>
+  <div class="grid3" id="pgrid" aria-live="polite"></div>
+  <p class="fine" style="margin-top:22px">Proyectos de ejemplo con fines ilustrativos. La tasa E.A. es una estimación, no una promesa: puedes recibir menos de lo aportado o perderlo por completo.</p>
+</div></section>
 
-<!-- CAPS EXPLAINER -->
-<section id="caps" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head reveal" style="text-align:center;margin:0 auto 40px;max-width:760px">
-      <span class="eyebrow">Soft cap y hard cap</span>
-      <h2>Tu dinero solo se usa<br>si el proyecto es viable.</h2>
-      <p class="lead" style="margin:0 auto">Cada ronda tiene dos límites escritos en su contrato desde el primer día. Nadie los cambia a mano.</p>
-    </div>
-
-    <div class="card cx-demo reveal">
-      <div class="cx-demo-h"><div><small>Ejemplo</small><b>Ronda de US$2,4M</b></div><span class="pill">Serie A · 62 días restantes</span></div>
-      <div data-capdemo></div>
-    </div>
-
-    <div class="cx-cards">
-      <div class="card cx reveal">
-        <div class="cx-top"><span class="cx-ic soft">↺</span><span class="cx-tag">Mínimo</span></div>
-        <h3>Soft cap</h3>
-        <p class="cx-lead">Lo mínimo que necesita el proyecto para ejecutarse.</p>
-        <p>Si no se alcanza antes de la fecha límite, el contrato devuelve el 100 % de lo aportado, incluido el fee de depósito.</p>
-        <div class="cx-foot"><span class="cx-dot soft"></span>Protección: reembolso total</div>
-      </div>
-      <div class="card cx reveal">
-        <div class="cx-top"><span class="cx-ic hard">▮</span><span class="cx-tag">Máximo</span></div>
-        <h3>Hard cap</h3>
-        <p class="cx-lead">El tope de la ronda.</p>
-        <p>Al alcanzarlo, el contrato deja de aceptar aportes automáticamente. Nadie puede sobrefinanciar el proyecto.</p>
-        <div class="cx-foot"><span class="cx-dot hard"></span>Protección: sin sobrefinanciar</div>
-      </div>
-      <div class="card cx reveal">
-        <div class="cx-top"><span class="cx-ic out">⇢</span><span class="cx-tag">Desembolso</span></div>
-        <h3>Por tramos</h3>
-        <p class="cx-lead">El dinero sale solo contra hitos cumplidos.</p>
-        <p>Se desembolsa cuando la ronda supera el soft cap y cierra, y cada tramo se libera al verificar un hito del proyecto.</p>
-        <div class="cx-foot"><span class="cx-dot out"></span>Protección: control por hitos</div>
-      </div>
-    </div>
-
-    <div class="card cx-flow reveal">
-      <div class="cx-step"><small>1</small><b>Ronda abierta</b><span>Los aportes quedan en garantía en el contrato.</span></div>
-      <div class="cx-arrow">→</div>
-      <div class="cx-step q"><small>2</small><b>¿Llegó al soft cap antes de la fecha?</b><span>El contrato lo verifica solo.</span></div>
-      <div class="cx-arrow">→</div>
-      <div class="cx-branch">
-        <div class="cx-step no"><small>No</small><b>Reembolso del 100 %</b><span>Incluido el fee de depósito.</span></div>
-        <div class="cx-step yes"><small>Sí</small><b>Cierre y desembolso por hitos</b><span>Por hard cap o por fecha límite.</span></div>
-      </div>
-    </div>
+<section class="sec dark" id="rondas"><div class="wrap">
+  <h2 class="h2" style="font-size:46px">Una ronda tiene<br>límites y etapas.</h2>
+  <p class="sub" style="font-size:16px">Revisa cuánto necesita el proyecto, cuál es su límite de captación y cómo se autoriza el uso del capital.</p>
+  <div class="round">
+    <div class="top"><div><span class="eyebrow" style="font-weight:400;color:#DDDFDD">Ejemplo ilustrativo</span><h3>Ronda de US$2,4M</h3></div><span class="chip">Serie A · Ejemplo</span></div>
+    <div class="st2"><span>Mínimo de captación alcanzado</span><b>67,5 % del límite de la ronda</b></div>
+    <div class="bar"><i style="width:67.5%"></i><s style="left:50%"></s></div>
+    <div class="caps"><div><small>CAPITAL RECAUDADO</small><b>US$1,62M</b></div><div><small>MÍNIMO / SOFT CAP</small><b>US$1,2M</b></div><div><small>LÍMITE / HARD CAP</small><b>US$2,4M</b></div></div>
   </div>
-</section>
-<!-- CTA -->
-<section id="final" class="cta-end">
-  <div class="wrap">
-    <div class="card cta-card reveal">
-      <span class="eyebrow">Las rondas tienen cupo</span>
-      <h2>Cuando llega al hard cap,<br><em>la ronda se cierra.</em></h2>
-      <p class="lead">No es una táctica: es una regla escrita en el contrato. Déjanos tu contacto y te avisamos antes de que abra o se llene la próxima ronda.</p>
-      <div class="cta-row"><a href="registro.html?goal=proyectos" class="btn btn-lime btn-lg">Avisarme de las rondas →</a><a href="proyectos.html#caps" class="btn btn-ghost btn-lg">Cómo funcionan las rondas</a></div>
-      <ul class="cta-trust"><li>2 minutos</li><li>Sin compromiso de aportar</li><li>Tú eliges canal y frecuencia</li></ul>
-    </div>
+  <div class="tri">
+    <div class="a"><small>MÍNIMO</small><h3>Mínimo de captación</h3><p>Lo mínimo que necesita el proyecto para ejecutarse.</p><p>Si la ronda no cumple las condiciones de cierre, la devolución del capital sigue los términos establecidos en su documentación.</p></div>
+    <div class="b"><small>MÁXIMO</small><h3>Límite de la ronda</h3><p>El tope de la ronda.</p><p>El hard cap define la captación máxima prevista para la ronda y sus condiciones de cierre.</p></div>
+    <div class="c"><small>DESEMBOLSO</small><h3>Capital por hitos</h3><p>El dinero sale solo contra hitos cumplidos.</p><p>Cada tramo vincula el capital liberado con un hito verificado, su documentación y las comisiones aplicables.</p></div>
   </div>
-</section>
+</div></section>
+
+<section class="sec lime news"><div class="wrap">
+  <div><h2>Recibe novedades.<br>A tu ritmo.</h2><p>Elige qué proyectos te interesan y cómo quieres recibir las novedades de sus rondas. Explorar no te compromete a participar.</p></div>
+  <div class="col"><a href="registro.html?goal=proyectos" class="btn btn-dark">Recibir novedades <svg class="ico"><use href="#i-arrow-r"/></svg></a><a href="#rondas" class="btn btn-line">Ver condiciones de las rondas</a></div>
+</div></section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="top">
-      <a href="index.html" class="logo"><svg width="30" height="30" viewBox="0 0 100 100"><use href="#s-logo" color="#d4ff1e"/></svg><span><b>INKUBY</b></span></a>
-      <div class="cols">
-        <div><b>Plataforma</b><a href="proyectos.html">Proyectos</a><a href="tecnologia.html">Tecnología</a><a href="negocio.html">Cómo ganamos</a><a href="registro.html">Empezar</a></div>
-        <div><b>Programas</b><a href="vox-populi.html">Vox Populi · Campañas</a><a href="trading.html">SE Quant</a><a href="plataforma.html#agente">Agente SE</a></div>
-        <div><b>Código</b><a href="https://github.com/Alain-Colombia-Arbitrage-Mev/serpay" target="_blank" rel="noopener">GitHub ↗</a><a href="safe.html">Multisig Safe</a><a href="tecnologia.html#avalanche">Avalanche</a></div><div><b>Legal</b><a href="#">Términos</a><a href="#">Privacidad</a><a href="#">Aviso de riesgos</a></div>
-      </div>
-    </div>
-    <p class="legal">INKUBY es una plataforma tecnológica de financiamiento de proyectos. Participar en proyectos tokenizados implica riesgo elevado, incluida la pérdida total del capital, y baja liquidez. Los retornos estimados son estimaciones y no están garantizadas; los resultados pasados no garantizan resultados futuros. La información de esta página y del Agente SE es general y no constituye asesoramiento financiero, legal ni fiscal. Los proyectos mostrados son ejemplos ilustrativos. La oferta de tokens y el programa Vox Populi están sujetos a la regulación aplicable en cada país. INKUBY tiene en trámite su registro como Money Services Business (MSB); hasta su aprobación, los servicios de remesas y conversión de dinero se prestan a través de socios regulados. © 2026 INKUBY.</p>
+<footer class="ftr"><div class="wrap">
+  <div class="ftr-g">
+    <div><a href="index.html" class="brand" aria-label="inkuby"><svg><use href="#iso"/></svg>inkuby</a><p class="tag">Incubadora y plataforma tecnológica para el financiamiento de proyectos.</p></div>
+    <div><h4>Plataforma</h4><ul><li><a href="proyectos.html">Proyectos</a></li><li><a href="tecnologia.html">Tecnología</a></li><li><a href="negocio.html">Cómo ganamos</a></li><li><a href="registro.html">Empezar</a></li></ul></div>
+    <div><h4>Incubadora</h4><ul><li><a href="index.html#programa">Programa</a></li><li><a href="marketing.html">Marketing</a></li><li><a href="index.html#inversionistas">Comunidad Abundantes</a></li><li><a href="index.html#presenta">Presentar mi proyecto</a></li></ul></div>
+    <div><h4>Código</h4><ul><li><a href="https://github.com/Alain-Colombia-Arbitrage-Mev/serpay" target="_blank" rel="noopener">GitHub</a></li><li><a href="safe.html">Smart wallet</a></li><li><a href="tecnologia.html#avalanche">Avalanche</a></li></ul></div>
+    <div><h4>Más</h4><ul><li><a href="plataforma.html">Banca de proyectos</a></li><li><a href="trading.html">inkuby Quant</a></li><li><a href="remesas.html">Remesas</a></li></ul></div>
   </div>
-<div class="wordmark" aria-hidden="true">INKUBY</div>
-</footer>
-
-<div class="comm" id="comm">
-  <div class="comm-panel" id="comm-panel" role="dialog" aria-label="Comunidad INKUBY">
-    <div class="comm-h"><b>Únete a la comunidad</b><small>Resuelve dudas y conoce a otros miembros de la red.</small></div>
-    <a class="comm-i wa" data-net="whatsapp" target="_blank" rel="noopener"><span class="comm-ic">✆</span><span><b>WhatsApp</b><small>Canal de novedades y soporte</small></span><em>→</em></a>
-    <a class="comm-i dc" data-net="discord" target="_blank" rel="noopener"><span class="comm-ic">◈</span><span><b>Discord</b><small>Comunidad, rangos y eventos</small></span><em>→</em></a>
-    <a class="comm-i tg" data-net="telegram" target="_blank" rel="noopener"><span class="comm-ic">➤</span><span><b>Telegram</b><small>Anuncios de proyectos y rondas</small></span><em>→</em></a>
-  </div>
-  <button class="comm-btn" id="comm-btn" aria-expanded="false" aria-controls="comm-panel" aria-label="Abrir comunidad"><span class="o">💬</span><span class="c">✕</span><em>Comunidad</em></button>
-</div>
-<div class="toast" id="toast" role="status" aria-live="polite">
-  <div class="flag" id="tflag"></div>
-  <div><b id="tname"></b><p id="ttext"></p><small><span id="ttime"></span> · <span class="mono" id="thash"></span><span class="demo" id="tdemo" hidden>DEMO</span></small></div>
-  <button class="x" id="tclose" aria-label="Cerrar">×</button>
-</div>
-<script src="assets/projects.js?v=1796237224"></script>
-<script src="assets/app.js?v=1796237224"></script>
+  <p class="legal">inkuby es una plataforma de proyectos y servicios fintech. Participar implica riesgo, baja liquidez y posible pérdida del capital. Los datos de ejemplo son ilustrativos y la información no constituye asesoramiento financiero, legal ni fiscal. © 2026 inkuby.</p>
+</div></footer>
+<script src="assets/projects.js?v=1796238134"></script>
+<script src="assets/inkuby.js?v=1796238134"></script>
 </body>
 </html>

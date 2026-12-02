@@ -16,6 +16,8 @@ se-pay-landing/            Sitio generado (HTML estático listo para publicar)
 se-pay-landing-src/        Generador del sitio
   build.py                 Regenera todas las páginas del sitio
   incubadora.html          Portada (index.html): landing de la incubadora, página independiente con su propio CSS
+  inkuby.css, inkuby.js    Estilos y scripts de las páginas nuevas (catálogo, ficha de proyecto con calculadora, marketing)
+  nx_*_body.html           Contenido de las páginas nuevas (proyectos.html, proyecto.html, marketing.html)
   *_body.html              Contenido de cada página
   *.js, *.css              Scripts y estilos que build.py combina
   cloudflare/              Configuración de Cloudflare Pages
