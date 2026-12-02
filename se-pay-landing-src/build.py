@@ -64,7 +64,7 @@ js=s[s.index('<script>')+8:s.index('</script>')]
 def links(h):
     for a,b in [('href="#proyectos"','href="proyectos.html"'),('href="#transparencia"','href="tecnologia.html"'),
                 ('href="#comisiones"','href="negocio.html#comisiones"'),('href="#trading"','href="trading.html"'),
-                ('href="#red"','href="red.html"'),('href="#agente"','href="index.html#agente"')]:
+                ('href="#red"','href="red.html"'),('href="#agente"','href="plataforma.html#agente"')]:
         h=h.replace(a,b)
     return h
 footer=links(footer).replace('<div><b>Legal</b>','<div><b>Código</b><a href="https://github.com/Alain-Colombia-Arbitrage-Mev/serpay" target="_blank" rel="noopener">GitHub ↗</a><a href="safe.html">Multisig Safe</a><a href="tecnologia.html#avalanche">Avalanche</a></div><div><b>Legal</b>').replace('<div><b>Plataforma</b><a href="proyectos.html">Proyectos</a><a href="tecnologia.html">Transparencia</a><a href="negocio.html#comisiones">Comisiones</a></div>','<div><b>Plataforma</b><a href="proyectos.html">Proyectos</a><a href="tecnologia.html">Tecnología</a><a href="negocio.html">Cómo ganamos</a><a href="registro.html">Empezar</a></div>').replace('<div><b>Programa</b><a href="red.html">Vox Populi</a>','<div><b>Programas</b><a href="vox-populi.html">Vox Populi · Campañas</a><a href="trading.html">SE Quant</a>').replace('<a href="#" class="logo">','<a href="index.html" class="logo">')
@@ -75,7 +75,7 @@ final=open(SP+'form_final.html').read()
 hero=hero.replace('<p class="lead">INKUBY tokeniza proyectos productivos y registra cada entrada, gasto y distribución en blockchain. Sabes dónde está tu capital, qué cobramos y cuándo, en tiempo real.</p>',
  '<p class="lead">INKUBY convierte proyectos productivos en tokens y registra cada ingreso, gasto y distribución en blockchain, a la vista de todos.</p>')
 hero=links(hero)
-hero=hero.replace('<a href="proyectos.html" class="btn btn-lime">Explorar proyectos →</a>\n      <a href="index.html#agente" class="btn btn-ghost">Preguntar al Agente SE</a>',
+hero=hero.replace('<a href="proyectos.html" class="btn btn-lime">Explorar proyectos →</a>\n      <a href="plataforma.html#agente" class="btn btn-ghost">Preguntar al Agente SE</a>',
   '<a href="registro.html" class="btn btn-lime btn-lg">Empezar en 2 minutos →</a>\n      <a href="proyectos.html" class="btn btn-ghost btn-lg">Explorar proyectos</a>')
 hero=hero.replace('<div class="trust">','<p class="hero-micro">Sin compromiso de aportar · Tú eliges cómo y cada cuánto te contactamos</p>\n    <div class="trust">',1)
 plans=links(plans)
@@ -102,7 +102,8 @@ paths='''<!-- PATHS -->
 def nav(active):
     active={'proyecto.html':'proyectos.html'}.get(active,active)
     groups=[
-      ('Participar',[('proyectos.html','▦','Proyectos','Rondas tokenizadas con soft cap y hard cap'),
+      ('Participar',[('plataforma.html','◇','Banca de proyectos','La plataforma INKUBY de proyectos tokenizados'),
+                   ('proyectos.html','▦','Proyectos','Rondas tokenizadas con soft cap y hard cap'),
                    ('trading.html','⌁','SE Quant','Trading algorítmico cripto, objetivo 30 % anual'),
                    ('credito.html#prestar','%','Lending','Tarjeta 15 % anual · remesas 1,3 % mensual')]),
       ('Ganar',[('vox-populi.html','◉','Vox Populi · Campañas','Cobra por promover proyectos')]),
@@ -160,7 +161,7 @@ COMMUNITY='''<div class="comm" id="comm">
 </div>
 '''
 CTAS={
-  'index.html':('', 'Esto no es para todos', 'Es para quienes quieren ver<br><em>cada dólar antes de decidir.</em>', 'Si lees la letra pequeña, revisas los números y prefieres verificar antes que creer, aquí vas a estar cómodo. Empieza por lo que te interesa y nosotros hacemos el resto.', 'Empezar en 2 minutos', ('proyectos.html','Ver proyectos primero')),
+  'plataforma.html':('', 'Esto no es para todos', 'Es para quienes quieren ver<br><em>cada dólar antes de decidir.</em>', 'Si lees la letra pequeña, revisas los números y prefieres verificar antes que creer, aquí vas a estar cómodo. Empieza por lo que te interesa y nosotros hacemos el resto.', 'Empezar en 2 minutos', ('proyectos.html','Ver proyectos primero')),
   'proyectos.html':('proyectos', 'Las rondas tienen cupo', 'Cuando llega al hard cap,<br><em>la ronda se cierra.</em>', 'No es una táctica: es una regla escrita en el contrato. Déjanos tu contacto y te avisamos antes de que abra o se llene la próxima ronda.', 'Avisarme de las rondas', ('proyectos.html#caps','Cómo funcionan las rondas')),
   'proyecto.html':('proyectos', 'Las rondas tienen cupo', 'Cuando llega al hard cap,<br><em>la ronda se cierra.</em>', 'No es una táctica: es una regla escrita en el contrato. Déjanos tu contacto y te avisamos de esta ronda y de las próximas.', 'Avisarme de esta ronda', ('proyectos.html','Ver otros proyectos')),
   'trading.html':('quant', 'Para quienes miden el riesgo', 'Tú cobras primero.<br><em>Nosotros, solo si llegas al 30 %.</em>', 'Si prefieres un socio que gane contigo y no a costa tuya, empieza por conocer tu Safe y los límites del bot. Te escribimos cuando haya cupo.', 'Quiero activar SE Quant', ('safe.html','Cómo se protege mi dinero')),
@@ -354,7 +355,7 @@ FEATURED='''<!-- FEATURED -->
 </section>
 
 '''
-page('index.html','INKUBY — Banca de proyectos tokenizados','Participa en proyectos reales tokenizados en blockchain, con contabilidad abierta en tiempo real y comisiones transparentes.',
+page('plataforma.html','INKUBY — Banca de proyectos tokenizados','Participa en proyectos reales tokenizados en blockchain, con contabilidad abierta en tiempo real y comisiones transparentes.',
      hero+pillars+VERIFY+paths+FEATURED+HOMECARD+links(steps)+plans+agent+risk+faq, sub=False)
 page('proyectos.html','Proyectos — INKUBY','Catálogo de proyectos tokenizados con soft cap, hard cap y contabilidad on-chain.',
      rd('proyectos_body.html'))
@@ -384,4 +385,6 @@ page('tesoreria.html','Tesorería — INKUBY','La tesorería de INKUBY en OKX, e
      rd('tesoreria_body.html'))
 page('registro.html','Empieza en 2 minutos — INKUBY','Cuéntanos qué te interesa y cómo quieres que te contactemos. Sin compromiso.',
      rd('onboarding_body.html'))
+# Portada: landing de la incubadora (diseño S0rXl). Es una página independiente con su propio CSS.
+open(D+'index.html','w').write(open(SP+'incubadora.html').read())
 print('ok')

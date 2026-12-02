@@ -15,6 +15,7 @@ se-pay-landing/            Sitio generado (HTML estático listo para publicar)
   assets/img/              Imágenes de proyectos y tarjeta
 se-pay-landing-src/        Generador del sitio
   build.py                 Regenera todas las páginas del sitio
+  incubadora.html          Portada (index.html): landing de la incubadora, página independiente con su propio CSS
   *_body.html              Contenido de cada página
   *.js, *.css              Scripts y estilos que build.py combina
   cloudflare/              Configuración de Cloudflare Pages
@@ -29,6 +30,8 @@ se-pay-landing-src/        Generador del sitio
 cd se-pay-landing-src
 python3 build.py
 ```
+
+La portada `index.html` se copia tal cual desde `incubadora.html` (diseño de Pencil, nodo S0rXl); sus imágenes están en `se-pay-landing/assets/img/inicio/`. La antigua portada de la banca de proyectos ahora se genera como `plataforma.html`.
 
 Para agregar o editar un proyecto, modifica `se-pay-landing/assets/projects.js` (no se regenera con `build.py`).
 
