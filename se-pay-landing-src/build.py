@@ -397,7 +397,7 @@ page('presentar-proyecto.html','Presentar proyecto — inkuby','Presenta tu plan
 page('filantropia.html','Filantropía — inkuby','Educación y empleo digno: inkuby colabora con Ser Especial en Brasil.',
      open(SP+'inkuby/filantropia_body.html').read(), sub=False)
 page('proyectos.html','Proyectos — INKUBY','Catálogo de proyectos tokenizados con soft cap, hard cap y contabilidad on-chain.',
-     rd('proyectos_body.html'))
+     rd('proyectos_body.html')+open(SP+'inkuby/slider.html').read())
 page('proyecto.html','Proyecto — INKUBY','Ficha del proyecto: ronda, soft cap, hard cap, uso de fondos, hitos, contrato ERC-6960 y contabilidad.',
      '<section class="pd"><div class="wrap" id="pd"></div></section>\n')
 page('trading.html','SE Quant — INKUBY','Trading algorítmico cripto opcional desde tu propia wallet multisig, con terminal transparente de ganancias y pérdidas.',

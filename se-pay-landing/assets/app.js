@@ -832,6 +832,40 @@ const ACTIVITY={endpoint:null};
     },10000);
   }).catch(()=>{});
 })();
+
+/* ===== Slider de inversionistas =====
+   Perfiles ilustrativos (se marcan DEMO). Para datos reales, define INVESTORS.endpoint:
+   debe devolver [{name:'Andrés M.', country:'Colombia', flag:'🇨🇴', amount:2500, project:'Parque Solar Atacama II', at:'ISO'}]
+   solo con depósitos confirmados y nombres abreviados con permiso del participante. */
+const INVESTORS={endpoint:null};
+const DEMO_INVESTORS=[
+  ['Andrés M.','Colombia','🇨🇴',2500,'Parque Solar Atacama II'],['Valeria R.','México','🇲🇽',1200,'Hub Logístico Bajío'],
+  ['Javier L.','España','🇪🇸',5000,'Hub Logístico Bajío'],['Camila S.','Chile','🇨🇱',800,'Café de Especialidad Huila'],
+  ['Martín G.','Argentina','🇦🇷',3000,'Crédito Vecino'],['Lucía F.','Perú','🇵🇪',1500,'Parque Solar Atacama II'],
+  ['Daniel P.','Estados Unidos','🇺🇸',10000,'Hub Logístico Bajío'],['Sofía C.','Ecuador','🇪🇨',600,'Crédito Vecino'],
+  ['Carlos T.','Rep. Dominicana','🇩🇴',2000,'Café de Especialidad Huila'],['Gabriela N.','Venezuela','🇻🇪',900,'Parque Solar Atacama II'],
+  ['Rafael O.','Brasil','🇧🇷',4200,'Flota EV Lima'],['Priya S.','India','🇮🇳',750,'Bosque Vivo'],
+  ['Omar K.','Emiratos Árabes','🇦🇪',15000,'Hub Logístico Bajío'],['Mariana Q.','Panamá','🇵🇦',350,'Crédito Vecino'],
+  ['Lucas B.','Uruguay','🇺🇾',1800,'Verde Medellín'],['Ana P.','Costa Rica','🇨🇷',250,'Café de Especialidad Huila'],
+  ['Thomas W.','Canadá','🇨🇦',6500,'Parque Solar Atacama II'],['Fernanda L.','Guatemala','🇬🇹',500,'Bosque Vivo']
+];
+(async function(){
+  const box=document.getElementById('inv-rows');if(!box)return;
+  let data=null;
+  if(INVESTORS.endpoint){try{const r=await fetch(INVESTORS.endpoint);if(r.ok)data=await r.json()}catch(e){}}
+  const demo=!Array.isArray(data)||!data.length;
+  const list=demo?DEMO_INVESTORS.map(([name,country,flag,amount,project],i)=>({name,country,flag,amount,project,mins:2+((i*7)%55)})):
+    data.map(d=>({...d,mins:Math.max(1,Math.round((Date.now()-new Date(d.at))/60000))}));
+  if(!demo){const s=document.getElementById('inv-src');s.innerHTML='<span class="dot"></span> Depósitos confirmados';}
+  const C=['#103D40','#17564F','#285452','#4D7A3A','#24618E','#6542A0','#875514','#3A5C5E'];
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const ago=m=>m<60?'hace '+m+' min':m<1440?'hace '+Math.round(m/60)+' h':'hace '+Math.round(m/1440)+' d';
+  const card=(p,i)=>{const ini=p.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    return `<div class="ik-pc"><span class="ik-av" style="background:${C[i%C.length]}">${esc(ini)}<i aria-hidden="true">${esc(p.flag||'')}</i></span><div><b>${esc(p.name)}</b><small>${esc(p.country)} · ${esc(p.project)}</small></div><div class="amt"><b>US$${Math.round(p.amount).toLocaleString('de-DE')}</b><small>${ago(p.mins)}</small></div></div>`};
+  const half=Math.ceil(list.length/2),rows=[list.slice(0,half),list.slice(half)];
+  box.innerHTML=rows.map((r,k)=>{const h=r.map((p,i)=>card(p,i+k*3)).join('');
+    return `<div class="ik-mrow${k?' rev':''}" style="--d:${50+k*12}s" role="list" aria-label="Aportes recientes">${h}<span style="display:contents" aria-hidden="true">${h}</span></div>`}).join('');
+})();
 /* ===== Presentar proyecto: solicitud + pago del listing fee con NOWPayments =====
    POST /api/listing/checkout  → crea la solicitud y la factura (devuelve id e invoice_url)
    GET  /api/listing/status?id → estado del pago, que actualiza el webhook IPN */
