@@ -889,7 +889,10 @@ const DEMO_LB=[
   function show(){
     if(closed)return;
     const [f,n,c,a,p]=feed[i++%feed.length];
-    document.getElementById('tflag').textContent=f;
+    const [,,,,,ph]=feed[(i-1)%feed.length], tf=document.getElementById('tflag');
+    const ini=n.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    tf.innerHTML=(ph?`<img src="${ph}" alt="" loading="lazy" onerror="this.remove()">`:'')+`<span class="ini">${ini}</span><i>${f}</i>`;
+    tf.classList.toggle('has-ph',!!ph);
     document.getElementById('tname').textContent=n+' · '+c;
     document.getElementById('ttext').innerHTML=`aportó <b style="display:inline;color:var(--lime)">${usd(a)}</b> en ${p}`;
     document.getElementById('ttime').textContent='hace '+(1+Math.floor(Math.random()*9))+' min';
