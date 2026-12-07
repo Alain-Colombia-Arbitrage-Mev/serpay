@@ -820,7 +820,7 @@ const ACTIVITY={endpoint:null};
    Perfiles ilustrativos (se marcan DEMO). Para datos reales, define INVESTORS.endpoint:
    debe devolver [{name:'Andrés M.', country:'Colombia', flag:'🇨🇴', amount:2500, project:'Parque Solar Atacama II', at:'ISO'}]
    solo con depósitos confirmados y nombres abreviados con permiso del participante. */
-const INVESTORS={endpoint:null};
+const INVESTORS={endpoint:'/assets/investors.json'};
 const DEMO_INVESTORS=[
   ['Andrés M.','Colombia','🇨🇴',2500,'Parque Solar Atacama II'],['Valeria R.','México','🇲🇽',1200,'Hub Logístico Bajío'],
   ['Javier L.','España','🇪🇸',5000,'Hub Logístico Bajío'],['Camila S.','Chile','🇨🇱',800,'Café de Especialidad Huila'],
@@ -844,7 +844,8 @@ const DEMO_INVESTORS=[
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const ago=m=>m<60?'hace '+m+' min':m<1440?'hace '+Math.round(m/60)+' h':'hace '+Math.round(m/1440)+' d';
   const card=(p,i)=>{const ini=p.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
-    return `<div class="ik-pc"><span class="ik-av" style="background:${C[i%C.length]}">${esc(ini)}<i aria-hidden="true">${esc(p.flag||'')}</i></span><div><b>${esc(p.name)}</b><small>${esc(p.country)} · ${esc(p.project)}</small></div><div class="amt"><b>US$${Math.round(p.amount).toLocaleString('de-DE')}</b><small>${ago(p.mins)}</small></div></div>`};
+    const ph=!demo&&typeof p.photo==='string'&&/^(https:\/\/|\/assets\/)/.test(p.photo);
+    return `<div class="ik-pc"><span class="ik-av" style="background:${ph?'#fff':C[i%C.length]}">${ph?`<img src="${esc(p.photo)}" alt="" loading="lazy">`:esc(ini)}<i aria-hidden="true">${esc(p.flag||'')}</i></span><div><b>${esc(p.name)}</b><small>${esc(p.country)} · ${esc(p.project)}</small></div><div class="amt"><b>US$${Math.round(p.amount).toLocaleString('de-DE')}</b><small>${ago(p.mins)}</small></div></div>`};
   const half=Math.ceil(list.length/2),rows=[list.slice(0,half),list.slice(half)];
   box.innerHTML=rows.map((r,k)=>{const h=r.map((p,i)=>card(p,i+k*3)).join('');
     return `<div class="ik-mrow${k?' rev':''}" style="--d:${50+k*12}s" role="list" aria-label="Aportes recientes">${h}<span style="display:contents" aria-hidden="true">${h}</span></div>`}).join('');
@@ -873,7 +874,7 @@ const DEMO_INVESTORS=[
     if(off)return;
     const a=document.activeElement;if(a&&a.closest&&a.closest('form')){timer=setTimeout(show,8000);return}
     const p=list[i++%list.length];
-    const photo=!demo&&typeof p.photo==='string'&&/^https:\/\//.test(p.photo);
+    const photo=!demo&&typeof p.photo==='string'&&/^(https:\/\/|\/assets\/)/.test(p.photo);
     img.hidden=!photo;if(photo)img.src=p.photo;else img.removeAttribute('src');
     ini.textContent=photo?'':String(p.name).split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
     q('.ik-pav').style.background=photo?'#fff':C[(i-1)%C.length];
