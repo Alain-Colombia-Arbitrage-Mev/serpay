@@ -119,3 +119,41 @@ const DEMO_INVESTORS=[
   box.innerHTML=rows.map((r,k)=>{const h=r.map((p,i)=>card(p,i+k*3)).join('');
     return `<div class="ik-mrow${k?' rev':''}" style="--d:${50+k*12}s" role="list" aria-label="Aportes recientes">${h}<span style="display:contents" aria-hidden="true">${h}</span></div>`}).join('');
 })();
+
+/* ===== Aviso lateral de aportes (aparece y desaparece) =====
+   Usa los mismos datos que el slider. Con INVESTORS.endpoint, cada aporte puede traer
+   photo:'https://…' (foto real del participante, publicada con su permiso); sin foto se usan sus iniciales.
+   Sin endpoint se muestran los perfiles ilustrativos marcados DEMO, siempre sin fotos. */
+(async function(){
+  const t=document.getElementById('ik-ptoast');if(!t||document.getElementById('lf-form'))return;
+  if(sessionStorage.getItem('ik_pt_off'))return;
+  let data=null;
+  if(INVESTORS.endpoint){try{const r=await fetch(INVESTORS.endpoint);if(r.ok)data=await r.json()}catch(e){}}
+  const demo=!Array.isArray(data)||!data.length;
+  const list=demo?DEMO_INVESTORS.map(([name,country,flag,amount,project],i)=>({name,country,flag,amount,project,mins:1+((i*5)%28)})):
+    data.map(d=>({...d,mins:Math.max(1,Math.round((Date.now()-new Date(d.at))/60000))}));
+  const C=['#103D40','#17564F','#285452','#4D7A3A','#24618E','#6542A0','#875514','#3A5C5E'];
+  const ago=m=>m<60?'Hace '+m+' min':m<1440?'Hace '+Math.round(m/60)+' h':'Hace '+Math.round(m/1440)+' d';
+  const q=s=>t.querySelector(s), img=q('.ik-pav img'), ini=q('.ik-pav em'), flag=q('.ik-pav i');
+  q('.pt-demo').hidden=!demo;
+  let i=0,off=false,hover=false,timer;
+  t.addEventListener('mouseenter',()=>hover=true);t.addEventListener('mouseleave',()=>hover=false);
+  q('.pt-x').onclick=()=>{off=true;clearTimeout(timer);t.classList.remove('show');sessionStorage.setItem('ik_pt_off',1)};
+  function show(){
+    if(off)return;
+    const a=document.activeElement;if(a&&a.closest&&a.closest('form')){timer=setTimeout(show,8000);return}
+    const p=list[i++%list.length];
+    const photo=!demo&&typeof p.photo==='string'&&/^https:\/\//.test(p.photo);
+    img.hidden=!photo;if(photo)img.src=p.photo;else img.removeAttribute('src');
+    ini.textContent=photo?'':String(p.name).split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    q('.ik-pav').style.background=photo?'#fff':C[(i-1)%C.length];
+    flag.textContent=p.flag||'';
+    q('.pt-n').textContent=p.name+' · '+p.country;
+    q('.pt-t').innerHTML='';q('.pt-t').append('Aportó ');const b=document.createElement('strong');b.textContent='US$'+Math.round(p.amount).toLocaleString('de-DE');q('.pt-t').append(b,' en '+p.project);
+    q('.pt-h').textContent=ago(p.mins)+(demo?'':' · Confirmado');
+    t.hidden=false;requestAnimationFrame(()=>t.classList.add('show'));
+    timer=setTimeout(function hide(){if(hover){timer=setTimeout(hide,1500);return}
+      t.classList.remove('show');timer=setTimeout(show,9000)},6500);
+  }
+  timer=setTimeout(show,5000);
+})();

@@ -57,8 +57,16 @@ risk=between('<!-- RISK -->','<!-- FAQ -->')
 faq=between('<!-- FAQ -->','<!-- FINAL -->').replace('2 % anual de cuota de administración sobre el capital, 20 % de success fee solo sobre la ganancia que supere el 8 % anual para el participante, y 0,75 % por operación en el mercado secundario. El plan Pro cuesta US$20 al mes y es opcional.','1,5 % al depositar y 1,5 % al retirar; 2 % anual de administración sobre el capital aportado; 20 % de success fee solo sobre la ganancia que supere el 8 % anual; y 0,75 % en el mercado secundario. Los proyectos pagan una comisión de desembolso de 3 %. El detalle completo está en la página Cómo ganamos.')
 final=between('<!-- FINAL -->','<footer>')
 footer=between('<footer>','<div class="toast"')
-toast=between('<div class="toast"','<script>')
+toast='''<aside class="ik-ptoast" id="ik-ptoast" role="status" aria-live="polite" hidden>
+  <span class="ik-pav" aria-hidden="true"><img alt="" hidden><em></em><i></i></span>
+  <div class="pt-b"><small><span class="pt-live"></span>Aporte reciente<span class="pt-demo" hidden>DEMO</span></small><b class="pt-n"></b><p class="pt-t"></p><span class="pt-h"></span></div>
+  <button class="pt-x" type="button" aria-label="Cerrar">×</button>
+</aside>
+'''
 js=s[s.index('<script>')+8:s.index('</script>')]
+# el aviso lateral antiguo (banderas + hash inventado) se sustituye por inkuby/site_js.js
+_a=js.index('  // toast\n'); _b=js.index('setTimeout(()=>{show();setInterval(show,FEED.interval)},4000);\n',_a)
+js=js[:_a]+js[_b+len('setTimeout(()=>{show();setInterval(show,FEED.interval)},4000);\n'):]
 
 # --- link rewrites
 def links(h):
