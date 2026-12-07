@@ -821,24 +821,12 @@ const ACTIVITY={endpoint:null};
    debe devolver [{name:'Andrés M.', country:'Colombia', flag:'🇨🇴', amount:2500, project:'Parque Solar Atacama II', at:'ISO'}]
    solo con depósitos confirmados y nombres abreviados con permiso del participante. */
 const INVESTORS={endpoint:'/assets/investors.json'};
-const DEMO_INVESTORS=[
-  ['Andrés M.','Colombia','🇨🇴',2500,'Parque Solar Atacama II'],['Valeria R.','México','🇲🇽',1200,'Hub Logístico Bajío'],
-  ['Javier L.','España','🇪🇸',5000,'Hub Logístico Bajío'],['Camila S.','Chile','🇨🇱',800,'Café de Especialidad Huila'],
-  ['Martín G.','Argentina','🇦🇷',3000,'Crédito Vecino'],['Lucía F.','Perú','🇵🇪',1500,'Parque Solar Atacama II'],
-  ['Daniel P.','Estados Unidos','🇺🇸',10000,'Hub Logístico Bajío'],['Sofía C.','Ecuador','🇪🇨',600,'Crédito Vecino'],
-  ['Carlos T.','Rep. Dominicana','🇩🇴',2000,'Café de Especialidad Huila'],['Gabriela N.','Venezuela','🇻🇪',900,'Parque Solar Atacama II'],
-  ['Rafael O.','Brasil','🇧🇷',4200,'Flota EV Lima'],['Priya S.','India','🇮🇳',750,'Bosque Vivo'],
-  ['Omar K.','Emiratos Árabes','🇦🇪',15000,'Hub Logístico Bajío'],['Mariana Q.','Panamá','🇵🇦',350,'Crédito Vecino'],
-  ['Lucas B.','Uruguay','🇺🇾',1800,'Verde Medellín'],['Ana P.','Costa Rica','🇨🇷',250,'Café de Especialidad Huila'],
-  ['Thomas W.','Canadá','🇨🇦',6500,'Parque Solar Atacama II'],['Fernanda L.','Guatemala','🇬🇹',500,'Bosque Vivo']
-];
 (async function(){
   const box=document.getElementById('inv-rows');if(!box)return;
   let data=null;
   if(INVESTORS.endpoint){try{const r=await fetch(INVESTORS.endpoint);if(r.ok)data=await r.json()}catch(e){}}
-  const demo=!Array.isArray(data)||!data.length;
-  const list=demo?DEMO_INVESTORS.map(([name,country,flag,amount,project],i)=>({name,country,flag,amount,project,mins:2+((i*7)%55)})):
-    data.map(d=>({...d,mins:Math.max(1,Math.round((Date.now()-new Date(d.at))/60000))}));
+  const demo=false;if(!Array.isArray(data)||!data.length)return;box.closest('.ik-inv')&&(box.closest('.ik-inv').hidden=false);
+  const list=data.map(d=>({...d,mins:Math.max(1,Math.round((Date.now()-new Date(d.at))/60000))}));
   if(!demo){const s=document.getElementById('inv-src');s.innerHTML='<span class="dot"></span> Depósitos confirmados';}
   const C=['#103D40','#17564F','#285452','#4D7A3A','#24618E','#6542A0','#875514','#3A5C5E'];
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -860,9 +848,8 @@ const DEMO_INVESTORS=[
   if(sessionStorage.getItem('ik_pt_off'))return;
   let data=null;
   if(INVESTORS.endpoint){try{const r=await fetch(INVESTORS.endpoint);if(r.ok)data=await r.json()}catch(e){}}
-  const demo=!Array.isArray(data)||!data.length;
-  const list=demo?DEMO_INVESTORS.map(([name,country,flag,amount,project],i)=>({name,country,flag,amount,project,mins:1+((i*5)%28)})):
-    data.map(d=>({...d,mins:Math.max(1,Math.round((Date.now()-new Date(d.at))/60000))}));
+  const demo=false;if(!Array.isArray(data)||!data.length)return;
+  const list=data.map(d=>({...d,mins:Math.max(1,Math.round((Date.now()-new Date(d.at))/60000))}));
   const C=['#103D40','#17564F','#285452','#4D7A3A','#24618E','#6542A0','#875514','#3A5C5E'];
   const ago=m=>m<60?'Hace '+m+' min':m<1440?'Hace '+Math.round(m/60)+' h':'Hace '+Math.round(m/1440)+' d';
   const q=s=>t.querySelector(s), img=q('.ik-pav img'), ini=q('.ik-pav em'), flag=q('.ik-pav i');

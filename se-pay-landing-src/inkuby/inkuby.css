@@ -495,3 +495,4 @@ section.ik-phero,section.ik-band,section.ik-talk,section.ik-fhero{padding:0}
 @media (prefers-reduced-motion:reduce){.ik-ptoast{transition:opacity .2s ease;transform:none}}
 
 .ik-av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.ik-inv[hidden]{display:none}
