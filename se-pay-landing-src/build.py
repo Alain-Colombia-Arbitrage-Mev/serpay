@@ -67,6 +67,7 @@ js=s[s.index('<script>')+8:s.index('</script>')]
 # el aviso lateral antiguo (banderas + hash inventado) se sustituye por inkuby/site_js.js
 _a=js.index('  // toast\n'); _b=js.index('setTimeout(()=>{show();setInterval(show,FEED.interval)},4000);\n',_a)
 js=js[:_a]+js[_b+len('setTimeout(()=>{show();setInterval(show,FEED.interval)},4000);\n'):]
+js=re.sub(r"const DEMO_FEED=\[.*?\n\];\n","",js,count=1,flags=re.S)
 
 # --- link rewrites
 def links(h):

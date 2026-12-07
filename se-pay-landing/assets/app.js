@@ -115,13 +115,6 @@ function quantSplit(r,D){
    y LEADERBOARD.endpoint a los pagos reales de Vox Populi. En modo demo se marca "DEMO". */
 const FEED={endpoint:null, interval:9000};
 const LEADERBOARD={endpoint:null};
-const DEMO_FEED=[
-  ['🇨🇴','Andrés M.','Colombia',2500,'Parque Solar Atacama II'],['🇲🇽','Valeria R.','México',1200,'inkuby Quant'],
-  ['🇪🇸','Javier L.','España',5000,'Hub Logístico Bajío'],['🇨🇱','Camila S.','Chile',800,'Café de Especialidad Huila'],
-  ['🇦🇷','Martín G.','Argentina',3000,'inkuby Quant'],['🇵🇪','Lucía F.','Perú',1500,'Parque Solar Atacama II'],
-  ['🇺🇸','Daniel P.','Estados Unidos',10000,'Hub Logístico Bajío'],['🇪🇨','Sofía C.','Ecuador',600,'Café de Especialidad Huila'],
-  ['🇩🇴','Carlos T.','Rep. Dominicana',2000,'inkuby Quant'],['🇻🇪','Gabriela N.','Venezuela',900,'Parque Solar Atacama II'],
-];
 const DEMO_LB=[
   ['🇲🇽','Rodrigo A.','Embajador Corona',184,4210],['🇨🇴','Natalia V.','Diamante',152,3680],['🇪🇸','Pablo M.','Red Pro',97,2140],
   ['🇦🇷','Florencia D.','Red Pro',81,1795],['🇨🇱','Tomás R.','Red',46,960],['🇵🇪','Mariana Q.','Red',39,815],['🇺🇸','Kevin O.','Comunidad',21,430],
