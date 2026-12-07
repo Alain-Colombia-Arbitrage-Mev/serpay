@@ -1,4 +1,5 @@
-# Configuración de Cloudflare Pages para INKUBY.
+# Configuración de Cloudflare Pages para inkuby.
+# Secretos del cobro (no van aquí): NOWPAYMENTS_API_KEY y NOWPAYMENTS_IPN_SECRET, en el panel de Cloudflare Pages.
 # Publicar: copiar el sitio a ./public y correr `npx wrangler pages deploy --branch=main` desde esta carpeta.
 name = "se-pay"
 pages_build_output_dir = "./public"

@@ -25,8 +25,8 @@
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-/* SE Quant (demo). Reemplazar EA_DATA con el historial real auditado.
-   Reparto anual: 0–30 % para el participante · 30–39 % fee del fondo (30 % sobre el 30 %) · >39 % prima de ejecución INKUBY. */
+/* inkuby Quant (demo). Reemplazar EA_DATA con el historial real auditado.
+   Reparto anual: 0–30 % para el participante · 30–39 % fee del fondo (30 % sobre el 30 %) · >39 % prima de ejecución inkuby. */
 const EA_DATA={
   capital:1000000,
   grossProfit:402300, grossLoss:215300,
@@ -59,7 +59,7 @@ function quantSplit(r,D){
       ['Ganancias de operaciones',D.grossProfit,'up'],['Pérdidas de operaciones',-D.grossLoss,'down'],['Resultado bruto '+pct(r*100),trading,'',1],
       ['1 · Para participantes (hasta 30 %)',inv,'up'],
       [fee>0?'2 · Fee del fondo (30 % sobre el 30 %)':'2 · Fee del fondo: 0 (no se llegó a 30 %)',-fee,''],
-      [exec>0?'3 · Excedente: 50 % INKUBY · 50 % bonus comunidad':'3 · Excedente sobre 39 %: 0',-exec,''],
+      [exec>0?'3 · Excedente: 50 % inkuby · 50 % bonus comunidad':'3 · Excedente sobre 39 %: 0',-exec,''],
       ['Neto para participantes',inv,'up',1]
     ].map(([k,v,c,t])=>`<div class="r${t?' t':''}"><span>${k}</span><span class="${c}">${usd(v)}</span></div>`).join('');
   }
@@ -83,7 +83,7 @@ function quantSplit(r,D){
   tick();setInterval(tick,2000);
 })();
 
-/* Simulador de reparto SE Quant */
+/* Simulador de reparto inkuby Quant */
 (function(){
   if(!document.getElementById('qs-ret'))return;
   const D=EA_DATA, $=id=>document.getElementById(id);
@@ -97,13 +97,13 @@ function quantSplit(r,D){
       ['1 · Tu parte ('+pc(s.inv)+')',s.inv*cap,s.inv>=0?'up':'down'],
       ['2 · Fee del fondo ('+pc(s.fee)+')',-s.fee*cap,''],
       ['3 · Excedente ('+pc(s.exec)+')',-s.exec*cap,''],
-      ['   ↳ 50 % para INKUBY',s.co*cap,'mute'],
+      ['   ↳ 50 % para inkuby',s.co*cap,'mute'],
       ['   ↳ 50 % bonus para la comunidad Vox Populi',s.net*cap,'mute'],
     ];
-    if(s.res>0)rows.push(['   ↳ de la parte de INKUBY, a la reserva',s.res*cap,'mute']);
+    if(s.res>0)rows.push(['   ↳ de la parte de inkuby, a la reserva',s.res*cap,'mute']);
     $('qs-rows').innerHTML=rows.map(([k,v,c])=>`<div class="res-row"><span>${k}</span><b class="${c}">${usd(v)}</b></div>`).join('');
     $('qs-tot').textContent=usd(cap*(1+s.inv)); $('qs-tot').style.color=s.inv<0?'var(--red)':'var(--lime)';
-    $('qs-sub').textContent=r<=0?'Año negativo: INKUBY no cobra. El freno automático limita la caída a −15 %.':r<=D.target?'Todo el rendimiento es tuyo. INKUBY no cobra este año.':'Recibiste tu 30 % completo antes de que INKUBY cobrara.';
+    $('qs-sub').textContent=r<=0?'Año negativo: inkuby no cobra. El freno automático limita la caída a −15 %.':r<=D.target?'Todo el rendimiento es tuyo. inkuby no cobra este año.':'Recibiste tu 30 % completo antes de que inkuby cobrara.';
     const w=x=>Math.max(0,x)/Math.max(r,.3001)*100;
     $('qs-bar').innerHTML=r>0?`<i class="b1" style="width:${w(s.inv)}%"></i><i class="b2" style="width:${w(s.fee)}%"></i><i class="b3" style="width:${w(s.co)}%"></i><i class="b4" style="width:${w(s.net)}%"></i>`:`<i class="bneg" style="width:${Math.abs(r)/.15*100}%"></i>`;
   }
@@ -116,15 +116,15 @@ function quantSplit(r,D){
 const FEED={endpoint:null, interval:9000};
 const LEADERBOARD={endpoint:null};
 const DEMO_FEED=[
-  ['🇨🇴','Andrés M.','Colombia',2500,'Parque Solar Atacama II'],['🇲🇽','Valeria R.','México',1200,'SE Quant'],
+  ['🇨🇴','Andrés M.','Colombia',2500,'Parque Solar Atacama II'],['🇲🇽','Valeria R.','México',1200,'inkuby Quant'],
   ['🇪🇸','Javier L.','España',5000,'Hub Logístico Bajío'],['🇨🇱','Camila S.','Chile',800,'Café de Especialidad Huila'],
-  ['🇦🇷','Martín G.','Argentina',3000,'SE Quant'],['🇵🇪','Lucía F.','Perú',1500,'Parque Solar Atacama II'],
+  ['🇦🇷','Martín G.','Argentina',3000,'inkuby Quant'],['🇵🇪','Lucía F.','Perú',1500,'Parque Solar Atacama II'],
   ['🇺🇸','Daniel P.','Estados Unidos',10000,'Hub Logístico Bajío'],['🇪🇨','Sofía C.','Ecuador',600,'Café de Especialidad Huila'],
-  ['🇩🇴','Carlos T.','Rep. Dominicana',2000,'SE Quant'],['🇻🇪','Gabriela N.','Venezuela',900,'Parque Solar Atacama II'],
+  ['🇩🇴','Carlos T.','Rep. Dominicana',2000,'inkuby Quant'],['🇻🇪','Gabriela N.','Venezuela',900,'Parque Solar Atacama II'],
 ];
 const DEMO_LB=[
-  ['🇲🇽','Rodrigo A.','Embajador Corona',184,4210],['🇨🇴','Natalia V.','Diamante',152,3680],['🇪🇸','Pablo M.','Rubí',97,2140],
-  ['🇦🇷','Florencia D.','Rubí',81,1795],['🇨🇱','Tomás R.','Esmeralda',46,960],['🇵🇪','Mariana Q.','Esmeralda',39,815],['🇺🇸','Kevin O.','Comunidad',21,430],
+  ['🇲🇽','Rodrigo A.','Embajador Corona',184,4210],['🇨🇴','Natalia V.','Diamante',152,3680],['🇪🇸','Pablo M.','Red Pro',97,2140],
+  ['🇦🇷','Florencia D.','Red Pro',81,1795],['🇨🇱','Tomás R.','Red',46,960],['🇵🇪','Mariana Q.','Red',39,815],['🇺🇸','Kevin O.','Comunidad',21,430],
 ];
 (async function(){
   const usd=n=>'US$'+Math.round(n).toLocaleString('de-DE');
@@ -156,40 +156,37 @@ const DEMO_LB=[
   setTimeout(()=>{show();setInterval(show,FEED.interval)},4000);
 })();
 
-/* Red ⇄ calculator (suscripciones a las apps) */
+/* Red ⇄ calculator */
 (function(){
-  if(!document.getElementById('n1'))return;
-  const PCT=[.18,.07,.05,.03,.02], INV=[.15,.06,.04,.03,.02], SF_RATE=.01;
-  const names=['Conector','Comunidad','Esmeralda','Rubí','Diamante','Embajador Corona'];
+  if(!document.getElementById('n1')||!document.getElementById('cap'))return;
+  const SUB=[.25,.10,.07,.05,.03], MGMT=[.15,.06,.04,.03,.02];
+  const names=['Enlace','Conector','Red','Red Pro','Embajador'];
+  const PRO_YEAR=240, FEE=.02;
   const $=id=>document.getElementById(id);
   const fmt=n=>'US$'+Math.round(n).toLocaleString('de-DE');
   function calc(){
-    const n=[1,2,3,4,5].map(k=>+$('n'+k).value), price=+$('price').value, store=+$('store').value/100, inv=+$('inv').value;
-    $('vinv').textContent=fmt(inv);
-    n.forEach((v,k)=>$('v'+(k+1)).textContent=v);
-    $('vprice').textContent='US$'+price.toFixed(2).replace('.',','); $('vstore').textContent=Math.round(store*100)+' %';
-    const net=price*(1-store), team=n.reduce((a,b)=>a+b,0);
-    const unlocked=[true,n[0]>=3,n[0]>=5,n[0]>=8&&team>=25,n[0]>=10&&team>=60];
-    const corona=n[0]>=25&&team>=300;
+    const n=[1,2,3,4,5].map(k=>+$('n'+k).value), cap=+$('cap').value, pro=+$('pro').value/100;
+    n.forEach((v,k)=>$('v'+(k+1)).textContent=v); $('vc').textContent=fmt(cap); $('vp').textContent=Math.round(pro*100)+' %';
+    const net=n.reduce((a,b)=>a+b,0), mg=cap*FEE, sb=pro*PRO_YEAR;
+    const unlocked=[true,n[0]>=3,n[0]>=5,n[0]>=8&&net>=25,n[0]>=10&&net>=60];
     let tot=0,html='',rank=0;
     n.forEach((v,k)=>{
-      if(unlocked[k]){rank=k;const c=v*net*PCT[k], ci=v*inv*SF_RATE/12*INV[k];tot+=c+ci;html+=`<div class="res-row"><span>N${k+1} · ${v} personas</span><b>${fmt(c+ci)}</b></div>`}
+      if(unlocked[k]){rank=k;const c=v*(mg*MGMT[k]+sb*SUB[k]);tot+=c;html+=`<div class="res-row"><span>N${k+1} · ${v} clientes</span><b>${fmt(c)}</b></div>`}
       else html+=`<div class="res-row lock"><span>N${k+1} · bloqueado</span><b>requiere ${names[k]}</b></div>`;
     });
-    if(corona)rank=5;
-    $('rows').innerHTML=html;$('tot').textContent=fmt(tot);$('totm').textContent='≈ '+fmt(tot*12)+' al año · suscripciones + success fee · '+team+' personas en tu comunidad';
-    const cls=['g-con','g-red','g-esm','g-rub','g-dia','g-cor'][rank];
-    $('rank').innerHTML=`<span class="gem ${cls}"></span> Rango: ${names[rank]}`;
+    $('rows').innerHTML=html;$('tot').textContent=fmt(tot);$('totm').textContent='≈ '+fmt(tot/12)+' al mes · '+net+' clientes en tu red';
+    $('rank').innerHTML='<span class="dot"></span> Rango: '+names[rank];
     const nxt=unlocked.indexOf(false);
-    if(nxt<0){$('next').innerHTML=corona?'⇄ Eres <b>Embajador Corona</b>: el rango máximo de la comunidad.':`⇄ Tienes los 5 niveles. Con ${Math.max(0,25-n[0])} directos y ${Math.max(0,300-team)} suscriptores más en tu comunidad llegas a <b>Embajador Corona</b>.`;return}
-    const need=[0,3,5,8,10][nxt], needNet=[0,0,0,25,60][nxt], extra=n[nxt]*net*PCT[nxt];
-    const parts=[]; if(n[0]<need)parts.push(`${need-n[0]} directos más`); if(team<needNet)parts.push(`${needNet-team} suscriptores más en tu comunidad`);
-    $('next').innerHTML=`⇄ Con ${parts.join(' y ')} llegas a <b>${names[nxt]}</b> y desbloqueas N${nxt+1}: <b style="color:var(--lime)">+${fmt(extra+n[nxt]*inv*SF_RATE/12*INV[nxt])}</b> al mes con tu comunidad actual.`;
+    if(nxt<0){$('next').innerHTML='⇄ Tienes los <b>5 niveles</b> desbloqueados.';return}
+    const need=[0,3,5,8,10][nxt], needNet=[0,0,0,25,60][nxt];
+    const extra=n[nxt]*(mg*MGMT[nxt]+sb*SUB[nxt]);
+    const parts=[]; if(n[0]<need)parts.push(`${need-n[0]} directos más`); if(net<needNet)parts.push(`${needNet-net} clientes más en tu red`);
+    $('next').innerHTML=`⇄ Con ${parts.join(' y ')} llegas a <b>${names[nxt]}</b> y desbloqueas N${nxt+1}: <b style="color:var(--lime)">+${fmt(extra)}</b> al año con tu red actual.`;
   }
   document.querySelectorAll('#simulador input').forEach(el=>el.addEventListener('input',calc));calc();
 })();
 
-/* Agente SE (demo con respuestas predefinidas) */
+/* Agente inkuby (demo con respuestas predefinidas) */
 (function(){
   const msgs=document.getElementById('msgs');if(!msgs)return;
   const say=(t,who)=>{const d=document.createElement('div');d.className='m '+who;d.innerHTML=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight};
@@ -198,21 +195,21 @@ const DEMO_LB=[
     [/riesgo|perder|seguro|garant/i,'Son participaciones de <b>alto riesgo</b>: un proyecto puede rendir menos de lo esperado o fracasar, y podrías perder parte o todo tu capital. Por eso cada ficha muestra el nivel de riesgo, los supuestos y la contabilidad completa. La regla de oro: diversifica y aporta solo lo que puedas permitirte perder.'],
     [/retir|salir|liquidez|vender|antes/i,'Tu capital queda comprometido durante el plazo del proyecto. Si necesitas salir antes, puedes vender tus tokens en el <b>mercado secundario</b> (0,75 % por operación), siempre que haya un comprador interesado.'],
     [/vox|populi|campa|promo|marketing/i,'<b>Vox Populi</b> es nuestro programa de marketing de comunidad. Cada proyecto aprobado paga US$15.000 y el 40 % (US$6.000) se reparte en la comunidad, en garantía on-chain: cobras por cada acción verificada: contenido, personas registradas y eventos. Además ganas hasta 5 niveles sobre la actividad de tu equipo (10 %, 6 %, 4 %, 3 % y 2 %). En proyectos tokenizados nunca se paga por el monto aportado.'],
-    [/red|refer|nivel|ganar|invit|rango/i,'Vox Populi te paga por tres caminos y <b>no necesitas aportar</b>: 1) hasta el 18 % del ingreso neto de cada suscripción a nuestras apps (5 niveles: 18, 7, 5, 3 y 2 %), y 2) hasta el 15 % del success fee que INKUBY cobra cuando los aportes de tu comunidad generan ganancias (15, 6, 4, 3 y 2 %), y 3) un bonus del 50 % del excedente de SE Quant sobre 39 % (20, 12, 8, 6 y 4 %). Todo se paga al instante en USDC, y INKUBY se reserva su parte antes de repartir. Nunca pagamos sobre el dinero depositado. Rangos: Conector, Comunidad, Esmeralda, Rubí, Diamante y Embajador Corona.'],
+    [/red|refer|nivel|ganar|invit|rango/i,'Vox Populi te paga por tres caminos y <b>no necesitas aportar</b>: 1) hasta el 18 % del ingreso neto de cada suscripción a nuestras apps (5 niveles: 18, 7, 5, 3 y 2 %), y 2) hasta el 15 % del success fee que inkuby cobra cuando los aportes de tu comunidad generan ganancias (15, 6, 4, 3 y 2 %), y 3) un bonus del 50 % del excedente de inkuby Quant sobre 39 % (20, 12, 8, 6 y 4 %). Todo se paga al instante en USDC, y inkuby se reserva su parte antes de repartir. Nunca pagamos sobre el dinero depositado. Rangos: Conector, Comunidad, Esmeralda, Rubí, Diamante y Embajador Corona.'],
     [/token/i,'Un token representa una fracción de los derechos económicos del proyecto. Queda en tu wallet y el contrato te envía automáticamente tu parte de cada distribución en USDC.'],
     [/m[ií]nimo|cu[aá]nto necesito|empezar/i,'Puedes empezar desde <b>US$100</b> según el proyecto. La cuenta Explorador es gratis.'],
     [/contab|transparen|audit|hash/i,'Cada ingreso, gasto y distribución se registra en blockchain con un hash verificable, y auditores externos revisan cada proyecto cada trimestre. Puedes verlo en la sección Transparencia de cada ficha.'],
-    [/trading|ea|bot|algoritm|forex|quant|multisig|safe/i,'SE Quant es opcional y opera desde tu propia <b>Safe multisig</b> en Avalanche. El reparto anual va en este orden: <b>tú cobras primero</b> hasta 30 % anual; después INKUBY cobra 30 % sobre ese 30 % (9 puntos); lo que supere 39 % se divide 50 % para INKUBY y 50 % como bonus para la comunidad Vox Populi. Sin cuota de administración. Límites: 1 % de riesgo por operación, −3 % diario, freno a −15 %. El 30 % es un objetivo, no una garantía: es operación cripto de alto riesgo.'],
-    [/cr[eé]dito|prest|lending|borrow|pr[eé]stamo|tarjeta|remesa/i,'Puedes prestar en dos pools. <b>Tarjeta INKUBY:</b> recibes 15 % anual; los titulares pagan 1,8 % mensual y están evaluados en buró y con garantía. <b>Empresas de remesas:</b> recibes 1,3 % mensual (≈15,6 % anual); las empresas pagan 2,7 % mensual por liquidez de corto plazo y INKUBY toma el resto. Ambos pools tienen fondo de protección y el respaldo del capital de INKUBY. No es un depósito bancario: si las pérdidas superan esas protecciones, podrías recibir menos.'],
-    [/remesa|enviar dinero|env[ií]o|transfer/i,'Las remesas de INKUBY cuestan desde <b>1,2 %</b>: EE. UU. 1,2 %, Colombia 1,9 %, Brasil 2,2 %, Asia 2,5 % y resto del mundo 3,5 %, con un mínimo por envío. La comisión no depende del tipo de cambio: la cotización es la del mercado, sin recargo. Prueba la calculadora en la página de Remesas.'],
-    [/tesorer|okx|nuestro dinero/i,'La tesorería de INKUBY es dinero propio (las comisiones que cobramos) y se opera en OKX solo en BTC/USD y AVAX/USD. En la página de Tesorería ves cada posición y cada resultado, leídos del exchange con una clave de solo lectura. Nunca operamos con dinero de clientes.'],
-    [/lanzar|aplicar|mi proyecto|fundador|revisi[oó]n/i,'Para lanzar tu proyecto en INKUBY pagas <b>US$15.000</b>: nuestro agente experto revisa negocio, runway y finanzas, con informe completo aunque no se apruebe. Si se aprueba, sin costo adicional, mejoramos el proyecto, la landing, los anuncios y las redes, activamos un bot de atención 24/7 y hacemos 4 campañas por email y WhatsApp a un mínimo de 100.000 personas con permiso.'],
+    [/trading|ea|bot|algoritm|forex|quant|multisig|safe/i,'inkuby Quant es opcional y opera desde tu propia <b>Safe multisig</b> en Avalanche. El reparto anual va en este orden: <b>tú cobras primero</b> hasta 30 % anual; después inkuby cobra 30 % sobre ese 30 % (9 puntos); lo que supere 39 % se divide 50 % para inkuby y 50 % como bonus para la comunidad Vox Populi. Sin cuota de administración. Límites: 1 % de riesgo por operación, −3 % diario, freno a −15 %. El 30 % es un objetivo, no una garantía: es operación cripto de alto riesgo.'],
+    [/cr[eé]dito|prest|lending|borrow|pr[eé]stamo|tarjeta|remesa/i,'Puedes prestar en dos pools. <b>Tarjeta inkuby:</b> recibes 15 % anual; los titulares pagan 1,8 % mensual y están evaluados en buró y con garantía. <b>Empresas de remesas:</b> recibes 1,3 % mensual (≈15,6 % anual); las empresas pagan 2,7 % mensual por liquidez de corto plazo y inkuby toma el resto. Ambos pools tienen fondo de protección y el respaldo del capital de inkuby. No es un depósito bancario: si las pérdidas superan esas protecciones, podrías recibir menos.'],
+    [/remesa|enviar dinero|env[ií]o|transfer/i,'Las remesas de inkuby cuestan desde <b>1,2 %</b>: EE. UU. 1,2 %, Colombia 1,9 %, Brasil 2,2 %, Asia 2,5 % y resto del mundo 3,5 %, con un mínimo por envío. La comisión no depende del tipo de cambio: la cotización es la del mercado, sin recargo. Prueba la calculadora en la página de Remesas.'],
+    [/tesorer|okx|nuestro dinero/i,'La tesorería de inkuby es dinero propio (las comisiones que cobramos) y se opera en OKX solo en BTC/USD y AVAX/USD. En la página de Tesorería ves cada posición y cada resultado, leídos del exchange con una clave de solo lectura. Nunca operamos con dinero de clientes.'],
+    [/lanzar|aplicar|mi proyecto|fundador|revisi[oó]n/i,'Para lanzar tu proyecto en inkuby pagas <b>US$15.000</b>: nuestro agente experto revisa negocio, runway y finanzas, con informe completo aunque no se apruebe. Si se aprueba, sin costo adicional, mejoramos el proyecto, la landing, los anuncios y las redes, activamos un bot de atención 24/7 y hacemos 4 campañas por email y WhatsApp a un mínimo de 100.000 personas con permiso.'],
   ];
   function answer(q){
     const hit=kb.find(([r])=>r.test(q));
     setTimeout(()=>say(hit?hit[1]:'Buena pregunta. Puedo explicarte comisiones, riesgos, liquidez, tokens, contabilidad o el programa Vox Populi. ¿Sobre cuál quieres saber más?','a'),500);
   }
-  say('Hola, soy el <b>Agente SE</b>. Te explico cualquier proyecto, sus números y sus riesgos antes de que decidas. ¿Qué quieres saber?','a');
+  say('Hola, soy el <b>Agente inkuby</b>. Te explico cualquier proyecto, sus números y sus riesgos antes de que decidas. ¿Qué quieres saber?','a');
   document.getElementById('sugg').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){say(e.target.textContent,'u');answer(e.target.textContent)}});
   document.getElementById('chatf').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('chati');const q=i.value.trim();if(!q)return;say(q.replace(/</g,'&lt;'),'u');i.value='';answer(q)});
 })();
@@ -314,7 +311,7 @@ const SE = {
   const root = document.getElementById('pd'); if (!root || !window.PROJECTS) return;
   const slug = new URLSearchParams(location.search).get('p');
   const p = PROJECTS.find(x => x.slug === slug) || PROJECTS[0];
-  document.title = p.name + ' — INKUBY';
+  document.title = p.name + ' — inkuby';
   const [rl, rc] = SE.riskLabel(p.risk), pct = p.raised / p.hardcap * 100, days = SE.daysLeft(p.deadline);
   const cta = p.status === 'Abierto' ? `<a href="registro.html?p=${p.slug}" class="btn btn-lime" style="justify-content:center;width:100%">Participar en este proyecto →</a>`
     : p.status === 'Próximamente' ? `<a href="registro.html?p=${p.slug}" class="btn btn-lime" style="justify-content:center;width:100%">Avisarme cuando abra →</a>`
@@ -440,7 +437,7 @@ const SE = {
       const e = sc[1][2];
       document.getElementById('rc-flow').innerHTML = [
         ['Aportas', SE.usd(a)], ['Fee de depósito 1,5 %', '− ' + SE.usd(e.fee)], ['Tokens que recibes', Math.round(e.cap).toLocaleString('de-DE') + ' tokens'],
-        ['Ganancia del proyecto en ' + p.term + ' meses (escenario estimado)', '+ ' + SE.usd(e.grossAmt)], ['Success fee de INKUBY (20 % sobre el 8 % anual)', '− ' + SE.usd(e.sf)],
+        ['Ganancia del proyecto en ' + p.term + ' meses (escenario estimado)', '+ ' + SE.usd(e.grossAmt)], ['Success fee de inkuby (20 % sobre el 8 % anual)', '− ' + SE.usd(e.sf)],
         ['Fee de retiro 1,5 %', '− ' + SE.usd(e.wfee)], ['Recibes al final', SE.usd(e.back)]
       ].map(([k, v], i, arr) => `<div class="r${i === arr.length - 1 ? ' t' : ''}"><span>${k}</span><span${i === arr.length - 1 ? ' class="up"' : ''}>${v}</span></div>`).join('');
     }
@@ -471,7 +468,7 @@ const FORM = { endpoint: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 
   document.querySelectorAll('.lead-form').forEach(f => {
     if (ref) f.elements['ref'].value = ref;
     const proj = params.get('p');
-    const byPage = { 'credito.html': 'Prestar o pedir crédito', 'credito': 'Prestar o pedir crédito', 'trading.html': 'SE Quant (trading)', 'red.html': 'Vox Populi (referidos)', 'vox-populi.html': 'Vox Populi (promover proyectos)', 'negocio.html': 'Remesas y tarjeta' };
+    const byPage = { 'credito.html': 'Prestar o pedir crédito', 'credito': 'Prestar o pedir crédito', 'trading.html': 'inkuby Quant (trading)', 'red.html': 'Vox Populi (referidos)', 'vox-populi.html': 'Vox Populi (promover proyectos)', 'negocio.html': 'Remesas y tarjeta' };
     const pg = location.pathname.split('/').pop();
     if (byPage[pg]) f.elements['interest'].value = byPage[pg];
     if (proj) f.elements['interest'].value = 'Participar en proyectos';
@@ -552,7 +549,7 @@ const FORM = { endpoint: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 
     $('rw-rows').innerHTML=[
       ['Comisiones a la comunidad al mes',usd(m.red)],['Dinero que la comunidad cobra antes de que pague la tienda',usd(float)],
       ['Reserva recomendada (1,5 veces)',usd(rec)],['Cobertura de la reserva',(Math.round(cover*100)/100).toString().replace('.',',')+'x'],
-      ['Aporte mensual de INKUBY a la reserva',usd(topUp)+' <small class="mute">('+pc(topUp/m.net*100)+' del neto)</small>'],
+      ['Aporte mensual de inkuby a la reserva',usd(topUp)+' <small class="mute">('+pc(topUp/m.net*100)+' del neto)</small>'],
       ['Tiempo para llegar a la reserva recomendada',gap<=0?'<span class="up">Meta cubierta · aporte en pausa</span>':(fill===Infinity?'<span class="down">Sin aporte</span>':fill.toFixed(1).replace('.',',')+' meses')],
       ['Estado',`<span class="${st[1]}">${st[0]}</span>`]
     ].map(([k,v])=>`<div class="res-row"><span>${k}</span><b>${v}</b></div>`).join('');
@@ -563,7 +560,7 @@ const FORM = { endpoint: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 
   document.querySelectorAll('#app-sim input,#runway-sim input').forEach(x=>x.addEventListener('input',render)); render();
 })();
 
-/* ===== Crédito con la tarjeta INKUBY ===== */
+/* ===== Crédito con la tarjeta inkuby ===== */
 (function(){
   if(!document.getElementById('lend-sim'))return;
   const $=id=>document.getElementById(id);
@@ -574,9 +571,9 @@ const FORM = { endpoint: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 
   function lend(){
     const a=+$('ld-amt').value, m=+$('ld-m').value, fee=a*.015, lent=a-fee, rem=pool==='remesas', int=rem?lent*REM*m:lent*LEND*m/12;
     $('ld-amt-v').textContent=usd(a); $('ld-m-v').textContent=m+(m===1?' mes':' meses');
-    $('ld-rows').innerHTML=[['Depósito',usd(a)],['Fee de depósito 1,5 %','− '+usd(fee)],['Prestado en el pool',usd(lent)],['Retorno',rem?'1,3 % mensual (≈15,6 % anual)':'15 % anual'],['Destino',rem?'Empresas de remesas':'Tarjeta INKUBY']]
+    $('ld-rows').innerHTML=[['Depósito',usd(a)],['Fee de depósito 1,5 %','− '+usd(fee)],['Prestado en el pool',usd(lent)],['Retorno',rem?'1,3 % mensual (≈15,6 % anual)':'15 % anual'],['Destino',rem?'Empresas de remesas':'Tarjeta inkuby']]
       .map(([k,v])=>`<div class="res-row"><span>${k}</span><b>${v}</b></div>`).join('');
-    $('ld-tot').textContent=usd(int); $('ld-sub').textContent='≈ '+usd(int/m)+' al mes · respaldado por el fondo de protección y el capital de INKUBY';
+    $('ld-tot').textContent=usd(int); $('ld-sub').textContent='≈ '+usd(int/m)+' al mes · respaldado por el fondo de protección y el capital de inkuby';
   }
   function borrow(){
     // Cuotas iguales con 1,8 % mensual sobre el saldo pendiente.
@@ -604,12 +601,12 @@ const FORM = { endpoint: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 
     vox:['¿Cuántas personas crees que podrías invitar?',['Aún no lo sé','Menos de 10','Entre 10 y 50','Más de 50']],
     financiar:['¿Cuánto necesita tu proyecto?',['Menos de US$250.000','US$250.000 – US$1M','Más de US$1M','Quiero una campaña de marketing']],
     tarjeta:['¿Qué usarías más?',['La tarjeta para pagar','Enviar dinero a otro país','Recibir pagos','Todo lo anterior']],
-    explorar:['¿Qué te gustaría entender primero?',['Cómo funcionan los proyectos','Cómo se protege mi dinero','Cómo gana dinero INKUBY','Cómo ganar recomendando']],
+    explorar:['¿Qué te gustaría entender primero?',['Cómo funcionan los proyectos','Cómo se protege mi dinero','Cómo gana dinero inkuby','Cómo ganar recomendando']],
     _:['¿Con cuánto te gustaría empezar?',['Aún no lo sé, quiero aprender','Menos de US$500','US$500 – US$5.000','Más de US$5.000']]
   };
   const NEXT={
     proyectos:['Mientras tanto, revisa los proyectos abiertos y usa la calculadora de cada uno.',[['proyectos.html','Ver proyectos abiertos →',1],['tecnologia.html#avalanche','Cómo verificarlo en la blockchain']]],
-    quant:['Mientras tanto, mira el reparto y los límites de riesgo de SE Quant.',[['trading.html#reparto','Ver cómo se reparte →',1],['safe.html','Cómo funciona tu Safe']]],
+    quant:['Mientras tanto, mira el reparto y los límites de riesgo de inkuby Quant.',[['trading.html#reparto','Ver cómo se reparte →',1],['safe.html','Cómo funciona tu Safe']]],
     credito:['Mientras tanto, calcula lo que generaría tu dinero en cada pool.',[['credito.html#prestar','Abrir el simulador →',1],['credito.html#pedir','Cómo funciona la línea de crédito']]],
     vox:['Tu código de Vox Populi llega con tu acceso. Mientras tanto, calcula lo que podría generar tu comunidad.',[['vox-populi.html#campanas','Ver campañas activas']]],
     tarjeta:['Mientras tanto, conoce la tarjeta y cuánto cuestan las remesas.',[['negocio.html#tarjeta','Ver la tarjeta →',1],['negocio.html#comisiones','Todas las comisiones']]],
@@ -652,7 +649,7 @@ const FORM = { endpoint: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 
     const bad=!name?'Escribe tu nombre.':!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)?'Revisa tu email.':wa.length<7?'Revisa tu número de WhatsApp.':!el('consent_contact').checked?'Necesitamos tu permiso para contactarte.':'';
     if(bad){err.textContent=bad;err.hidden=false;return}
     err.hidden=true;
-    const labels={proyectos:'Participar en proyectos',quant:'SE Quant (trading)',credito:'Prestar o pedir crédito',vox:'Vox Populi (referidos)',tarjeta:'Remesas y tarjeta',financiar:'Tengo un proyecto para financiar',explorar:'Quiero entender primero'};
+    const labels={proyectos:'Participar en proyectos',quant:'inkuby Quant (trading)',credito:'Prestar o pedir crédito',vox:'Vox Populi (referidos)',tarjeta:'Remesas y tarjeta',financiar:'Tengo un proyecto para financiar',explorar:'Quiero entender primero'};
     const data={website:el('website').value,name,email,whatsapp:el('cc').value+wa,interest:labels[state.goal]||'',goal:state.goal,amount:state.amount,channel:state.channel,frequency:state.frequency,
       consent_contact:true,consent_marketing:el('consent_marketing').checked,ref:state.ref||null,project:state.project,page:location.pathname+'#onboarding',ts:new Date().toISOString()};
     const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Enviando…';
@@ -712,7 +709,7 @@ const MARKET_AVG=.062;
     $('rm-save').innerHTML=a?`Ahorras <b class="up">${usd(Math.max(0,mkt-q.fee))}</b> frente al promedio mundial`:'';
     $('rm-cmp-amt').textContent=a.toLocaleString('de-DE'); $('rm-cmp-dest').textContent=r.name;
     const max=Math.max(mkt,q.fee)||1;
-    $('rm-bars').innerHTML=[['INKUBY',q.fee,'lime'],['Promedio mundial (≈6 %)',mkt,'gray']]
+    $('rm-bars').innerHTML=[['inkuby',q.fee,'lime'],['Promedio mundial (≈6 %)',mkt,'gray']]
       .map(([k,v,cl])=>`<div class="rm-bar"><div><span>${k}</span><b>${usd(v)}</b></div><i class="${cl}" style="width:${Math.max(2,v/max*100)}%"></i></div>`).join('');
   }
   $('rm-amt').addEventListener('input',calc); calc();
@@ -747,6 +744,184 @@ const MARKET_AVG=.062;
     render(DEMO);
   }
   load(); setInterval(load,30000);
+})();
+/* ===== inkuby · navegación, idioma, buscador y banners ===== */
+(function(){
+  /* Menú móvil y desplegables */
+  const b=document.getElementById('menu'),l=document.getElementById('links');
+  if(b&&l){
+    const set=o=>{l.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.innerHTML=o?'✕':'☰'};
+    b.onclick=()=>set(!l.classList.contains('open'));
+    l.querySelectorAll('.ng-btn').forEach(x=>x.addEventListener('click',()=>{if(innerWidth<=1060){const g=x.parentElement;g.classList.toggle('open');x.setAttribute('aria-expanded',g.classList.contains('open'))}}));
+    addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+    addEventListener('resize',()=>{if(innerWidth>1060)set(false)});
+  }
+  /* Idioma: el sitio está en español; los demás idiomas se sirven con Google Translate */
+  const lang=document.getElementById('lang');
+  if(lang){
+    const btn=lang.querySelector('button');
+    btn.onclick=e=>{e.stopPropagation();lang.classList.toggle('open');btn.setAttribute('aria-expanded',lang.classList.contains('open'))};
+    document.addEventListener('click',()=>{lang.classList.remove('open');btn.setAttribute('aria-expanded','false')});
+    lang.querySelectorAll('li button').forEach(o=>o.onclick=()=>{
+      const tl=o.dataset.l;if(tl==='es')return;
+      const h=location.hostname;
+      if(/^(localhost|127\.)/.test(h)){alert('La traducción automática funciona en el sitio publicado.');return}
+      const host=h.replace(/-/g,'--').replace(/\./g,'-')+'.translate.goog';
+      location.href='https://'+host+location.pathname+'?_x_tr_sl=es&_x_tr_tl='+tl+'&_x_tr_hl='+tl+location.hash;
+    });
+  }
+  /* Buscador */
+  const PAGES=[
+    ['index.html','Inicio','Proyectos con smart wallet y contabilidad abierta'],['proyectos.html','Proyectos','Catálogo de rondas con soft cap y hard cap'],
+    ['presentar-proyecto.html','Presentar proyecto','Listing fee US$15.000, evaluación e informe de validación'],['lanza-tu-proyecto.html','Lanza tu proyecto','Programa de lanzamiento para fundadores'],
+    ['trading.html','inkuby Quant','EA para MQL5, fee de activación y utilidades'],['credito.html','Crédito y lending','Pools de crédito de la tarjeta y de remesas'],
+    ['remesas.html','Remesas','Envía dinero desde 1,2 %'],['negocio.html','Cómo ganamos','Modelo de negocio y comisiones'],['negocio.html#comisiones','Comisiones por operación','Venta, liberación de fondos y utilidades'],
+    ['vox-populi.html','Comercialización de proyectos','Ventas atribuidas y campañas'],['tesoreria.html','Tesorería','Nuestro dinero, en vivo'],['tecnologia.html','Tecnología','Blockchain, contratos y repositorio'],
+    ['safe.html','Smart wallet','Firmas, límites y recuperación'],['economia-apps.html','Ingresos recurrentes','Economía de las apps por suscripción'],['red.html','Comunidad','Programa de recomendación'],
+    ['filantropia.html','Filantropía','Ser Especial · Brasil'],['registro.html','Empezar','Crea tu cuenta en 2 minutos']];
+  const so=document.getElementById('srch'),sb=document.getElementById('srch-btn');
+  if(so&&sb){
+    const inp=so.querySelector('input'),res=so.querySelector('.ik-search-res');
+    const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+    let sel=0;
+    const draw=()=>{const q=norm(inp.value.trim());const r=PAGES.filter(p=>!q||norm(p[1]+' '+p[2]).includes(q));sel=0;
+      res.innerHTML=r.length?r.map((p,i)=>`<a href="${p[0]}"${i?'':' class="sel"'}><b>${p[1]}</b><small>${p[2]}</small></a>`).join(''):'<p class="ik-search-empty">Sin resultados. Prueba con “proyectos” o “comisiones”.</p>'};
+    const open=o=>{so.classList.toggle('open',o);if(o){inp.value='';draw();setTimeout(()=>inp.focus(),10)}else sb.focus()};
+    sb.onclick=()=>open(true);
+    so.addEventListener('click',e=>{if(e.target===so)open(false)});
+    inp.addEventListener('input',draw);
+    inp.addEventListener('keydown',e=>{const a=[...res.querySelectorAll('a')];
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!a.length)return;a[sel].classList.remove('sel');sel=(sel+(e.key==='ArrowDown'?1:a.length-1))%a.length;a[sel].classList.add('sel');a[sel].scrollIntoView({block:'nearest'})}
+      if(e.key==='Enter'&&a[sel])location.href=a[sel].getAttribute('href')});
+    addEventListener('keydown',e=>{if(e.key==='Escape'&&so.classList.contains('open'))open(false);if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open(true)}});
+  }
+})();
+
+/* ===== Filantropía · Ser Especial =====
+   Completa los datos de contacto oficiales de la ONG antes de publicar. */
+const SER_ESPECIAL={whatsapp:'', site:'', jobs:''};
+(function(){
+  const go=document.getElementById('dn-go');if(!go)return;
+  document.querySelectorAll('[data-se]').forEach(a=>{const u=SER_ESPECIAL[a.dataset.se]||SER_ESPECIAL.site;if(u)a.href=u;else a.hidden=true});
+  let amt='25';const other=document.getElementById('dn-other'),inp=document.getElementById('dn-amt');
+  const upd=()=>{const v=amt===''?(inp.value.replace(/[^\d.,]/g,'')||'___'):amt;
+    const msg=`Olá, equipe Ser Especial! Conheci o trabalho de vocês pela inkuby e gostaria de fazer uma doação de ${v} USD. Como posso concluir a doação?`;
+    go.href='https://wa.me/'+SER_ESPECIAL.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(msg)};
+  document.querySelectorAll('.ik-amts button').forEach(x=>x.onclick=()=>{document.querySelectorAll('.ik-amts button').forEach(y=>y.setAttribute('aria-pressed',y===x));amt=x.dataset.v;other.hidden=amt!=='';if(amt==='')inp.focus();upd()});
+  inp.addEventListener('input',upd);upd();
+})();
+
+/* ===== Actividad del proyecto (banner + aviso reciente) =====
+   Reglas del diseño: solo depósitos confirmados, personas únicas, ventana de 24 h, datos con menos de 5 min,
+   sin nombres ni importes, un aviso como máximo por proyecto y sesión, nunca durante un depósito.
+   ACTIVITY.endpoint debe devolver {participants24h, updatedAt, recent:[{at}]} para el proyecto (?p=slug). */
+const ACTIVITY={endpoint:null};
+(function(){
+  const box=document.getElementById('pd-activity');if(!box||!ACTIVITY.endpoint)return;
+  const slug=new URLSearchParams(location.search).get('p');if(!slug)return;
+  fetch(ACTIVITY.endpoint+'?p='+encodeURIComponent(slug)).then(r=>r.ok?r.json():null).then(d=>{
+    if(!d||!(d.participants24h>0))return;const age=(Date.now()-new Date(d.updatedAt))/60000;if(!(age<5))return;
+    const n=d.participants24h;
+    box.innerHTML=`<div class="ik-activity" role="status"><span class="ic">👥</span><div><small>ACTIVIDAD DEL PROYECTO</small><b>${n===1?'Una persona ya depositó':n+' personas ya depositaron'} en este proyecto.</b><span>Últimas 24 h · Actualizado hace ${Math.max(1,Math.round(age))} min</span></div><a href="#ledger">Ver actividad</a></div>`;
+    const last=(d.recent||[])[0],k='ik_toast_'+slug;
+    if(last&&(Date.now()-new Date(last.at))<15*60000&&!sessionStorage.getItem(k))setTimeout(()=>{
+      if(document.activeElement&&document.activeElement.closest('form'))return;sessionStorage.setItem(k,1);
+      const t=document.createElement('div');t.className='ik-toast';t.setAttribute('role','status');
+      t.innerHTML=`<span class="ic">✓</span><div><small>${(window.PROJECTS||[]).find(p=>p.slug===slug)?.name?.toUpperCase()||'PROYECTO'}</small><b>Otra persona depositó en este proyecto.</b><span>Confirmado · Hace ${Math.max(1,Math.round((Date.now()-new Date(last.at))/60000))} min</span></div><button aria-label="Cerrar">×</button>`;
+      t.querySelector('button').onclick=()=>t.remove();document.body.appendChild(t);setTimeout(()=>t.remove(),10000);
+    },10000);
+  }).catch(()=>{});
+})();
+/* ===== Presentar proyecto: solicitud + pago del listing fee con NOWPayments =====
+   POST /api/listing/checkout  → crea la solicitud y la factura (devuelve id e invoice_url)
+   GET  /api/listing/status?id → estado del pago, que actualiza el webhook IPN */
+(function(){
+  const f=document.getElementById('lf-form'); if(!f)return;
+  const $=id=>document.getElementById(id);
+  const review=$('lf-review'), status=$('lf-status');
+  const num=v=>{v=String(v||'').replace(/[^\d,.\-]/g,'');if(/,\d{1,2}$/.test(v))v=v.replace(/\./g,'').replace(',','.');else v=v.replace(/[.,](?=\d{3}\b)/g,'').replace(',','.');const n=parseFloat(v);return isNaN(n)?null:n};
+  const usd=n=>'US$'+Math.round(n).toLocaleString('de-DE');
+  const LS='ik_listing';
+  // Runway
+  function runway(){
+    const c=num(f.cash.value),b=num(f.burn.value),o=$('lf-runway');
+    if(c==null||b==null){o.textContent='Completa los dos importes.';return}
+    if(b<=0){o.textContent='Sin consumo neto: el proyecto genera más efectivo del que usa.';return}
+    const m=c/b;o.textContent=(m>=100?'Más de 100':m.toLocaleString('es',{maximumFractionDigits:1}))+' meses';
+  }
+  f.cash.addEventListener('input',runway);f.burn.addEventListener('input',runway);
+  $('lf-runway-how').onclick=e=>{e.preventDefault();const p=$('lf-runway-exp');p.hidden=!p.hidden};
+  // Validación
+  const req=['name','email','phone','project','pitch','company','taxid','city','legal','softcap','hardcap'];
+  let data=null;
+  function validate(){
+    let first=null;const bad=[];
+    f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
+    const mark=(n,msg)=>{const el=f.elements[n];el.setAttribute('aria-invalid','true');bad.push(msg);first=first||el};
+    req.forEach(n=>{if(!f.elements[n].value.trim())mark(n,'Completa los campos marcados.')});
+    if(f.email.value&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim()))mark('email','Revisa tu email.');
+    if(f.phone.value&&f.phone.value.replace(/\D/g,'').length<7)mark('phone','Revisa tu número de WhatsApp.');
+    if(f.url.value&&!/^https?:\/\/\S+\.\S+/.test(f.url.value.trim()))mark('url','El sitio debe empezar por https://');
+    const s=num(f.softcap.value),h=num(f.hardcap.value);
+    if(f.softcap.value&&(s==null||s<=0))mark('softcap','Revisa el soft cap.');
+    if(f.hardcap.value&&(h==null||h<=0))mark('hardcap','Revisa el hard cap.');
+    if(s&&h&&h<s)mark('hardcap','El hard cap no puede ser menor que el soft cap.');
+    if(!f.accept_terms.checked||!f.accept_fee.checked)bad.push('Acepta las dos confirmaciones para continuar.');
+    const err=$('lf-err');
+    if(bad.length){err.textContent=[...new Set(bad)].join(' ');err.hidden=false;(first||f.accept_terms).focus();return null}
+    err.hidden=true;
+    const v=n=>f.elements[n].value.trim();
+    return {website:v('website'),name:v('name'),email:v('email'),phone:v('phone'),project:v('project'),url:v('url'),pitch:v('pitch'),
+      company:v('company'),taxid:v('taxid'),city:v('city'),legal:v('legal'),kpis:v('kpis'),cash:num(v('cash')),burn:num(v('burn')),
+      softcap:s,hardcap:h,valuation:num(v('valuation')),horizon:num(v('horizon')),use:v('use'),consent_contact:f.accept_contact.checked};
+  }
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  f.addEventListener('submit',e=>{
+    e.preventDefault();data=validate();if(!data)return;
+    const rows=[['Proyecto',data.project],['Empresa',data.company],['Representante legal',data.legal],['Ciudad o región',data.city],['Contacto',data.name+' · '+data.email],['WhatsApp',data.phone],['Soft cap',usd(data.softcap)],['Hard cap',usd(data.hardcap)]];
+    $('lf-sum').innerHTML=rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+    f.hidden=true;review.hidden=false;$('lf-err2').hidden=true;review.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  $('lf-edit').onclick=()=>{review.hidden=true;f.hidden=false;f.scrollIntoView({behavior:'smooth',block:'start'})};
+  $('lf-pay').onclick=async()=>{
+    const b=$('lf-pay'),err=$('lf-err2');b.disabled=true;b.innerHTML='Creando la factura…';err.hidden=true;
+    try{
+      const r=await fetch('/api/listing/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||!j.invoice_url)throw new Error(j.error||'No pudimos crear la factura.');
+      try{localStorage.setItem(LS,JSON.stringify({id:j.id,invoice_url:j.invoice_url}))}catch(x){}
+      location.href=j.invoice_url;
+    }catch(x){
+      err.textContent=(x.message||'No pudimos crear la factura.')+' Inténtalo de nuevo o escríbenos si el problema continúa.';err.hidden=false;
+      b.disabled=false;b.innerHTML='Pagar con cripto <span class="arrow">↗</span>';
+    }
+  };
+  // Estado al volver de NOWPayments
+  const q=new URLSearchParams(location.search);let saved=null;try{saved=JSON.parse(localStorage.getItem(LS)||'null')}catch(x){}
+  const id=q.get('solicitud')||(q.has('pago')&&saved&&saved.id);
+  if(!id)return;
+  f.hidden=true;status.hidden=false;$('lf-st-id').textContent='#'+String(id).slice(0,8).toUpperCase();
+  if(saved&&saved.id===id&&saved.invoice_url){$('lf-st-pay').href=saved.invoice_url}
+  $('lf-st-new').onclick=()=>{try{localStorage.removeItem(LS)}catch(x){};location.href=location.pathname+'#solicitud'};
+  const UI={
+    paid:['ok','✓','¡Pago confirmado!','Recibimos el pago de la tarifa. Te escribiremos en un máximo de 2 días hábiles para agendar la primera conversación.','Pago confirmado'],
+    pending:['wait',null,'Esperando tu pago','Aún no vemos la transacción. Si ya pagaste, la confirmación puede tardar unos minutos.','Estamos confirmando tu pago'],
+    confirming:['wait',null,'Confirmando en la blockchain','Vimos tu transacción. Esperamos las confirmaciones de la red; esta página se actualiza sola.','Estamos confirmando tu pago'],
+    partially_paid:['bad','!','Pago incompleto','El importe recibido es menor al de la factura. Escríbenos y te ayudamos a completar o devolver el pago.','Revisemos tu pago'],
+    failed:['bad','✕','El pago no se completó','La factura expiró o el pago falló. Puedes crear una nueva solicitud cuando quieras.','El pago no se completó']
+  };
+  let tries=0;
+  async function poll(){
+    let st='pending';
+    try{const r=await fetch('/api/listing/status?id='+encodeURIComponent(id));if(r.ok){const j=await r.json();st=j.status||st}}catch(x){}
+    const [cls,ic,h,t,title]=UI[st]||UI.pending;
+    $('lf-st-box').className='ik-status '+cls;$('lf-st-box').querySelector('.ic').innerHTML=ic||'<span class="ik-spin"></span>';
+    $('lf-st-head').textContent=h;$('lf-st-text').textContent=t;$('lf-st-title').textContent=title;
+    $('lf-st-pay').hidden=!(st==='pending'&&$('lf-st-pay').href);
+    if(st==='paid'){try{localStorage.removeItem(LS)}catch(x){}return}
+    if((st==='pending'||st==='confirming')&&++tries<120)setTimeout(poll,tries<10?6000:15000);
+  }
+  poll();
 })();
 
 /* Botón de comunidad. Reemplaza los enlaces por los de tus grupos. */

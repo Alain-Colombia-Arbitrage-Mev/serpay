@@ -3,42 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Multisig Safe — INKUBY</title>
+<title>Multisig Safe — inkuby</title>
 <link rel="icon" type="image/png" href="assets/img/inkuby-logo.png">
-<meta name="description" content="Cómo funcionan las wallets multisig Safe de INKUBY en Avalanche: 2 de 3 firmas, permisos limitados para el bot y qué pasa si algo sale mal.">
+<meta name="description" content="Cómo funcionan las wallets multisig Safe de inkuby en Avalanche: 2 de 3 firmas, permisos limitados para el bot y qué pasa si algo sale mal.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=1790859257">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="theme-color" content="#103D40">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=1796673011">
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute">
   <defs>
     <symbol id="s-top" viewBox="0 0 100 100"><path d="M65.6 23 A18 18 0 1 0 42.4 48.3" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><path d="M56.9 28 L74.3 18 L71.6 33.4 Z" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol>
-    <symbol id="s-bot" viewBox="0 0 100 100"><path d="M57.6 51.7 A18 18 0 1 1 34.4 77" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><path d="M43.1 72 L25.7 82 L28.4 66.6 Z" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol><symbol id="s-logo" viewBox="13 29 351 318"><path fill="currentColor" d="M21 35H156L202 81V130H181L137 86H77V292H132L184 239H202V293L155 341H21Z M137 150H200V217H137Z M301 35H356V70L242 184L202 144V135Z M242 187L356 301V341H310L202 232V227Z"/></symbol>
+    <symbol id="s-bot" viewBox="0 0 100 100"><path d="M57.6 51.7 A18 18 0 1 1 34.4 77" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><path d="M43.1 72 L25.7 82 L28.4 66.6 Z" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol><symbol id="ik-logo" viewBox="13 29 351 318"><path fill="currentColor" d="M21 35H156L202 81V130H181L137 86H77V292H132L184 239H202V293L155 341H21Z M137 150H200V217H137Z M301 35H356V70L242 184L202 144V135Z M242 187L356 301V341H310L202 232V227Z"/></symbol><symbol id="s-logo" viewBox="13 29 351 318"><path fill="currentColor" d="M21 35H156L202 81V130H181L137 86H77V292H132L184 239H202V293L155 341H21Z M137 150H200V217H137Z M301 35H356V70L242 184L202 144V135Z M242 187L356 301V341H310L202 232V227Z"/></symbol>
   </defs>
 </svg>
 
-<nav>
-  <div class="wrap">
-    <a href="index.html" class="logo" aria-label="INKUBY">
-      <svg width="34" height="34" viewBox="0 0 100 100"><use href="#s-logo" color="#d4ff1e"/></svg>
-      <span><b>INKUBY</b></span>
-    </a>
-    <div class="links" id="links">
-      <a href="index.html" class="top-link">Inicio</a>
-      <div class="ng"><button type="button" class="ng-btn" aria-haspopup="true">Participar <span class="car">▾</span></button><div class="dd"><small class="dd-h">Participar</small><a href="proyectos.html" class="dd-i"><span class="dd-ic">▦</span><span><b>Proyectos</b><small>Rondas tokenizadas con soft cap y hard cap</small></span></a><a href="trading.html" class="dd-i"><span class="dd-ic">⌁</span><span><b>SE Quant</b><small>Trading algorítmico cripto, objetivo 30 % anual</small></span></a><a href="credito.html#prestar" class="dd-i"><span class="dd-ic">%</span><span><b>Lending</b><small>Tarjeta 15 % anual · remesas 1,3 % mensual</small></span></a></div></div>
-      <div class="ng"><button type="button" class="ng-btn" aria-haspopup="true">Ganar <span class="car">▾</span></button><div class="dd"><small class="dd-h">Ganar</small><a href="vox-populi.html" class="dd-i"><span class="dd-ic">◉</span><span><b>Vox Populi · Campañas</b><small>Cobra por promover proyectos</small></span></a></div></div>
-      <div class="ng on"><button type="button" class="ng-btn" aria-haspopup="true">INKUBY <span class="car">▾</span></button><div class="dd"><small class="dd-h">INKUBY</small><a href="negocio.html#tarjeta" class="dd-i"><span class="dd-ic">▭</span><span><b>Cuenta y tarjeta</b><small>Cuenta en dólares digitales y tarjeta de débito</small></span></a><a href="remesas.html" class="dd-i"><span class="dd-ic">✈</span><span><b>Remesas</b><small>Desde 1,2 %, cotización del mercado sin recargo</small></span></a><a href="lanza-tu-proyecto.html" class="dd-i"><span class="dd-ic">◆</span><span><b>Lanza tu proyecto</b><small>Revisión experta y campañas a 100.000 personas</small></span></a><a href="tesoreria.html" class="dd-i"><span class="dd-ic">◎</span><span><b>Tesorería</b><small>Nuestro dinero en OKX, en vivo</small></span></a><a href="credito.html#pedir" class="dd-i"><span class="dd-ic">◆</span><span><b>Crédito</b><small>Línea de crédito de la tarjeta INKUBY</small></span></a><a href="economia-apps.html" class="dd-i"><span class="dd-ic">◔</span><span><b>Economía de las apps</b><small>Flujo por suscripción y runway de la comunidad</small></span></a><a href="tecnologia.html" class="dd-i"><span class="dd-ic">⛓</span><span><b>Tecnología</b><small>Avalanche, contratos ERC-6960 y repositorio</small></span></a><a href="safe.html" class="dd-i on"><span class="dd-ic">⛨</span><span><b>Multisig Safe</b><small>Cómo protegemos el dinero con 2 de 3 firmas</small></span></a><a href="negocio.html" class="dd-i"><span class="dd-ic">$</span><span><b>Cómo ganamos</b><small>Modelo de negocio y todas las comisiones</small></span></a></div></div>
-      <a href="registro.html" class="menu-cta">Empezar en 2 minutos →</a>
+<nav class="ik-nav" aria-label="Principal">
+  <div class="ik-bar">
+    <a href="index.html" class="ik-brand" aria-label="inkuby, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#ik-logo"/></svg><b>inkuby</b></a>
+    <div class="ik-links" id="links">
+      <div class="ng"><button type="button" class="ng-btn" aria-haspopup="true" aria-expanded="false">La incubadora <span class="car">▾</span></button><div class="dd"><small class="dd-h">La incubadora</small><a href="presentar-proyecto.html" class="dd-i"><span class="dd-ic">◆</span><span><b>Presentar proyecto</b><small>Listing fee US$15.000 · evaluación e informe</small></span></a><a href="lanza-tu-proyecto.html" class="dd-i"><span class="dd-ic">↗</span><span><b>Lanza tu proyecto</b><small>Programa de lanzamiento para fundadores</small></span></a><a href="vox-populi.html" class="dd-i"><span class="dd-ic">⌘</span><span><b>Comercialización de proyectos</b><small>Ventas atribuidas y campañas</small></span></a><a href="negocio.html" class="dd-i"><span class="dd-ic">$</span><span><b>Cómo ganamos</b><small>Modelo de negocio y comisiones</small></span></a></div></div>
+      <div class="ng"><button type="button" class="ng-btn" aria-haspopup="true" aria-expanded="false">Programa <span class="car">▾</span></button><div class="dd"><small class="dd-h">Programa</small><a href="proyectos.html" class="dd-i"><span class="dd-ic">▦</span><span><b>Proyectos</b><small>Rondas con soft cap y hard cap</small></span></a><a href="trading.html" class="dd-i"><span class="dd-ic">⌁</span><span><b>inkuby Quant</b><small>EA para MQL5 con factura mensual</small></span></a><a href="credito.html" class="dd-i"><span class="dd-ic">%</span><span><b>Crédito y lending</b><small>Pools de la tarjeta y de remesas</small></span></a><a href="remesas.html" class="dd-i"><span class="dd-ic">✈</span><span><b>Remesas</b><small>Desde 1,2 %, sin recargo en la cotización</small></span></a><a href="economia-apps.html" class="dd-i"><span class="dd-ic">◔</span><span><b>Ingresos recurrentes</b><small>Economía de las apps por suscripción</small></span></a></div></div>
+      <div class="ng on"><button type="button" class="ng-btn" aria-haspopup="true" aria-expanded="false">Inversionistas <span class="car">▾</span></button><div class="dd"><small class="dd-h">Inversionistas</small><a href="proyectos.html#caps" class="dd-i"><span class="dd-ic">◎</span><span><b>Cómo funcionan las rondas</b><small>Soft cap, hard cap y devoluciones</small></span></a><a href="negocio.html#comisiones" class="dd-i"><span class="dd-ic">⇄</span><span><b>Comisiones por operación</b><small>Venta, liberación y utilidades</small></span></a><a href="safe.html" class="dd-i on"><span class="dd-ic">⛨</span><span><b>Smart wallet</b><small>Firmas, límites y recuperación</small></span></a><a href="registro.html" class="dd-i"><span class="dd-ic">→</span><span><b>Empezar</b><small>Crea tu cuenta en 2 minutos</small></span></a></div></div>
+      <div class="ng"><button type="button" class="ng-btn" aria-haspopup="true" aria-expanded="false">Recursos <span class="car">▾</span></button><div class="dd"><small class="dd-h">Recursos</small><a href="tecnologia.html" class="dd-i"><span class="dd-ic">⛓</span><span><b>Tecnología</b><small>Bitcoin Lightning, contratos y repositorio</small></span></a><a href="tesoreria.html" class="dd-i"><span class="dd-ic">◉</span><span><b>Tesorería</b><small>Nuestro dinero, en vivo</small></span></a><a href="red.html" class="dd-i"><span class="dd-ic">◌</span><span><b>Comunidad</b><small>Programa de recomendación</small></span></a><a href="https://github.com/Alain-Colombia-Arbitrage-Mev/serpay" target="_blank" rel="noopener" class="dd-i"><span class="dd-ic">⌥</span><span><b>GitHub</b><small>Código abierto del sitio y los contratos</small></span></a></div></div>
+      <a href="filantropia.html">Filantropía</a>
     </div>
-    <div class="nav-r">
-      <a href="registro.html?goal=explorar" class="btn btn-lime">Empezar</a>
-      <button class="menu-btn" id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="links">☰</button>
+    <div class="ik-right">
+      <div class="ik-lang" id="lang"><button type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma: Español"><span class="ik-flag">🇪🇸</span><span class="lbl">ES</span><span class="car">▾</span></button><ul role="listbox"><li><button type="button" data-l="es" lang="es" aria-current="true"><span class="ik-flag">🇪🇸</span>Español</button></li><li><button type="button" data-l="en" lang="en"><span class="ik-flag">🇺🇸</span>English</button></li><li><button type="button" data-l="hi" lang="hi"><span class="ik-flag">🇮🇳</span>हिन्दी</button></li><li><button type="button" data-l="pt" lang="pt"><span class="ik-flag">🇧🇷</span>Português (Brasil)</button></li><li><button type="button" data-l="ar" lang="ar"><span class="ik-flag">🇸🇦</span>العربية</button></li></ul></div>
+      <a href="presentar-proyecto.html" class="ik-cta"><span class="t">Presentar proyecto</span> ↗</a>
+      <button type="button" class="ik-icon-btn" id="srch-btn" aria-label="Buscar (Ctrl+K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="ik-icon-btn ik-menu" id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="links">☰</button>
     </div>
   </div>
 </nav>
+<div class="ik-search" id="srch" role="dialog" aria-modal="true" aria-label="Buscar en inkuby"><div class="ik-search-box"><label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Buscar páginas: proyectos, comisiones, remesas…" aria-label="Buscar"><kbd>Esc</kbd></label><div class="ik-search-res"></div></div></div>
 
 <main class="sub">
 <!-- SAFE HERO -->
@@ -46,7 +48,7 @@
   <div class="wrap" style="text-align:center">
     <span class="pill"><span class="dot"></span> Multisig Safe · Avalanche</span>
     <h1 class="page-title">Una caja fuerte con tres llaves.<br><em>Se abre con dos.</em></h1>
-    <p class="lead" style="margin:0 auto">El dinero de SE Quant, de cada proyecto y de INKUBY vive en wallets multisig Safe: cuentas que necesitan varias firmas para mover un dólar. Ninguna persona, ni siquiera INKUBY, puede hacerlo sola.</p>
+    <p class="lead" style="margin:0 auto">El dinero de inkuby Quant, de cada proyecto y de inkuby vive en wallets multisig Safe: cuentas que necesitan varias firmas para mover un dólar. Ninguna persona, ni siquiera inkuby, puede hacerlo sola.</p>
     <div style="display:flex;gap:12px;justify-content:center;margin-top:34px;flex-wrap:wrap">
       <a href="#como-funciona" class="btn btn-lime">Cómo funciona →</a>
       <a href="#escenarios" class="btn btn-ghost">¿Y si algo sale mal?</a>
@@ -57,7 +59,7 @@
 <section style="padding-top:0">
   <div class="wrap">
     <div class="pillars reveal">
-      <div><b>2 de 3</b><span>firmas para mover el dinero de tu Safe de SE Quant</span></div>
+      <div><b>2 de 3</b><span>firmas para mover el dinero de tu Safe de inkuby Quant</span></div>
       <div><b>0</b><span>retiros posibles por parte del bot: solo puede operar</span></div>
       <div><b>48<i> h</i></b><span>de espera en retiros sin tu firma, que puedes cancelar</span></div>
       <div><b>100<i>%</i></b><span>de las firmas y movimientos, visibles en la blockchain</span></div>
@@ -81,11 +83,11 @@
     <div class="card safe-dia reveal" aria-label="Diagrama de una Safe 2 de 3">
       <div class="sd-owners">
         <div class="sd-o you"><span>🔑</span><b>Tú</b><small>Llave en tu teléfono</small></div>
-        <div class="sd-o sp"><span>🔑</span><b>INKUBY</b><small>Llave de operación</small></div>
+        <div class="sd-o sp"><span>🔑</span><b>inkuby</b><small>Llave de operación</small></div>
         <div class="sd-o cu"><span>🔑</span><b>Custodio</b><small>Independiente y regulado</small></div>
       </div>
       <div class="sd-lines"><i></i><i></i><i></i></div>
-      <div class="sd-safe"><small>Tu Safe</small><b>2 de 3 firmas</b><span>USDC y posiciones de SE Quant</span></div>
+      <div class="sd-safe"><small>Tu Safe</small><b>2 de 3 firmas</b><span>USDC y posiciones de inkuby Quant</span></div>
       <div class="sd-mods">
         <div><small>Módulo de roles</small><b>El bot solo opera</b></div>
         <div><small>Guardia + espera</small><b>Retiros a tu dirección</b></div>
@@ -114,7 +116,7 @@
 <section style="padding-top:0">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">El bot de SE Quant dentro de tu Safe</span>
+      <span class="eyebrow">El bot de inkuby Quant dentro de tu Safe</span>
       <h2>Permiso para operar.<br>Nunca para retirar.</h2>
       <p class="lead">El bot no es dueño de tu Safe. Tiene un permiso limitado a través de un módulo de roles, que revisa cada operación antes de dejarla pasar.</p>
     </div>
@@ -157,11 +159,11 @@
       <h2>Diseñado para el peor día.</h2>
     </div>
     <div class="scen">
-      <div class="card reveal"><small>Escenario</small><b>Pierdes tu teléfono o tu llave</b><p>INKUBY y el custodio pueden retirar tu dinero, pero solo a tu dirección registrada y con 48 horas de espera. Para reemplazar tu llave por una nueva hacen falta 7 días de aviso, que puedes cancelar si no fuiste tú.</p></div>
-      <div class="card reveal"><small>Escenario</small><b>INKUBY deja de operar</b><p>Tú y el custodio suman 2 de 3 firmas: puedes sacar tu dinero sin depender de INKUBY.</p></div>
-      <div class="card reveal"><small>Escenario</small><b>Alguien en INKUBY intenta retirar sin ti</b><p>Una sola firma no alcanza. Y aunque consiguiera la del custodio, el retiro solo puede ir a tu dirección y tú ves el aviso durante 48 horas para cancelarlo.</p></div>
+      <div class="card reveal"><small>Escenario</small><b>Pierdes tu teléfono o tu llave</b><p>inkuby y el custodio pueden retirar tu dinero, pero solo a tu dirección registrada y con 48 horas de espera. Para reemplazar tu llave por una nueva hacen falta 7 días de aviso, que puedes cancelar si no fuiste tú.</p></div>
+      <div class="card reveal"><small>Escenario</small><b>inkuby deja de operar</b><p>Tú y el custodio suman 2 de 3 firmas: puedes sacar tu dinero sin depender de inkuby.</p></div>
+      <div class="card reveal"><small>Escenario</small><b>Alguien en inkuby intenta retirar sin ti</b><p>Una sola firma no alcanza. Y aunque consiguiera la del custodio, el retiro solo puede ir a tu dirección y tú ves el aviso durante 48 horas para cancelarlo.</p></div>
       <div class="card reveal"><small>Escenario</small><b>Hackean el bot</b><p>El atacante solo tendría permiso para operar dentro de los límites, con tokens aprobados y devolviendo todo a tu Safe. No puede sacar el dinero.</p></div>
-      <div class="card reveal"><small>Escenario</small><b>El custodio falla</b><p>Tú y INKUBY siguen siendo 2 de 3 y pueden reemplazarlo por otro custodio con sus firmas.</p></div>
+      <div class="card reveal"><small>Escenario</small><b>El custodio falla</b><p>Tú y inkuby siguen siendo 2 de 3 y pueden reemplazarlo por otro custodio con sus firmas.</p></div>
       <div class="card reveal"><small>Escenario</small><b>Quieres verificarlo tú mismo</b><p>Abre tu Safe en la app de Safe o en el explorador de Avalanche: verás dueños, firmas mínimas, módulos y cada transacción.</p></div>
     </div>
   </div>
@@ -173,7 +175,7 @@
     <div class="sec-head reveal">
       <span class="eyebrow">Las protecciones, en código</span>
       <h2>Dos contratos cuidan<br>tu Safe.</h2>
-      <p class="lead">No es una promesa en un documento: son contratos públicos que se conectan a cada Safe y que ni INKUBY puede saltarse.</p>
+      <p class="lead">No es una promesa en un documento: son contratos públicos que se conectan a cada Safe y que ni inkuby puede saltarse.</p>
     </div>
     <div class="cx-cards">
       <div class="card cx reveal">
@@ -187,7 +189,7 @@
         <div class="cx-top"><span class="cx-ic soft">◷</span><span class="cx-tag mono">DelayedRecovery.sol</span></div>
         <h3>Retiros con espera</h3>
         <p class="cx-lead">La única salida sin ti: a tu dirección y con 48 horas.</p>
-        <p>INKUBY y el custodio pueden proponer un retiro si no puedes firmar. El dinero solo va a tu dirección registrada, tras 48 horas en las que puedes cancelarlo.</p>
+        <p>inkuby y el custodio pueden proponer un retiro si no puedes firmar. El dinero solo va a tu dirección registrada, tras 48 horas en las que puedes cancelarlo.</p>
         <div class="cx-foot"><span class="cx-dot soft"></span>48 h para retiros · 7 días para cambiar tu llave</div>
       </div>
       <div class="card cx reveal">
@@ -210,10 +212,10 @@
         <table class="wallets">
           <thead><tr><th>Safe</th><th>Dueños</th><th>Firmas mínimas</th><th>Protección extra</th></tr></thead>
           <tbody>
-            <tr><td><b>Tu Safe de SE Quant</b></td><td>Tú · INKUBY · custodio</td><td>2 de 3</td><td>Módulo de roles para el bot · retiros solo a tu dirección con 48 h de espera</td></tr>
-            <tr><td><b>Wallet administrativa de cada proyecto</b></td><td>INKUBY · operador del proyecto · auditor</td><td>2 de 3</td><td>Desembolsos solo por hitos verificados</td></tr>
-            <tr><td><b>Tesorería INKUBY</b></td><td>5 responsables de INKUBY</td><td>3 de 5</td><td>Cambios anunciados con espera pública</td></tr>
-            <tr><td><b>Reserva de riesgo SE Quant</b></td><td>5 responsables de INKUBY</td><td>3 de 5</td><td>Solo puede pagar a Safes de participantes</td></tr>
+            <tr><td><b>Tu Safe de inkuby Quant</b></td><td>Tú · inkuby · custodio</td><td>2 de 3</td><td>Módulo de roles para el bot · retiros solo a tu dirección con 48 h de espera</td></tr>
+            <tr><td><b>Wallet administrativa de cada proyecto</b></td><td>inkuby · operador del proyecto · auditor</td><td>2 de 3</td><td>Desembolsos solo por hitos verificados</td></tr>
+            <tr><td><b>Tesorería inkuby</b></td><td>5 responsables de inkuby</td><td>3 de 5</td><td>Cambios anunciados con espera pública</td></tr>
+            <tr><td><b>Reserva de riesgo inkuby Quant</b></td><td>5 responsables de inkuby</td><td>3 de 5</td><td>Solo puede pagar a Safes de participantes</td></tr>
           </tbody>
         </table>
       </div>
@@ -228,31 +230,29 @@
       <span class="eyebrow">Ya viste cómo se protege</span>
       <h2>Tu dinero, en tu Safe.<br><em>Tus reglas, en el contrato.</em></h2>
       <p class="lead">Cuéntanos qué te interesa y te escribimos solo para eso, por el canal y con la frecuencia que elijas.</p>
-      <div class="cta-row"><a href="registro.html?goal=explorar" class="btn btn-lime btn-lg">Empezar en 2 minutos →</a><a href="trading.html" class="btn btn-ghost btn-lg">Ver SE Quant</a></div>
+      <div class="cta-row"><a href="registro.html?goal=explorar" class="btn btn-lime btn-lg">Empezar en 2 minutos →</a><a href="trading.html" class="btn btn-ghost btn-lg">Ver inkuby Quant</a></div>
       <ul class="cta-trust"><li>2 minutos</li><li>Sin compromiso de aportar</li><li>Tú eliges canal y frecuencia</li></ul>
     </div>
   </div>
 </section>
 </main>
 
-<footer>
+<footer class="ik-foot">
   <div class="wrap">
-    <div class="top">
-      <a href="index.html" class="logo"><svg width="30" height="30" viewBox="0 0 100 100"><use href="#s-logo" color="#d4ff1e"/></svg><span><b>INKUBY</b></span></a>
-      <div class="cols">
-        <div><b>Plataforma</b><a href="proyectos.html">Proyectos</a><a href="tecnologia.html">Tecnología</a><a href="negocio.html">Cómo ganamos</a><a href="registro.html">Empezar</a></div>
-        <div><b>Programas</b><a href="vox-populi.html">Vox Populi · Campañas</a><a href="trading.html">SE Quant</a><a href="index.html#agente">Agente SE</a></div>
-        <div><b>Código</b><a href="https://github.com/Alain-Colombia-Arbitrage-Mev/serpay" target="_blank" rel="noopener">GitHub ↗</a><a href="safe.html">Multisig Safe</a><a href="tecnologia.html#avalanche">Avalanche</a></div><div><b>Legal</b><a href="#">Términos</a><a href="#">Privacidad</a><a href="#">Aviso de riesgos</a></div>
-      </div>
+    <div class="ik-foot-top">
+      <div><a href="index.html" class="ik-brand"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#ik-logo"/></svg><b>inkuby</b></a><p>Plataforma tecnológica para el financiamiento de proyectos.</p></div>
+      <div><h4>Plataforma</h4><a href="proyectos.html">Proyectos</a><a href="tecnologia.html">Tecnología</a><a href="negocio.html">Cómo ganamos</a><a href="registro.html">Empezar</a></div>
+      <div><h4>Operaciones</h4><a href="negocio.html#comisiones">Comisiones por operación</a><a href="vox-populi.html">Comercialización de proyectos</a><a href="trading.html">inkuby Quant</a><a href="index.html#agente">Agente inkuby</a></div>
+      <div><h4>Incubadora</h4><a href="presentar-proyecto.html">Presentar mi proyecto</a><a href="lanza-tu-proyecto.html">Lanza tu proyecto</a><a href="filantropia.html">Filantropía</a><a href="https://github.com/Alain-Colombia-Arbitrage-Mev/serpay" target="_blank" rel="noopener">GitHub ↗</a></div>
+      <div><h4>Legal</h4><a href="index.html#riesgos">Aviso de riesgos</a><a href="safe.html">Smart wallet</a><a href="tesoreria.html">Tesorería</a></div>
     </div>
-    <p class="legal">INKUBY es una plataforma tecnológica de financiamiento de proyectos. Participar en proyectos tokenizados implica riesgo elevado, incluida la pérdida total del capital, y baja liquidez. Los retornos estimados son estimaciones y no están garantizadas; los resultados pasados no garantizan resultados futuros. La información de esta página y del Agente SE es general y no constituye asesoramiento financiero, legal ni fiscal. Los proyectos mostrados son ejemplos ilustrativos. La oferta de tokens y el programa Vox Populi están sujetos a la regulación aplicable en cada país. INKUBY tiene en trámite su registro como Money Services Business (MSB); hasta su aprobación, los servicios de remesas y conversión de dinero se prestan a través de socios regulados. © 2026 INKUBY.</p>
+    <p class="ik-foot-legal">inkuby es una plataforma de proyectos y servicios fintech con smart wallets y pagos Bitcoin Lightning. Las comisiones corresponden a ventas confirmadas, fondos liberados y utilidades del proyecto, según las condiciones de cada operación. Participar implica riesgo, baja liquidez y posible pérdida del capital. Los datos de ejemplo son ilustrativos y la información no constituye asesoramiento financiero, legal ni fiscal. inkuby tiene en trámite su registro como Money Services Business (MSB); hasta su aprobación, los servicios de remesas y conversión de dinero se prestan a través de socios regulados.</p>
+    <p class="ik-foot-copy">© 2026 inkuby. Todos los derechos reservados.</p>
   </div>
-<div class="wordmark" aria-hidden="true">INKUBY</div>
 </footer>
-
 <div class="comm" id="comm">
-  <div class="comm-panel" id="comm-panel" role="dialog" aria-label="Comunidad INKUBY">
-    <div class="comm-h"><b>Únete a la comunidad</b><small>Resuelve dudas y conoce a otros miembros de la comunidad.</small></div>
+  <div class="comm-panel" id="comm-panel" role="dialog" aria-label="Comunidad inkuby">
+    <div class="comm-h"><b>Únete a la comunidad</b><small>Resuelve dudas y conoce a otros miembros de la red.</small></div>
     <a class="comm-i wa" data-net="whatsapp" target="_blank" rel="noopener"><span class="comm-ic">✆</span><span><b>WhatsApp</b><small>Canal de novedades y soporte</small></span><em>→</em></a>
     <a class="comm-i dc" data-net="discord" target="_blank" rel="noopener"><span class="comm-ic">◈</span><span><b>Discord</b><small>Comunidad, rangos y eventos</small></span><em>→</em></a>
     <a class="comm-i tg" data-net="telegram" target="_blank" rel="noopener"><span class="comm-ic">➤</span><span><b>Telegram</b><small>Anuncios de proyectos y rondas</small></span><em>→</em></a>
@@ -264,7 +264,7 @@
   <div><b id="tname"></b><p id="ttext"></p><small><span id="ttime"></span> · <span class="mono" id="thash"></span><span class="demo" id="tdemo" hidden>DEMO</span></small></div>
   <button class="x" id="tclose" aria-label="Cerrar">×</button>
 </div>
-<script src="assets/projects.js?v=1790859257"></script>
-<script src="assets/app.js?v=1790859257"></script>
+<script src="assets/projects.js?v=1796673011"></script>
+<script src="assets/app.js?v=1796673011"></script>
 </body>
 </html>

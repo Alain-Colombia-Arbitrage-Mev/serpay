@@ -42,7 +42,7 @@ css+='''
   .vox-price p{font-size:14px;color:var(--mute)}
   @media (max-width:900px){.vox-pro{grid-template-columns:1fr;padding:26px}}
 '''
-defs=between('<svg width="0" height="0" style="position:absolute">','<!-- NAV -->')
+defs=between('<svg width="0" height="0" style="position:absolute">','<!-- NAV -->').replace('<symbol id="s-logo"','<symbol id="ik-logo" viewBox="13 29 351 318"><path fill="currentColor" d="M21 35H156L202 81V130H181L137 86H77V292H132L184 239H202V293L155 341H21Z M137 150H200V217H137Z M301 35H356V70L242 184L202 144V135Z M242 187L356 301V341H310L202 232V227Z"/></symbol><symbol id="s-logo"',1)
 hero=between('<!-- HERO -->','<!-- PILLARS -->')
 pillars=between('<!-- PILLARS -->','<!-- PROJECTS -->')
 projects=between('<!-- PROJECTS -->','<!-- STEPS -->')
@@ -102,43 +102,50 @@ paths='''<!-- PATHS -->
 def nav(active):
     active={'proyecto.html':'proyectos.html'}.get(active,active)
     groups=[
-      ('Participar',[('proyectos.html','▦','Proyectos','Rondas tokenizadas con soft cap y hard cap'),
-                   ('trading.html','⌁','SE Quant','Trading algorítmico cripto, objetivo 30 % anual'),
-                   ('credito.html#prestar','%','Lending','Tarjeta 15 % anual · remesas 1,3 % mensual')]),
-      ('Ganar',[('vox-populi.html','◉','Vox Populi · Campañas','Cobra por promover proyectos')]),
-      ('INKUBY',[('negocio.html#tarjeta','▭','Cuenta y tarjeta','Cuenta en dólares digitales y tarjeta de débito'),
-                 ('remesas.html','✈','Remesas','Desde 1,2 %, cotización del mercado sin recargo'),
-                 ('lanza-tu-proyecto.html','◆','Lanza tu proyecto','Revisión experta y campañas a 100.000 personas'),
-                 ('tesoreria.html','◎','Tesorería','Nuestro dinero en OKX, en vivo'),
-                 ('credito.html#pedir','◆','Crédito','Línea de crédito de la tarjeta INKUBY'),
-                 ('economia-apps.html','◔','Economía de las apps','Flujo por suscripción y runway de la comunidad'),
-                 ('tecnologia.html','⛓','Tecnología','Avalanche, contratos ERC-6960 y repositorio'),
-                 ('safe.html','⛨','Multisig Safe','Cómo protegemos el dinero con 2 de 3 firmas'),
-                 ('negocio.html','$','Cómo ganamos','Modelo de negocio y todas las comisiones')]),
+      ('La incubadora',[('presentar-proyecto.html','◆','Presentar proyecto','Listing fee US$15.000 · evaluación e informe'),
+                        ('lanza-tu-proyecto.html','↗','Lanza tu proyecto','Programa de lanzamiento para fundadores'),
+                        ('vox-populi.html','⌘','Comercialización de proyectos','Ventas atribuidas y campañas'),
+                        ('negocio.html','$','Cómo ganamos','Modelo de negocio y comisiones')]),
+      ('Programa',[('proyectos.html','▦','Proyectos','Rondas con soft cap y hard cap'),
+                   ('trading.html','⌁','inkuby Quant','EA para MQL5 con factura mensual'),
+                   ('credito.html','%','Crédito y lending','Pools de la tarjeta y de remesas'),
+                   ('remesas.html','✈','Remesas','Desde 1,2 %, sin recargo en la cotización'),
+                   ('economia-apps.html','◔','Ingresos recurrentes','Economía de las apps por suscripción')]),
+      ('Inversionistas',[('proyectos.html#caps','◎','Cómo funcionan las rondas','Soft cap, hard cap y devoluciones'),
+                         ('negocio.html#comisiones','⇄','Comisiones por operación','Venta, liberación y utilidades'),
+                         ('safe.html','⛨','Smart wallet','Firmas, límites y recuperación'),
+                         ('registro.html','→','Empezar','Crea tu cuenta en 2 minutos')]),
+      ('Recursos',[('tecnologia.html','⛓','Tecnología','Bitcoin Lightning, contratos y repositorio'),
+                   ('tesoreria.html','◉','Tesorería','Nuestro dinero, en vivo'),
+                   ('red.html','◌','Comunidad','Programa de recomendación'),
+                   ('https://github.com/Alain-Colombia-Arbitrage-Mev/serpay','⌥','GitHub','Código abierto del sitio y los contratos')]),
     ]
     NL='\n      '
-    html=NL+'<a href="index.html" class="top-link'+(' on' if active=='index.html' else '')+'">Inicio</a>'
+    html=''
     for g,items in groups:
         on=any(h.split('#')[0]==active for h,_,_,_ in items)
-        html+=NL+'<div class="ng'+(' on' if on else '')+'"><button type="button" class="ng-btn" aria-haspopup="true">'+g+' <span class="car">▾</span></button><div class="dd"><small class="dd-h">'+g+'</small>'
+        html+=NL+'<div class="ng'+(' on' if on else '')+'"><button type="button" class="ng-btn" aria-haspopup="true" aria-expanded="false">'+g+' <span class="car">▾</span></button><div class="dd"><small class="dd-h">'+g+'</small>'
         for h,ic,t,d in items:
-            html+='<a href="'+h+'" class="dd-i'+(' on' if h==active else '')+'"><span class="dd-ic">'+ic+'</span><span><b>'+t+'</b><small>'+d+'</small></span></a>'
+            ext=' target="_blank" rel="noopener"' if h.startswith('http') else ''
+            html+='<a href="'+h+'"'+ext+' class="dd-i'+(' on' if h==active else '')+'"><span class="dd-ic">'+ic+'</span><span><b>'+t+'</b><small>'+d+'</small></span></a>'
         html+='</div></div>'
-    html+=NL+'<a href="registro.html" class="menu-cta">Empezar en 2 minutos →</a>'
-    return f"""<nav>
-  <div class="wrap">
-    <a href="index.html" class="logo" aria-label="INKUBY">
-      <svg width="34" height="34" viewBox="0 0 100 100"><use href="#s-logo" color="#d4ff1e"/></svg>
-      <span><b>INKUBY</b></span>
-    </a>
-    <div class="links" id="links">{html}
+    html+=NL+'<a href="filantropia.html"'+(' class="on"' if active=='filantropia.html' else '')+'>Filantropía</a>'
+    langs=[('es','🇪🇸','Español'),('en','🇺🇸','English'),('hi','🇮🇳','हिन्दी'),('pt','🇧🇷','Português (Brasil)'),('ar','🇸🇦','العربية')]
+    lis=''.join(f'<li><button type="button" data-l="{c}" lang="{c}"{" aria-current=\"true\"" if c=="es" else ""}><span class="ik-flag">{f}</span>{n}</button></li>' for c,f,n in langs)
+    return f"""<nav class="ik-nav" aria-label="Principal">
+  <div class="ik-bar">
+    <a href="index.html" class="ik-brand" aria-label="inkuby, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#ik-logo"/></svg><b>inkuby</b></a>
+    <div class="ik-links" id="links">{html}
     </div>
-    <div class="nav-r">
-      <a href="registro.html" class="btn btn-lime">Empezar</a>
-      <button class="menu-btn" id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="links">☰</button>
+    <div class="ik-right">
+      <div class="ik-lang" id="lang"><button type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma: Español"><span class="ik-flag">🇪🇸</span><span class="lbl">ES</span><span class="car">▾</span></button><ul role="listbox">{lis}</ul></div>
+      <a href="presentar-proyecto.html" class="ik-cta"><span class="t">Presentar proyecto</span> ↗</a>
+      <button type="button" class="ik-icon-btn" id="srch-btn" aria-label="Buscar (Ctrl+K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="ik-icon-btn ik-menu" id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="links">☰</button>
     </div>
   </div>
 </nav>
+<div class="ik-search" id="srch" role="dialog" aria-modal="true" aria-label="Buscar en inkuby"><div class="ik-search-box"><label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Buscar páginas: proyectos, comisiones, remesas…" aria-label="Buscar"><kbd>Esc</kbd></label><div class="ik-search-res"></div></div></div>
 """
 
 red=open(SP+'red_body.html').read()
@@ -146,7 +153,20 @@ css+=open(SP+'design.css').read()
 hero=hero.replace('<div class="arc">','''<div class="chip c1"><span class="ci">✓</span><div><b>Soft cap alcanzado</b><small>Hub Logístico Bajío · hace 2 h</small></div></div>
   <div class="chip c2"><span class="ci">⇄</span><div><b>+US$31.900 distribuidos</b><small>Atacama II · 1.284 wallets</small></div></div>
   <div class="arc">''',1)
-footer=footer.replace('</footer>','<div class="wordmark" aria-hidden="true">INKUBY</div>\n</footer>',1) if 'wordmark' not in footer else footer
+footer='''<footer class="ik-foot">
+  <div class="wrap">
+    <div class="ik-foot-top">
+      <div><a href="index.html" class="ik-brand"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#ik-logo"/></svg><b>inkuby</b></a><p>Plataforma tecnológica para el financiamiento de proyectos.</p></div>
+      <div><h4>Plataforma</h4><a href="proyectos.html">Proyectos</a><a href="tecnologia.html">Tecnología</a><a href="negocio.html">Cómo ganamos</a><a href="registro.html">Empezar</a></div>
+      <div><h4>Operaciones</h4><a href="negocio.html#comisiones">Comisiones por operación</a><a href="vox-populi.html">Comercialización de proyectos</a><a href="trading.html">inkuby Quant</a><a href="index.html#agente">Agente inkuby</a></div>
+      <div><h4>Incubadora</h4><a href="presentar-proyecto.html">Presentar mi proyecto</a><a href="lanza-tu-proyecto.html">Lanza tu proyecto</a><a href="filantropia.html">Filantropía</a><a href="https://github.com/Alain-Colombia-Arbitrage-Mev/serpay" target="_blank" rel="noopener">GitHub ↗</a></div>
+      <div><h4>Legal</h4><a href="index.html#riesgos">Aviso de riesgos</a><a href="safe.html">Smart wallet</a><a href="tesoreria.html">Tesorería</a></div>
+    </div>
+    <p class="ik-foot-legal">inkuby es una plataforma de proyectos y servicios fintech con smart wallets y pagos Bitcoin Lightning. Las comisiones corresponden a ventas confirmadas, fondos liberados y utilidades del proyecto, según las condiciones de cada operación. Participar implica riesgo, baja liquidez y posible pérdida del capital. Los datos de ejemplo son ilustrativos y la información no constituye asesoramiento financiero, legal ni fiscal. inkuby tiene en trámite su registro como Money Services Business (MSB); hasta su aprobación, los servicios de remesas y conversión de dinero se prestan a través de socios regulados.</p>
+    <p class="ik-foot-copy">© 2026 inkuby. Todos los derechos reservados.</p>
+  </div>
+</footer>
+'''
 import time as _t
 VER=str(int(_t.time()))
 COMMUNITY='''<div class="comm" id="comm">
@@ -168,7 +188,7 @@ CTAS={
   'vox-populi.html':('vox', 'La voz de la gente', 'Cuenta proyectos en los que crees.<br><em>Cobra por cada acción real.</em>', 'Para quienes ya hablan de lo que les gusta. Te enviamos las campañas que encajan contigo, cuando las haya.', 'Unirme a Vox Populi', ('vox-populi.html#para-proyectos','Tengo un proyecto')),
   'credito.html':('credito', 'Tu dinero, trabajando', 'Presta a quien mueve dinero real,<br><em>con dos capas antes que tú.</em>', 'Para quienes quieren un retorno claro y saber exactamente a quién le prestan: titulares de la tarjeta o empresas de remesas. Te avisamos cuando haya cupo.', 'Quiero prestar y ganar intereses', ('credito.html#pedir','Quiero mi línea de crédito')),
   'remesas.html':('tarjeta', 'Para quienes cuidan cada dólar', 'Tu familia recibe más.<br><em>Tú ves cada centavo.</em>', 'Déjanos tu contacto y te avisamos cuando las remesas estén disponibles en tu país, por el canal que elijas.', 'Quiero enviar con INKUBY', ('#rm-sim','Calcular otro envío')),
-  'lanza-tu-proyecto.html':('financiar', 'Para fundadores que quieren hacerlo bien', 'Primero la verdad sobre tus números.<br><em>Después, 100.000 personas.</em>', 'Cuéntanos tu proyecto y te escribimos para coordinar la revisión.', 'Aplicar con mi proyecto', ('proyectos.html','Ver proyectos aprobados')),
+  'lanza-tu-proyecto.html':('financiar', 'Para fundadores que quieren hacerlo bien', 'Primero la verdad sobre tus números.<br><em>Después, 300.000 inversionistas.</em>', 'Presenta tu solicitud, revísala y paga el listing fee de US$15.000 en cripto con NOWPayments.', 'Presentar mi proyecto', ('proyectos.html','Ver proyectos aprobados')),
   'tesoreria.html':('explorar', 'Nada que esconder', 'Si mostramos nuestro dinero,<br><em>imagina cómo cuidamos el tuyo.</em>', 'Cuéntanos qué te interesa y te escribimos solo para eso, por el canal y con la frecuencia que elijas.', 'Empezar en 2 minutos', ('safe.html','Cómo protegemos el dinero de clientes')),
   'tecnologia.html':('explorar', 'Ya viste cómo funciona', 'Ahora decide con calma.<br><em>Nosotros te acompañamos.</em>', 'Cuéntanos qué te interesa y te escribimos solo para eso, por el canal y con la frecuencia que elijas.', 'Empezar en 2 minutos', ('safe.html','Cómo funciona la multisig')),
   'safe.html':('explorar', 'Ya viste cómo se protege', 'Tu dinero, en tu Safe.<br><em>Tus reglas, en el contrato.</em>', 'Cuéntanos qué te interesa y te escribimos solo para eso, por el canal y con la frecuencia que elijas.', 'Empezar en 2 minutos', ('trading.html','Ver SE Quant')),
@@ -178,7 +198,7 @@ CTAS={
 def cta_block(fn):
     if fn not in CTAS: return ''
     goal,k,t,s,p,(sh,sl)=CTAS[fn]
-    href='registro.html'+('?goal='+goal if goal else '')
+    href='presentar-proyecto.html' if fn=='lanza-tu-proyecto.html' else 'registro.html'+('?goal='+goal if goal else '')
     return f'''<!-- CTA -->
 <section id="final" class="cta-end">
   <div class="wrap">
@@ -192,6 +212,10 @@ def cta_block(fn):
   </div>
 </section>
 '''
+def BRAND(t):
+    for a,b2 in [('Agente SE','Agente inkuby'),('SE Quant','inkuby Quant'),('INKUBY','inkuby')]:
+        t=t.replace(a,b2)
+    return t
 def page(fn,title,desc,body,sub=True):
     goal=CTAS.get(fn,('',))[0]
     href='registro.html'+('?goal='+goal if goal else '')
@@ -206,7 +230,9 @@ def page(fn,title,desc,body,sub=True):
 <meta name="description" content="{desc}">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="theme-color" content="#103D40">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css?v={VER}">
 </head>
 <body>
@@ -220,6 +246,7 @@ def page(fn,title,desc,body,sub=True):
 </body>
 </html>
 '''
+    html=BRAND(html)
     open(D+fn,'w').write(html)
 
 # --- JS guards + additions
@@ -231,7 +258,7 @@ rj("(function(){\n  const D=EA_DATA,","(function(){\n  if(!document.getElementBy
 rj("  let lb=LEADERBOARD.endpoint?","  if(document.getElementById('lbody')){\n  let lb=LEADERBOARD.endpoint?")
 rj("  if(lbDemo)document.getElementById('lbsrc').innerHTML='<span class=\"dot\" style=\"background:var(--mute);box-shadow:none\"></span> Datos de demostración';",
    "  if(lbDemo)document.getElementById('lbsrc').innerHTML='<span class=\"dot\" style=\"background:var(--mute);box-shadow:none\"></span> Datos de demostración';\n  }")
-rj("  const SUB=[.25,.10,.07,.05,.03]","  if(!document.getElementById('n1'))return;\n  const SUB=[.25,.10,.07,.05,.03]")
+rj("  const SUB=[.25,.10,.07,.05,.03]","  if(!document.getElementById('n1')||!document.getElementById('cap'))return;\n  const SUB=[.25,.10,.07,.05,.03]")
 rj("  const msgs=document.getElementById('msgs');","  const msgs=document.getElementById('msgs');if(!msgs)return;")
 rj("document.querySelectorAll('.calc input')","document.querySelectorAll('#simulador input')")
 rj("[/red|refer|nivel|ganar|invit/i,","[/vox|populi|campa|promo|marketing/i,'<b>Vox Populi</b> es nuestro programa de marketing de comunidad. Cada proyecto aprobado paga US$15.000 y el 40 % (US$6.000) se reparte en la comunidad, en garantía on-chain: cobras por cada acción verificada: contenido, personas registradas y eventos. Además ganas hasta 5 niveles sobre la actividad de tu equipo (10 %, 6 %, 4 %, 3 % y 2 %). En proyectos tokenizados nunca se paga por el monto aportado.'],\n    [/red|refer|nivel|ganar|invit/i,")
@@ -285,6 +312,8 @@ js+=open(SP+'credit_js.js').read()
 js+=open(SP+'onboarding_js.js').read()
 js+=open(SP+'remesas_js.js').read()
 js+=open(SP+'tesoreria_js.js').read()
+js+=open(SP+'inkuby/site_js.js').read()
+js+=open(SP+'inkuby/presentar_js.js').read()
 js+='''
 /* Botón de comunidad. Reemplaza los enlaces por los de tus grupos. */
 const COMMUNITY={whatsapp:'https://wa.me/', discord:'https://discord.gg/', telegram:'https://t.me/'};
@@ -305,9 +334,14 @@ js+='''
   document.querySelectorAll('.reveal').forEach(el=>{const sib=[...el.parentElement.children].filter(x=>x.classList.contains('reveal'));const i=sib.indexOf(el);if(i>0)el.style.transitionDelay=Math.min(i,5)*70+'ms'});
 })();
 '''
+# --- Identidad inkuby: tema claro petróleo y lima sobre los estilos heredados
+for a,b2 in [('rgba(212,255,30,','rgba(23,86,79,'),('rgba(255,255,255,.0','rgba(16,61,64,.0'),('rgba(242,243,238,','rgba(16,61,64,'),('rgba(10,11,12,','rgba(13,41,44,'),('rgba(34,38,42,','rgba(207,220,217,'),('rgba(18,20,21,','rgba(255,255,255,'),('rgba(23,26,28,','rgba(255,255,255,'),
+             ('background:var(--lime)','background:var(--lime-bg)'),('#0a0b0c','#103D40'),('#121415','#FFFFFF'),('#171a1c','#EAF1EF'),('#1c1f22','#E4ECEA'),('#2a2e32','#CFDCD9'),('#3a4046','#90AAA4'),('#e3ff5c','#D9F78C'),('#d4ff1e','#CCF36B')]:
+    css=css.replace(a,b2)
+css+=open(SP+'inkuby/inkuby.css').read()
 os.makedirs(D+'assets',exist_ok=True)
 open(D+'assets/styles.css','w').write(css.strip()+'\n')
-open(D+'assets/app.js','w').write(js.strip()+'\n')
+open(D+'assets/app.js','w').write(BRAND(js).strip()+'\n')
 
 vox=open(SP+'vox_body.html').read()
 def rd(n): return open(SP+n).read()
@@ -354,8 +388,14 @@ FEATURED='''<!-- FEATURED -->
 </section>
 
 '''
-page('index.html','INKUBY — Banca de proyectos tokenizados','Participa en proyectos reales tokenizados en blockchain, con contabilidad abierta en tiempo real y comisiones transparentes.',
-     hero+pillars+VERIFY+paths+FEATURED+HOMECARD+links(steps)+plans+agent+risk+faq, sub=False)
+HOME=open(SP+'inkuby/home_body.html').read().replace('%%AGENT%%','<section class="ik-sec white" id="agente-wrap">'+agent.replace('<section id="agente" style="padding-top:40px">','<div id="agente">').replace('</section>','</div>',1).replace('Pregunta lo que quieras antes de aportar un dólar.','Entiende el proyecto.<br>Antes de decidir.').replace('El Agente SE lee la contabilidad, los documentos y los riesgos de cada proyecto, y te los explica en lenguaje simple, a cualquier hora.','Consulta documentos, movimientos y riesgos en un mismo lugar. El Agente inkuby te ayuda a interpretar la información del proyecto en lenguaje claro.').replace('Calcula escenarios con tu monto y el reparto de ganancias.','Explica las bases de comisión y las condiciones de reparto.').replace('color="#d4ff1e"','color="#CCF36B"')+'</section>')
+CTAS.pop('index.html',None)
+page('index.html','inkuby — Proyectos con smart wallet','Antes de invertir, conoce el proyecto. Proyectos con smart wallet, contabilidad abierta y comisiones con base, tasa y tope definidos.',
+     HOME, sub=False)
+page('presentar-proyecto.html','Presentar proyecto — inkuby','Presenta tu plan de crecimiento: evaluación, informe de validación, tokenización y difusión a 300.000 inversionistas. Pago único de US$15.000 en cripto con NOWPayments.',
+     open(SP+'inkuby/presentar_body.html').read(), sub=False)
+page('filantropia.html','Filantropía — inkuby','Educación y empleo digno: inkuby colabora con Ser Especial en Brasil.',
+     open(SP+'inkuby/filantropia_body.html').read(), sub=False)
 page('proyectos.html','Proyectos — INKUBY','Catálogo de proyectos tokenizados con soft cap, hard cap y contabilidad on-chain.',
      rd('proyectos_body.html'))
 page('proyecto.html','Proyecto — INKUBY','Ficha del proyecto: ronda, soft cap, hard cap, uso de fondos, hitos, contrato ERC-6960 y contabilidad.',
