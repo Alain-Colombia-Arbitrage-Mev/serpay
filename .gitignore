@@ -1,12 +1,19 @@
-# macOS
+# macOS / exFAT
 ._*
 .DS_Store
+*.log
+
+# Node y Next.js
+node_modules/
+.next/
+.open-next/
+
 # Datos exportados del formulario (contienen información personal)
 registros.csv
 *.csv
+
 # Herramientas
 __pycache__/
-node_modules/
 .wrangler/
 artifacts/
 cache/
