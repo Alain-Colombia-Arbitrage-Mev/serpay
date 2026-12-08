@@ -45,7 +45,7 @@ export default function Credito() {
           </div>
         </div>
         <div className="cr-hero-media">
-          <div className="cr-hero-img" style={{backgroundImage: "url(assets/img/credito-hero.jpg)"}} role="img" aria-label="Pago con la tarjeta inkuby"></div>
+          <div className="cr-hero-img" style={{backgroundImage: "url(assets/img/credito-hero.webp)"}} role="img" aria-label="Pago con la tarjeta inkuby"></div>
           <div className="cr-chip c1">
             <span>▭</span>
             <div>
@@ -79,7 +79,7 @@ export default function Credito() {
         </div>
         <div className="cr-pools">
           <article className="card cr-pool reveal">
-            <div className="cr-pool-img" style={{backgroundImage: "linear-gradient(180deg,rgba(10,11,12,0) 40%,rgba(10,11,12,.85)),url(assets/img/credito-tarjeta.jpg)"}}>
+            <div className="cr-pool-img" style={{backgroundImage: "linear-gradient(180deg,rgba(10,11,12,0) 40%,rgba(10,11,12,.85)),url(assets/img/credito-tarjeta.webp)"}}>
               <span className="pill">
                 <span className="dot"></span>
                 {" Abierto"}
@@ -115,7 +115,7 @@ export default function Credito() {
             </div>
           </article>
           <article className="card cr-pool reveal">
-            <div className="cr-pool-img" style={{backgroundImage: "linear-gradient(180deg,rgba(10,11,12,0) 40%,rgba(10,11,12,.85)),url(assets/img/credito-remesas.jpg)"}}>
+            <div className="cr-pool-img" style={{backgroundImage: "linear-gradient(180deg,rgba(10,11,12,0) 40%,rgba(10,11,12,.85)),url(assets/img/credito-remesas.webp)"}}>
               <span className="pill">
                 <span className="dot"></span>
                 {" Abierto"}
@@ -194,7 +194,7 @@ export default function Credito() {
     <section style={{paddingTop: "0"}}>
       <div className="wrap">
         <div className="card cr-protect reveal">
-          <div className="cr-protect-img" style={{backgroundImage: "url(assets/img/credito-proteccion.jpg)"}} role="img" aria-label="Bóveda"></div>
+          <div className="cr-protect-img" style={{backgroundImage: "url(assets/img/credito-proteccion.webp)"}} role="img" aria-label="Bóveda"></div>
           <div className="cr-protect-body">
             <span className="eyebrow">Cómo se protege tu dinero</span>
             <h2 style={{fontSize: "clamp(28px,3.6vw,40px)"}}>Dos capas absorben las pérdidas antes que tú.</h2>

@@ -271,7 +271,7 @@ export default function Trading() {
               {" inkuby Quant · Terminal "}
               <span className="pill" style={{fontWeight: "400"}}>
                 <span className="dot"></span>
-                {" Datos de demostración"}
+                {" Datos del terminal"}
               </span>
             </div>
             <div className="seg" id="tview">
@@ -403,7 +403,6 @@ export default function Trading() {
       <div className="wrap">
         <div className="card trader reveal" style={{marginTop: "0"}}>
           <div className="ph">
-            <img src="julian-velasquez.jpg" alt="Julián Velásquez" onerror="this.remove()" />
             <span>Foto del trader</span>
           </div>
           <div>
@@ -444,7 +443,7 @@ export default function Trading() {
           </div>
         </div>
         <p className="note">
-          El trading de criptoactivos es de alto riesgo y puedes perder todo tu capital. El 30 % anual es un objetivo, no un retorno garantizado. Las cifras del terminal son de demostración hasta conectar el historial auditado. Los resultados pasados no garantizan resultados futuros.
+          El trading de criptoactivos es de alto riesgo y puedes perder todo tu capital. El 30 % anual es un objetivo, no un retorno garantizado. Las cifras del terminal son ilustrativas hasta conectar el historial auditado. Los resultados pasados no garantizan resultados futuros.
         </p>
       </div>
     </section>

@@ -35,7 +35,7 @@ export default function PresentarProyecto() {
         <div>
           <b>12 al año</b>
           <strong>Campañas de difusión</strong>
-          <span>Invitaciones para visitar tu sitio o conocer la demo.</span>
+          <span>Invitaciones para visitar tu sitio o conocer el producto.</span>
         </div>
         <div>
           <b>60 días</b>
@@ -79,7 +79,7 @@ export default function PresentarProyecto() {
             <div>
               <b>Llevamos inversionistas a conocer tu producto</b>
               <p>
-                Presentamos el proyecto por los canales autorizados y dirigimos a los interesados a tu sitio, catálogo o demo para que conozcan el producto de primera mano.
+                Presentamos el proyecto por los canales autorizados y dirigimos a los interesados a tu sitio o catálogo para que conozcan el producto de primera mano.
               </p>
             </div>
           </div>
@@ -182,7 +182,7 @@ export default function PresentarProyecto() {
               </div>
               <div className="ik-field">
                 <label htmlFor="lf-url">
-                  {"Sitio web, catálogo o demo "}
+                  {"Sitio web o catálogo "}
                   <span className="opt">(opcional)</span>
                 </label>
                 <input id="lf-url" name="url" type="url" placeholder="https://" />

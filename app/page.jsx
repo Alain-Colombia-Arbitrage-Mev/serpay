@@ -7,6 +7,7 @@ export const metadata = {
 export default function Home() {
   return (
     <main>
+      <link rel="preload" as="image" href="/assets/img/atacama-ii.webp" fetchPriority="high" />
     {/* HERO */}
     <div className="ik-hero-wrap">
       <section className="ik-hero" aria-labelledby="hero-t">
@@ -37,7 +38,6 @@ export default function Home() {
           <div className="ik-ledger" role="figure" aria-label="Libro contable de ejemplo">
             <div className="ik-ledger-h">
               <b>Libro contable</b>
-              <span className="ik-demo">● DEMO</span>
             </div>
             <div className="ik-ledger-bal">
               <div>
@@ -48,7 +48,7 @@ export default function Home() {
                 <small>SALDO ILUSTRATIVO</small>
                 <span className="amt">
                   700,00
-                  <small>USD ref.</small>
+                  <small>USD</small>
                 </span>
               </div>
             </div>
@@ -56,14 +56,14 @@ export default function Home() {
               <thead>
                 <tr>
                   <th scope="col">MOVIMIENTO</th>
-                  <th scope="col">IMPORTE · USD REF.</th>
+                  <th scope="col">IMPORTE · USD</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td>
                     ↙ Depósito recibido
-                    <small>Pago LN · demo 01</small>
+                    <small>Pago LN · 01</small>
                   </td>
                   <td>
                     <span className="in-amt">+1.200,00</span>
@@ -73,7 +73,7 @@ export default function Home() {
                 <tr>
                   <td>
                     ↗ Pago a proveedor
-                    <small>Pago LN · demo 02</small>
+                    <small>Pago LN · 02</small>
                   </td>
                   <td>
                     −180,00
@@ -83,7 +83,7 @@ export default function Home() {
                 <tr>
                   <td>
                     ↗ Distribución a wallets
-                    <small>Pago LN · demo 03</small>
+                    <small>Pago LN · 03</small>
                   </td>
                   <td>
                     −320,00
@@ -92,7 +92,7 @@ export default function Home() {
                 </tr>
               </tbody>
             </table>
-            <p className="ik-ledger-note">ⓘ Ejemplo ilustrativo. Importes en USD e identificadores de demostración.</p>
+            <p className="ik-ledger-note">ⓘ Ejemplo ilustrativo. Importes en USD.</p>
           </div>
         </div>
       </section>

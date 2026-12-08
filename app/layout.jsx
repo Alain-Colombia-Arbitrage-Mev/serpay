@@ -1,9 +1,15 @@
 import Script from 'next/script';
+import { Urbanist, IBM_Plex_Mono } from 'next/font/google';
 import Defs from '@/components/Defs';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Community from '@/components/Community';
 import InvestorsFloat from '@/components/InvestorsFloat';
+
+const urbanist = Urbanist({ subsets: ['latin'], variable: '--font-urbanist', display: 'swap' });
+const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-mono', display: 'swap' });
+
+const V = process.env.ASSET_V || '1';
 
 export const metadata = {
   title: { default: 'inkuby — Proyectos con smart wallet', template: '%s' },
@@ -20,15 +26,9 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es">
+    <html lang="es" className={`${urbanist.variable} ${mono.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-          rel="stylesheet"
-        />
-        <link rel="stylesheet" href="/assets/styles.css" />
+        <link rel="stylesheet" href={`/assets/styles.css?v=${V}`} />
       </head>
       <body>
         <Defs />
@@ -37,8 +37,8 @@ export default function RootLayout({ children }) {
         <Footer />
         <Community />
         <InvestorsFloat />
-        <Script src="/assets/projects.js" strategy="beforeInteractive" />
-        <Script src="/assets/app.js" strategy="afterInteractive" />
+        <Script src={`/assets/projects.js?v=${V}`} strategy="beforeInteractive" />
+        <Script src={`/assets/app.js?v=${V}`} strategy="afterInteractive" />
       </body>
     </html>
   );

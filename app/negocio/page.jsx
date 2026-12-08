@@ -356,7 +356,7 @@ export default function Negocio() {
         </div>
       </div>
       <div className="wrap" style={{marginTop: "22px"}}>
-        <div className="photo reveal" style={{backgroundImage: "url(assets/img/tarjeta.jpg)", minHeight: "clamp(240px,40vw,460px)"}} role="img" aria-label="Pago con la tarjeta inkuby en un comercio"></div>
+        <div className="photo reveal" style={{backgroundImage: "url(assets/img/tarjeta.webp)", minHeight: "clamp(240px,40vw,460px)"}} role="img" aria-label="Pago con la tarjeta inkuby en un comercio"></div>
         <p className="note">Imagen ilustrativa. La tarjeta se emite a través de un socio emisor regulado.</p>
       </div>
     </section>

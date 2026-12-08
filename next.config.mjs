@@ -4,6 +4,7 @@ const nextConfig = {
   poweredByHeader: false,
   output: 'standalone',
   images: { unoptimized: true },
+  env: { ASSET_V: Date.now().toString(36) },
   async redirects() {
     return [
       { source: '/index.html', destination: '/', permanent: true },
@@ -11,11 +12,14 @@ const nextConfig = {
     ];
   },
   async headers() {
+    const hsts = { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' };
     return [
-      {
-        source: '/:path*',
-        headers: [{ key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' }],
-      },
+      { source: '/:path*', headers: [hsts] },
+      { source: '/assets/investors.json', headers: [{ key: 'Cache-Control', value: 'no-store' }] },
+      { source: '/assets/styles.css', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+      { source: '/assets/app.js', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+      { source: '/assets/projects.js', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+      { source: '/assets/img/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] },
     ];
   },
 };

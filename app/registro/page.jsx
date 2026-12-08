@@ -172,7 +172,7 @@ export default function Registro() {
             </h2>
             <p id="ob-done-text"></p>
             <div className="ob-next" id="ob-next"></div>
-            <small className="ok-demo" id="ob-demo" hidden>Modo demostración: en esta vista local el formulario no se envía.</small>
+            <small className="ok-demo" id="ob-demo" hidden>Vista local: el formulario no se envía.</small>
           </div>
         </div>
       </div>

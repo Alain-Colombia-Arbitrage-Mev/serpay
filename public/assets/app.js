@@ -128,7 +128,7 @@ const DEMO_LB=[
   let lb=LEADERBOARD.endpoint?await get(LEADERBOARD.endpoint):null, lbDemo=!lb;
   lb=lb||DEMO_LB;
   document.getElementById('lbody').innerHTML=lb.map(([f,n,r,c,m],i)=>`<tr><td><span class="pos-n">${i+1}</span></td><td><div class="who"><span>${f}</span>${n}</div></td><td>${r}</td><td>${c}</td><td class="up" style="font-weight:600">${usd(m)}</td></tr>`).join('');
-  if(lbDemo)document.getElementById('lbsrc').innerHTML='<span class="dot" style="background:var(--mute);box-shadow:none"></span> Datos de demostración';
+  if(lbDemo)document.getElementById('lbsrc').innerHTML='<span class="dot" style="background:var(--mute);box-shadow:none"></span> Datos ilustrativos';
   }
 })();
 
@@ -260,7 +260,7 @@ const SE = {
     box.innerHTML = PROJECTS.filter(p => f === 'all' || (f === 'app' ? p.app : p.status === f)).map(p => {
       const [rl, rc] = SE.riskLabel(p.risk), pct = p.raised / p.hardcap * 100;
       return `<a href="proyecto.html?p=${p.slug}" class="card proj">
-        <div class="top img" style="background:linear-gradient(180deg,rgba(10,11,12,.05) 30%,rgba(10,11,12,.85)),url(assets/img/${p.slug}.jpg) center/cover,#171a1c">
+        <div class="top img" style="background:linear-gradient(180deg,rgba(10,11,12,.05) 30%,rgba(10,11,12,.85)),url(assets/img/${p.slug}.webp) center/cover,#171a1c">
           <span class="pill">${p.flag} ${p.sector} · ${p.country}</span><span class="risk ${rc}">${rl}</span>
           <span class="status ${SE.statusClass(p.status)}">${p.status}</span>
         </div>
@@ -294,7 +294,7 @@ const SE = {
     : `<span class="btn btn-ghost" style="justify-content:center;width:100%;cursor:default">Ronda completada</span><a href="registro.html?p=${p.slug}" class="btn btn-ghost" style="justify-content:center;width:100%">Comprar en mercado secundario</a>`;
   root.innerHTML = `
   <nav class="crumbs"><a href="proyectos.html">Proyectos</a> / <span>${p.name}</span></nav>
-  <div class="pd-hero-img" style="background-image:linear-gradient(180deg,rgba(10,11,12,0) 50%,rgba(10,11,12,.6)),url(assets/img/${p.slug}.jpg)" role="img" aria-label="${p.name}"></div>
+  <div class="pd-hero-img" style="background-image:linear-gradient(180deg,rgba(10,11,12,0) 50%,rgba(10,11,12,.6)),url(assets/img/${p.slug}.webp)" role="img" aria-label="${p.name}"></div>
   <div class="pd-head" style="--c:${p.color}">
     <div class="tags"><span class="pill">${p.flag} ${p.sector} · ${p.country}</span><span class="status ${SE.statusClass(p.status)}">${p.status}</span><span class="risk ${rc}">${rl}</span></div>
     <h1 class="page-title" style="margin:18px 0 12px;text-align:left">${p.name}</h1>
@@ -472,7 +472,7 @@ const FORM = { endpoint: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 
   const cat=document.createElement('div'); cat.id='catalog';
   const open=PROJECTS.filter(p=>p.status==='Abierto').sort((a,b)=>b.raised/b.hardcap-a.raised/a.hardcap).slice(0,3);
   box.innerHTML=open.map(p=>{const [rl,rc]=SE.riskLabel(p.risk),pct=p.raised/p.hardcap*100;return `<a href="proyecto.html?p=${p.slug}" class="card proj reveal on">
-    <div class="top img" style="background:linear-gradient(180deg,rgba(10,11,12,.05) 30%,rgba(10,11,12,.85)),url(assets/img/${p.slug}.jpg) center/cover,#171a1c"><span class="pill">${p.flag} ${p.sector} · ${p.country}</span><span class="risk ${rc}">${rl}</span><span class="status ${SE.statusClass(p.status)}">${p.status}</span></div>
+    <div class="top img" style="background:linear-gradient(180deg,rgba(10,11,12,.05) 30%,rgba(10,11,12,.85)),url(assets/img/${p.slug}.webp) center/cover,#171a1c"><span class="pill">${p.flag} ${p.sector} · ${p.country}</span><span class="risk ${rc}">${rl}</span><span class="status ${SE.statusClass(p.status)}">${p.status}</span></div>
     <div class="body"><div><h3>${p.name}</h3><p>${p.summary}</p></div>
     <div class="kv"><div><small>Retorno estimado</small><b>${p.target}</b></div><div><small>Plazo</small><b>${p.term} meses</b></div><div><small>Ticket mín.</small><b>US$${p.ticket}</b></div></div>
     <div>${SE.capmeter(p)}</div>
@@ -712,7 +712,7 @@ const MARKET_AVG=.062;
     $('ts-pos').innerHTML=pos.length?pos.map(p=>`<tr><td class="mono">${p.instId.split('-').slice(0,2).join('/')}</td><td><span class="side ${p.side==='short'?'sell':'buy'}">${p.side==='short'?'CORTO':'LARGO'}</span></td><td class="mono">${px(Math.abs(p.size))}</td><td class="mono">${px(p.avgPx)}</td><td class="mono">${px(p.markPx)}</td><td class="mono ${cls(p.upl)}">${usd(p.upl)}</td></tr>`).join('')
       :'<tr><td colspan="6" style="color:var(--mute)">Sin posiciones abiertas en este momento.</td></tr>';
     $('ts-fills').innerHTML=fills.slice(0,8).map(f=>`<div class="pos"><span class="mono">${f.instId.split('-').slice(0,2).join('/')} <small style="color:var(--mute)">${new Date(f.ts).toLocaleString('es-ES',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</small></span><span class="side ${f.side==='sell'?'sell':'buy'}">${f.side==='sell'?'VENTA':'COMPRA'}</span><span class="mono ${cls(f.pnl)}">${f.pnl?usd(f.pnl):'abre'}</span></div>`).join('')||'<p style="color:var(--mute);font-size:13px">Sin operaciones recientes.</p>';
-    $('ts-src').innerHTML=d.demo?'<span class="dot" style="background:var(--mute)"></span> Datos de demostración':'<span class="dot"></span> En vivo desde OKX';
+    $('ts-src').innerHTML=d.demo?'<span class="dot" style="background:var(--mute)"></span> Datos ilustrativos':'<span class="dot"></span> En vivo desde OKX';
     $('ts-upd').textContent=d.demo?'':'Actualizado '+new Date(d.updatedAt).toLocaleTimeString('es-ES');
   }
   async function load(){
