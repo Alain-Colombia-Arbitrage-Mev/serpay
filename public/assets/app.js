@@ -259,7 +259,7 @@ const SE = {
   function render(f) {
     box.innerHTML = PROJECTS.filter(p => f === 'all' || (f === 'app' ? p.app : p.status === f)).map(p => {
       const [rl, rc] = SE.riskLabel(p.risk), pct = p.raised / p.hardcap * 100;
-      return `<a href="proyecto.html?p=${p.slug}" class="card proj">
+      return `<a href="/proyecto?p=${p.slug}" class="card proj">
         <div class="top img" style="background:linear-gradient(180deg,rgba(10,11,12,.05) 30%,rgba(10,11,12,.85)),url(assets/img/${p.slug}.webp) center/cover,#171a1c">
           <span class="pill">${p.flag} ${p.sector} · ${p.country}</span><span class="risk ${rc}">${rl}</span>
           <span class="status ${SE.statusClass(p.status)}">${p.status}</span>
@@ -289,11 +289,11 @@ const SE = {
   const p = PROJECTS.find(x => x.slug === slug) || PROJECTS[0];
   document.title = p.name + ' — inkuby';
   const [rl, rc] = SE.riskLabel(p.risk), pct = p.raised / p.hardcap * 100, days = SE.daysLeft(p.deadline);
-  const cta = p.status === 'Abierto' ? `<a href="registro.html?p=${p.slug}" class="btn btn-lime" style="justify-content:center;width:100%">Participar en este proyecto →</a>`
-    : p.status === 'Próximamente' ? `<a href="registro.html?p=${p.slug}" class="btn btn-lime" style="justify-content:center;width:100%">Avisarme cuando abra →</a>`
-    : `<span class="btn btn-ghost" style="justify-content:center;width:100%;cursor:default">Ronda completada</span><a href="registro.html?p=${p.slug}" class="btn btn-ghost" style="justify-content:center;width:100%">Comprar en mercado secundario</a>`;
+  const cta = p.status === 'Abierto' ? `<a href="/registro?p=${p.slug}" class="btn btn-lime" style="justify-content:center;width:100%">Participar en este proyecto →</a>`
+    : p.status === 'Próximamente' ? `<a href="/registro?p=${p.slug}" class="btn btn-lime" style="justify-content:center;width:100%">Avisarme cuando abra →</a>`
+    : `<span class="btn btn-ghost" style="justify-content:center;width:100%;cursor:default">Ronda completada</span><a href="/registro?p=${p.slug}" class="btn btn-ghost" style="justify-content:center;width:100%">Comprar en mercado secundario</a>`;
   root.innerHTML = `
-  <nav class="crumbs"><a href="proyectos.html">Proyectos</a> / <span>${p.name}</span></nav>
+  <nav class="crumbs"><a href="/proyectos">Proyectos</a> / <span>${p.name}</span></nav>
   <div class="pd-hero-img" style="background-image:linear-gradient(180deg,rgba(10,11,12,0) 50%,rgba(10,11,12,.6)),url(assets/img/${p.slug}.webp)" role="img" aria-label="${p.name}"></div>
   <div class="pd-head" style="--c:${p.color}">
     <div class="tags"><span class="pill">${p.flag} ${p.sector} · ${p.country}</span><span class="status ${SE.statusClass(p.status)}">${p.status}</span><span class="risk ${rc}">${rl}</span></div>
@@ -338,7 +338,7 @@ const SE = {
           <div class="r"><span>Vox Populi, máximo 35 % del neto</span><span>hasta US$${(net * .35).toFixed(2).replace('.', ',')}</span></div>
           <div class="r"><span>Cancelación mensual estimada</span><span>${(a.churn * 100).toFixed(0)} %</span></div>
         </div>
-        <a href="economia-apps.html" class="go" style="display:inline-block;margin-top:14px">Ver el flujo económico completo y el runway de la red →</a>
+        <a href="/economia-apps" class="go" style="display:inline-block;margin-top:14px">Ver el flujo económico completo y el runway de la red →</a>
       </div>`; })() : ''}
       <div class="card pd-sec"><h3>Uso de los fondos</h3>${p.use.map(([k, v]) => `<div class="usebar"><div><span>${k}</span><b>${v} %</b></div><div class="bar"><i style="width:${v}%"></i></div></div>`).join('')}</div>
       <div class="card pd-sec"><h3>Hitos</h3><div class="miles">${p.milestones.map(([d, t, ok]) => `<div class="${ok ? 'ok' : ''}"><span></span><small>${d}</small><b>${t}</b></div>`).join('')}</div></div>
@@ -364,7 +364,7 @@ const SE = {
           <div class="r"><span>Contrato del token</span><span class="mono mute">Se publica al desplegar</span></div>
           <div class="r"><span>Wallet administrativa del proyecto</span><span class="mono mute">Multisig 2 de 3 · se publica al desplegar</span></div>
         </div>
-        <a href="tecnologia.html#erc6960" class="go" style="display:inline-block;margin-top:14px">Cómo funcionan nuestros contratos →</a>
+        <a href="/tecnologia#erc6960" class="go" style="display:inline-block;margin-top:14px">Cómo funcionan nuestros contratos →</a>
       </div>
       <div class="card pd-sec"><h3>Contabilidad on-chain <span class="pill" style="font-weight:400;margin-left:8px">Vista de ejemplo</span></h3>
         ${p.ledger.length ? `<div class="tscroll"><table><thead><tr><th>Fecha</th><th>Concepto</th><th>Monto</th><th>Tx</th></tr></thead><tbody>${p.ledger.map(([d, c, a]) => `<tr><td>${d}</td><td>${c}</td><td class="${a > 0 ? 'up' : ''}">${a > 0 ? '+ ' : '− '}${SE.usd(Math.abs(a))}</td><td class="mono hash">0x${Math.random().toString(16).slice(2, 6)}…${Math.random().toString(16).slice(2, 6)}</td></tr>`).join('')}</tbody></table></div>`
@@ -444,7 +444,7 @@ const FORM = { endpoint: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 
   document.querySelectorAll('.lead-form').forEach(f => {
     if (ref) f.elements['ref'].value = ref;
     const proj = params.get('p');
-    const byPage = { 'credito.html': 'Prestar o pedir crédito', 'credito': 'Prestar o pedir crédito', 'trading.html': 'inkuby Quant (trading)', 'red.html': 'Vox Populi (referidos)', 'vox-populi.html': 'Vox Populi (promover proyectos)', 'negocio.html': 'Remesas y tarjeta' };
+    const byPage = { credito: 'Prestar o pedir crédito', trading: 'inkuby Quant (trading)', red: 'Vox Populi (referidos)', 'vox-populi': 'Vox Populi (promover proyectos)', negocio: 'Remesas y tarjeta' };
     const pg = location.pathname.split('/').pop();
     if (byPage[pg]) f.elements['interest'].value = byPage[pg];
     if (proj) f.elements['interest'].value = 'Participar en proyectos';
@@ -471,7 +471,7 @@ const FORM = { endpoint: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 
   document.getElementById('pcount').textContent=PROJECTS.length;
   const cat=document.createElement('div'); cat.id='catalog';
   const open=PROJECTS.filter(p=>p.status==='Abierto').sort((a,b)=>b.raised/b.hardcap-a.raised/a.hardcap).slice(0,3);
-  box.innerHTML=open.map(p=>{const [rl,rc]=SE.riskLabel(p.risk),pct=p.raised/p.hardcap*100;return `<a href="proyecto.html?p=${p.slug}" class="card proj reveal on">
+  box.innerHTML=open.map(p=>{const [rl,rc]=SE.riskLabel(p.risk),pct=p.raised/p.hardcap*100;return `<a href="/proyecto?p=${p.slug}" class="card proj reveal on">
     <div class="top img" style="background:linear-gradient(180deg,rgba(10,11,12,.05) 30%,rgba(10,11,12,.85)),url(assets/img/${p.slug}.webp) center/cover,#171a1c"><span class="pill">${p.flag} ${p.sector} · ${p.country}</span><span class="risk ${rc}">${rl}</span><span class="status ${SE.statusClass(p.status)}">${p.status}</span></div>
     <div class="body"><div><h3>${p.name}</h3><p>${p.summary}</p></div>
     <div class="kv"><div><small>Retorno estimado</small><b>${p.target}</b></div><div><small>Plazo</small><b>${p.term} meses</b></div><div><small>Ticket mín.</small><b>US$${p.ticket}</b></div></div>
@@ -581,13 +581,13 @@ const FORM = { endpoint: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 
     _:['¿Con cuánto te gustaría empezar?',['Aún no lo sé, quiero aprender','Menos de US$500','US$500 – US$5.000','Más de US$5.000']]
   };
   const NEXT={
-    proyectos:['Mientras tanto, revisa los proyectos abiertos y usa la calculadora de cada uno.',[['proyectos.html','Ver proyectos abiertos →',1],['tecnologia.html#avalanche','Cómo verificarlo en la blockchain']]],
-    quant:['Mientras tanto, mira el reparto y los límites de riesgo de inkuby Quant.',[['trading.html#reparto','Ver cómo se reparte →',1],['safe.html','Cómo funciona tu Safe']]],
-    credito:['Mientras tanto, calcula lo que generaría tu dinero en cada pool.',[['credito.html#prestar','Abrir el simulador →',1],['credito.html#pedir','Cómo funciona la línea de crédito']]],
-    vox:['Tu código de Vox Populi llega con tu acceso. Mientras tanto, calcula lo que podría generar tu comunidad.',[['vox-populi.html#campanas','Ver campañas activas']]],
-    tarjeta:['Mientras tanto, conoce la tarjeta y cuánto cuestan las remesas.',[['negocio.html#tarjeta','Ver la tarjeta →',1],['negocio.html#comisiones','Todas las comisiones']]],
-    financiar:['Nuestro equipo te escribe para entender tu proyecto.',[['vox-populi.html#para-proyectos','Lanzar una campaña →',1],['proyectos.html#caps','Cómo funcionan las rondas']]],
-    explorar:['Empieza por aquí: tres páginas que explican todo.',[['tecnologia.html','Cómo funciona →',1],['safe.html','Cómo se protege el dinero'],['negocio.html','Cómo ganamos dinero']]]
+    proyectos:['Mientras tanto, revisa los proyectos abiertos y usa la calculadora de cada uno.',[['/proyectos','Ver proyectos abiertos →',1],['/tecnologia#avalanche','Cómo verificarlo en la blockchain']]],
+    quant:['Mientras tanto, mira el reparto y los límites de riesgo de inkuby Quant.',[['/trading#reparto','Ver cómo se reparte →',1],['/safe','Cómo funciona tu Safe']]],
+    credito:['Mientras tanto, calcula lo que generaría tu dinero en cada pool.',[['/credito#prestar','Abrir el simulador →',1],['/credito#pedir','Cómo funciona la línea de crédito']]],
+    vox:['Tu código de Vox Populi llega con tu acceso. Mientras tanto, calcula lo que podría generar tu comunidad.',[['/vox-populi#campanas','Ver campañas activas']]],
+    tarjeta:['Mientras tanto, conoce la tarjeta y cuánto cuestan las remesas.',[['/negocio#tarjeta','Ver la tarjeta →',1],['/negocio#comisiones','Todas las comisiones']]],
+    financiar:['Nuestro equipo te escribe para entender tu proyecto.',[['/vox-populi#para-proyectos','Lanzar una campaña →',1],['/proyectos#caps','Cómo funcionan las rondas']]],
+    explorar:['Empieza por aquí: tres páginas que explican todo.',[['/tecnologia','Cómo funciona →',1],['/safe','Cómo se protege el dinero'],['/negocio','Cómo ganamos dinero']]]
   };
   const state={goal:null,amount:null,channel:'whatsapp',frequency:'relevante',project:params.get('p')||null,ref:null};
   try{state.ref=params.get('ref')||localStorage.getItem('se_ref');if(params.get('ref'))localStorage.setItem('se_ref',params.get('ref'))}catch(e){}
@@ -751,13 +751,13 @@ const INV_DEMO=[{"name":"Andrés M.","country":"Colombia","amount":2500,"project
   }
   /* Buscador */
   const PAGES=[
-    ['index.html','Inicio','Proyectos con smart wallet y contabilidad abierta'],['proyectos.html','Proyectos','Catálogo de rondas con soft cap y hard cap'],
-    ['presentar-proyecto.html','Presentar proyecto','Listing fee US$15.000, evaluación e informe de validación'],['lanza-tu-proyecto.html','Lanza tu proyecto','Programa de lanzamiento para fundadores'],
-    ['trading.html','inkuby Quant','EA para MQL5, fee de activación y utilidades'],['credito.html','Crédito y lending','Pools de crédito de la tarjeta y de remesas'],
-    ['remesas.html','Remesas','Envía dinero desde 1,2 %'],['negocio.html','Cómo ganamos','Modelo de negocio y comisiones'],['negocio.html#comisiones','Comisiones por operación','Venta, liberación de fondos y utilidades'],
-    ['vox-populi.html','Comercialización de proyectos','Ventas atribuidas y campañas'],['tesoreria.html','Tesorería','Nuestro dinero, en vivo'],['tecnologia.html','Tecnología','Blockchain, contratos y repositorio'],
-    ['safe.html','Smart wallet','Firmas, límites y recuperación'],['economia-apps.html','Ingresos recurrentes','Economía de las apps por suscripción'],['red.html','Comunidad','Programa de recomendación'],
-    ['filantropia.html','Filantropía','Ser Especial · Brasil'],['registro.html','Empezar','Crea tu cuenta en 2 minutos']];
+    ['/','Inicio','Proyectos con smart wallet y contabilidad abierta'],['/proyectos','Proyectos','Catálogo de rondas con soft cap y hard cap'],
+    ['/presentar-proyecto','Presentar proyecto','Listing fee US$15.000, evaluación e informe de validación'],['/lanza-tu-proyecto','Lanza tu proyecto','Programa de lanzamiento para fundadores'],
+    ['/trading','inkuby Quant','EA para MQL5, fee de activación y utilidades'],['/credito','Crédito y lending','Pools de crédito de la tarjeta y de remesas'],
+    ['/remesas','Remesas','Envía dinero desde 1,2 %'],['/negocio','Cómo ganamos','Modelo de negocio y comisiones'],['/negocio#comisiones','Comisiones por operación','Venta, liberación de fondos y utilidades'],
+    ['/vox-populi','Comercialización de proyectos','Ventas atribuidas y campañas'],['/tesoreria','Tesorería','Nuestro dinero, en vivo'],['/tecnologia','Tecnología','Blockchain, contratos y repositorio'],
+    ['/safe','Smart wallet','Firmas, límites y recuperación'],['/economia-apps','Ingresos recurrentes','Economía de las apps por suscripción'],['/red','Comunidad','Programa de recomendación'],
+    ['/filantropia','Filantropía','Ser Especial · Brasil'],['/registro','Empezar','Crea tu cuenta en 2 minutos']];
   const so=document.getElementById('srch'),sb=document.getElementById('srch-btn');
   if(so&&sb){
     const inp=so.querySelector('input'),res=so.querySelector('.ik-search-res');

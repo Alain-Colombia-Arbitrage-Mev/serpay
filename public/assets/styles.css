@@ -177,7 +177,7 @@
   /* TOAST */
   .toast{position:fixed;left:20px;bottom:20px;z-index:60;width:340px;max-width:calc(100vw - 32px);display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;
     padding:14px 14px 14px 16px;border-radius:18px;background:rgba(255,255,255,.94);border:1px solid var(--line);backdrop-filter:blur(12px);
-    box-shadow:0 20px 50px -20px rgba(0,0,0,.8),0 0 0 1px rgba(23,86,79,.06);transform:translateY(140%);opacity:0;transition:transform .55s cubic-bezier(.2,.9,.3,1.2),opacity .4s}
+    box-shadow:0 20px 50px -20px rgba(0,0,0,.8),0 0 0 1px rgba(23,86,79,.06);transform:translateY(140%);opacity:0;transition:transform .55s var(--ease-out),opacity .4s}
   .toast.show{transform:none;opacity:1}
   .toast .flag{width:44px;height:44px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:24px;position:relative}
   .toast .flag::after{content:"";position:absolute;right:-3px;bottom:-3px;width:12px;height:12px;border-radius:50%;background:var(--lime-bg);border:2px solid #EAF1EF;box-shadow:0 0 10px var(--lime)}
@@ -457,9 +457,6 @@
 
   /* ===== DESIGN POLISH ===== */
   body{background:radial-gradient(1400px 700px at 50% -260px,rgba(23,86,79,.07),transparent 60%),var(--bg)}
-  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-    background-image:linear-gradient(rgba(16,61,64,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(16,61,64,.028) 1px,transparent 1px);
-    background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 10%,transparent 75%)}
   main,footer{position:relative;z-index:1}
   nav{position:sticky;top:0;z-index:100}
   nav{transition:background .3s,border-color .3s}
@@ -475,7 +472,7 @@
   .card{box-shadow:inset 0 1px 0 rgba(16,61,64,.045),0 30px 60px -40px rgba(0,0,0,.8)}
   .card:not(.term):not(.calc):not(.signup):not(.arch):not(.code){transition:border-color .25s,transform .25s,box-shadow .25s}
   .step:hover,.rk:hover,.streams > div:hover,.rules > div:hover,.engine:hover{border-color:#343a40;transform:translateY(-2px)}
-  .pillars b{background:linear-gradient(180deg,#fff,#c9ccc4);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .pillars b{color:var(--ik-petrol)}
   .pillars b i{-webkit-text-fill-color:var(--lime)}
   .reveal{transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 
@@ -515,7 +512,7 @@
   /* Footer wordmark */
   footer{overflow:hidden}
   .wordmark{font-size:clamp(90px,19vw,260px);font-weight:600;letter-spacing:-.06em;line-height:.8;margin-top:50px;text-align:center;
-    background:linear-gradient(180deg,rgba(16,61,64,.09),rgba(16,61,64,0));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+    color:rgba(16,61,64,.07);user-select:none}
 
   /* MOBILE MENU (panel) */
   .menu-cta{display:none}
@@ -1365,7 +1362,7 @@ footer.ik-foot{background:#0F2427;color:#DCE6E4;padding:56px 0 34px;margin-top:0
 .ik-phero-img{border-radius:18px;aspect-ratio:475/232;background:#24484A url(img/hub-bajio.webp) center/cover;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
 .ik-band{background:var(--ik-lime);color:var(--ik-petrol)}
 .ik-band-in{display:grid;grid-template-columns:repeat(3,1fr)}
-.ik-band-in>div{padding:30px 28px;border-left:2px solid rgba(16,61,64,.18)}
+.ik-band-in>div{padding:30px 28px;border-left:1px solid rgba(16,61,64,.18)}
 .ik-band-in>div:first-child{border-left:0;padding-left:0}
 .ik-band b{display:block;font-size:44px;font-weight:600;letter-spacing:-.04em;line-height:1.1}
 .ik-band strong{display:block;font-size:21px;font-weight:500;margin:4px 0}
@@ -1544,3 +1541,96 @@ section.ik-phero,section.ik-band,section.ik-talk,section.ik-fhero{padding:0}
   .ik-if-b span{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){.ik-inv-float{transition:none}.ik-if-card.enter{animation:none}}
+
+/* =========================================================
+   Refinamiento · portada y shell (capa de ajustes sobre el sistema)
+   ========================================================= */
+:root{--ease-out:cubic-bezier(.2,.7,.2,1)}
+
+/* Ritmo vertical y jerarquía tipográfica */
+.ik-sec{padding:clamp(72px,8vw,112px) 0}
+.ik-head-row{margin-bottom:clamp(26px,3vw,40px)}
+.ik-h1{letter-spacing:-.04em;text-wrap:balance}
+.ik-h2{letter-spacing:-.035em;text-wrap:balance}
+.ik-p{text-wrap:pretty}
+.ik-kicker,.eyebrow{letter-spacing:.13em}
+
+/* Cifras tabulares en todos los datos */
+.ik-ledger .amt,.ik-ledger td,.kv b,.capbar,.capinfo,.ik-count,.ik-if-b span,.ik-pillars b{font-variant-numeric:tabular-nums}
+
+/* Hero */
+.ik-hero{min-height:clamp(520px,64vh,610px)}
+.ik-hero-in{padding:48px 24px 60px}
+.ik-hero h1{margin:16px 0 18px}
+.ik-hero .btn-outline-light{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.07)}
+.ik-hero .btn-outline-light:hover{border-color:rgba(255,255,255,.9);background:rgba(255,255,255,.15)}
+.ik-hero-micro,.ik-hero-proof{color:#C9D7D5}
+
+/* Libro contable: más compacto y legible */
+.ik-ledger{padding:20px 22px;border-radius:18px}
+.ik-ledger-h{margin-bottom:12px}
+.ik-ledger-h b{font-size:20px}
+.ik-ledger-bal{padding:14px 16px}
+.ik-ledger-bal .amt{font-size:30px}
+.ik-ledger th{font-size:11.5px;letter-spacing:.1em}
+.ik-ledger td{padding:8px 0}
+.ik-ledger-note{font-size:12.5px;margin-top:10px}
+
+/* Pilares bajo el hero: columnas separadas por hairline en vez de aire */
+.ik-pillars{gap:0}
+.ik-pillars>div{padding:28px 24px 26px;border-right:1px solid var(--ik-line)}
+.ik-pillars>div:first-child{padding-left:0}
+.ik-pillars>div:last-child{border-right:0;padding-right:0}
+.ik-pillars b{font-size:20px}
+
+/* Tarjetas de proyecto: menos caja dentro de caja */
+.projects{gap:20px}
+.proj{border-radius:18px;transition:transform .22s var(--ease-out),box-shadow .22s var(--ease-out),border-color .22s var(--ease-out)}
+.proj:hover{transform:translateY(-4px)}
+.proj .top{height:164px}
+.proj .body{padding:24px;gap:18px}
+.proj h3{font-size:21px;letter-spacing:-.025em}
+.proj p{font-size:14.5px;line-height:1.5;color:var(--ik-muted)}
+.kv{gap:0;padding-top:14px;border-top:1px solid var(--ik-line)}
+.kv div{background:none;border-radius:0;padding:0 14px;border-left:1px solid var(--ik-line)}
+.kv div:first-child{padding-left:0;border-left:0}
+.kv small{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ik-muted);margin-bottom:5px}
+.kv b{font-size:18px;letter-spacing:-.02em}
+.proj .go{margin-top:auto;padding-top:14px;border-top:1px solid var(--ik-line);display:flex;align-items:center;justify-content:space-between;font-weight:600;transition:color .2s var(--ease-out)}
+.proj:hover .go{color:var(--ik-accent)}
+
+/* Movimiento: un solo gesto, más corto y con curva propia */
+.reveal{transform:translateY(14px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)}
+.ik-hero-in>*{animation:heroIn .7s var(--ease-out) both}
+.ik-hero-in>*:nth-child(2){animation-delay:.08s}
+@keyframes heroIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* Superficies del navegador */
+html{scrollbar-color:var(--ik-line-strong) transparent;scrollbar-width:thin}
+.ik-foot a{color:var(--ik-soft);transition:color .15s ease}
+.ik-foot a:hover{color:var(--ik-text);text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:980px){
+  .ik-pillars>div{padding:22px 18px;border-right:0}
+  .ik-pillars>div:first-child{padding-left:18px}
+}
+@media (max-width:760px){
+  .kv{grid-template-columns:repeat(3,1fr)}
+  .kv div{padding:0 10px}
+  .kv div:nth-child(3){border-left:1px solid var(--ik-line);padding-left:10px}
+  .kv small{font-size:9.5px;letter-spacing:.06em}
+  .kv b{font-size:16px}
+}
+
+/* Pasos y etapas: menos mono decorativo, más aire útil */
+.ik-steps{gap:18px;margin-top:clamp(32px,3.4vw,48px)}
+.ik-step{padding:26px;border-radius:16px}
+.ik-step .n{font:600 12px/1 var(--ik-font);letter-spacing:.14em;color:var(--ik-accent);font-variant-numeric:tabular-nums}
+.ik-step b{font-size:19px;margin:18px 0 6px}
+.ik-step p{font-size:14.5px;line-height:1.55;color:var(--ik-muted)}
+
+.ik-stage{min-height:300px;padding:22px;border-radius:18px}
+.ik-stage small{font-size:12px;letter-spacing:.14em;opacity:.92}
+.ik-stage h3{letter-spacing:.005em;margin:12px 0 14px;font-size:clamp(22px,2.2vw,28px)}
+.ik-stage p{font-size:15.5px;line-height:1.5}
+.ik-stage .ft span{opacity:.9}
