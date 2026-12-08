@@ -13,7 +13,7 @@ SRC="$(cd "$(dirname "$0")/.." && pwd)"
 TMP="${TMPDIR:-/tmp}/inkuby-next-build"
 
 mkdir -p "$TMP"
-rsync -a --exclude node_modules --exclude .next --exclude .open-next \
+rsync -a --delete --exclude node_modules --exclude .next --exclude .open-next \
       --exclude '._*' --exclude '.DS_Store' "$SRC/" "$TMP/"
 
 if [ ! -d "$TMP/node_modules" ]; then
