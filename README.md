@@ -58,6 +58,17 @@ Los datos salen de `public/assets/investors.json`; si está vacío rota los 50 p
 (`square-us-es.pen`, nodos `hCN1S` y `OL8j0`). Al publicar aportes reales basta con llenar ese JSON:
 las fotos y banderas admiten URL o emoji.
 
+## Estilos y Tailwind
+
+El sitio usa su propia hoja de estilos (`public/assets/styles.css`, clases `ik-*`) y además tiene
+**Tailwind CSS v4** disponible para lo nuevo.
+
+- Se carga en `app/tailwind.css` **sin preflight**, para no tocar el reset ni los estilos existentes.
+- Tokens de marca listos para usar: `bg-petrol`, `text-lime`, `bg-paper`, `text-muted`, `border-line`,
+  `font-sans`, `font-mono`, `rounded-card`, `shadow-card` (definidos en `@theme`).
+- Las utilidades conviven con las clases actuales; la migración puede hacerse componente a componente
+  sin romper nada.
+
 ## Despliegue en Cloudflare
 
 ```bash

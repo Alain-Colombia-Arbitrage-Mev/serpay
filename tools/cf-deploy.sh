@@ -16,9 +16,11 @@ mkdir -p "$TMP"
 rsync -a --delete --exclude node_modules --exclude .next --exclude .open-next \
       --exclude '._*' --exclude '.DS_Store' "$SRC/" "$TMP/"
 
-if [ ! -d "$TMP/node_modules" ]; then
-  echo "· copiando node_modules (solo la primera vez)"
-  rsync -a "$SRC/node_modules/" "$TMP/node_modules/"
+# node_modules se copia la primera vez y se refresca si cambió package-lock.json
+if [ ! -d "$TMP/node_modules" ] || [ "$SRC/package-lock.json" -nt "$TMP/node_modules/.copied" ]; then
+  echo "· copiando node_modules"
+  rsync -a --delete "$SRC/node_modules/" "$TMP/node_modules/"
+  touch "$TMP/node_modules/.copied"
 fi
 
 cd "$TMP"

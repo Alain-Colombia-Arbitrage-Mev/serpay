@@ -1,0 +1,24 @@
+/* Tailwind v4 sin preflight: el sitio ya trae su propio reset y su CSS.
+   Solo se cargan el tema (tokens de marca) y las utilidades. */
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@theme {
+  --color-petrol: #103d40;
+  --color-petrol-deep: #0d292c;
+  --color-lime: #ccf36b;
+  --color-lime-soft: #d9f78c;
+  --color-paper: #f4f7f6;
+  --color-inset: #eaf1ef;
+  --color-line: #cfdcd9;
+  --color-ink: #123537;
+  --color-muted: #516867;
+
+  --font-sans: var(--font-urbanist), Urbanist, system-ui, sans-serif;
+  --font-mono: var(--font-mono), 'IBM Plex Mono', ui-monospace, monospace;
+
+  --radius-card: 14px;
+  --shadow-card: 0 2px 6px rgb(16 61 64 / 0.07), 0 20px 44px -22px rgb(16 61 64 / 0.5);
+}

@@ -1,4 +1,5 @@
 import Script from 'next/script';
+import './tailwind.css';
 import { Urbanist, IBM_Plex_Mono } from 'next/font/google';
 import Defs from '@/components/Defs';
 import Nav from '@/components/Nav';
@@ -30,7 +31,7 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="stylesheet" href={`/assets/styles.css?v=${V}`} />
       </head>
-      <body>
+      <body className="antialiased">
         <Defs />
         <Nav />
         {children}
