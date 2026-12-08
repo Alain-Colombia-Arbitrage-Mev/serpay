@@ -812,10 +812,10 @@ const ACTIVITY={endpoint:null};
   }).catch(()=>{});
 })();
 
-/* ===== Caja flotante: nuevos inversionistas =====
-   Abajo a la izquierda, una tarjeta a la vez. Usa /assets/investors.json cuando trae
-   aportes confirmados; mientras esté vacío rota los perfiles ilustrativos del diseño
-   (INV_DEMO, generado por tools/make_inversionistas.py) siempre marcados DEMO. */
+/* ===== Tarjeta flotante de aportes (aparece y desaparece) =====
+   Abajo a la izquierda: entra, se queda unos segundos, sale y vuelve con otro aporte.
+   Usa /assets/investors.json cuando trae aportes confirmados; si está vacío rota los
+   perfiles del diseño (INV_DEMO). */
 const INVESTORS={endpoint:'/assets/investors.json'};
 (async function(){
   const box=document.getElementById('inv-float');if(!box)return;
@@ -827,7 +827,6 @@ const INVESTORS={endpoint:'/assets/investors.json'};
   const list=(demo?(typeof INV_DEMO!=='undefined'?INV_DEMO:[]):data).slice(0,60);
   if(!list.length)return;
 
-  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const money=n=>'US$'+Math.round(+n||0).toLocaleString('de-DE');
   const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
   const when=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v||''));const d=m?new Date(+m[1],+m[2]-1,+m[3]):new Date(v);return isNaN(d)?String(v||''):d.getDate()+' '+MES[d.getMonth()]+' '+d.getFullYear()};
@@ -837,10 +836,10 @@ const INVESTORS={endpoint:'/assets/investors.json'};
   const card=document.getElementById('inv-card'),photo=document.getElementById('inv-photo'),flagImg=document.getElementById('inv-flag');
   const iniEl=document.getElementById('inv-ini'),nameEl=document.getElementById('inv-name'),subEl=document.getElementById('inv-sub'),metaEl=document.getElementById('inv-meta');
   const prev=document.getElementById('inv-prev'),next=document.getElementById('inv-next'),playEl=document.getElementById('inv-play'),closeEl=document.getElementById('inv-close');
-  const tag=box.querySelector('.ik-if-tag em');
-  if(tag)tag.hidden=!demo;
 
-  let i=0;
+  const SHOW=7000,GAP=5500,FIRST=2600;
+  let i=0,visible=false,paused=false,hold=false,firstShow=true,showT=0,hideT=0;
+
   function render(step){
     i=(i+(step||0)+list.length)%list.length;
     const p=list[i]||{};
@@ -849,35 +848,46 @@ const INVESTORS={endpoint:'/assets/investors.json'};
     if(img(p.flag)){flagImg.src=p.flag;flagImg.hidden=false}else{flagImg.removeAttribute('src');flagImg.hidden=true}
     nameEl.textContent=(p.name||'')+(p.country?' · '+p.country:'');
     subEl.textContent=money(p.amount)+(p.project?' · '+p.project:'');
-    metaEl.textContent=when(p.at)+' · '+(demo?'Datos de muestra':'Confirmado');
+    metaEl.textContent=when(p.at);
     card.classList.remove('enter');void card.offsetWidth;card.classList.add('enter');
   }
+  function syncPlay(){if(!playEl)return;playEl.textContent=paused?'Reproducir':'Pausar';playEl.setAttribute('aria-pressed',String(paused))}
+  function scheduleHide(){clearTimeout(hideT);if(!visible||paused)return;hideT=setTimeout(hide,SHOW)}
+  function scheduleShow(){clearTimeout(showT);if(paused||hold||document.hidden)return;showT=setTimeout(show,GAP)}
+  function show(){
+    if(visible)return;
+    visible=true;render(firstShow?0:1);firstShow=false;
+    box.classList.add('on');box.removeAttribute('inert');box.setAttribute('aria-hidden','false');
+    document.body.classList.add('has-inv-float');
+    scheduleHide();
+  }
+  function hide(){
+    if(!visible)return;
+    visible=false;
+    box.classList.remove('on');box.setAttribute('aria-hidden','true');box.setAttribute('inert','');
+    document.body.classList.remove('has-inv-float');
+    scheduleShow();
+  }
+  function off(){clearTimeout(showT);clearTimeout(hideT);visible=false;box.classList.remove('on');
+    box.setAttribute('aria-hidden','true');box.setAttribute('inert','');document.body.classList.remove('has-inv-float');
+    try{sessionStorage.setItem('ik_invf_off','1')}catch(e){}}
 
-  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let playing=!reduce,timer=0,hold=false;
-  const schedule=()=>{clearInterval(timer);if(playing&&!reduce&&!hold&&!document.hidden)timer=setInterval(()=>render(1),5000);
-    if(playEl){playEl.textContent=playing?'Pausar':'Reproducir';playEl.setAttribute('aria-pressed',String(!playing))}};
-  const stop=()=>{clearInterval(timer);timer=0};
-  const hide=()=>{stop();box.classList.remove('show');document.body.classList.remove('has-inv-float');setTimeout(()=>{box.hidden=true},300);
-    try{sessionStorage.setItem('ik_invf_off','1')}catch(e){}};
+  if(prev)prev.onclick=()=>{render(-1);if(!visible)show();else scheduleHide()};
+  if(next)next.onclick=()=>{render(1);if(!visible)show();else scheduleHide()};
+  if(playEl)playEl.onclick=()=>{paused=!paused;clearTimeout(hideT);if(paused&&!visible)show();else if(!paused)scheduleHide();syncPlay()};
+  if(closeEl)closeEl.onclick=off;
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&visible)off()});
+  box.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;hold=true;clearTimeout(hideT)});
+  box.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;hold=false;if(visible)scheduleHide()});
+  box.addEventListener('focusin',()=>{hold=true;clearTimeout(hideT)});
+  box.addEventListener('focusout',e=>{if(!box.contains(e.relatedTarget)){hold=false;if(visible)scheduleHide()}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(showT);clearTimeout(hideT)}else{if(visible)scheduleHide();else scheduleShow()}});
 
-  if(prev)prev.onclick=()=>{render(-1);schedule()};
-  if(next)next.onclick=()=>{render(1);schedule()};
-  if(playEl)playEl.onclick=()=>{playing=!playing;schedule()};
-  if(closeEl)closeEl.onclick=hide;
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)hide()});
-  box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hold=true;stop()}});
-  box.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hold=false;schedule()}});
-  box.addEventListener('focusin',()=>{hold=true;stop()});
-  box.addEventListener('focusout',e=>{if(!box.contains(e.relatedTarget)){hold=false;schedule()}});
-  document.addEventListener('visibilitychange',schedule);
-
-  render(0);
-  box.hidden=false;
-  document.body.classList.add('has-inv-float');
-  requestAnimationFrame(()=>box.classList.add('show'));
-  schedule();
+  syncPlay();
+  box.setAttribute('inert','');
+  showT=setTimeout(show,FIRST);
 })();
+
 /* ===== Presentar proyecto: solicitud + pago del listing fee con NOWPayments =====
    POST /api/listing/checkout  → crea la solicitud y la factura (devuelve id e invoice_url)
    GET  /api/listing/status?id → estado del pago, que actualiza el webhook IPN */

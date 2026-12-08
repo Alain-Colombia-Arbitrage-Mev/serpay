@@ -44,17 +44,19 @@ node --test test/listing.test.mjs   # pruebas del cobro
 tools/cf-deploy.sh # build OpenNext + wrangler deploy
 ```
 
-## Caja flotante de inversionistas
+## Tarjeta flotante de inversionistas
 
-Abajo a la izquierda, en todas las páginas: una tarjeta a la vez (retrato con bandera,
-`Nombre · País`, `Importe · Proyecto` y fecha), con `‹ Pausar ›`, cierre con `×` o `Esc` (se
-recuerda en la sesión), rotación cada 5 s y `prefers-reduced-motion` respetado. No aparece en las
-páginas con formulario (`/registro`, `/presentar-proyecto`).
+Abajo a la izquierda: entra deslizándose a los ~2,5 s, se queda 7 s, sale y vuelve a los ~5,5 s con
+otro aporte. Muestra retrato con bandera, `Nombre · País`, `Importe · Proyecto` y fecha.
 
-Los datos salen de `public/assets/investors.json`; si está vacío se muestran los 50 perfiles
-ilustrativos del diseño (`square-us-es.pen`, nodos `hCN1S` y `OL8j0`) marcados **DEMO**. Al publicar
-un aporte real basta con llenar `investors.json`: la etiqueta cambia a «Depósitos confirmados» y las
-fotos/banderas admiten URL o emoji.
+- Controles: `‹ Pausar ›` para moverse por los perfiles y `×` (o `Esc`) para desactivarla en la sesión.
+- Se detiene mientras el cursor o el foco están sobre la tarjeta y con la pestaña en segundo plano.
+- En móvil se coloca por encima de la burbuja de comunidad, que no se mueve.
+- No aparece en las páginas con formulario (`/registro`, `/presentar-proyecto`).
+
+Los datos salen de `public/assets/investors.json`; si está vacío rota los 50 perfiles del diseño
+(`square-us-es.pen`, nodos `hCN1S` y `OL8j0`). Al publicar aportes reales basta con llenar ese JSON:
+las fotos y banderas admiten URL o emoji.
 
 ## Despliegue en Cloudflare
 
