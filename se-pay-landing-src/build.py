@@ -57,12 +57,7 @@ risk=between('<!-- RISK -->','<!-- FAQ -->')
 faq=between('<!-- FAQ -->','<!-- FINAL -->').replace('2 % anual de cuota de administración sobre el capital, 20 % de success fee solo sobre la ganancia que supere el 8 % anual para el participante, y 0,75 % por operación en el mercado secundario. El plan Pro cuesta US$20 al mes y es opcional.','1,5 % al depositar y 1,5 % al retirar; 2 % anual de administración sobre el capital aportado; 20 % de success fee solo sobre la ganancia que supere el 8 % anual; y 0,75 % en el mercado secundario. Los proyectos pagan una comisión de desembolso de 3 %. El detalle completo está en la página Cómo ganamos.')
 final=between('<!-- FINAL -->','<footer>')
 footer=between('<footer>','<div class="toast"')
-toast='''<aside class="ik-ptoast" id="ik-ptoast" role="status" aria-live="polite" hidden>
-  <span class="ik-pav" aria-hidden="true"><img alt="" hidden><em></em><i></i></span>
-  <div class="pt-b"><small><span class="pt-live"></span>Aporte reciente<span class="pt-demo" hidden>DEMO</span></small><b class="pt-n"></b><p class="pt-t"></p><span class="pt-h"></span></div>
-  <button class="pt-x" type="button" aria-label="Cerrar">×</button>
-</aside>
-'''
+INVFLOAT=open(SP+'inkuby/inversionistas.html').read()
 js=s[s.index('<script>')+8:s.index('</script>')]
 # el aviso lateral antiguo (banderas + hash inventado) se sustituye por inkuby/site_js.js
 _a=js.index('  // toast\n'); _b=js.index('setTimeout(()=>{show();setInterval(show,FEED.interval)},4000);\n',_a)
@@ -140,7 +135,10 @@ def nav(active):
         html+='</div></div>'
     html+=NL+'<a href="filantropia.html"'+(' class="on"' if active=='filantropia.html' else '')+'>Filantropía</a>'
     langs=[('es','🇪🇸','Español'),('en','🇺🇸','English'),('hi','🇮🇳','हिन्दी'),('pt','🇧🇷','Português (Brasil)'),('ar','🇸🇦','العربية')]
-    lis=''.join(f'<li><button type="button" data-l="{c}" lang="{c}"{" aria-current=\"true\"" if c=="es" else ""}><span class="ik-flag">{f}</span>{n}</button></li>' for c,f,n in langs)
+    def _lang(c,f,n):
+        cur=' aria-current="true"' if c=='es' else ''
+        return f'<li><button type="button" data-l="{c}" lang="{c}"{cur}><span class="ik-flag">{f}</span>{n}</button></li>'
+    lis=''.join(_lang(c,f,n) for c,f,n in langs)
     return f"""<nav class="ik-nav" aria-label="Principal">
   <div class="ik-bar">
     <a href="index.html" class="ik-brand" aria-label="inkuby, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#ik-logo"/></svg><b>inkuby</b></a>
@@ -250,7 +248,7 @@ def page(fn,title,desc,body,sub=True):
 <main{' class="sub"' if sub else ''}>
 {body}</main>
 
-{footer}{COMMUNITY}{toast}<script src="assets/projects.js?v={VER}"></script>
+{footer}{COMMUNITY}{INVFLOAT}<script src="assets/projects.js?v={VER}"></script>
 <script src="assets/app.js?v={VER}"></script>
 </body>
 </html>
@@ -321,6 +319,7 @@ js+=open(SP+'credit_js.js').read()
 js+=open(SP+'onboarding_js.js').read()
 js+=open(SP+'remesas_js.js').read()
 js+=open(SP+'tesoreria_js.js').read()
+js+=open(SP+'inkuby/investors_demo.js').read()
 js+=open(SP+'inkuby/site_js.js').read()
 js+=open(SP+'inkuby/presentar_js.js').read()
 js+='''
@@ -406,7 +405,7 @@ page('presentar-proyecto.html','Presentar proyecto — inkuby','Presenta tu plan
 page('filantropia.html','Filantropía — inkuby','Educación y empleo digno: inkuby colabora con Ser Especial en Brasil.',
      open(SP+'inkuby/filantropia_body.html').read(), sub=False)
 page('proyectos.html','Proyectos — INKUBY','Catálogo de proyectos tokenizados con soft cap, hard cap y contabilidad on-chain.',
-     rd('proyectos_body.html')+open(SP+'inkuby/slider.html').read())
+     rd('proyectos_body.html'))
 page('proyecto.html','Proyecto — INKUBY','Ficha del proyecto: ronda, soft cap, hard cap, uso de fondos, hitos, contrato ERC-6960 y contabilidad.',
      '<section class="pd"><div class="wrap" id="pd"></div></section>\n')
 page('trading.html','SE Quant — INKUBY','Trading algorítmico cripto opcional desde tu propia wallet multisig, con terminal transparente de ganancias y pérdidas.',

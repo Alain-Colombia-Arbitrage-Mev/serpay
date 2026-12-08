@@ -721,6 +721,9 @@ const MARKET_AVG=.062;
   }
   load(); setInterval(load,30000);
 })();
+/* Perfiles ilustrativos del diseno square-us-es.pen (slider inferior).
+   Generado por tools/make_inversionistas.py: no editar a mano. */
+const INV_DEMO=[{"name":"Andrés M.","country":"Colombia","amount":2500,"project":"Parque Solar Atacama II","at":"2026-11-20","photo":"assets/img/comunidad/retratos/andres-m.webp","flag":"assets/img/comunidad/banderas/co.webp"},{"name":"Valentina R.","country":"Uruguay","amount":1800,"project":"Parque Solar Atacama II","at":"2026-11-19","photo":"assets/img/comunidad/retratos/valentina-r.webp","flag":"assets/img/comunidad/banderas/uy.webp"},{"name":"Camila P.","country":"Argentina","amount":3600,"project":"Parque Solar Atacama II","at":"2026-11-18","photo":"assets/img/comunidad/retratos/camila-p.webp","flag":"assets/img/comunidad/banderas/ar.webp"},{"name":"Diego A.","country":"México","amount":5000,"project":"Parque Solar Atacama II","at":"2026-11-17","photo":"assets/img/comunidad/retratos/diego-a.webp","flag":"assets/img/comunidad/banderas/mx.webp"},{"name":"Lucía G.","country":"Ecuador","amount":950,"project":"Parque Solar Atacama II","at":"2026-11-16","photo":"assets/img/comunidad/retratos/lucia-g.webp","flag":"assets/img/comunidad/banderas/ec.webp"},{"name":"Santiago V.","country":"Brasil","amount":2250,"project":"Parque Solar Atacama II","at":"2026-11-15","photo":"assets/img/comunidad/retratos/santiago-v.webp","flag":"assets/img/comunidad/banderas/br.webp"},{"name":"Mariana C.","country":"Perú","amount":3200,"project":"Parque Solar Atacama II","at":"2026-11-14","photo":"assets/img/comunidad/retratos/mariana-c.webp","flag":"assets/img/comunidad/banderas/pe.webp"},{"name":"Sebastián L.","country":"Costa Rica","amount":2750,"project":"Parque Solar Atacama II","at":"2026-11-13","photo":"assets/img/comunidad/retratos/sebastian-l.webp","flag":"assets/img/comunidad/banderas/cr.webp"},{"name":"Isabel T.","country":"España","amount":1200,"project":"Parque Solar Atacama II","at":"2026-11-12","photo":"assets/img/comunidad/retratos/isabel-t.webp","flag":"assets/img/comunidad/banderas/es.webp"},{"name":"Mateo S.","country":"Chile","amount":4000,"project":"Parque Solar Atacama II","at":"2026-11-11","photo":"assets/img/comunidad/retratos/mateo-s.webp","flag":"assets/img/comunidad/banderas/cl.webp"},{"name":"Daniela F.","country":"México","amount":1000,"project":"Parque Solar Atacama II","at":"2026-11-10","photo":"assets/img/comunidad/retratos/daniela-f.webp","flag":"assets/img/comunidad/banderas/mx.webp"},{"name":"Gabriel N.","country":"Ecuador","amount":750,"project":"Parque Solar Atacama II","at":"2026-11-09","photo":"assets/img/comunidad/retratos/gabriel-n.webp","flag":"assets/img/comunidad/banderas/ec.webp"},{"name":"Sofía D.","country":"Brasil","amount":1500,"project":"Parque Solar Atacama II","at":"2026-11-08","photo":"assets/img/comunidad/retratos/sofia-d.webp","flag":"assets/img/comunidad/banderas/br.webp"},{"name":"Julián H.","country":"Perú","amount":2500,"project":"Parque Solar Atacama II","at":"2026-11-07","photo":"assets/img/comunidad/retratos/julian-h.webp","flag":"assets/img/comunidad/banderas/pe.webp"},{"name":"Emilia B.","country":"Costa Rica","amount":1800,"project":"Parque Solar Atacama II","at":"2026-11-06","photo":"assets/img/comunidad/retratos/emilia-b.webp","flag":"assets/img/comunidad/banderas/cr.webp"},{"name":"Nicolás J.","country":"España","amount":3600,"project":"Parque Solar Atacama II","at":"2026-11-05","photo":"assets/img/comunidad/retratos/nicolas-j.webp","flag":"assets/img/comunidad/banderas/es.webp"},{"name":"Elena Z.","country":"Chile","amount":5000,"project":"Parque Solar Atacama II","at":"2026-11-04","photo":"assets/img/comunidad/retratos/elena-z.webp","flag":"assets/img/comunidad/banderas/cl.webp"},{"name":"Rafael O.","country":"Colombia","amount":950,"project":"Parque Solar Atacama II","at":"2026-11-03","photo":"assets/img/comunidad/retratos/rafael-o.webp","flag":"assets/img/comunidad/banderas/co.webp"},{"name":"Paula E.","country":"Uruguay","amount":2250,"project":"Parque Solar Atacama II","at":"2026-11-20","photo":"assets/img/comunidad/retratos/paula-e.webp","flag":"assets/img/comunidad/banderas/uy.webp"},{"name":"Tomás I.","country":"Argentina","amount":3200,"project":"Parque Solar Atacama II","at":"2026-11-19","photo":"assets/img/comunidad/retratos/tomas-i.webp","flag":"assets/img/comunidad/banderas/ar.webp"},{"name":"Clara U.","country":"Perú","amount":2750,"project":"Parque Solar Atacama II","at":"2026-11-18","photo":"assets/img/comunidad/retratos/clara-u.webp","flag":"assets/img/comunidad/banderas/pe.webp"},{"name":"Martín Q.","country":"Costa Rica","amount":1200,"project":"Parque Solar Atacama II","at":"2026-11-17","photo":"assets/img/comunidad/retratos/martin-q.webp","flag":"assets/img/comunidad/banderas/cr.webp"},{"name":"Renata W.","country":"España","amount":4000,"project":"Parque Solar Atacama II","at":"2026-11-16","photo":"assets/img/comunidad/retratos/renata-w.webp","flag":"assets/img/comunidad/banderas/es.webp"},{"name":"Felipe K.","country":"Chile","amount":1000,"project":"Parque Solar Atacama II","at":"2026-11-15","photo":"assets/img/comunidad/retratos/felipe-k.webp","flag":"assets/img/comunidad/banderas/cl.webp"},{"name":"Sara Y.","country":"Colombia","amount":750,"project":"Parque Solar Atacama II","at":"2026-11-14","photo":"assets/img/comunidad/retratos/sara-y.webp","flag":"assets/img/comunidad/banderas/co.webp"},{"name":"Hugo R.","country":"Uruguay","amount":1500,"project":"Parque Solar Atacama II","at":"2026-11-13","photo":"assets/img/comunidad/retratos/hugo-r.webp","flag":"assets/img/comunidad/banderas/uy.webp"},{"name":"Julia M.","country":"Argentina","amount":2500,"project":"Parque Solar Atacama II","at":"2026-11-12","photo":"assets/img/comunidad/retratos/julia-m.webp","flag":"assets/img/comunidad/banderas/ar.webp"},{"name":"Bruno P.","country":"México","amount":1800,"project":"Parque Solar Atacama II","at":"2026-11-11","photo":"assets/img/comunidad/retratos/bruno-p.webp","flag":"assets/img/comunidad/banderas/mx.webp"},{"name":"Andrea S.","country":"Ecuador","amount":3600,"project":"Parque Solar Atacama II","at":"2026-11-10","photo":"assets/img/comunidad/retratos/andrea-s.webp","flag":"assets/img/comunidad/banderas/ec.webp"},{"name":"Luis V.","country":"Brasil","amount":5000,"project":"Parque Solar Atacama II","at":"2026-11-09","photo":"assets/img/comunidad/retratos/luis-v.webp","flag":"assets/img/comunidad/banderas/br.webp"},{"name":"Natalia G.","country":"Chile","amount":950,"project":"Parque Solar Atacama II","at":"2026-11-08","photo":"assets/img/comunidad/retratos/natalia-g.webp","flag":"assets/img/comunidad/banderas/cl.webp"},{"name":"Manuel T.","country":"Colombia","amount":2250,"project":"Parque Solar Atacama II","at":"2026-11-07","photo":"assets/img/comunidad/retratos/manuel-t.webp","flag":"assets/img/comunidad/banderas/co.webp"},{"name":"Carolina A.","country":"Uruguay","amount":3200,"project":"Parque Solar Atacama II","at":"2026-11-06","photo":"assets/img/comunidad/retratos/carolina-a.webp","flag":"assets/img/comunidad/banderas/uy.webp"},{"name":"Pablo C.","country":"Argentina","amount":2750,"project":"Parque Solar Atacama II","at":"2026-11-05","photo":"assets/img/comunidad/retratos/pablo-c.webp","flag":"assets/img/comunidad/banderas/ar.webp"},{"name":"Alicia L.","country":"México","amount":1200,"project":"Parque Solar Atacama II","at":"2026-11-04","photo":"assets/img/comunidad/retratos/alicia-l.webp","flag":"assets/img/comunidad/banderas/mx.webp"},{"name":"David F.","country":"Ecuador","amount":4000,"project":"Parque Solar Atacama II","at":"2026-11-03","photo":"assets/img/comunidad/retratos/david-f.webp","flag":"assets/img/comunidad/banderas/ec.webp"},{"name":"Inés N.","country":"Brasil","amount":1000,"project":"Parque Solar Atacama II","at":"2026-11-20","photo":"assets/img/comunidad/retratos/ines-n.webp","flag":"assets/img/comunidad/banderas/br.webp"},{"name":"Ricardo B.","country":"Perú","amount":750,"project":"Parque Solar Atacama II","at":"2026-11-19","photo":"assets/img/comunidad/retratos/ricardo-b.webp","flag":"assets/img/comunidad/banderas/pe.webp"},{"name":"Gabriela D.","country":"Costa Rica","amount":1500,"project":"Parque Solar Atacama II","at":"2026-11-18","photo":"assets/img/comunidad/retratos/gabriela-d.webp","flag":"assets/img/comunidad/banderas/cr.webp"},{"name":"Miguel H.","country":"España","amount":2500,"project":"Parque Solar Atacama II","at":"2026-11-17","photo":"assets/img/comunidad/retratos/miguel-h.webp","flag":"assets/img/comunidad/banderas/es.webp"},{"name":"Laura J.","country":"Argentina","amount":1800,"project":"Parque Solar Atacama II","at":"2026-11-16","photo":"assets/img/comunidad/retratos/laura-j.webp","flag":"assets/img/comunidad/banderas/ar.webp"},{"name":"Jorge Z.","country":"México","amount":3600,"project":"Parque Solar Atacama II","at":"2026-11-15","photo":"assets/img/comunidad/retratos/jorge-z.webp","flag":"assets/img/comunidad/banderas/mx.webp"},{"name":"Beatriz E.","country":"Ecuador","amount":5000,"project":"Parque Solar Atacama II","at":"2026-11-14","photo":"assets/img/comunidad/retratos/beatriz-e.webp","flag":"assets/img/comunidad/banderas/ec.webp"},{"name":"Álvaro O.","country":"Brasil","amount":950,"project":"Parque Solar Atacama II","at":"2026-11-13","photo":"assets/img/comunidad/retratos/alvaro-o.webp","flag":"assets/img/comunidad/banderas/br.webp"},{"name":"Ana I.","country":"Perú","amount":2250,"project":"Parque Solar Atacama II","at":"2026-11-12","photo":"assets/img/comunidad/retratos/ana-i.webp","flag":"assets/img/comunidad/banderas/pe.webp"},{"name":"Rodrigo U.","country":"Costa Rica","amount":3200,"project":"Parque Solar Atacama II","at":"2026-11-11","photo":"assets/img/comunidad/retratos/rodrigo-u.webp","flag":"assets/img/comunidad/banderas/cr.webp"},{"name":"Teresa R.","country":"España","amount":2750,"project":"Parque Solar Atacama II","at":"2026-11-10","photo":"assets/img/comunidad/retratos/teresa-r.webp","flag":"assets/img/comunidad/banderas/es.webp"},{"name":"Carlos M.","country":"Chile","amount":1200,"project":"Parque Solar Atacama II","at":"2026-11-09","photo":"assets/img/comunidad/retratos/carlos-m.webp","flag":"assets/img/comunidad/banderas/cl.webp"},{"name":"Alejandro P.","country":"Colombia","amount":4000,"project":"Parque Solar Atacama II","at":"2026-11-08","photo":"assets/img/comunidad/retratos/alejandro-p.webp","flag":"assets/img/comunidad/banderas/co.webp"},{"name":"Victoria S.","country":"Uruguay","amount":1000,"project":"Parque Solar Atacama II","at":"2026-11-07","photo":"assets/img/comunidad/retratos/victoria-s.webp","flag":"assets/img/comunidad/banderas/uy.webp"}];
 /* ===== inkuby · navegación, idioma, buscador y banners ===== */
 (function(){
   /* Menú móvil y desplegables */
@@ -809,64 +812,71 @@ const ACTIVITY={endpoint:null};
   }).catch(()=>{});
 })();
 
-/* ===== Slider de inversionistas =====
-   Perfiles ilustrativos (se marcan DEMO). Para datos reales, define INVESTORS.endpoint:
-   debe devolver [{name:'Andrés M.', country:'Colombia', flag:'🇨🇴', amount:2500, project:'Parque Solar Atacama II', at:'ISO'}]
-   solo con depósitos confirmados y nombres abreviados con permiso del participante. */
+/* ===== Caja flotante: nuevos inversionistas =====
+   Abajo a la izquierda, una tarjeta a la vez. Usa /assets/investors.json cuando trae
+   aportes confirmados; mientras esté vacío rota los perfiles ilustrativos del diseño
+   (INV_DEMO, generado por tools/make_inversionistas.py) siempre marcados DEMO. */
 const INVESTORS={endpoint:'/assets/investors.json'};
 (async function(){
-  const box=document.getElementById('inv-rows');if(!box)return;
+  const box=document.getElementById('inv-float');if(!box)return;
+  if(document.getElementById('lf-form')||document.getElementById('ob-form'))return;
+  try{if(sessionStorage.getItem('ik_invf_off'))return}catch(e){}
   let data=null;
   if(INVESTORS.endpoint){try{const r=await fetch(INVESTORS.endpoint);if(r.ok)data=await r.json()}catch(e){}}
-  const demo=false;if(!Array.isArray(data)||!data.length)return;box.closest('.ik-inv')&&(box.closest('.ik-inv').hidden=false);
-  const list=data.map(d=>({...d,mins:Math.max(1,Math.round((Date.now()-new Date(d.at))/60000))}));
-  if(!demo){const s=document.getElementById('inv-src');s.innerHTML='<span class="dot"></span> Depósitos confirmados';}
-  const C=['#103D40','#17564F','#285452','#4D7A3A','#24618E','#6542A0','#875514','#3A5C5E'];
-  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const ago=m=>m<60?'hace '+m+' min':m<1440?'hace '+Math.round(m/60)+' h':'hace '+Math.round(m/1440)+' d';
-  const card=(p,i)=>{const ini=p.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
-    const ph=!demo&&typeof p.photo==='string'&&/^(https:\/\/|\/assets\/)/.test(p.photo);
-    return `<div class="ik-pc"><span class="ik-av" style="background:${ph?'#fff':C[i%C.length]}">${ph?`<img src="${esc(p.photo)}" alt="" loading="lazy">`:esc(ini)}<i aria-hidden="true">${esc(p.flag||'')}</i></span><div><b>${esc(p.name)}</b><small>${esc(p.country)} · ${esc(p.project)}</small></div><div class="amt"><b>US$${Math.round(p.amount).toLocaleString('de-DE')}</b><small>${ago(p.mins)}</small></div></div>`};
-  const half=Math.ceil(list.length/2),rows=[list.slice(0,half),list.slice(half)];
-  box.innerHTML=rows.map((r,k)=>{const h=r.map((p,i)=>card(p,i+k*3)).join('');
-    return `<div class="ik-mrow${k?' rev':''}" style="--d:${50+k*12}s" role="list" aria-label="Aportes recientes">${h}<span style="display:contents" aria-hidden="true">${h}</span></div>`}).join('');
-})();
+  const demo=!(Array.isArray(data)&&data.length);
+  const list=(demo?(typeof INV_DEMO!=='undefined'?INV_DEMO:[]):data).slice(0,60);
+  if(!list.length)return;
 
-/* ===== Aviso lateral de aportes (aparece y desaparece) =====
-   Usa los mismos datos que el slider. Con INVESTORS.endpoint, cada aporte puede traer
-   photo:'https://…' (foto real del participante, publicada con su permiso); sin foto se usan sus iniciales.
-   Sin endpoint se muestran los perfiles ilustrativos marcados DEMO, siempre sin fotos. */
-(async function(){
-  const t=document.getElementById('ik-ptoast');if(!t||document.getElementById('lf-form'))return;
-  if(sessionStorage.getItem('ik_pt_off'))return;
-  let data=null;
-  if(INVESTORS.endpoint){try{const r=await fetch(INVESTORS.endpoint);if(r.ok)data=await r.json()}catch(e){}}
-  const demo=false;if(!Array.isArray(data)||!data.length)return;
-  const list=data.map(d=>({...d,mins:Math.max(1,Math.round((Date.now()-new Date(d.at))/60000))}));
-  const C=['#103D40','#17564F','#285452','#4D7A3A','#24618E','#6542A0','#875514','#3A5C5E'];
-  const ago=m=>m<60?'Hace '+m+' min':m<1440?'Hace '+Math.round(m/60)+' h':'Hace '+Math.round(m/1440)+' d';
-  const q=s=>t.querySelector(s), img=q('.ik-pav img'), ini=q('.ik-pav em'), flag=q('.ik-pav i');
-  q('.pt-demo').hidden=!demo;
-  let i=0,off=false,hover=false,timer;
-  t.addEventListener('mouseenter',()=>hover=true);t.addEventListener('mouseleave',()=>hover=false);
-  q('.pt-x').onclick=()=>{off=true;clearTimeout(timer);t.classList.remove('show');sessionStorage.setItem('ik_pt_off',1)};
-  function show(){
-    if(off)return;
-    const a=document.activeElement;if(a&&a.closest&&a.closest('form')){timer=setTimeout(show,8000);return}
-    const p=list[i++%list.length];
-    const photo=!demo&&typeof p.photo==='string'&&/^(https:\/\/|\/assets\/)/.test(p.photo);
-    img.hidden=!photo;if(photo)img.src=p.photo;else img.removeAttribute('src');
-    ini.textContent=photo?'':String(p.name).split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
-    q('.ik-pav').style.background=photo?'#fff':C[(i-1)%C.length];
-    flag.textContent=p.flag||'';
-    q('.pt-n').textContent=p.name+' · '+p.country;
-    q('.pt-t').innerHTML='';q('.pt-t').append('Aportó ');const b=document.createElement('strong');b.textContent='US$'+Math.round(p.amount).toLocaleString('de-DE');q('.pt-t').append(b,' en '+p.project);
-    q('.pt-h').textContent=ago(p.mins)+(demo?'':' · Confirmado');
-    t.hidden=false;requestAnimationFrame(()=>t.classList.add('show'));
-    timer=setTimeout(function hide(){if(hover){timer=setTimeout(hide,1500);return}
-      t.classList.remove('show');timer=setTimeout(show,9000)},6500);
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const money=n=>'US$'+Math.round(+n||0).toLocaleString('de-DE');
+  const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const when=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v||''));const d=m?new Date(+m[1],+m[2]-1,+m[3]):new Date(v);return isNaN(d)?String(v||''):d.getDate()+' '+MES[d.getMonth()]+' '+d.getFullYear()};
+  const ini=n=>String(n||'').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  const img=v=>typeof v==='string'&&/^(https:\/\/|\/|assets\/)/.test(v);
+
+  const card=document.getElementById('inv-card'),photo=document.getElementById('inv-photo'),flagImg=document.getElementById('inv-flag');
+  const iniEl=document.getElementById('inv-ini'),nameEl=document.getElementById('inv-name'),subEl=document.getElementById('inv-sub'),metaEl=document.getElementById('inv-meta');
+  const prev=document.getElementById('inv-prev'),next=document.getElementById('inv-next'),playEl=document.getElementById('inv-play'),closeEl=document.getElementById('inv-close');
+  const tag=box.querySelector('.ik-if-tag em');
+  if(tag)tag.hidden=!demo;
+
+  let i=0;
+  function render(step){
+    i=(i+(step||0)+list.length)%list.length;
+    const p=list[i]||{};
+    if(img(p.photo)){photo.src=p.photo;photo.hidden=false;if(iniEl)iniEl.hidden=true}
+    else{photo.removeAttribute('src');photo.hidden=true;if(iniEl){iniEl.textContent=ini(p.name);iniEl.hidden=false}}
+    if(img(p.flag)){flagImg.src=p.flag;flagImg.hidden=false}else{flagImg.removeAttribute('src');flagImg.hidden=true}
+    nameEl.textContent=(p.name||'')+(p.country?' · '+p.country:'');
+    subEl.textContent=money(p.amount)+(p.project?' · '+p.project:'');
+    metaEl.textContent=when(p.at)+' · '+(demo?'Datos de muestra':'Confirmado');
+    card.classList.remove('enter');void card.offsetWidth;card.classList.add('enter');
   }
-  timer=setTimeout(show,5000);
+
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let playing=!reduce,timer=0,hold=false;
+  const schedule=()=>{clearInterval(timer);if(playing&&!reduce&&!hold&&!document.hidden)timer=setInterval(()=>render(1),5000);
+    if(playEl){playEl.textContent=playing?'Pausar':'Reproducir';playEl.setAttribute('aria-pressed',String(!playing))}};
+  const stop=()=>{clearInterval(timer);timer=0};
+  const hide=()=>{stop();box.classList.remove('show');document.body.classList.remove('has-inv-float');setTimeout(()=>{box.hidden=true},300);
+    try{sessionStorage.setItem('ik_invf_off','1')}catch(e){}};
+
+  if(prev)prev.onclick=()=>{render(-1);schedule()};
+  if(next)next.onclick=()=>{render(1);schedule()};
+  if(playEl)playEl.onclick=()=>{playing=!playing;schedule()};
+  if(closeEl)closeEl.onclick=hide;
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)hide()});
+  box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hold=true;stop()}});
+  box.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hold=false;schedule()}});
+  box.addEventListener('focusin',()=>{hold=true;stop()});
+  box.addEventListener('focusout',e=>{if(!box.contains(e.relatedTarget)){hold=false;schedule()}});
+  document.addEventListener('visibilitychange',schedule);
+
+  render(0);
+  box.hidden=false;
+  document.body.classList.add('has-inv-float');
+  requestAnimationFrame(()=>box.classList.add('show'));
+  schedule();
 })();
 /* ===== Presentar proyecto: solicitud + pago del listing fee con NOWPayments =====
    POST /api/listing/checkout  → crea la solicitud y la factura (devuelve id e invoice_url)

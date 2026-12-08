@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta name="theme-color" content="#103D40">
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=1796678104">
+<link rel="stylesheet" href="assets/styles.css?v=1796698461">
 </head>
 <body>
 
@@ -261,12 +261,27 @@
   </div>
   <button class="comm-btn" id="comm-btn" aria-expanded="false" aria-controls="comm-panel" aria-label="Abrir comunidad"><span class="o">💬</span><span class="c">✕</span><em>Comunidad</em></button>
 </div>
-<aside class="ik-ptoast" id="ik-ptoast" role="status" aria-live="polite" hidden>
-  <span class="ik-pav" aria-hidden="true"><img alt="" hidden><em></em><i></i></span>
-  <div class="pt-b"><small><span class="pt-live"></span>Aporte reciente<span class="pt-demo" hidden>DEMO</span></small><b class="pt-n"></b><p class="pt-t"></p><span class="pt-h"></span></div>
-  <button class="pt-x" type="button" aria-label="Cerrar">×</button>
+<!-- CAJA FLOTANTE · NUEVOS INVERSIONISTAS (abajo a la izquierda) -->
+<aside class="ik-inv-float" id="inv-float" role="complementary" aria-label="Nuevos inversionistas" hidden>
+  <div class="ik-if-bar">
+    <span class="ik-if-tag"><span class="dot"></span> Nuevos inversionistas <em>DEMO</em></span>
+    <div class="ik-if-ctrl">
+      <button type="button" class="ik-if-btn" id="inv-prev" aria-label="Inversionista anterior">‹</button>
+      <button type="button" class="ik-if-btn ik-if-play" id="inv-play" aria-pressed="false">Pausar</button>
+      <button type="button" class="ik-if-btn" id="inv-next" aria-label="Siguiente inversionista">›</button>
+      <button type="button" class="ik-if-btn ik-if-x" id="inv-close" aria-label="Ocultar la caja">×</button>
+    </div>
+  </div>
+  <article class="ik-if-card" id="inv-card">
+    <span class="ik-if-av"><em id="inv-ini" hidden></em><img id="inv-photo" alt="" width="60" height="60" loading="lazy" decoding="async"><i><img id="inv-flag" alt="" width="24" height="24" loading="lazy" decoding="async"></i></span>
+    <div class="ik-if-b">
+      <b id="inv-name">Nuevos inversionistas</b>
+      <span id="inv-sub">Aportes a proyectos reales</span>
+      <small id="inv-meta">Comunidad inkuby</small>
+    </div>
+  </article>
 </aside>
-<script src="assets/projects.js?v=1796678104"></script>
-<script src="assets/app.js?v=1796678104"></script>
+<script src="assets/projects.js?v=1796698461"></script>
+<script src="assets/app.js?v=1796698461"></script>
 </body>
 </html>

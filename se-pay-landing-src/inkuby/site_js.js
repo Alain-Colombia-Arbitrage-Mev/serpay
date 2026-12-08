@@ -86,62 +86,69 @@ const ACTIVITY={endpoint:null};
   }).catch(()=>{});
 })();
 
-/* ===== Slider de inversionistas =====
-   Perfiles ilustrativos (se marcan DEMO). Para datos reales, define INVESTORS.endpoint:
-   debe devolver [{name:'Andrés M.', country:'Colombia', flag:'🇨🇴', amount:2500, project:'Parque Solar Atacama II', at:'ISO'}]
-   solo con depósitos confirmados y nombres abreviados con permiso del participante. */
+/* ===== Caja flotante: nuevos inversionistas =====
+   Abajo a la izquierda, una tarjeta a la vez. Usa /assets/investors.json cuando trae
+   aportes confirmados; mientras esté vacío rota los perfiles ilustrativos del diseño
+   (INV_DEMO, generado por tools/make_inversionistas.py) siempre marcados DEMO. */
 const INVESTORS={endpoint:'/assets/investors.json'};
 (async function(){
-  const box=document.getElementById('inv-rows');if(!box)return;
+  const box=document.getElementById('inv-float');if(!box)return;
+  if(document.getElementById('lf-form')||document.getElementById('ob-form'))return;
+  try{if(sessionStorage.getItem('ik_invf_off'))return}catch(e){}
   let data=null;
   if(INVESTORS.endpoint){try{const r=await fetch(INVESTORS.endpoint);if(r.ok)data=await r.json()}catch(e){}}
-  const demo=false;if(!Array.isArray(data)||!data.length)return;box.closest('.ik-inv')&&(box.closest('.ik-inv').hidden=false);
-  const list=data.map(d=>({...d,mins:Math.max(1,Math.round((Date.now()-new Date(d.at))/60000))}));
-  if(!demo){const s=document.getElementById('inv-src');s.innerHTML='<span class="dot"></span> Depósitos confirmados';}
-  const C=['#103D40','#17564F','#285452','#4D7A3A','#24618E','#6542A0','#875514','#3A5C5E'];
-  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const ago=m=>m<60?'hace '+m+' min':m<1440?'hace '+Math.round(m/60)+' h':'hace '+Math.round(m/1440)+' d';
-  const card=(p,i)=>{const ini=p.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
-    const ph=!demo&&typeof p.photo==='string'&&/^(https:\/\/|\/assets\/)/.test(p.photo);
-    return `<div class="ik-pc"><span class="ik-av" style="background:${ph?'#fff':C[i%C.length]}">${ph?`<img src="${esc(p.photo)}" alt="" loading="lazy">`:esc(ini)}<i aria-hidden="true">${esc(p.flag||'')}</i></span><div><b>${esc(p.name)}</b><small>${esc(p.country)} · ${esc(p.project)}</small></div><div class="amt"><b>US$${Math.round(p.amount).toLocaleString('de-DE')}</b><small>${ago(p.mins)}</small></div></div>`};
-  const half=Math.ceil(list.length/2),rows=[list.slice(0,half),list.slice(half)];
-  box.innerHTML=rows.map((r,k)=>{const h=r.map((p,i)=>card(p,i+k*3)).join('');
-    return `<div class="ik-mrow${k?' rev':''}" style="--d:${50+k*12}s" role="list" aria-label="Aportes recientes">${h}<span style="display:contents" aria-hidden="true">${h}</span></div>`}).join('');
-})();
+  const demo=!(Array.isArray(data)&&data.length);
+  const list=(demo?(typeof INV_DEMO!=='undefined'?INV_DEMO:[]):data).slice(0,60);
+  if(!list.length)return;
 
-/* ===== Aviso lateral de aportes (aparece y desaparece) =====
-   Usa los mismos datos que el slider. Con INVESTORS.endpoint, cada aporte puede traer
-   photo:'https://…' (foto real del participante, publicada con su permiso); sin foto se usan sus iniciales.
-   Sin endpoint se muestran los perfiles ilustrativos marcados DEMO, siempre sin fotos. */
-(async function(){
-  const t=document.getElementById('ik-ptoast');if(!t||document.getElementById('lf-form'))return;
-  if(sessionStorage.getItem('ik_pt_off'))return;
-  let data=null;
-  if(INVESTORS.endpoint){try{const r=await fetch(INVESTORS.endpoint);if(r.ok)data=await r.json()}catch(e){}}
-  const demo=false;if(!Array.isArray(data)||!data.length)return;
-  const list=data.map(d=>({...d,mins:Math.max(1,Math.round((Date.now()-new Date(d.at))/60000))}));
-  const C=['#103D40','#17564F','#285452','#4D7A3A','#24618E','#6542A0','#875514','#3A5C5E'];
-  const ago=m=>m<60?'Hace '+m+' min':m<1440?'Hace '+Math.round(m/60)+' h':'Hace '+Math.round(m/1440)+' d';
-  const q=s=>t.querySelector(s), img=q('.ik-pav img'), ini=q('.ik-pav em'), flag=q('.ik-pav i');
-  q('.pt-demo').hidden=!demo;
-  let i=0,off=false,hover=false,timer;
-  t.addEventListener('mouseenter',()=>hover=true);t.addEventListener('mouseleave',()=>hover=false);
-  q('.pt-x').onclick=()=>{off=true;clearTimeout(timer);t.classList.remove('show');sessionStorage.setItem('ik_pt_off',1)};
-  function show(){
-    if(off)return;
-    const a=document.activeElement;if(a&&a.closest&&a.closest('form')){timer=setTimeout(show,8000);return}
-    const p=list[i++%list.length];
-    const photo=!demo&&typeof p.photo==='string'&&/^(https:\/\/|\/assets\/)/.test(p.photo);
-    img.hidden=!photo;if(photo)img.src=p.photo;else img.removeAttribute('src');
-    ini.textContent=photo?'':String(p.name).split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
-    q('.ik-pav').style.background=photo?'#fff':C[(i-1)%C.length];
-    flag.textContent=p.flag||'';
-    q('.pt-n').textContent=p.name+' · '+p.country;
-    q('.pt-t').innerHTML='';q('.pt-t').append('Aportó ');const b=document.createElement('strong');b.textContent='US$'+Math.round(p.amount).toLocaleString('de-DE');q('.pt-t').append(b,' en '+p.project);
-    q('.pt-h').textContent=ago(p.mins)+(demo?'':' · Confirmado');
-    t.hidden=false;requestAnimationFrame(()=>t.classList.add('show'));
-    timer=setTimeout(function hide(){if(hover){timer=setTimeout(hide,1500);return}
-      t.classList.remove('show');timer=setTimeout(show,9000)},6500);
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const money=n=>'US$'+Math.round(+n||0).toLocaleString('de-DE');
+  const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const when=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v||''));const d=m?new Date(+m[1],+m[2]-1,+m[3]):new Date(v);return isNaN(d)?String(v||''):d.getDate()+' '+MES[d.getMonth()]+' '+d.getFullYear()};
+  const ini=n=>String(n||'').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  const img=v=>typeof v==='string'&&/^(https:\/\/|\/|assets\/)/.test(v);
+
+  const card=document.getElementById('inv-card'),photo=document.getElementById('inv-photo'),flagImg=document.getElementById('inv-flag');
+  const iniEl=document.getElementById('inv-ini'),nameEl=document.getElementById('inv-name'),subEl=document.getElementById('inv-sub'),metaEl=document.getElementById('inv-meta');
+  const prev=document.getElementById('inv-prev'),next=document.getElementById('inv-next'),playEl=document.getElementById('inv-play'),closeEl=document.getElementById('inv-close');
+  const tag=box.querySelector('.ik-if-tag em');
+  if(tag)tag.hidden=!demo;
+
+  let i=0;
+  function render(step){
+    i=(i+(step||0)+list.length)%list.length;
+    const p=list[i]||{};
+    if(img(p.photo)){photo.src=p.photo;photo.hidden=false;if(iniEl)iniEl.hidden=true}
+    else{photo.removeAttribute('src');photo.hidden=true;if(iniEl){iniEl.textContent=ini(p.name);iniEl.hidden=false}}
+    if(img(p.flag)){flagImg.src=p.flag;flagImg.hidden=false}else{flagImg.removeAttribute('src');flagImg.hidden=true}
+    nameEl.textContent=(p.name||'')+(p.country?' · '+p.country:'');
+    subEl.textContent=money(p.amount)+(p.project?' · '+p.project:'');
+    metaEl.textContent=when(p.at)+' · '+(demo?'Datos de muestra':'Confirmado');
+    card.classList.remove('enter');void card.offsetWidth;card.classList.add('enter');
   }
-  timer=setTimeout(show,5000);
+
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let playing=!reduce,timer=0,hold=false;
+  const schedule=()=>{clearInterval(timer);if(playing&&!reduce&&!hold&&!document.hidden)timer=setInterval(()=>render(1),5000);
+    if(playEl){playEl.textContent=playing?'Pausar':'Reproducir';playEl.setAttribute('aria-pressed',String(!playing))}};
+  const stop=()=>{clearInterval(timer);timer=0};
+  const hide=()=>{stop();box.classList.remove('show');document.body.classList.remove('has-inv-float');setTimeout(()=>{box.hidden=true},300);
+    try{sessionStorage.setItem('ik_invf_off','1')}catch(e){}};
+
+  if(prev)prev.onclick=()=>{render(-1);schedule()};
+  if(next)next.onclick=()=>{render(1);schedule()};
+  if(playEl)playEl.onclick=()=>{playing=!playing;schedule()};
+  if(closeEl)closeEl.onclick=hide;
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)hide()});
+  box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hold=true;stop()}});
+  box.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hold=false;schedule()}});
+  box.addEventListener('focusin',()=>{hold=true;stop()});
+  box.addEventListener('focusout',e=>{if(!box.contains(e.relatedTarget)){hold=false;schedule()}});
+  document.addEventListener('visibilitychange',schedule);
+
+  render(0);
+  box.hidden=false;
+  document.body.classList.add('has-inv-float');
+  requestAnimationFrame(()=>box.classList.add('show'));
+  schedule();
 })();
