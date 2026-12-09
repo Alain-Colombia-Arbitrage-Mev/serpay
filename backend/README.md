@@ -96,7 +96,9 @@ hará con `wrangler` apuntando a la imagen del `Dockerfile`; queda pendiente de 
 
 - `/panel` — acceso con enlace mágico y lista de proyectos del cliente.
 - `/panel/nuevo` — ficha del proyecto (título, resumen, sector, país, categoría, caps, retorno, plazo, ticket).
-- `/panel/proyecto/[id]` — documentos (brochure, vídeo, imagen), estado y pago del listing fee.
+- `/panel/proyecto/[id]` — documentos (brochure, vídeo, imagen), estado, edición de la ficha y pago
+  del listing fee. Al volver de NOWPayments (`?pago=ok`) refresca el estado cada 5 s hasta que el
+  webhook lo confirma.
 
 El panel apunta al API con `NEXT_PUBLIC_PORTAL_API`; en desarrollo cae a `http://localhost:8099`. Si la
 variable no está definida al construir, `/panel` muestra «Panel en preparación» en vez de fallar.

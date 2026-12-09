@@ -24,3 +24,7 @@ registros.csv
 # Artefactos
 artifacts/
 cache/
+
+# Datos locales del API (desarrollo)
+backend/data/
+data/

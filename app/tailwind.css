@@ -31,3 +31,6 @@
 
 /* El CSS heredado del sitio aplica `section{padding:110px 0}` a todo el documento. */
 #panel ul{list-style:none;padding-left:0}
+
+/* Los campos del panel usan la tipografía del sitio, no la monoespaciada heredada. */
+#panel input, #panel textarea, #panel select{font-family:var(--font-sans)}

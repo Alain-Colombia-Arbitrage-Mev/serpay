@@ -20,6 +20,7 @@ type NOWPayments struct {
 	APIKey  string
 	IPN     string
 	Sandbox bool
+	BaseURL string // permite apuntar a un servidor de pruebas
 	HTTP    *http.Client
 }
 
@@ -28,6 +29,9 @@ func New(apiKey, ipn string, sandbox bool) *NOWPayments {
 }
 
 func (n *NOWPayments) base() string {
+	if n.BaseURL != "" {
+		return n.BaseURL
+	}
 	if n.Sandbox {
 		return "https://api-sandbox.nowpayments.io/v1"
 	}
@@ -104,6 +108,18 @@ func (n *NOWPayments) VerifyIPN(rawBody []byte, signature string) (*IPNPayload, 
 		return nil, err
 	}
 	return &p, nil
+}
+
+// Sign calcula la firma HMAC-SHA512 que NOWPayments envía en x-nowpayments-sig.
+// Sirve para pruebas y para reproducir un webhook manualmente.
+func Sign(secret string, payload any) (string, error) {
+	canonical, err := json.Marshal(sortKeys(payload))
+	if err != nil {
+		return "", err
+	}
+	mac := hmac.New(sha512.New, []byte(secret))
+	mac.Write(canonical)
+	return hex.EncodeToString(mac.Sum(nil)), nil
 }
 
 func sortKeys(v any) any {

@@ -4,41 +4,15 @@ import (
 	"bytes"
 	"encoding/hex"
 	"encoding/json"
-	"io"
-	"log/slog"
 	"net/http"
-	"net/http/httptest"
 	"testing"
 
 	"github.com/ethereum/go-ethereum/accounts"
 	"github.com/ethereum/go-ethereum/crypto"
-	"github.com/inkuby/portal/internal/config"
-	ikcrypto "github.com/inkuby/portal/internal/crypto"
-	"github.com/inkuby/portal/internal/media"
-	"github.com/inkuby/portal/internal/store"
 )
 
-func testServer(t *testing.T) *httptest.Server {
-	t.Helper()
-	key := make([]byte, 32)
-	for i := range key {
-		key[i] = byte(i + 1)
-	}
-	master, err := ikcrypto.NewMaster(key)
-	if err != nil {
-		t.Fatal(err)
-	}
-	fs, err := media.NewFS(t.TempDir())
-	if err != nil {
-		t.Fatal(err)
-	}
-	cfg := &config.Config{PublicURL: "http://localhost:8099", SessionSecret: []byte("test-secret"), AdminToken: "test-admin"}
-	log := slog.New(slog.NewTextHandler(io.Discard, nil))
-	return httptest.NewServer(New(cfg, store.NewMemory(), fs, master, nil, log).Routes())
-}
-
 func TestWalletLoginFlow(t *testing.T) {
-	srv := testServer(t)
+	srv, _ := newTestServer(t, nil)
 	defer srv.Close()
 
 	key, err := crypto.GenerateKey()

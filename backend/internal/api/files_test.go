@@ -61,7 +61,7 @@ func uploadFixture(t *testing.T, srv *httptest.Server, content []byte) (string, 
 }
 
 func TestDownloadDecryptsAndServesRanges(t *testing.T) {
-	srv := testServer(t)
+	srv, _ := newTestServer(t, nil)
 	defer srv.Close()
 
 	plain := []byte("%PDF-1.4\ncontenido de prueba para inkuby\n%%EOF\n")
