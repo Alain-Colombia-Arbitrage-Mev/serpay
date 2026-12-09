@@ -36,7 +36,7 @@ Next.js (Worker)  ──►  API Go (contenedor)  ──►  R2      archivos ci
 | POST | `/api/projects` | admin | crea un borrador y su clave de datos |
 | PATCH | `/api/projects/{id}` | admin | actualiza la ficha |
 | POST | `/api/projects/{id}/files` | admin | sube y cifra brochure/vídeo/imagen |
-| GET | `/api/files/{id}` | público si está publicado | descarga descifrada |
+| GET | `/api/files/{id}` | público si está publicado | descarga descifrada (con soporte de `Range` para vídeo) |
 | POST | `/api/projects/{id}/checkout` | público | factura NOWPayments del listing fee |
 | POST | `/api/payments/ipn` | NOWPayments | webhook firmado |
 
@@ -47,8 +47,11 @@ Next.js (Worker)  ──►  API Go (contenedor)  ──►  R2      archivos ci
 - `GET /api/auth/verify?token=...` canjea el enlace por una cookie de sesión firmada (30 días) y
   redirige al panel.
 - `GET /api/auth/me`, `POST /api/auth/logout`, `GET /api/my/projects`.
-- La verificación de wallet (firma tipo SIWE) queda pendiente; el contrato de `/api/auth/me` ya
-  devuelve `wallet`.
+- **Wallet**: `GET /api/auth/wallet/challenge?address=0x…` devuelve un mensaje EIP-191 con nonce de
+  10 minutos; `POST /api/auth/wallet/verify` con `{address, signature, nonce}` valida la firma
+  (recuperación secp256k1) y abre sesión con `wallet:0x…`. El panel muestra «Entrar con wallet» si el
+  navegador tiene una extensión.
+- `/api/auth/me` devuelve `email` o `wallet` según cómo se entró.
 
 Sin `ADMIN_TOKEN` las rutas de administración usan la sesión del dueño: cada proyecto guarda
 `owner_email` y solo su dueño (o el admin con `X-Admin-Token`) puede editarlo o subir archivos.

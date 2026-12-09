@@ -38,27 +38,27 @@ type File struct {
 }
 
 type Project struct {
-	ID         string    `json:"id"`
-	Slug       string    `json:"slug"`
-	Title      string    `json:"title"`
-	Summary    string    `json:"summary"`
-	Sector     string    `json:"sector"`
-	Country    string    `json:"country"`
-	Category   string    `json:"category"`
-	Status     Status    `json:"status"`
-	Currency   string    `json:"currency"`
-	SoftCap    int64     `json:"soft_cap"`  // en centavos
-	HardCap    int64     `json:"hard_cap"`  // en centavos
-	Target     int64     `json:"target"`    // retorno estimado en puntos base
-	TermMonths int       `json:"term_months"`
-	Ticket     int64     `json:"ticket"` // ticket mínimo en centavos
-	Score      int       `json:"score"`  // 0-100 para el ranking
-	OwnerEmail string    `json:"-"`
-	OwnerWallet string   `json:"-"`
-	WrappedKey []byte    `json:"-"`
-	Files      []File    `json:"files,omitempty"`
-	CreatedAt  time.Time `json:"created_at"`
-	UpdatedAt  time.Time `json:"updated_at"`
+	ID          string    `json:"id"`
+	Slug        string    `json:"slug"`
+	Title       string    `json:"title"`
+	Summary     string    `json:"summary"`
+	Sector      string    `json:"sector"`
+	Country     string    `json:"country"`
+	Category    string    `json:"category"`
+	Status      Status    `json:"status"`
+	Currency    string    `json:"currency"`
+	SoftCap     int64     `json:"soft_cap"` // en centavos
+	HardCap     int64     `json:"hard_cap"` // en centavos
+	Target      int64     `json:"target"`   // retorno estimado en puntos base
+	TermMonths  int       `json:"term_months"`
+	Ticket      int64     `json:"ticket"` // ticket mínimo en centavos
+	Score       int       `json:"score"`  // 0-100 para el ranking
+	OwnerEmail  string    `json:"-"`
+	OwnerWallet string    `json:"-"`
+	WrappedKey  []byte    `json:"-"`
+	Files       []File    `json:"files,omitempty"`
+	CreatedAt   time.Time `json:"created_at"`
+	UpdatedAt   time.Time `json:"updated_at"`
 }
 
 type Filter struct {

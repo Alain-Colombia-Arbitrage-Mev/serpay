@@ -63,7 +63,7 @@ Estado actual:
 | Cifrado + subida/descarga (R2 o disco) | Verificado de punta a punta con un PDF |
 | Enlace mágico por email y sesión | Hecho (envío real con Resend pendiente de clave) |
 | Panel `/panel` (login, alta, documentos, pago) | Hecho y probado en local |
-| Wallet (firma SIWE) | Pendiente |
+| Wallet (firma EIP-191) | Hecha y probada |
 | Despliegue del contenedor | Pendiente de habilitar Containers |
 
 Pendiente de tu lado: habilitar **Cloudflare Containers** en el panel (plan Workers de pago) y crear

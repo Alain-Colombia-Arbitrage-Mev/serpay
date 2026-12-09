@@ -32,10 +32,10 @@ type Config struct {
 	ResendKey     string
 	EmailFrom     string
 
-	NOWPaymentsKey   string
-	NOWPaymentsIPN   string
-	NOWPaymentsSand  bool
-	ListingFeeUSD    float64
+	NOWPaymentsKey  string
+	NOWPaymentsIPN  string
+	NOWPaymentsSand bool
+	ListingFeeUSD   float64
 }
 
 func Load() (*Config, error) {

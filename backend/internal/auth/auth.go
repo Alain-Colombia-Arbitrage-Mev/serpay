@@ -24,15 +24,16 @@ type magic struct {
 }
 
 type Manager struct {
-	secret []byte
-	ttl    time.Duration
-	secure bool
-	mu     sync.Mutex
-	links  map[string]magic
+	secret     []byte
+	ttl        time.Duration
+	secure     bool
+	mu         sync.Mutex
+	links      map[string]magic
+	challenges map[string]challenge
 }
 
 func New(secret []byte, secure bool) *Manager {
-	return &Manager{secret: secret, ttl: 30 * time.Minute, secure: secure, links: map[string]magic{}}
+	return &Manager{secret: secret, ttl: 30 * time.Minute, secure: secure, links: map[string]magic{}, challenges: map[string]challenge{}}
 }
 
 // NewLink genera un token de un solo uso para el email indicado.

@@ -14,11 +14,11 @@ import (
 )
 
 const (
-	masterAAD   = "inkuby:master:v1"
-	chunkSize   = 1 << 20 // 1 MiB
-	nonceSize   = 12
-	tagSize     = 16
-	magic       = "IKB1"
+	masterAAD = "inkuby:master:v1"
+	chunkSize = 1 << 20 // 1 MiB
+	nonceSize = 12
+	tagSize   = 16
+	magic     = "IKB1"
 )
 
 type Master struct{ key []byte }

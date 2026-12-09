@@ -40,6 +40,26 @@ export default function PanelHome() {
     }
   }
 
+  async function walletLogin() {
+    setError('');
+    if (!window.ethereum) {
+      setError('No detectamos una wallet en este navegador.');
+      return;
+    }
+    try {
+      const [address] = await window.ethereum.request({ method: 'eth_requestAccounts' });
+      const ch = await api(`/api/auth/wallet/challenge?address=${address}`);
+      const signature = await window.ethereum.request({ method: 'personal_sign', params: [ch.message, address] });
+      await api('/api/auth/wallet/verify', {
+        method: 'POST',
+        body: JSON.stringify({ address, signature, nonce: ch.nonce }),
+      });
+      await load();
+    } catch (err) {
+      setError('No pudimos verificar la firma de tu wallet.');
+    }
+  }
+
   async function logout() {
     await api('/api/auth/logout', { method: 'POST' });
     setUser(null);
@@ -73,6 +93,9 @@ export default function PanelHome() {
           <button disabled={busy} className="mt-5 h-12 w-full rounded-full border-0 bg-lime px-6 font-semibold text-petrol transition hover:bg-lime-soft disabled:opacity-60">
             {busy ? 'Enviando…' : 'Enviar enlace de acceso'}
           </button>
+          <button type="button" onClick={walletLogin} className="mt-3 h-12 w-full rounded-full border border-line bg-white px-6 font-semibold text-petrol transition hover:border-petrol">
+            Entrar con wallet
+          </button>
           {link && <p className="mt-4 break-all text-[13px] text-accent">{link}</p>}
           {error && <p className="mt-3 text-[13px] text-danger">{error}</p>}
         </form>
@@ -86,7 +109,7 @@ export default function PanelHome() {
         <div>
           <p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-accent">Panel del cliente</p>
           <h1 className="mt-1 font-sans text-3xl font-semibold tracking-tight text-petrol">Mis proyectos</h1>
-          <p className="mt-1 text-sm text-muted">{user.email}</p>
+          <p className="mt-1 text-sm text-muted">{user.email || user.wallet}</p>
         </div>
         <div className="flex gap-2">
           <a href="/panel/nuevo" className="inline-flex h-11 items-center rounded-full border-0 bg-petrol px-5 text-sm font-semibold text-white hover:bg-petrol-deep">

@@ -3,11 +3,11 @@ package api
 import (
 	"bytes"
 	"context"
+	"crypto/subtle"
 	"encoding/json"
 	"fmt"
 	"net/http"
 	"net/url"
-	"crypto/subtle"
 	"regexp"
 	"strings"
 
@@ -58,18 +58,54 @@ func (s *Server) verifyLink(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, s.cfg.PanelURL, http.StatusFound)
 }
 
+// walletChallenge entrega el mensaje que el cliente firma con su wallet.
+func (s *Server) walletChallenge(w http.ResponseWriter, r *http.Request) {
+	address := r.URL.Query().Get("address")
+	domain := "inkuby.com"
+	nonce, message, err := s.sessions.NewChallenge(address, domain)
+	if err != nil {
+		writeErr(w, http.StatusUnprocessableEntity, "direccion_invalida")
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"nonce": nonce, "message": message})
+}
+
+// walletVerify comprueba la firma y abre sesión con la wallet.
+func (s *Server) walletVerify(w http.ResponseWriter, r *http.Request) {
+	var in struct {
+		Address   string `json:"address"`
+		Signature string `json:"signature"`
+		Nonce     string `json:"nonce"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&in); err != nil {
+		writeErr(w, http.StatusBadRequest, "json_invalido")
+		return
+	}
+	addr, err := s.sessions.VerifyWallet(in.Address, in.Signature, in.Nonce)
+	if err != nil {
+		writeErr(w, http.StatusUnauthorized, "firma_invalida")
+		return
+	}
+	http.SetCookie(w, s.sessions.Session(auth.WalletID(addr)))
+	writeJSON(w, http.StatusOK, map[string]any{"ok": true, "wallet": addr})
+}
+
 func (s *Server) logout(w http.ResponseWriter, _ *http.Request) {
 	http.SetCookie(w, auth.Clear())
 	writeJSON(w, http.StatusOK, map[string]any{"ok": true})
 }
 
 func (s *Server) me(w http.ResponseWriter, r *http.Request) {
-	email, ok := s.sessions.User(r)
+	id, ok := s.sessions.User(r)
 	if !ok {
 		writeErr(w, http.StatusUnauthorized, "sin_sesion")
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"email": email, "wallet": ""})
+	if wallet, isWallet := auth.IsWalletID(id); isWallet {
+		writeJSON(w, http.StatusOK, map[string]any{"email": "", "wallet": auth.Checksum(wallet)})
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"email": id, "wallet": ""})
 }
 
 // myProjects lista los proyectos del cliente autenticado.
@@ -100,7 +136,7 @@ func (s *Server) sendMagicLink(ctx context.Context, email, link string) error {
 		"from":    s.cfg.EmailFrom,
 		"to":      []string{email},
 		"subject": "Tu acceso a inkuby",
-		"html": fmt.Sprintf(`<p>Entra a tu panel de proyectos:</p><p><a href="%s">Abrir mi panel</a></p><p>El enlace caduca en 30 minutos.</p>`, link),
+		"html":    fmt.Sprintf(`<p>Entra a tu panel de proyectos:</p><p><a href="%s">Abrir mi panel</a></p><p>El enlace caduca en 30 minutos.</p>`, link),
 	})
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, "https://api.resend.com/emails", bytes.NewReader(body))
 	if err != nil {

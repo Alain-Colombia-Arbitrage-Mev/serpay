@@ -45,20 +45,22 @@ export default function Oportunidad({ params }) {
           ))}
         </dl>
 
-        {(brochure || video) && (
-          <div className="mt-8 flex flex-wrap gap-3">
-            {brochure && (
-              <a href={`${API}/api/files/${brochure.id}`} target="_blank" rel="noopener"
-                className="inline-flex h-12 items-center rounded-full border border-line bg-white px-6 font-semibold text-petrol hover:border-petrol">
-                Brochure (PDF) ↗
-              </a>
-            )}
-            {video && (
-              <a href={`${API}/api/files/${video.id}`} target="_blank" rel="noopener"
-                className="inline-flex h-12 items-center rounded-full bg-petrol px-6 font-semibold text-white hover:bg-petrol-deep">
-                Ver vídeo ↗
-              </a>
-            )}
+        {video && (
+          <video
+            className="mt-8 w-full rounded-card border border-line bg-black"
+            controls
+            preload="metadata"
+            playsInline
+            src={`${API}/api/files/${video.id}`}
+          />
+        )}
+
+        {brochure && (
+          <div className="mt-6">
+            <a href={`${API}/api/files/${brochure.id}`} target="_blank" rel="noopener"
+              className="inline-flex h-12 items-center rounded-full border border-line bg-white px-6 font-semibold text-petrol hover:border-petrol">
+              Brochure (PDF) ↗
+            </a>
           </div>
         )}
 

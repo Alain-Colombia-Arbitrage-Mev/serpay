@@ -25,13 +25,13 @@ import (
 )
 
 type Server struct {
-	cfg     *config.Config
-	store   store.Store
-	objects media.Store
-	crypto  *crypto.Master
-	pay     *payments.NOWPayments
+	cfg      *config.Config
+	store    store.Store
+	objects  media.Store
+	crypto   *crypto.Master
+	pay      *payments.NOWPayments
 	sessions *auth.Manager
-	log     *slog.Logger
+	log      *slog.Logger
 }
 
 func New(cfg *config.Config, st store.Store, objects media.Store, m *crypto.Master, pay *payments.NOWPayments, log *slog.Logger) *Server {
@@ -66,6 +66,8 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("GET /api/auth/verify", s.verifyLink)
 	mux.HandleFunc("POST /api/auth/logout", s.logout)
 	mux.HandleFunc("GET /api/auth/me", s.me)
+	mux.HandleFunc("GET /api/auth/wallet/challenge", s.walletChallenge)
+	mux.HandleFunc("POST /api/auth/wallet/verify", s.walletVerify)
 	mux.HandleFunc("GET /api/my/projects", s.myProjects)
 	return s.logging(s.cors(mux))
 }
@@ -209,6 +211,9 @@ func (s *Server) createProject(w http.ResponseWriter, r *http.Request) {
 	}
 	if p.Category == "" {
 		p.Category = "recomendado"
+	}
+	if in.Status == "published" && s.isAdmin(r) {
+		p.Status = store.StatusPublished
 	}
 	if err := s.store.CreateProject(r.Context(), p); err != nil {
 		writeErr(w, http.StatusInternalServerError, "no_se_pudo_guardar")
@@ -364,8 +369,28 @@ func (s *Server) downloadFile(w http.ResponseWriter, r *http.Request) {
 	defer body.Close()
 	w.Header().Set("Content-Type", f.ContentType)
 	w.Header().Set("Content-Disposition", fmt.Sprintf("inline; filename=%q", f.Name))
-	if err := crypto.OpenStream(w, key, p.ID+":"+f.ID, body); err != nil {
-		s.log.Error("decrypt", "err", err)
+	w.Header().Set("Accept-Ranges", "bytes")
+
+	// Soporte de Range para que los vídeos se puedan reproducir y adelantar.
+	var dst io.Writer = w
+	start, end := int64(0), f.Size-1
+	if rangeHeader := r.Header.Get("Range"); rangeHeader != "" && f.Size > 0 {
+		var ok bool
+		start, end, ok = parseRange(rangeHeader, f.Size)
+		if !ok {
+			w.Header().Set("Content-Range", fmt.Sprintf("bytes */%d", f.Size))
+			w.WriteHeader(http.StatusRequestedRangeNotSatisfiable)
+			return
+		}
+		w.Header().Set("Content-Range", fmt.Sprintf("bytes %d-%d/%d", start, end, f.Size))
+		w.Header().Set("Content-Length", fmt.Sprint(end-start+1))
+		w.WriteHeader(http.StatusPartialContent)
+		dst = &windowWriter{w: w, skip: start, from: start, to: end}
+	}
+	if err := crypto.OpenStream(dst, key, p.ID+":"+f.ID, body); err != nil {
+		if !errors.Is(err, errWindowDone) {
+			s.log.Error("decrypt", "err", err)
+		}
 	}
 }
 
@@ -419,6 +444,71 @@ func (s *Server) ipn(w http.ResponseWriter, r *http.Request) {
 		s.log.Error("update_ipn", "err", err)
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"ok": true})
+}
+
+var errWindowDone = errors.New("ventana_completa")
+
+// windowWriter descarta los primeros `skip` bytes y deja de escribir al llegar a `to`.
+type windowWriter struct {
+	w       io.Writer
+	skip    int64
+	from    int64
+	to      int64
+	written int64 // bytes descifrados vistos
+}
+
+func (w *windowWriter) Write(p []byte) (int, error) {
+	total := len(p)
+	if w.written+int64(total) <= w.skip {
+		w.written += int64(total)
+		return total, nil
+	}
+	if w.written < w.skip {
+		cut := int(w.skip - w.written)
+		p = p[cut:]
+		w.written += int64(cut)
+	}
+	remaining := w.to - w.from + 1 - (w.written - w.skip)
+	if int64(len(p)) > remaining {
+		p = p[:remaining]
+	}
+	if len(p) > 0 {
+		if _, err := w.w.Write(p); err != nil {
+			return 0, err
+		}
+		w.written += int64(len(p))
+	}
+	if w.written-w.skip >= w.to-w.from+1 {
+		return total, errWindowDone
+	}
+	return total, nil
+}
+
+// parseRange interpreta "bytes=inicio-fin" dentro de un archivo de tamaño size.
+func parseRange(header string, size int64) (int64, int64, bool) {
+	spec := strings.TrimPrefix(header, "bytes=")
+	parts := strings.SplitN(spec, "-", 2)
+	if len(parts) != 2 {
+		return 0, 0, false
+	}
+	var start, end int64 = 0, size - 1
+	if parts[0] != "" {
+		if _, err := fmt.Sscan(parts[0], &start); err != nil {
+			return 0, 0, false
+		}
+	}
+	if parts[1] != "" {
+		if _, err := fmt.Sscan(parts[1], &end); err != nil {
+			return 0, 0, false
+		}
+	}
+	if start < 0 || start >= size || end < start {
+		return 0, 0, false
+	}
+	if end >= size {
+		end = size - 1
+	}
+	return start, end, true
 }
 
 func writeJSON(w http.ResponseWriter, status int, v any) {
