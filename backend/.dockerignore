@@ -1,5 +1,0 @@
-data/
-node_modules/
-worker/
-*_test.go
-._*

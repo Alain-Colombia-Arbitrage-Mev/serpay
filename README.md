@@ -28,58 +28,9 @@ lib/                             listing (cobro), cf (bindings), nav-data
 public/assets/                   estilos, scripts, imágenes, investors.json y retratos del slider
 tools/
   cf-deploy.sh                   build OpenNext + deploy desde una copia en APFS (ver abajo)
-  exportar_registros.py          descarga los registros del formulario a registros.csv
   clean-junk.mjs                 borra archivos AppleDouble (._*) antes de construir
-backend/                         API del portal de clientes en Go (contenedor)
-  cmd/api                        arranque del servicio HTTP
-  internal/                      config, crypto (cifrado en reposo), media (R2), store (D1), api, payments
-  Dockerfile                     imagen del contenedor
-  schema.sql                     tablas D1 (proyectos y archivos)
-  docker-compose.yml             desarrollo local con MinIO
-contracts/                       Contratos de las Safes (SignerGuard, DelayedRecovery) y pruebas
 test/listing.test.mjs            pruebas del cobro del listing fee
 ```
-
-## Probar el portal en local
-
-```bash
-./tools/dev-portal.sh
-```
-
-Levanta la API en `:8099` y el sitio en `:3000`, genera `.env.local` con la clave maestra y el token
-de administración (no se sube), y muestra el enlace mágico en la terminal. Panel en
-<http://localhost:3000/panel>, revisión del equipo en </panel/admin>.
-
-## Portal de clientes
-
-En construcción: panel para que un cliente suba su proyecto (ficha, brochure PDF y vídeos), pague el
-listing fee con NOWPayments y quede publicado con categorías y ranking. El diseño completo está en
-[backend/README.md](backend/README.md).
-
-- **Almacenamiento**: Cloudflare R2 (`inkuby-media`), cifrado en reposo con AES-256-GCM y claves por
-  proyecto envueltas con una clave maestra.
-- **Datos**: Cloudflare D1 (`schema.sql`), acceso por la API HTTP desde el contenedor.
-- **API**: Go 1.26 + contenedor (Dockerfile) para Cloudflare Containers.
-- **Pagos**: NOWPayments (factura + webhook firmado), igual que el flujo actual de `presentar-proyecto`.
-- **Catálogo**: `/proyectos` tiene filtros de categoría (**Recomendado**, **Alto rendimiento**, Energía,
-  Logística, Agro, Inmobiliario, Tecnología, Impacto) y ordena por afinidad (`score`). Los proyectos
-  publicados desde el portal compiten en los mismos filtros y abren en `/oportunidad/<id>`.
-
-Estado actual:
-
-| Pieza | Estado |
-|---|---|
-| API Go (proyectos, archivos cifrados, cobro) | Hecha y probada en local |
-| Cifrado + subida/descarga (R2 o disco) | Verificado de punta a punta con un PDF |
-| Enlace mágico por email y sesión | Hecho (envío real con Resend pendiente de clave) |
-| Panel `/panel` (login, alta, documentos, pago) | Hecho y probado en local |
-| Wallet (firma EIP-191) | Hecha y probada |
-| Despliegue del contenedor | Pendiente de habilitar Containers |
-
-Despliegue del API: `./tools/deploy-api.sh` (ver [backend/deploy/README.md](backend/deploy/README.md)).
-Ya está validado el Worker con contenedor y la imagen; falta que el token de Cloudflare tenga
-**Containers · Edit** (y R2/D1 · Edit). Sin ese permiso el deploy responde
-`You need 'containers:write'`.
 
 ## Scripts
 
@@ -155,19 +106,6 @@ por **US$15.000** (el cliente elige la criptomoneda). El webhook IPN verifica la
 `x-nowpayments-sig` (HMAC-SHA512) y marca la solicitud como pagada solo con estado `confirmed` o
 `finished`, en USD y por el importe completo. Las solicitudes se guardan en KV con la clave
 `listing:<id>` (binding `LISTINGS` si existe; si no, `LEADS`). Nunca subas las claves al repositorio.
-
-## Registros del formulario
-
-```bash
-python3 tools/exportar_registros.py
-```
-
-`registros.csv` contiene datos personales y está excluido del repositorio.
-
-## Contratos
-
-`contracts/` contiene los contratos de las Safes y sus pruebas (ver `contracts/README.md` si existe).
-No forman parte del despliegue del sitio.
 
 ## Aviso
 

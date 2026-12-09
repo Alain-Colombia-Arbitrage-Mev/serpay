@@ -9,26 +9,11 @@ node_modules/
 .open-next/
 .wrangler/
 
-# Python (herramientas)
-__pycache__/
-
 # Variables de entorno y secretos
 .env
-.env.local
 .env.*
 .dev.vars
 
 # Datos exportados del formulario (contienen información personal)
 registros.csv
 *.csv
-
-# Artefactos
-artifacts/
-cache/
-
-# Datos locales del API (desarrollo)
-backend/data/
-data/
-
-# Datos locales del portal
-**/.dev-data/
