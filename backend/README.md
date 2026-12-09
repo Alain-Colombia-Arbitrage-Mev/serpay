@@ -14,6 +14,10 @@ Next.js (Worker)  ──►  API Go (contenedor)  ──►  R2      archivos ci
       └── panel del cliente (/panel)
 ```
 
+- **Portada**: al subir una imagen se guarda como portada del proyecto (`cover_file_id`) y el
+  catálogo público la usa como fondo de la tarjeta.
+- **CSRF**: las escrituras con cookie de sesión exigen `Origin` del sitio configurado; los webhooks
+  de NOWPayments se validan con su firma.
 - **Cifrado en reposo**: cada proyecto tiene una clave de datos AES-256; se guarda *envuelta* con la
   clave maestra (`MASTER_KEY`, 32 bytes en base64). Los archivos se cifran en bloques de 1 MiB con
   AES-256-GCM y un AAD que liga el archivo a su proyecto (`proyecto:archivo`). En R2 solo hay

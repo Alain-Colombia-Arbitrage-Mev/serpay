@@ -51,8 +51,9 @@ type Project struct {
 	HardCap     int64     `json:"hard_cap"` // en centavos
 	Target      int64     `json:"target"`   // retorno estimado en puntos base
 	TermMonths  int       `json:"term_months"`
-	Ticket      int64     `json:"ticket"` // ticket mínimo en centavos
-	Score       int       `json:"score"`  // 0-100 para el ranking
+	Ticket      int64     `json:"ticket"`                  // ticket mínimo en centavos
+	Score       int       `json:"score"`                   // 0-100 para el ranking
+	CoverFileID string    `json:"cover_file_id,omitempty"` // imagen de portada
 	OwnerEmail  string    `json:"-"`
 	OwnerWallet string    `json:"-"`
 	WrappedKey  []byte    `json:"-"`

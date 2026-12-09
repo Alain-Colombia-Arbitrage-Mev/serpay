@@ -227,6 +227,16 @@ export default function Proyecto({ params }) {
           ))}
         </div>
 
+        {files.some((f) => f.kind === 'video') && (
+          <video
+            className="mt-4 w-full rounded-card border border-line bg-black"
+            controls
+            preload="metadata"
+            playsInline
+            src={`${API}/api/files/${files.find((f) => f.kind === 'video').id}`}
+          />
+        )}
+
         {files.length > 0 && (
           <ul className="mt-4 grid gap-2">
             {files.map((f) => (

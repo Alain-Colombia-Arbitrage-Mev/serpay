@@ -15,9 +15,10 @@ CREATE TABLE IF NOT EXISTS projects (
   term_months  INTEGER NOT NULL DEFAULT 0,
   ticket       INTEGER NOT NULL DEFAULT 0,
   score        INTEGER NOT NULL DEFAULT 0,
+  cover_file_id TEXT,
   owner_email  TEXT,
   owner_wallet TEXT,
-  wrapped_key  BLOB NOT NULL,
+  wrapped_key  TEXT NOT NULL, -- base64 de la clave envuelta
   created_at   TEXT NOT NULL,
   updated_at   TEXT NOT NULL
 );

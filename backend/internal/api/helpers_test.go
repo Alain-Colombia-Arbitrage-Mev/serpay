@@ -29,6 +29,7 @@ func newTestServer(t *testing.T, np *payments.NOWPayments) (*httptest.Server, *c
 	}
 	cfg := &config.Config{
 		PublicURL:      "http://localhost:8099",
+		AllowedOrigin:  "http://localhost:3000",
 		SessionSecret:  []byte("test-secret"),
 		AdminToken:     "test-admin",
 		NOWPaymentsKey: "clave",

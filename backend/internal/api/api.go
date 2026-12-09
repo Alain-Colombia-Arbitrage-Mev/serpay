@@ -73,7 +73,7 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("GET /api/admin/projects", s.adminProjects)
 	mux.HandleFunc("POST /api/admin/projects/{id}/publish", s.adminPublish)
 	mux.HandleFunc("POST /api/admin/projects/{id}/unpublish", s.adminUnpublish)
-	return s.logging(s.cors(mux))
+	return s.logging(s.cors(s.originCheck(mux)))
 }
 
 func (s *Server) cors(next http.Handler) http.Handler {
@@ -92,6 +92,38 @@ func (s *Server) cors(next http.Handler) http.Handler {
 		}
 		next.ServeHTTP(w, r)
 	})
+}
+
+// originCheck bloquea escrituras con cookie desde otros orígenes (CSRF).
+func (s *Server) originCheck(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.Method {
+		case http.MethodGet, http.MethodHead, http.MethodOptions:
+			next.ServeHTTP(w, r)
+			return
+		}
+		origin := r.Header.Get("Origin")
+		if origin != "" && origin != s.cfg.AllowedOrigin {
+			writeErr(w, http.StatusForbidden, "origen_no_permitido")
+			return
+		}
+		// Los webhooks vienen de fuera; se autentican con su firma.
+		if r.URL.Path == "/api/payments/ipn" {
+			next.ServeHTTP(w, r)
+			return
+		}
+		if origin == "" && s.usesCookie(r) {
+			writeErr(w, http.StatusForbidden, "origen_no_permitido")
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
+}
+
+// usesCookie indica si la petición trae la cookie de sesión del panel.
+func (s *Server) usesCookie(r *http.Request) bool {
+	_, err := r.Cookie("inkuby_session")
+	return err == nil
 }
 
 func (s *Server) logging(next http.Handler) http.Handler {
@@ -418,6 +450,13 @@ func (s *Server) uploadFile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	f := &store.File{ID: id, ProjectID: p.ID, Kind: kind, Name: header.Filename, ContentType: ctype, Size: header.Size, R2Key: r2key}
+	// La portada se actualiza antes de registrar el archivo para no pisar la lista.
+	if kind == store.KindImage {
+		p.CoverFileID = f.ID
+		if err := s.store.UpdateProject(r.Context(), p); err != nil {
+			s.log.Error("update_cover", "err", err)
+		}
+	}
 	if err := s.store.AddFile(r.Context(), f); err != nil {
 		writeErr(w, http.StatusInternalServerError, "no_se_pudo_registrar")
 		return

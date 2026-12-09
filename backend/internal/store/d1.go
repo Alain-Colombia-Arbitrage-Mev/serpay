@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"database/sql"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -18,6 +19,7 @@ type D1 struct {
 	AccountID string
 	Database  string
 	Token     string
+	BaseURL   string // permite apuntar a un servidor de pruebas
 	HTTP      *http.Client
 }
 
@@ -41,6 +43,9 @@ func (d *D1) query(ctx context.Context, sql string, params ...any) ([]map[string
 		return nil, err
 	}
 	url := fmt.Sprintf("https://api.cloudflare.com/client/v4/accounts/%s/d1/database/%s/query", d.AccountID, d.Database)
+	if d.BaseURL != "" {
+		url = d.BaseURL + "/query"
+	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, bytes.NewReader(body))
 	if err != nil {
 		return nil, err
@@ -74,20 +79,20 @@ func (d *D1) CreateProject(ctx context.Context, p *Project) error {
 	now := time.Now().UTC()
 	p.CreatedAt, p.UpdatedAt = now, now
 	_, err := d.query(ctx, `INSERT INTO projects
-		(id, slug, title, summary, sector, country, category, status, currency, soft_cap, hard_cap, target, term_months, ticket, score, owner_email, owner_wallet, wrapped_key, created_at, updated_at)
-		VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+		(id, slug, title, summary, sector, country, category, status, currency, soft_cap, hard_cap, target, term_months, ticket, score, cover_file_id, owner_email, owner_wallet, wrapped_key, created_at, updated_at)
+		VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
 		p.ID, p.Slug, p.Title, p.Summary, p.Sector, p.Country, p.Category, string(p.Status), p.Currency,
-		p.SoftCap, p.HardCap, p.Target, p.TermMonths, p.Ticket, p.Score, p.OwnerEmail, p.OwnerWallet,
-		p.WrappedKey, p.CreatedAt.Format(time.RFC3339), p.UpdatedAt.Format(time.RFC3339))
+		p.SoftCap, p.HardCap, p.Target, p.TermMonths, p.Ticket, p.Score, p.CoverFileID, p.OwnerEmail, p.OwnerWallet,
+		base64.StdEncoding.EncodeToString(p.WrappedKey), p.CreatedAt.Format(time.RFC3339), p.UpdatedAt.Format(time.RFC3339))
 	return err
 }
 
 func (d *D1) UpdateProject(ctx context.Context, p *Project) error {
 	p.UpdatedAt = time.Now().UTC()
 	_, err := d.query(ctx, `UPDATE projects SET slug=?, title=?, summary=?, sector=?, country=?, category=?, status=?,
-		currency=?, soft_cap=?, hard_cap=?, target=?, term_months=?, ticket=?, score=?, updated_at=? WHERE id=?`,
+		currency=?, soft_cap=?, hard_cap=?, target=?, term_months=?, ticket=?, score=?, cover_file_id=?, updated_at=? WHERE id=?`,
 		p.Slug, p.Title, p.Summary, p.Sector, p.Country, p.Category, string(p.Status), p.Currency,
-		p.SoftCap, p.HardCap, p.Target, p.TermMonths, p.Ticket, p.Score, p.UpdatedAt.Format(time.RFC3339), p.ID)
+		p.SoftCap, p.HardCap, p.Target, p.TermMonths, p.Ticket, p.Score, p.CoverFileID, p.UpdatedAt.Format(time.RFC3339), p.ID)
 	return err
 }
 
@@ -181,9 +186,20 @@ func projectFromRow(r map[string]any) *Project {
 		Status: Status(str(r["status"])), Currency: str(r["currency"]),
 		SoftCap: int64(num(r["soft_cap"])), HardCap: int64(num(r["hard_cap"])), Target: int64(num(r["target"])),
 		TermMonths: int(num(r["term_months"])), Ticket: int64(num(r["ticket"])), Score: int(num(r["score"])),
-		OwnerEmail: str(r["owner_email"]), OwnerWallet: str(r["owner_wallet"]), WrappedKey: []byte(str(r["wrapped_key"])),
+		CoverFileID: str(r["cover_file_id"]), OwnerEmail: str(r["owner_email"]), OwnerWallet: str(r["owner_wallet"]), WrappedKey: decodeKey(str(r["wrapped_key"])),
 		CreatedAt: when(r["created_at"]), UpdatedAt: when(r["updated_at"]),
 	}
+}
+
+// decodeKey lee la clave envuelta guardada en base64.
+func decodeKey(s string) []byte {
+	if s == "" {
+		return nil
+	}
+	if raw, err := base64.StdEncoding.DecodeString(s); err == nil {
+		return raw
+	}
+	return []byte(s)
 }
 
 func str(v any) string {

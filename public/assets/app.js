@@ -314,8 +314,9 @@ function projectCard(p){
 
   const portalCard = p => {
     const cat = CAT_LABEL[p.category] || p.sector || 'Proyecto';
+    const cover = p.cover_file_id ? `url(${(box.dataset.api || '').replace(/\/$/, '')}/api/files/${p.cover_file_id}) center/cover,` : '';
     return `<a href="/oportunidad/${p.id}" class="card proj reveal on portal">
-      <div class="top img portal-top"><span class="pill">${p.country}</span><span class="status">Nuevo</span></div>
+      <div class="top img portal-top${cover ? ' con-foto' : ''}"${cover ? ` style="background:linear-gradient(180deg,rgba(10,11,12,.15) 40%,rgba(10,11,12,.85)),${cover}#173B3D"` : ''}><span class="pill">${p.country}</span><span class="status">Nuevo</span></div>
       <div class="body">
         <div class="bages"><span class="badge rec">★ Publicado</span>${isHigh({ raw: p, targetMax: (p.target || 0) / 100 }) ? '<span class="badge high">Alto rendimiento</span>' : ''}</div>
         <div><h3>${p.title}</h3><p>${p.summary}</p></div>

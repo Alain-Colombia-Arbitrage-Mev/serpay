@@ -46,6 +46,10 @@ func (m *Memory) UpdateProject(_ context.Context, p *Project) error {
 		return ErrNotFound
 	}
 	p.UpdatedAt = time.Now().UTC()
+	if len(p.Files) == 0 {
+		// Los archivos se gestionan con AddFile; no se pierden al actualizar la ficha.
+		p.Files = m.projects[p.ID].Files
+	}
 	cp := *p
 	m.projects[p.ID] = &cp
 	return nil
