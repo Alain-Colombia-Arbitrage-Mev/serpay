@@ -126,6 +126,10 @@ func (d *D1) ListProjects(ctx context.Context, f Filter) ([]*Project, error) {
 		where = append(where, "category = ?")
 		params = append(params, f.Category)
 	}
+	if f.Owner != "" {
+		where = append(where, "owner_email = ?")
+		params = append(params, f.Owner)
+	}
 	if len(where) > 0 {
 		sqlText += " WHERE " + strings.Join(where, " AND ")
 	}

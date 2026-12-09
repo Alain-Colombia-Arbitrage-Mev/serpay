@@ -1,9 +1,10 @@
 /* Tailwind v4 sin preflight: el sitio ya trae su propio reset y su CSS.
-   Solo se cargan el tema (tokens de marca) y las utilidades. */
-@layer theme, base, components, utilities;
+   Las utilidades se cargan SIN capa a propósito: el CSS heredado es unlayered y
+   un `*{padding:0}` suyo ganaría a cualquier utilidad que estuviera en @layer. */
+@layer theme;
 
 @import 'tailwindcss/theme.css' layer(theme);
-@import 'tailwindcss/utilities.css' layer(utilities);
+@import 'tailwindcss/utilities.css';
 
 @theme {
   --color-petrol: #103d40;
@@ -13,8 +14,13 @@
   --color-paper: #f4f7f6;
   --color-inset: #eaf1ef;
   --color-line: #cfdcd9;
+  --color-line-strong: #90aaa4;
   --color-ink: #123537;
   --color-muted: #516867;
+  --color-accent: #17564f;
+  --color-danger: #b83c32;
+  --color-warning: #875514;
+  --color-warning-soft: #fff4d9;
 
   --font-sans: var(--font-urbanist), Urbanist, system-ui, sans-serif;
   --font-mono: var(--font-mono), 'IBM Plex Mono', ui-monospace, monospace;
@@ -22,3 +28,6 @@
   --radius-card: 14px;
   --shadow-card: 0 2px 6px rgb(16 61 64 / 0.07), 0 20px 44px -22px rgb(16 61 64 / 0.5);
 }
+
+/* El CSS heredado del sitio aplica `section{padding:110px 0}` a todo el documento. */
+#panel ul{list-style:none;padding-left:0}

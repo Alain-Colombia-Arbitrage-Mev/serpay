@@ -64,6 +64,7 @@ type Project struct {
 type Filter struct {
 	Status   Status
 	Category string
+	Owner    string
 	Limit    int
 	Offset   int
 }

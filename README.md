@@ -52,8 +52,20 @@ listing fee con NOWPayments y quede publicado con categorías y ranking. El dise
 - **API**: Go 1.26 + contenedor (Dockerfile) para Cloudflare Containers.
 - **Pagos**: NOWPayments (factura + webhook firmado), igual que el flujo actual de `presentar-proyecto`.
 
+Estado actual:
+
+| Pieza | Estado |
+|---|---|
+| API Go (proyectos, archivos cifrados, cobro) | Hecha y probada en local |
+| Cifrado + subida/descarga (R2 o disco) | Verificado de punta a punta con un PDF |
+| Enlace mágico por email y sesión | Hecho (envío real con Resend pendiente de clave) |
+| Panel `/panel` (login, alta, documentos, pago) | Hecho y probado en local |
+| Wallet (firma SIWE) | Pendiente |
+| Despliegue del contenedor | Pendiente de habilitar Containers |
+
 Pendiente de tu lado: habilitar **Cloudflare Containers** en el panel (plan Workers de pago) y crear
-un API token con permisos de **D1** y **R2**; el token actual no alcanza para D1.
+un API token con permisos de **D1** y **R2**, más un token de R2 con escritura sobre `inkuby-media`;
+el token actual no alcanza para D1 ni para emitir credenciales de R2.
 
 ## Scripts
 

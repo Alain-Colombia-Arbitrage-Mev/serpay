@@ -20,6 +20,8 @@ Next.js (Worker)  ──►  API Go (contenedor)  ──►  R2      archivos ci
   ciphertext; la descarga se descifra en streaming desde la API.
 - **Persistencia**: D1 por su API HTTP (el contenedor no tiene binding nativo). Sin D1 configurado
   cae a memoria, útil para desarrollo.
+- **Objetos**: R2 si hay credenciales; si no, disco local (`STORAGE_DIR`, también cifrado) para
+  desarrollo y pruebas.
 - **Pagos**: la factura se crea con la API de NOWPayments y el webhook se valida con
   HMAC-SHA512 sobre el JSON con claves ordenadas.
 
@@ -38,8 +40,18 @@ Next.js (Worker)  ──►  API Go (contenedor)  ──►  R2      archivos ci
 | POST | `/api/projects/{id}/checkout` | público | factura NOWPayments del listing fee |
 | POST | `/api/payments/ipn` | NOWPayments | webhook firmado |
 
-Las rutas de administración piden el header `X-Admin-Token`. La autenticación de clientes
-(enlace mágico por email + wallet) llega en la siguiente iteración y sustituirá ese token en el panel.
+### Acceso de clientes
+
+- `POST /api/auth/email` con `{"email": "..."}` crea un enlace de un solo uso (30 min). Si no hay
+  `RESEND_API_KEY`, el enlace se registra en el log y se devuelve en `dev_link` (solo para desarrollo).
+- `GET /api/auth/verify?token=...` canjea el enlace por una cookie de sesión firmada (30 días) y
+  redirige al panel.
+- `GET /api/auth/me`, `POST /api/auth/logout`, `GET /api/my/projects`.
+- La verificación de wallet (firma tipo SIWE) queda pendiente; el contrato de `/api/auth/me` ya
+  devuelve `wallet`.
+
+Sin `ADMIN_TOKEN` las rutas de administración usan la sesión del dueño: cada proyecto guarda
+`owner_email` y solo su dueño (o el admin con `X-Admin-Token`) puede editarlo o subir archivos.
 
 ## Desarrollo local
 
@@ -76,6 +88,26 @@ Bucket `inkuby-media`. Crea un token de R2 (Object Read & Write) y exporta
 
 Requiere plan Workers de pago y la función *Containers* habilitada en la cuenta. El despliegue se
 hará con `wrangler` apuntando a la imagen del `Dockerfile`; queda pendiente de habilitar en el panel.
+
+## Panel (Next.js)
+
+- `/panel` — acceso con enlace mágico y lista de proyectos del cliente.
+- `/panel/nuevo` — ficha del proyecto (título, resumen, sector, país, categoría, caps, retorno, plazo, ticket).
+- `/panel/proyecto/[id]` — documentos (brochure, vídeo, imagen), estado y pago del listing fee.
+
+El panel apunta al API con `NEXT_PUBLIC_PORTAL_API`; en desarrollo cae a `http://localhost:8099`. Si la
+variable no está definida al construir, `/panel` muestra «Panel en preparación» en vez de fallar.
+
+Flujo local completo:
+
+```bash
+# terminal 1
+cd backend && MASTER_KEY=$(openssl rand -base64 32) ADMIN_TOKEN=dev PORT=8099 \
+  PUBLIC_URL=http://localhost:8099 PANEL_URL=http://localhost:3000/panel go run ./cmd/api
+
+# terminal 2
+NEXT_PUBLIC_PORTAL_API=http://localhost:8099 npm run dev
+```
 
 ## Pruebas
 

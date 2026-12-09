@@ -16,6 +16,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/inkuby/portal/internal/auth"
 	"github.com/inkuby/portal/internal/config"
 	"github.com/inkuby/portal/internal/crypto"
 	"github.com/inkuby/portal/internal/media"
@@ -24,16 +25,17 @@ import (
 )
 
 type Server struct {
-	cfg    *config.Config
-	store  store.Store
-	r2     *media.R2
-	crypto *crypto.Master
-	pay    *payments.NOWPayments
-	log    *slog.Logger
+	cfg     *config.Config
+	store   store.Store
+	objects media.Store
+	crypto  *crypto.Master
+	pay     *payments.NOWPayments
+	sessions *auth.Manager
+	log     *slog.Logger
 }
 
-func New(cfg *config.Config, st store.Store, r2 *media.R2, m *crypto.Master, pay *payments.NOWPayments, log *slog.Logger) *Server {
-	return &Server{cfg: cfg, store: st, r2: r2, crypto: m, pay: pay, log: log}
+func New(cfg *config.Config, st store.Store, objects media.Store, m *crypto.Master, pay *payments.NOWPayments, log *slog.Logger) *Server {
+	return &Server{cfg: cfg, store: st, objects: objects, crypto: m, pay: pay, sessions: auth.New(cfg.SessionSecret, strings.HasPrefix(cfg.PublicURL, "https")), log: log}
 }
 
 // Categories del catálogo, en orden de presentación.
@@ -54,13 +56,36 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("GET /api/categories", s.categories)
 	mux.HandleFunc("GET /api/projects", s.listProjects)
 	mux.HandleFunc("GET /api/projects/{id}", s.getProject)
-	mux.HandleFunc("POST /api/projects", s.auth(s.createProject))
-	mux.HandleFunc("PATCH /api/projects/{id}", s.auth(s.updateProject))
-	mux.HandleFunc("POST /api/projects/{id}/files", s.auth(s.uploadFile))
+	mux.HandleFunc("POST /api/projects", s.createProject)
+	mux.HandleFunc("PATCH /api/projects/{id}", s.updateProject)
+	mux.HandleFunc("POST /api/projects/{id}/files", s.uploadFile)
 	mux.HandleFunc("GET /api/files/{id}", s.downloadFile)
 	mux.HandleFunc("POST /api/projects/{id}/checkout", s.checkout)
 	mux.HandleFunc("POST /api/payments/ipn", s.ipn)
-	return s.logging(mux)
+	mux.HandleFunc("POST /api/auth/email", s.requestLink)
+	mux.HandleFunc("GET /api/auth/verify", s.verifyLink)
+	mux.HandleFunc("POST /api/auth/logout", s.logout)
+	mux.HandleFunc("GET /api/auth/me", s.me)
+	mux.HandleFunc("GET /api/my/projects", s.myProjects)
+	return s.logging(s.cors(mux))
+}
+
+func (s *Server) cors(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		origin := r.Header.Get("Origin")
+		if origin != "" && origin == s.cfg.AllowedOrigin {
+			w.Header().Set("Access-Control-Allow-Origin", origin)
+			w.Header().Set("Access-Control-Allow-Credentials", "true")
+			w.Header().Set("Access-Control-Allow-Headers", "Content-Type, X-Admin-Token")
+			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PATCH, DELETE, OPTIONS")
+			w.Header().Set("Vary", "Origin")
+		}
+		if r.Method == http.MethodOptions {
+			w.WriteHeader(http.StatusNoContent)
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
 }
 
 func (s *Server) logging(next http.Handler) http.Handler {
@@ -84,7 +109,7 @@ func (s *Server) auth(next http.HandlerFunc) http.HandlerFunc {
 }
 
 func (s *Server) health(w http.ResponseWriter, _ *http.Request) {
-	writeJSON(w, http.StatusOK, map[string]any{"ok": true, "r2": s.r2 != nil, "storage": fmt.Sprintf("%T", s.store)})
+	writeJSON(w, http.StatusOK, map[string]any{"ok": true, "objects": s.objects != nil, "storage": fmt.Sprintf("%T", s.store)})
 }
 
 func (s *Server) categories(w http.ResponseWriter, _ *http.Request) {
@@ -156,6 +181,14 @@ func (s *Server) createProject(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, http.StatusBadRequest, "json_invalido")
 		return
 	}
+	owner, _ := s.sessions.User(r)
+	if owner == "" {
+		if !s.isAdmin(r) {
+			writeErr(w, http.StatusUnauthorized, "sin_sesion")
+			return
+		}
+		owner = r.Header.Get("X-Owner-Email")
+	}
 	if strings.TrimSpace(in.Title) == "" || in.SoftCap <= 0 || in.HardCap < in.SoftCap {
 		writeErr(w, http.StatusUnprocessableEntity, "revisa_titulo_y_caps")
 		return
@@ -171,7 +204,7 @@ func (s *Server) createProject(w http.ResponseWriter, r *http.Request) {
 		Sector: in.Sector, Country: in.Country, Category: in.Category, Status: store.StatusDraft,
 		Currency: "USD", SoftCap: in.SoftCap, HardCap: in.HardCap, Target: in.Target,
 		TermMonths: in.TermMonths, Ticket: in.Ticket, WrappedKey: wrapped,
-		OwnerEmail: r.Header.Get("X-Owner-Email"),
+		OwnerEmail: owner,
 	}
 	if p.Category == "" {
 		p.Category = "recomendado"
@@ -187,6 +220,10 @@ func (s *Server) updateProject(w http.ResponseWriter, r *http.Request) {
 	p, err := s.store.Project(r.Context(), r.PathValue("id"))
 	if err != nil {
 		writeErr(w, http.StatusNotFound, "no_encontrado")
+		return
+	}
+	if !s.canManage(r, p) {
+		writeErr(w, http.StatusForbidden, "sin_permiso")
 		return
 	}
 	var in projectInput
@@ -222,8 +259,12 @@ func (s *Server) uploadFile(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, http.StatusNotFound, "no_encontrado")
 		return
 	}
-	if s.r2 == nil {
+	if s.objects == nil {
 		writeErr(w, http.StatusServiceUnavailable, "almacenamiento_no_configurado")
+		return
+	}
+	if !s.canManage(r, p) {
+		writeErr(w, http.StatusForbidden, "sin_permiso")
 		return
 	}
 	if err := r.ParseMultipartForm(32 << 20); err != nil {
@@ -275,7 +316,7 @@ func (s *Server) uploadFile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	r2key := fmt.Sprintf("%s/%s/%s.bin", p.ID, kind, id)
-	if err := s.r2.Put(r.Context(), r2key, tmp, size, ctype); err != nil {
+	if err := s.objects.Put(r.Context(), r2key, tmp, size, ctype); err != nil {
 		s.log.Error("r2_put", "err", err)
 		writeErr(w, http.StatusBadGateway, "no_se_pudo_guardar_archivo")
 		return
@@ -299,19 +340,16 @@ func (s *Server) downloadFile(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, http.StatusNotFound, "no_encontrado")
 		return
 	}
-	if p.Status != store.StatusPublished {
-		token := r.Header.Get("X-Admin-Token")
-		if s.cfg.AdminToken == "" || subtle.ConstantTimeCompare([]byte(token), []byte(s.cfg.AdminToken)) != 1 {
-			writeErr(w, http.StatusForbidden, "no_publicado")
-			return
-		}
+	if p.Status != store.StatusPublished && !s.canManage(r, p) {
+		writeErr(w, http.StatusForbidden, "no_publicado")
+		return
 	}
 	key, err := s.crypto.Unwrap(p.WrappedKey)
 	if err != nil {
 		writeErr(w, http.StatusInternalServerError, "llave_invalida")
 		return
 	}
-	body, err := s.r2.Get(r.Context(), f.R2Key)
+	body, err := s.objects.Get(r.Context(), f.R2Key)
 	if err != nil {
 		writeErr(w, http.StatusBadGateway, "no_se_pudo_leer_archivo")
 		return

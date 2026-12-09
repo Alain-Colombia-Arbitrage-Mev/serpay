@@ -819,7 +819,7 @@ const ACTIVITY={endpoint:null};
 const INVESTORS={endpoint:'/assets/investors.json'};
 (async function(){
   const box=document.getElementById('inv-float');if(!box)return;
-  if(document.getElementById('lf-form')||document.getElementById('ob-form'))return;
+  if(document.getElementById('lf-form')||document.getElementById('ob-form')||document.getElementById('panel'))return;
   try{if(sessionStorage.getItem('ik_invf_off'))return}catch(e){}
   let data=null;
   if(INVESTORS.endpoint){try{const r=await fetch(INVESTORS.endpoint);if(r.ok)data=await r.json()}catch(e){}}

@@ -62,6 +62,9 @@ func (m *Memory) ListProjects(_ context.Context, f Filter) ([]*Project, error) {
 		if f.Category != "" && p.Category != f.Category {
 			continue
 		}
+		if f.Owner != "" && p.OwnerEmail != f.Owner {
+			continue
+		}
 		cp := *p
 		out = append(out, &cp)
 	}

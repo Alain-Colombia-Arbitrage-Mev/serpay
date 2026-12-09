@@ -40,21 +40,29 @@ func main() {
 		log.Warn("storage", "backend", "memoria", "hint", "configura D1_DATABASE_ID para persistir")
 	}
 
-	var r2 *media.R2
+	var objects media.Store
 	if cfg.R2AccessKey != "" {
-		r2, err = media.NewR2(cfg.R2AccountID, cfg.R2AccessKey, cfg.R2Secret, cfg.R2Bucket, cfg.R2Endpoint)
+		r2, err := media.NewR2(cfg.R2AccountID, cfg.R2AccessKey, cfg.R2Secret, cfg.R2Bucket, cfg.R2Endpoint)
 		if err != nil {
 			log.Error("r2", "err", err)
 			os.Exit(1)
 		}
+		objects = r2
+		log.Info("objetos", "backend", "r2", "bucket", cfg.R2Bucket)
 	} else {
-		log.Warn("r2", "hint", "sin credenciales: las subidas fallarán")
+		fs, err := media.NewFS(cfg.StorageDir)
+		if err != nil {
+			log.Error("fs", "err", err)
+			os.Exit(1)
+		}
+		objects = fs
+		log.Warn("objetos", "backend", "disco", "dir", cfg.StorageDir)
 	}
 
 	pay := payments.New(cfg.NOWPaymentsKey, cfg.NOWPaymentsIPN, cfg.NOWPaymentsSand)
 	srv := &http.Server{
 		Addr:              ":" + cfg.Port,
-		Handler:           api.New(cfg, st, r2, master, pay, log).Routes(),
+		Handler:           api.New(cfg, st, objects, master, pay, log).Routes(),
 		ReadHeaderTimeout: 10 * time.Second,
 	}
 

@@ -25,6 +25,13 @@ type Config struct {
 	D1DatabaseID string
 	D1APIToken   string
 
+	StorageDir    string
+	SessionSecret []byte
+	AllowedOrigin string
+	PanelURL      string
+	ResendKey     string
+	EmailFrom     string
+
 	NOWPaymentsKey   string
 	NOWPaymentsIPN   string
 	NOWPaymentsSand  bool
@@ -47,6 +54,12 @@ func Load() (*Config, error) {
 		D1DatabaseID: os.Getenv("D1_DATABASE_ID"),
 		D1APIToken:   os.Getenv("D1_API_TOKEN"),
 
+		StorageDir:    env("STORAGE_DIR", "./data/media"),
+		AllowedOrigin: env("ALLOWED_ORIGIN", "http://localhost:3000"),
+		PanelURL:      env("PANEL_URL", "http://localhost:3000/panel"),
+		ResendKey:     os.Getenv("RESEND_API_KEY"),
+		EmailFrom:     env("EMAIL_FROM", "inkuby <hola@inkuby.com>"),
+
 		NOWPaymentsKey:  os.Getenv("NOWPAYMENTS_API_KEY"),
 		NOWPaymentsIPN:  os.Getenv("NOWPAYMENTS_IPN_SECRET"),
 		NOWPaymentsSand: os.Getenv("NOWPAYMENTS_SANDBOX") == "true",
@@ -62,6 +75,11 @@ func Load() (*Config, error) {
 	}
 	if c.MasterKey == nil {
 		return nil, fmt.Errorf("falta MASTER_KEY (32 bytes en base64)")
+	}
+	if raw := os.Getenv("SESSION_SECRET"); raw != "" {
+		c.SessionSecret = []byte(raw)
+	} else {
+		c.SessionSecret = c.MasterKey // la maestra sirve como secreto de sesión si no se define otro
 	}
 	return c, nil
 }
