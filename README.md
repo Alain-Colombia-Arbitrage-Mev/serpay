@@ -30,9 +30,30 @@ tools/
   cf-deploy.sh                   build OpenNext + deploy desde una copia en APFS (ver abajo)
   exportar_registros.py          descarga los registros del formulario a registros.csv
   clean-junk.mjs                 borra archivos AppleDouble (._*) antes de construir
+backend/                         API del portal de clientes en Go (contenedor)
+  cmd/api                        arranque del servicio HTTP
+  internal/                      config, crypto (cifrado en reposo), media (R2), store (D1), api, payments
+  Dockerfile                     imagen del contenedor
+  schema.sql                     tablas D1 (proyectos y archivos)
+  docker-compose.yml             desarrollo local con MinIO
 contracts/                       Contratos de las Safes (SignerGuard, DelayedRecovery) y pruebas
 test/listing.test.mjs            pruebas del cobro del listing fee
 ```
+
+## Portal de clientes
+
+En construcción: panel para que un cliente suba su proyecto (ficha, brochure PDF y vídeos), pague el
+listing fee con NOWPayments y quede publicado con categorías y ranking. El diseño completo está en
+[backend/README.md](backend/README.md).
+
+- **Almacenamiento**: Cloudflare R2 (`inkuby-media`), cifrado en reposo con AES-256-GCM y claves por
+  proyecto envueltas con una clave maestra.
+- **Datos**: Cloudflare D1 (`schema.sql`), acceso por la API HTTP desde el contenedor.
+- **API**: Go 1.26 + contenedor (Dockerfile) para Cloudflare Containers.
+- **Pagos**: NOWPayments (factura + webhook firmado), igual que el flujo actual de `presentar-proyecto`.
+
+Pendiente de tu lado: habilitar **Cloudflare Containers** en el panel (plan Workers de pago) y crear
+un API token con permisos de **D1** y **R2**; el token actual no alcanza para D1.
 
 ## Scripts
 

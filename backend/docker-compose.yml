@@ -1,0 +1,37 @@
+# Entorno local: API en Go + MinIO como sustituto de R2.
+services:
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: minio123
+    ports: ["9000:9000", "9001:9001"]
+    volumes: ["minio-data:/data"]
+
+  createbucket:
+    image: minio/mc:latest
+    depends_on: [minio]
+    entrypoint: >
+      /bin/sh -c "
+      until mc alias set local http://minio:9000 minio minio123; do sleep 1; done;
+      mc mb -p local/inkuby-media || true;
+      exit 0"
+
+  api:
+    build: .
+    depends_on: [createbucket]
+    ports: ["8080:8080"]
+    environment:
+      PORT: "8080"
+      PUBLIC_URL: "http://localhost:8080"
+      ADMIN_TOKEN: "dev-admin"
+      MASTER_KEY: "cmVlbXBsYXphci1lc3RhLWNsYXZlLWRlLWRlc2Fycm9sbG8="
+      R2_ACCOUNT_ID: "local"
+      R2_ACCESS_KEY_ID: "minio"
+      R2_SECRET_ACCESS_KEY: "minio123"
+      R2_BUCKET: "inkuby-media"
+      R2_ENDPOINT: "http://minio:9000"
+
+volumes:
+  minio-data:
