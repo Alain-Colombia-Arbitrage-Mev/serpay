@@ -66,9 +66,10 @@ Estado actual:
 | Wallet (firma EIP-191) | Hecha y probada |
 | Despliegue del contenedor | Pendiente de habilitar Containers |
 
-Pendiente de tu lado: habilitar **Cloudflare Containers** en el panel (plan Workers de pago) y crear
-un API token con permisos de **D1** y **R2**, más un token de R2 con escritura sobre `inkuby-media`;
-el token actual no alcanza para D1 ni para emitir credenciales de R2.
+Despliegue del API: `./tools/deploy-api.sh` (ver [backend/deploy/README.md](backend/deploy/README.md)).
+Ya está validado el Worker con contenedor y la imagen; falta que el token de Cloudflare tenga
+**Containers · Edit** (y R2/D1 · Edit). Sin ese permiso el deploy responde
+`You need 'containers:write'`.
 
 ## Scripts
 
