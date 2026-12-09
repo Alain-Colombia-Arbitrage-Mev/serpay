@@ -44,6 +44,16 @@ wrangler secret put RESEND_API_KEY   # opcional, para el enlace mágico
 
 Los valores no secretos (URLs, bucket, cuenta, IDs de D1) van en `wrangler.jsonc`.
 
+## Conectar el sitio con la API
+
+```bash
+# una vez desplegado el API y con DNS en api.inkuby.com
+NEXT_PUBLIC_PORTAL_API=https://api.inkuby.com ./tools/cf-deploy.sh
+```
+
+Verificado en un build de preflight: el HTML de `/proyectos` sale con
+`data-api="https://api.inkuby.com"` y los chunks del panel incluyen la URL.
+
 ## Estado
 
 - Configuración validada (`wrangler deploy --dry-run`): imagen construida y contenedor detectado.
