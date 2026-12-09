@@ -7,13 +7,20 @@
 node_modules/
 .next/
 .open-next/
+.wrangler/
+
+# Python (herramientas)
+__pycache__/
+
+# Variables de entorno y secretos
+.env
+.env.*
+.dev.vars
 
 # Datos exportados del formulario (contienen información personal)
 registros.csv
 *.csv
 
-# Herramientas
-__pycache__/
-.wrangler/
+# Artefactos
 artifacts/
 cache/
