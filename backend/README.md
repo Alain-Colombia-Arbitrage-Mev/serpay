@@ -97,6 +97,8 @@ hará con `wrangler` apuntando a la imagen del `Dockerfile`; queda pendiente de 
 
 - `/panel` — acceso con enlace mágico y lista de proyectos del cliente.
 - `/panel/nuevo` — ficha del proyecto (título, resumen, sector, país, categoría, caps, retorno, plazo, ticket).
+- `/panel/admin` — revisión del equipo: token de administración, cola por estado, publicar y
+  devolver a borrador.
 - `/panel/proyecto/[id]` — documentos (brochure, vídeo, imagen), estado, edición de la ficha y pago
   del listing fee. Al volver de NOWPayments (`?pago=ok`) refresca el estado cada 5 s hasta que el
   webhook lo confirma.

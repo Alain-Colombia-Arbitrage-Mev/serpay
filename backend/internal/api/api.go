@@ -63,13 +63,16 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("GET /api/files/{id}", s.downloadFile)
 	mux.HandleFunc("POST /api/projects/{id}/checkout", s.checkout)
 	mux.HandleFunc("POST /api/payments/ipn", s.ipn)
-	mux.HandleFunc("POST /api/auth/email", s.requestLink)
+	mux.HandleFunc("POST /api/auth/email", s.limit(newLimiter(5, time.Minute), s.requestLink))
 	mux.HandleFunc("GET /api/auth/verify", s.verifyLink)
 	mux.HandleFunc("POST /api/auth/logout", s.logout)
 	mux.HandleFunc("GET /api/auth/me", s.me)
 	mux.HandleFunc("GET /api/auth/wallet/challenge", s.walletChallenge)
 	mux.HandleFunc("POST /api/auth/wallet/verify", s.walletVerify)
 	mux.HandleFunc("GET /api/my/projects", s.myProjects)
+	mux.HandleFunc("GET /api/admin/projects", s.adminProjects)
+	mux.HandleFunc("POST /api/admin/projects/{id}/publish", s.adminPublish)
+	mux.HandleFunc("POST /api/admin/projects/{id}/unpublish", s.adminUnpublish)
 	return s.logging(s.cors(mux))
 }
 
@@ -117,6 +120,69 @@ func (s *Server) health(w http.ResponseWriter, _ *http.Request) {
 
 func (s *Server) categories(w http.ResponseWriter, _ *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]any{"categories": Categories})
+}
+
+// adminProjects lista proyectos para revisión (cualquier estado).
+func (s *Server) adminProjects(w http.ResponseWriter, r *http.Request) {
+	if !s.isAdmin(r) {
+		writeErr(w, http.StatusUnauthorized, "no_autorizado")
+		return
+	}
+	f := store.Filter{Category: r.URL.Query().Get("category"), Limit: 100}
+	if st := r.URL.Query().Get("status"); st != "" {
+		f.Status = store.Status(st)
+	}
+	items, err := s.store.ListProjects(r.Context(), f)
+	if err != nil {
+		writeErr(w, http.StatusInternalServerError, "no_se_pudo_listar")
+		return
+	}
+	if items == nil {
+		items = []*store.Project{}
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"projects": items})
+}
+
+// adminPublish publica un proyecto pagado para que entre al catálogo.
+func (s *Server) adminPublish(w http.ResponseWriter, r *http.Request) {
+	if !s.isAdmin(r) {
+		writeErr(w, http.StatusUnauthorized, "no_autorizado")
+		return
+	}
+	p, err := s.store.Project(r.Context(), r.PathValue("id"))
+	if err != nil {
+		writeErr(w, http.StatusNotFound, "no_encontrado")
+		return
+	}
+	if p.Status != store.StatusPaid && p.Status != store.StatusPublished {
+		writeErr(w, http.StatusConflict, "el_proyecto_no_esta_pagado")
+		return
+	}
+	p.Status = store.StatusPublished
+	if err := s.store.UpdateProject(r.Context(), p); err != nil {
+		writeErr(w, http.StatusInternalServerError, "no_se_pudo_publicar")
+		return
+	}
+	writeJSON(w, http.StatusOK, p)
+}
+
+// adminUnpublish devuelve el proyecto a borrador (por ejemplo si falta algo).
+func (s *Server) adminUnpublish(w http.ResponseWriter, r *http.Request) {
+	if !s.isAdmin(r) {
+		writeErr(w, http.StatusUnauthorized, "no_autorizado")
+		return
+	}
+	p, err := s.store.Project(r.Context(), r.PathValue("id"))
+	if err != nil {
+		writeErr(w, http.StatusNotFound, "no_encontrado")
+		return
+	}
+	p.Status = store.StatusDraft
+	if err := s.store.UpdateProject(r.Context(), p); err != nil {
+		writeErr(w, http.StatusInternalServerError, "no_se_pudo_actualizar")
+		return
+	}
+	writeJSON(w, http.StatusOK, p)
 }
 
 // portalConfig expone lo que el panel necesita conocer (tarifa y categorías).
