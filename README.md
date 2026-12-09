@@ -5,8 +5,9 @@ proyectos y cobro del listing fee en cripto con NOWPayments. La identidad visual
 tipografía Urbanist) sale del archivo de diseño `square-us-es.pen`.
 
 Aplicación **Next.js 15 (App Router)** desplegada en **Cloudflare** con
-[OpenNext](https://opennext.js.org/cloudflare): **https://se-pay-next.guardcolombia.workers.dev**
-(Worker `se-pay-next`).
+[OpenNext](https://opennext.js.org/cloudflare):
+**https://inkuby.com** (Worker `se-pay-next`). `www.inkuby.com` responde 301 al dominio sin `www`,
+y `https://se-pay-next.guardcolombia.workers.dev` queda como URL de previsualización.
 
 ## Estructura
 
@@ -68,6 +69,13 @@ El sitio usa su propia hoja de estilos (`public/assets/styles.css`, clases `ik-*
   `font-sans`, `font-mono`, `rounded-card`, `shadow-card` (definidos en `@theme`).
 - Las utilidades conviven con las clases actuales; la migración puede hacerse componente a componente
   sin romper nada.
+
+## Dominio
+
+`inkuby.com` y `www.inkuby.com` son *custom domains* del Worker (definidos en `wrangler.jsonc`), con
+DNS y certificado gestionados por Cloudflare; la zona `inkuby.com` está en la misma cuenta. Al
+desplegar, `wrangler` crea el registro y el certificado. Si otro proyecto (por ejemplo el Pages
+anterior) tiene tomado el hostname, hay que liberarlo antes.
 
 ## Despliegue en Cloudflare
 
