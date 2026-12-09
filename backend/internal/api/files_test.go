@@ -12,26 +12,9 @@ import (
 	"testing"
 )
 
-// sube un archivo y devuelve el id del proyecto y del archivo.
-func uploadFixture(t *testing.T, srv *httptest.Server, content []byte) (string, string) {
+// sube un brochure a un proyecto existente con el token de administración.
+func uploadBrochure(t *testing.T, srv *httptest.Server, projectID string, content []byte) string {
 	t.Helper()
-	createBody := `{"title":"Proyecto de prueba","summary":"prueba","soft_cap":100000,"hard_cap":200000,"target":1200,"term_months":36,"ticket":10000,"status":"published"}`
-	req, _ := http.NewRequest("POST", srv.URL+"/api/projects", strings.NewReader(createBody))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("X-Admin-Token", "test-admin")
-	res, err := http.DefaultClient.Do(req)
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer res.Body.Close()
-	var project struct {
-		ID string `json:"id"`
-	}
-	json.NewDecoder(res.Body).Decode(&project)
-	if project.ID == "" {
-		t.Fatal("no se creó el proyecto")
-	}
-
 	var buf bytes.Buffer
 	mw := multipart.NewWriter(&buf)
 	_ = mw.WriteField("kind", "brochure")
@@ -42,7 +25,7 @@ func uploadFixture(t *testing.T, srv *httptest.Server, content []byte) (string, 
 	fw.Write(content)
 	mw.Close()
 
-	req2, _ := http.NewRequest("POST", srv.URL+"/api/projects/"+project.ID+"/files", &buf)
+	req2, _ := http.NewRequest("POST", srv.URL+"/api/projects/"+projectID+"/files", &buf)
 	req2.Header.Set("Content-Type", mw.FormDataContentType())
 	req2.Header.Set("X-Admin-Token", "test-admin")
 	res2, err := http.DefaultClient.Do(req2)
@@ -57,7 +40,29 @@ func uploadFixture(t *testing.T, srv *httptest.Server, content []byte) (string, 
 		ID string `json:"id"`
 	}
 	json.NewDecoder(res2.Body).Decode(&file)
-	return project.ID, file.ID
+	return file.ID
+}
+
+// crea un proyecto de prueba y devuelve su id.
+func createProject(t *testing.T, srv *httptest.Server, extra string) string {
+	t.Helper()
+	body := `{"title":"Proyecto de prueba","summary":"prueba","soft_cap":100000,"hard_cap":200000,"target":1200,"term_months":36,"ticket":10000` + extra + `}`
+	req, _ := http.NewRequest("POST", srv.URL+"/api/projects", strings.NewReader(body))
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("X-Admin-Token", "test-admin")
+	res, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res.Body.Close()
+	var project struct {
+		ID string `json:"id"`
+	}
+	json.NewDecoder(res.Body).Decode(&project)
+	if project.ID == "" {
+		t.Fatal("no se creó el proyecto")
+	}
+	return project.ID
 }
 
 func TestDownloadDecryptsAndServesRanges(t *testing.T) {
@@ -65,7 +70,8 @@ func TestDownloadDecryptsAndServesRanges(t *testing.T) {
 	defer srv.Close()
 
 	plain := []byte("%PDF-1.4\ncontenido de prueba para inkuby\n%%EOF\n")
-	_, fileID := uploadFixture(t, srv, plain)
+	projectID := createProject(t, srv, `,"status":"published"`)
+	fileID := uploadBrochure(t, srv, projectID, plain)
 
 	res, err := http.Get(srv.URL + "/api/files/" + fileID)
 	if err != nil {

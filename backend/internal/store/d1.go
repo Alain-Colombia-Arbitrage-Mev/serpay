@@ -165,6 +165,30 @@ func (d *D1) AddFile(ctx context.Context, f *File) error {
 	return err
 }
 
+func (d *D1) DeleteProject(ctx context.Context, id string) error {
+	if _, err := d.query(ctx, `DELETE FROM files WHERE project_id = ?`, id); err != nil {
+		return err
+	}
+	_, err := d.query(ctx, `DELETE FROM projects WHERE id = ?`, id)
+	return err
+}
+
+func (d *D1) Files(ctx context.Context, projectID string) ([]File, error) {
+	rows, err := d.query(ctx, `SELECT id, project_id, kind, name, content_type, size, r2_key, created_at FROM files WHERE project_id = ? ORDER BY created_at`, projectID)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]File, 0, len(rows))
+	for _, r := range rows {
+		out = append(out, File{
+			ID: str(r["id"]), ProjectID: str(r["project_id"]), Kind: FileKind(str(r["kind"])),
+			Name: str(r["name"]), ContentType: str(r["content_type"]),
+			Size: int64(num(r["size"])), R2Key: str(r["r2_key"]), CreatedAt: when(r["created_at"]),
+		})
+	}
+	return out, nil
+}
+
 func (d *D1) File(ctx context.Context, id string) (*File, error) {
 	rows, err := d.query(ctx, `SELECT id, project_id, kind, name, content_type, size, r2_key, created_at FROM files WHERE id = ?`, id)
 	if err != nil {

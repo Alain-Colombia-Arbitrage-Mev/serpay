@@ -77,4 +77,6 @@ type Store interface {
 	ListProjects(ctx context.Context, f Filter) ([]*Project, error)
 	AddFile(ctx context.Context, f *File) error
 	File(ctx context.Context, id string) (*File, error)
+	Files(ctx context.Context, projectID string) ([]File, error)
+	DeleteProject(ctx context.Context, id string) error
 }

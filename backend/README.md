@@ -42,7 +42,8 @@ Next.js (Worker)  ──►  API Go (contenedor)  ──►  R2      archivos ci
 | PATCH | `/api/projects/{id}` | admin | actualiza la ficha |
 | POST | `/api/projects/{id}/files` | admin | sube y cifra brochure/vídeo/imagen |
 | GET | `/api/files/{id}` | público si está publicado | descarga descifrada (con soporte de `Range` para vídeo) |
-| POST | `/api/projects/{id}/checkout` | público | factura NOWPayments del listing fee |
+| POST | `/api/projects/{id}/checkout` | público | factura NOWPayments del listing fee (exige brochure) |
+| DELETE | `/api/projects/{id}` | dueño/admin | borra un borrador y sus archivos |
 | POST | `/api/payments/ipn` | NOWPayments | webhook firmado |
 
 ### Acceso de clientes

@@ -96,6 +96,33 @@ func (m *Memory) AddFile(_ context.Context, f *File) error {
 	return nil
 }
 
+func (m *Memory) DeleteProject(_ context.Context, id string) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if _, ok := m.projects[id]; !ok {
+		return ErrNotFound
+	}
+	for fid, f := range m.files {
+		if f.ProjectID == id {
+			delete(m.files, fid)
+		}
+	}
+	delete(m.projects, id)
+	return nil
+}
+
+func (m *Memory) Files(_ context.Context, projectID string) ([]File, error) {
+	m.mu.RLock()
+	defer m.mu.RUnlock()
+	p, ok := m.projects[projectID]
+	if !ok {
+		return nil, ErrNotFound
+	}
+	out := make([]File, len(p.Files))
+	copy(out, p.Files)
+	return out, nil
+}
+
 func (m *Memory) File(_ context.Context, id string) (*File, error) {
 	m.mu.RLock()
 	defer m.mu.RUnlock()

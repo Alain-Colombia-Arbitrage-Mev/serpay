@@ -137,11 +137,22 @@ export default function Proyecto({ params }) {
     }
   }
 
+  async function removeProject() {
+    if (typeof window !== 'undefined' && !window.confirm('¿Eliminar este borrador y sus archivos? No se puede deshacer.')) return;
+    try {
+      await api(`/api/projects/${id}`, { method: 'DELETE' });
+      window.location.href = '/panel';
+    } catch (err) {
+      setError(err.status === 409 ? 'Solo se pueden eliminar borradores o proyectos sin pagar.' : 'No pudimos eliminar el proyecto.');
+    }
+  }
+
   if (!project) {
     return <p className="text-sm text-muted">{error || 'Cargando…'}</p>;
   }
 
   const files = project.files || [];
+  const hasBrochure = files.some((f) => f.kind === 'brochure');
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -256,9 +267,18 @@ export default function Proyecto({ params }) {
         <p className="mt-1 text-sm text-muted">
           US${fee.toLocaleString('de-DE')} en cripto con NOWPayments. Al confirmarse, el proyecto pasa a revisión para publicarse en el catálogo.
         </p>
-        <button onClick={pay} className="mt-4 h-12 rounded-full border-0 bg-lime px-6 font-semibold text-petrol transition hover:bg-lime-soft">
+        <button onClick={pay} disabled={!hasBrochure}
+          className="mt-4 h-12 rounded-full border-0 bg-lime px-6 font-semibold text-petrol transition hover:bg-lime-soft disabled:cursor-not-allowed disabled:opacity-50">
           Pagar con NOWPayments
         </button>
+        {!hasBrochure && (
+          <p className="mt-2 text-[13px] text-muted">Sube primero el brochure en PDF: es lo que revisa el equipo antes de publicar.</p>
+        )}
+        {(project.status === 'draft' || project.status === 'pending') && (
+          <button onClick={removeProject} className="mt-4 ml-2 h-12 rounded-full border border-line bg-white px-6 font-semibold text-danger hover:border-danger">
+            Eliminar borrador
+          </button>
+        )}
         {notice && <p className="mt-3 text-sm text-accent">{notice}</p>}
         {error && <p className="mt-3 text-sm text-danger">{error}</p>}
       </div>

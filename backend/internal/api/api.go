@@ -61,6 +61,7 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("PATCH /api/projects/{id}", s.updateProject)
 	mux.HandleFunc("POST /api/projects/{id}/files", s.uploadFile)
 	mux.HandleFunc("GET /api/files/{id}", s.downloadFile)
+	mux.HandleFunc("DELETE /api/projects/{id}", s.deleteProject)
 	mux.HandleFunc("POST /api/projects/{id}/checkout", s.checkout)
 	mux.HandleFunc("POST /api/payments/ipn", s.ipn)
 	mux.HandleFunc("POST /api/auth/email", s.limit(newLimiter(5, time.Minute), s.requestLink))
@@ -335,6 +336,36 @@ func (s *Server) createProject(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusCreated, p)
 }
 
+// deleteProject borra un borrador del cliente y sus archivos cifrados.
+func (s *Server) deleteProject(w http.ResponseWriter, r *http.Request) {
+	p, err := s.store.Project(r.Context(), r.PathValue("id"))
+	if err != nil {
+		writeErr(w, http.StatusNotFound, "no_encontrado")
+		return
+	}
+	if !s.canManage(r, p) {
+		writeErr(w, http.StatusForbidden, "sin_permiso")
+		return
+	}
+	if p.Status != store.StatusDraft && p.Status != store.StatusPending {
+		writeErr(w, http.StatusConflict, "no_se_puede_borrar")
+		return
+	}
+	files, err := s.store.Files(r.Context(), p.ID)
+	if err == nil {
+		for _, f := range files {
+			if err := s.objects.Delete(r.Context(), f.R2Key); err != nil {
+				s.log.Error("delete_object", "err", err)
+			}
+		}
+	}
+	if err := s.store.DeleteProject(r.Context(), p.ID); err != nil {
+		writeErr(w, http.StatusInternalServerError, "no_se_pudo_borrar")
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
 func (s *Server) updateProject(w http.ResponseWriter, r *http.Request) {
 	p, err := s.store.Project(r.Context(), r.PathValue("id"))
 	if err != nil {
@@ -527,6 +558,23 @@ func (s *Server) checkout(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, http.StatusServiceUnavailable, "pagos_no_configurados")
 		return
 	}
+	files, err := s.store.Files(r.Context(), p.ID)
+	if err != nil {
+		writeErr(w, http.StatusInternalServerError, "no_se_pudo_leer_archivos")
+		return
+	}
+	tieneBrochure := false
+	for _, f := range files {
+		if f.Kind == store.KindBrochure {
+			tieneBrochure = true
+			break
+		}
+	}
+	if !tieneBrochure {
+		writeErr(w, http.StatusConflict, "se_requiere_brochure")
+		return
+	}
+
 	base := s.cfg.PublicURL
 	inv, err := s.pay.CreateInvoice(r.Context(), s.cfg.ListingFeeUSD, p.ID,
 		"Listing fee inkuby · "+p.Title, base+"/api/payments/ipn",

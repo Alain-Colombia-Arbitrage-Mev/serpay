@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
-	"strings"
 	"testing"
 
 	"github.com/inkuby/portal/internal/payments"
@@ -26,27 +25,30 @@ func TestListingFeeFlow(t *testing.T) {
 	srv, _ := newTestServer(t, np)
 	defer srv.Close()
 
-	// 1. proyecto en borrador
-	create := `{"title":"Planta de prueba","summary":"prueba","soft_cap":100000,"hard_cap":200000,"target":1200,"term_months":36,"ticket":10000}`
-	req, _ := http.NewRequest("POST", srv.URL+"/api/projects", strings.NewReader(create))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("X-Admin-Token", "test-admin")
-	res, err := http.DefaultClient.Do(req)
-	if err != nil {
-		t.Fatal(err)
-	}
+	// 1. proyecto en borrador con su brochure (el cobro lo exige)
+	projectID := createProject(t, srv, "")
 	var project struct {
 		ID     string `json:"id"`
 		Status string `json:"status"`
 	}
-	json.NewDecoder(res.Body).Decode(&project)
-	res.Body.Close()
+	getJSON(t, srv.URL+"/api/projects/"+projectID, &project)
 	if project.Status != "draft" {
 		t.Fatalf("estado inicial: %s", project.Status)
 	}
 
+	// sin brochure el cobro se rechaza
+	resNo, err := http.Post(srv.URL+"/api/projects/"+projectID+"/checkout", "application/json", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	resNo.Body.Close()
+	if resNo.StatusCode != http.StatusConflict {
+		t.Fatalf("checkout sin brochure: %d", resNo.StatusCode)
+	}
+	uploadBrochure(t, srv, projectID, []byte("%PDF-1.4\nbrochure\n%%EOF\n"))
+
 	// 2. checkout crea la factura y deja el proyecto pendiente de pago
-	res2, err := http.Post(srv.URL+"/api/projects/"+project.ID+"/checkout", "application/json", nil)
+	res2, err := http.Post(srv.URL+"/api/projects/"+projectID+"/checkout", "application/json", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -61,14 +63,14 @@ func TestListingFeeFlow(t *testing.T) {
 	var after struct {
 		Status string `json:"status"`
 	}
-	getJSON(t, srv.URL+"/api/projects/"+project.ID, &after)
+	getJSON(t, srv.URL+"/api/projects/"+projectID, &after)
 	if after.Status != "pending" {
 		t.Fatalf("tras checkout: %s", after.Status)
 	}
 
 	// 3. webhook con firma inválida
 	body := map[string]any{
-		"order_id": project.ID, "payment_status": "finished",
+		"order_id": projectID, "payment_status": "finished",
 		"price_amount": 15000, "price_currency": "usd",
 	}
 	raw, _ := json.Marshal(body)
@@ -98,7 +100,7 @@ func TestListingFeeFlow(t *testing.T) {
 	if resGood.StatusCode != http.StatusOK {
 		t.Fatalf("ipn válido: %d", resGood.StatusCode)
 	}
-	getJSON(t, srv.URL+"/api/projects/"+project.ID, &after)
+	getJSON(t, srv.URL+"/api/projects/"+projectID, &after)
 	if after.Status != "paid" {
 		t.Fatalf("tras el pago: %s", after.Status)
 	}
