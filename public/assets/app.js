@@ -260,7 +260,7 @@ const SE = {
     box.innerHTML = PROJECTS.filter(p => f === 'all' || (f === 'app' ? p.app : p.status === f)).map(p => {
       const [rl, rc] = SE.riskLabel(p.risk), pct = p.raised / p.hardcap * 100;
       return `<a href="/proyecto?p=${p.slug}" class="card proj">
-        <div class="top img" style="background:linear-gradient(180deg,rgba(10,11,12,.05) 30%,rgba(10,11,12,.85)),url(assets/img/${p.slug}.webp) center/cover,#171a1c">
+        <div class="top img" style="background:linear-gradient(180deg,rgba(10,11,12,.05) 30%,rgba(10,11,12,.85)),url(assets/img/${p.slug}-card.webp) center/cover,#171a1c">
           <span class="pill">${p.flag} ${p.sector} · ${p.country}</span><span class="risk ${rc}">${rl}</span>
           <span class="status ${SE.statusClass(p.status)}">${p.status}</span>
         </div>
@@ -472,7 +472,7 @@ const FORM = { endpoint: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 
   const cat=document.createElement('div'); cat.id='catalog';
   const open=PROJECTS.filter(p=>p.status==='Abierto').sort((a,b)=>b.raised/b.hardcap-a.raised/a.hardcap).slice(0,3);
   box.innerHTML=open.map(p=>{const [rl,rc]=SE.riskLabel(p.risk),pct=p.raised/p.hardcap*100;return `<a href="/proyecto?p=${p.slug}" class="card proj reveal on">
-    <div class="top img" style="background:linear-gradient(180deg,rgba(10,11,12,.05) 30%,rgba(10,11,12,.85)),url(assets/img/${p.slug}.webp) center/cover,#171a1c"><span class="pill">${p.flag} ${p.sector} · ${p.country}</span><span class="risk ${rc}">${rl}</span><span class="status ${SE.statusClass(p.status)}">${p.status}</span></div>
+    <div class="top img" style="background:linear-gradient(180deg,rgba(10,11,12,.05) 30%,rgba(10,11,12,.85)),url(assets/img/${p.slug}-card.webp) center/cover,#171a1c"><span class="pill">${p.flag} ${p.sector} · ${p.country}</span><span class="risk ${rc}">${rl}</span><span class="status ${SE.statusClass(p.status)}">${p.status}</span></div>
     <div class="body"><div><h3>${p.name}</h3><p>${p.summary}</p></div>
     <div class="kv"><div><small>Retorno estimado</small><b>${p.target}</b></div><div><small>Plazo</small><b>${p.term} meses</b></div><div><small>Ticket mín.</small><b>US$${p.ticket}</b></div></div>
     <div>${SE.capmeter(p)}</div>
