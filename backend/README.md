@@ -111,15 +111,10 @@ hará con `wrangler` apuntando a la imagen del `Dockerfile`; queda pendiente de 
 El panel apunta al API con `NEXT_PUBLIC_PORTAL_API`; en desarrollo cae a `http://localhost:8099`. Si la
 variable no está definida al construir, `/panel` muestra «Panel en preparación» en vez de fallar.
 
-Flujo local completo:
+Flujo local completo con un solo comando, desde la raíz del repo:
 
 ```bash
-# terminal 1
-cd backend && MASTER_KEY=$(openssl rand -base64 32) ADMIN_TOKEN=dev PORT=8099 \
-  PUBLIC_URL=http://localhost:8099 PANEL_URL=http://localhost:3000/panel go run ./cmd/api
-
-# terminal 2
-NEXT_PUBLIC_PORTAL_API=http://localhost:8099 npm run dev
+./tools/dev-portal.sh   # API :8099 + web :3000, crea .env.local la primera vez
 ```
 
 ## Pruebas

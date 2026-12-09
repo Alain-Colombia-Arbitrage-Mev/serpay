@@ -40,6 +40,16 @@ contracts/                       Contratos de las Safes (SignerGuard, DelayedRec
 test/listing.test.mjs            pruebas del cobro del listing fee
 ```
 
+## Probar el portal en local
+
+```bash
+./tools/dev-portal.sh
+```
+
+Levanta la API en `:8099` y el sitio en `:3000`, genera `.env.local` con la clave maestra y el token
+de administración (no se sube), y muestra el enlace mágico en la terminal. Panel en
+<http://localhost:3000/panel>, revisión del equipo en </panel/admin>.
+
 ## Portal de clientes
 
 En construcción: panel para que un cliente suba su proyecto (ficha, brochure PDF y vídeos), pague el
