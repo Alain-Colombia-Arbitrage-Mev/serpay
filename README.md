@@ -53,7 +53,7 @@ listing fee con NOWPayments y quede publicado con categorías y ranking. El dise
 - **Pagos**: NOWPayments (factura + webhook firmado), igual que el flujo actual de `presentar-proyecto`.
 - **Catálogo**: `/proyectos` tiene filtros de categoría (**Recomendado**, **Alto rendimiento**, Energía,
   Logística, Agro, Inmobiliario, Tecnología, Impacto) y ordena por afinidad (`score`). Los proyectos
-  publicados desde el portal se suman arriba del catálogo y abren en `/oportunidad/<id>`.
+  publicados desde el portal compiten en los mismos filtros y abren en `/oportunidad/<id>`.
 
 Estado actual:
 

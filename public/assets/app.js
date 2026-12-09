@@ -257,7 +257,7 @@ const SE = {
 const CAT_LABEL={energia:'Energía',logistica:'Logística',agro:'Agro',inmobiliario:'Inmobiliario',tecnologia:'Tecnología',impacto:'Impacto'};
 const maxTarget=p=>parseFloat(String(p.target||'').split('–').pop())||0;
 const isRec=p=>(p.score||0)>=86;
-const isHigh=p=>maxTarget(p)>=18;
+const isHigh=p=>((typeof p.targetMax==='number')?p.targetMax:maxTarget(p))>=18;
 function projectBadges(p){
   return (isRec(p)?'<span class="badge rec">★ Recomendado</span>':'')+(isHigh(p)?'<span class="badge high">Alto rendimiento</span>':'');
 }
@@ -283,37 +283,47 @@ function projectCard(p){
   const state = { status: 'all', cat: 'all' };
   let portal = [];
 
-  const matches = p => {
-    if (state.cat === 'recomendado' && !isRec(p)) return false;
-    if (state.cat === 'alto' && !isHigh(p)) return false;
-    if (state.cat !== 'all' && state.cat !== 'recomendado' && state.cat !== 'alto' && p.category !== state.cat) return false;
+  // Normaliza los proyectos del portal para que compartan filtros y ranking con
+  // el catálogo ilustrativo.
+  const asItem = p => ({
+    kind: 'portal', raw: p, name: p.title, summary: p.summary, sector: p.sector, country: p.country,
+    category: p.category, score: p.score || 0, targetMax: (p.target || 0) / 100, status: 'Abierto',
+  });
+  const asStatic = p => ({ kind: 'static', raw: p, name: p.name, category: p.category, score: p.score || 0, targetMax: maxTarget(p), status: p.status });
+
+  const matches = it => {
+    const p = it.raw;
+    if (state.cat === 'recomendado' && !isRec(it)) return false;
+    if (state.cat === 'alto' && !isHigh(it)) return false;
+    if (state.cat !== 'all' && state.cat !== 'recomendado' && state.cat !== 'alto' && it.category !== state.cat) return false;
     if (state.status === 'all') return true;
-    if (state.status === 'app') return !!p.app;
-    return p.status === state.status;
+    if (state.status === 'app') return it.kind === 'static' && !!p.app;
+    return it.status === state.status;
   };
+
+  function render() {
+    const items = [...portal.map(asItem), ...PROJECTS.map(asStatic)]
+      .filter(matches)
+      .sort((a, b) => b.score - a.score);
+    box.innerHTML = items.length
+      ? items.map(it => (it.kind === 'portal' ? portalCard(it.raw) : projectCard(it.raw))).join('')
+      : '<p class="cat-empty">Todavía no hay proyectos en esta categoría.</p>';
+    const n = document.getElementById('cat-count');
+    if (n) n.textContent = items.length;
+  }
 
   const portalCard = p => {
     const cat = CAT_LABEL[p.category] || p.sector || 'Proyecto';
     return `<a href="/oportunidad/${p.id}" class="card proj reveal on portal">
       <div class="top img portal-top"><span class="pill">${p.country}</span><span class="status">Nuevo</span></div>
       <div class="body">
-        <div class="bages"><span class="badge rec">★ Publicado</span></div>
+        <div class="bages"><span class="badge rec">★ Publicado</span>${isHigh({ raw: p, targetMax: (p.target || 0) / 100 }) ? '<span class="badge high">Alto rendimiento</span>' : ''}</div>
         <div><h3>${p.title}</h3><p>${p.summary}</p></div>
         <div class="kv"><div><small>Retorno objetivo</small><b>${(p.target / 100).toFixed(1)} %</b></div><div><small>Plazo</small><b>${p.term_months} meses</b></div><div><small>Ticket mín.</small><b>US$${Math.round(p.ticket / 100)}</b></div></div>
         <div class="capinfo mute"><span>Soft cap ${Math.round(p.soft_cap / 100).toLocaleString('de-DE')} USD</span><span>Hard cap ${Math.round(p.hard_cap / 100).toLocaleString('de-DE')} USD</span></div>
         <div class="go-row"><span class="go">Ver proyecto →</span><span class="cat">${cat}</span></div>
       </div></a>`;
   };
-
-  function render() {
-    const list = PROJECTS.filter(matches).sort((a, b) => (b.score || 0) - (a.score || 0));
-    const showPortal = portal.length > 0 && state.cat === 'all' && state.status === 'all';
-    box.innerHTML =
-      (showPortal ? portal.map(portalCard).join('') : '') +
-      (list.length ? list.map(projectCard).join('') : (showPortal ? '' : '<p class="cat-empty">Todavía no hay proyectos en esta categoría.</p>'));
-    const n = document.getElementById('cat-count');
-    if (n) n.textContent = list.length + (showPortal ? portal.length : 0);
-  }
 
   const statusBar = document.getElementById('filters');
   if (statusBar) statusBar.addEventListener('click', e => {

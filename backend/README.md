@@ -31,6 +31,7 @@ Next.js (Worker)  ──►  API Go (contenedor)  ──►  R2      archivos ci
 |---|---|---|---|
 | GET | `/health` | público | estado del servicio |
 | GET | `/api/categories` | público | categorías del catálogo |
+| GET | `/api/portal/config` | público | tarifa del listing fee y categorías |
 | GET | `/api/projects?status=&category=&limit=` | público | proyectos (por defecto publicados) |
 | GET | `/api/projects/{id}` | público | ficha del proyecto |
 | POST | `/api/projects` | admin | crea un borrador y su clave de datos |

@@ -54,6 +54,7 @@ func (s *Server) Routes() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", s.health)
 	mux.HandleFunc("GET /api/categories", s.categories)
+	mux.HandleFunc("GET /api/portal/config", s.portalConfig)
 	mux.HandleFunc("GET /api/projects", s.listProjects)
 	mux.HandleFunc("GET /api/projects/{id}", s.getProject)
 	mux.HandleFunc("POST /api/projects", s.createProject)
@@ -118,6 +119,14 @@ func (s *Server) categories(w http.ResponseWriter, _ *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]any{"categories": Categories})
 }
 
+// portalConfig expone lo que el panel necesita conocer (tarifa y categorías).
+func (s *Server) portalConfig(w http.ResponseWriter, _ *http.Request) {
+	writeJSON(w, http.StatusOK, map[string]any{
+		"listing_fee_usd": s.cfg.ListingFeeUSD,
+		"categories":      Categories,
+	})
+}
+
 func (s *Server) listProjects(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	f := store.Filter{Category: q.Get("category")}
@@ -162,6 +171,7 @@ type projectInput struct {
 	TermMonths int    `json:"term_months"`
 	Ticket     int64  `json:"ticket"`
 	Status     string `json:"status"`
+	Score      int    `json:"score"`
 }
 
 var slugRe = regexp.MustCompile(`[^a-z0-9]+`)
@@ -212,8 +222,13 @@ func (s *Server) createProject(w http.ResponseWriter, r *http.Request) {
 	if p.Category == "" {
 		p.Category = "recomendado"
 	}
-	if in.Status == "published" && s.isAdmin(r) {
-		p.Status = store.StatusPublished
+	if s.isAdmin(r) {
+		if in.Status == "published" {
+			p.Status = store.StatusPublished
+		}
+		if in.Score >= 0 && in.Score <= 100 {
+			p.Score = in.Score
+		}
 	}
 	if err := s.store.CreateProject(r.Context(), p); err != nil {
 		writeErr(w, http.StatusInternalServerError, "no_se_pudo_guardar")
@@ -242,6 +257,9 @@ func (s *Server) updateProject(w http.ResponseWriter, r *http.Request) {
 		p.Category = in.Category
 	}
 	p.SoftCap, p.HardCap, p.Target, p.TermMonths, p.Ticket = in.SoftCap, in.HardCap, in.Target, in.TermMonths, in.Ticket
+	if in.Score >= 0 && in.Score <= 100 && s.isAdmin(r) {
+		p.Score = in.Score
+	}
 	if in.Status != "" && s.isAdmin(r) {
 		switch store.Status(in.Status) {
 		case store.StatusDraft, store.StatusPending, store.StatusPaid, store.StatusPublished:

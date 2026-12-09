@@ -1,5 +1,5 @@
 data/
 node_modules/
 worker/
-*.test.go
+*_test.go
 ._*

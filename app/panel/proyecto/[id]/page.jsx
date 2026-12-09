@@ -18,6 +18,8 @@ export default function Proyecto({ params }) {
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState(null);
   const [paidNotice, setPaidNotice] = useState('');
+  const [progress, setProgress] = useState({ kind: '', pct: 0 });
+  const [fee, setFee] = useState(15000);
 
   const load = useCallback(async () => {
     try {
@@ -29,6 +31,7 @@ export default function Proyecto({ params }) {
 
   useEffect(() => {
     load();
+    api('/api/portal/config').then((c) => setFee(c.listing_fee_usd)).catch(() => {});
   }, [load]);
 
   // Al volver de NOWPayments, refresca el estado unas cuantas veces.
@@ -82,29 +85,46 @@ export default function Proyecto({ params }) {
     }
   }
 
-  async function upload(kind, file) {
+  // Subida con progreso: los vídeos pueden pesar cientos de MB.
+  function upload(kind, file) {
     if (!file) return;
     setBusyKind(kind);
+    setProgress({ kind, pct: 0 });
     setError('');
     setNotice('');
     const body = new FormData();
     body.append('kind', kind);
     body.append('file', file);
-    try {
-      await api(`/api/projects/${id}/files`, { method: 'POST', body });
-      setNotice('Archivo subido y cifrado.');
-      await load();
-    } catch (err) {
-      const map = {
-        403: 'No tienes permiso sobre este proyecto.',
-        413: 'El archivo supera los 512 MB.',
-        415: 'Formato no permitido.',
-        503: 'El almacenamiento no está configurado.',
-      };
-      setError(map[err.status] || 'No pudimos subir el archivo.');
-    } finally {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `${API}/api/projects/${id}/files`);
+    xhr.withCredentials = true;
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable) setProgress({ kind, pct: Math.round((e.loaded / e.total) * 100) });
+    };
+    xhr.onload = async () => {
       setBusyKind('');
-    }
+      setProgress({ kind: '', pct: 0 });
+      if (xhr.status === 201) {
+        setNotice(`${file.name} subido y cifrado.`);
+        await load();
+        return;
+      }
+      let code = '';
+      try { code = JSON.parse(xhr.responseText).error; } catch {}
+      const map = {
+        sin_permiso: 'No tienes permiso sobre este proyecto.',
+        archivo_demasiado_grande: 'El archivo supera los 512 MB.',
+        formato_no_permitido: 'Formato no permitido.',
+        almacenamiento_no_configurado: 'El almacenamiento no está configurado.',
+      };
+      setError(map[code] || 'No pudimos subir el archivo.');
+    };
+    xhr.onerror = () => {
+      setBusyKind('');
+      setProgress({ kind: '', pct: 0 });
+      setError('Se cortó la subida. Revisa tu conexión e inténtalo de nuevo.');
+    };
+    xhr.send(body);
   }
 
   async function pay() {
@@ -199,7 +219,7 @@ export default function Proyecto({ params }) {
                 <p className="text-[13px] text-muted">{u.hint}</p>
               </div>
               <span className="rounded-full bg-inset px-4 py-2 text-[13px] font-semibold text-petrol">
-                {busyKind === u.kind ? 'Subiendo…' : 'Elegir archivo'}
+                {busyKind === u.kind ? `Subiendo ${progress.pct}%` : 'Elegir archivo'}
               </span>
               <input type="file" accept={u.accept} className="hidden" disabled={busyKind !== ''}
                 onChange={(e) => { upload(u.kind, e.target.files && e.target.files[0]); e.target.value = ''; }} />
@@ -224,7 +244,7 @@ export default function Proyecto({ params }) {
       <div className="mt-8 rounded-card border border-line bg-white p-6">
         <h2 className="text-lg font-semibold text-petrol">Listing fee</h2>
         <p className="mt-1 text-sm text-muted">
-          US$15.000 en cripto con NOWPayments. Al confirmarse, el proyecto pasa a revisión para publicarse en el catálogo.
+          US${fee.toLocaleString('de-DE')} en cripto con NOWPayments. Al confirmarse, el proyecto pasa a revisión para publicarse en el catálogo.
         </p>
         <button onClick={pay} className="mt-4 h-12 rounded-full border-0 bg-lime px-6 font-semibold text-petrol transition hover:bg-lime-soft">
           Pagar con NOWPayments
