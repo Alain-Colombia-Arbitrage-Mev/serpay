@@ -31,4 +31,4 @@ backend/data/
 data/
 
 # Datos locales del portal
-backend/.dev-data/
+**/.dev-data/

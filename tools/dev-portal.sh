@@ -26,7 +26,7 @@ set +a
 
 export API_PORT WEB_PORT
 export PORT="$API_PORT"
-export STORAGE_DIR="${STORAGE_DIR:-backend/.dev-data}"
+export STORAGE_DIR="${STORAGE_DIR:-$PWD/backend/.dev-data}"
 export PUBLIC_URL="http://localhost:$API_PORT"
 export PANEL_URL="http://localhost:$WEB_PORT/panel"
 export ALLOWED_ORIGIN="http://localhost:$WEB_PORT"
