@@ -51,6 +51,9 @@ listing fee con NOWPayments y quede publicado con categorías y ranking. El dise
 - **Datos**: Cloudflare D1 (`schema.sql`), acceso por la API HTTP desde el contenedor.
 - **API**: Go 1.26 + contenedor (Dockerfile) para Cloudflare Containers.
 - **Pagos**: NOWPayments (factura + webhook firmado), igual que el flujo actual de `presentar-proyecto`.
+- **Catálogo**: `/proyectos` tiene filtros de categoría (**Recomendado**, **Alto rendimiento**, Energía,
+  Logística, Agro, Inmobiliario, Tecnología, Impacto) y ordena por afinidad (`score`). Los proyectos
+  publicados desde el portal se suman arriba del catálogo y abren en `/oportunidad/<id>`.
 
 Estado actual:
 

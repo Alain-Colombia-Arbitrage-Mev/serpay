@@ -4,7 +4,7 @@
    golive: meses de espera desde el cierre de la ronda hasta que el proyecto está al aire (0 = ya opera). */
 window.PROJECTS = [
   {
-    slug: 'atacama-ii', golive: 6, name: 'Parque Solar Atacama II', sector: 'Energía', country: 'Chile', flag: '🇨🇱',
+    slug: 'atacama-ii', golive: 6, name: 'Parque Solar Atacama II', sector: 'Energía', category: 'energia', score: 92, country: 'Chile', flag: '🇨🇱',
     risk: 'mid', status: 'Abierto', color: '212,255,30',
     summary: 'Planta fotovoltaica de 12 MW con contrato de venta de energía a 10 años.',
     about: 'Atacama II instala 12 MW de paneles bifaciales en una de las zonas con mayor radiación solar del planeta. La energía ya está vendida por contrato a 10 años a una distribuidora regional, lo que da ingresos previsibles desde el primer mes de operación.',
@@ -17,7 +17,7 @@ window.PROJECTS = [
     ledger: [['28 sep', 'Aporte de participantes (lote 412)', 38200], ['21 sep', 'Estudio de conexión eléctrica', -12400], ['15 sep', 'Aporte de participantes (lote 411)', 51650], ['02 sep', 'Seguro de construcción', -8900]]
   },
   {
-    slug: 'hub-bajio', golive: 11, name: 'Hub Logístico Bajío', sector: 'Logística', country: 'México', flag: '🇲🇽',
+    slug: 'hub-bajio', golive: 11, name: 'Hub Logístico Bajío', sector: 'Logística', category: 'logistica', score: 88, country: 'México', flag: '🇲🇽',
     risk: 'mid', status: 'Abierto', color: '120,200,255',
     summary: 'Nave de 18.000 m² con dos inquilinos preacordados y renta dolarizada.',
     about: 'Una nave logística clase A en el corredor industrial del Bajío, junto a la autopista 57. Dos operadores logísticos firmaron cartas de intención por el 80 % del espacio, con renta en dólares ajustada por inflación.',
@@ -30,7 +30,7 @@ window.PROJECTS = [
     ledger: [['27 sep', 'Aporte de participantes (lote 588)', 74300], ['19 sep', 'Anticipo a constructora', -210000], ['12 sep', 'Aporte de participantes (lote 587)', 66120], ['05 sep', 'Estudio de mecánica de suelos', -14800]]
   },
   {
-    slug: 'cafe-huila', golive: 3, name: 'Café de Especialidad Huila', sector: 'Agrotech', country: 'Colombia', flag: '🇨🇴',
+    slug: 'cafe-huila', golive: 3, name: 'Café de Especialidad Huila', sector: 'Agrotech', category: 'agro', score: 80, country: 'Colombia', flag: '🇨🇴',
     risk: 'high', status: 'Abierto', color: '255,107,91',
     summary: 'Expansión de 140 ha con exportación directa a tostadores de EE. UU.',
     about: 'Una cooperativa con 12 años de historia amplía su cultivo de café de especialidad en 140 hectáreas y construye su propio beneficio de secado. Venderá directo a tostadores en Estados Unidos, sin intermediarios.',
@@ -43,7 +43,7 @@ window.PROJECTS = [
     ledger: [['26 sep', 'Aporte de participantes (lote 96)', 12400], ['18 sep', 'Aporte de participantes (lote 95)', 9850], ['10 sep', 'Certificación orgánica (anticipo)', -3200]]
   },
   {
-    slug: 'verde-medellin', golive: 28, name: 'Residencial Verde Medellín', sector: 'Inmobiliario', country: 'Colombia', flag: '🇨🇴',
+    slug: 'verde-medellin', golive: 28, name: 'Residencial Verde Medellín', sector: 'Inmobiliario', category: 'inmobiliario', score: 84, country: 'Colombia', flag: '🇨🇴',
     risk: 'mid', status: 'Próximamente', color: '180,140,255',
     summary: '64 apartamentos para renta de mediano plazo con certificación de eficiencia energética.',
     about: 'Edificio de 64 unidades en El Poblado para renta de mediano plazo a profesionales y nómadas digitales, con operador hotelero contratado y certificación de eficiencia energética.',
@@ -56,7 +56,7 @@ window.PROJECTS = [
     ledger: []
   },
   {
-    slug: 'flota-ev-lima', golive: 0, name: 'Flota Eléctrica Lima', sector: 'Movilidad', country: 'Perú', flag: '🇵🇪',
+    slug: 'flota-ev-lima', golive: 0, name: 'Flota Eléctrica Lima', sector: 'Movilidad', category: 'logistica', score: 86, country: 'Perú', flag: '🇵🇪',
     risk: 'high', status: 'Financiado', color: '255,194,75',
     summary: '120 motos eléctricas de reparto en arriendo a plataformas de delivery.',
     about: 'Compra de 120 motos eléctricas que se arriendan a repartidores de plataformas de delivery, con estaciones de cambio de batería propias. La ronda se completó y el proyecto ya está en operación.',
@@ -69,7 +69,7 @@ window.PROJECTS = [
     ledger: [['30 sep', 'Arriendos de septiembre', 31200], ['25 sep', 'Mantenimiento de flota', -4700], ['15 sep', 'Cuota de administración INKUBY', -1083], ['01 sep', 'Arriendos de agosto', 29800]]
   },
   {
-    slug: 'orquesta-ia', golive: 3, name: 'Orquesta IA', sector: 'Agentes de IA', country: 'México', flag: '🇲🇽',
+    slug: 'orquesta-ia', golive: 3, name: 'Orquesta IA', sector: 'Agentes de IA', category: 'tecnologia', score: 90, country: 'México', flag: '🇲🇽',
     risk: 'high', status: 'Abierto', color: '140,120,255',
     summary: 'Plataforma de orquestación de agentes de IA para pymes latinoamericanas.',
     about: 'Orquesta IA conecta varios agentes de inteligencia artificial (ventas, cobranza, soporte e inventario) en un solo flujo que una pyme puede configurar sin programar. Cobra una suscripción mensual por empresa y ya tiene 140 clientes en piloto.',
@@ -82,7 +82,7 @@ window.PROJECTS = [
     ledger: [['29 sep', 'Aporte de participantes (lote 131)', 22400], ['20 sep', 'Infraestructura de nube', -6300], ['11 sep', 'Aporte de participantes (lote 130)', 18750]]
   },
   {
-    slug: 'bosque-vivo', golive: 12, name: 'Bosque Vivo Amazonía', sector: 'Medio ambiente', country: 'Perú', flag: '🇵🇪',
+    slug: 'bosque-vivo', golive: 12, name: 'Bosque Vivo Amazonía', sector: 'Medio ambiente', category: 'impacto', score: 87, country: 'Perú', flag: '🇵🇪',
     risk: 'high', status: 'Próximamente', color: '130,220,110',
     summary: 'Restauración de 2.000 ha de bosque con venta de créditos de carbono certificados.',
     about: 'Bosque Vivo restaura 2.000 hectáreas degradadas junto a comunidades locales, que reciben una parte de los ingresos. Los ingresos vienen de créditos de carbono certificados por un estándar internacional y de productos forestales no maderables.',
@@ -95,7 +95,7 @@ window.PROJECTS = [
     ledger: []
   },
   {
-    slug: 'aula-sin-red', golive: 3, name: 'Aula Sin Red', sector: 'Educación offline', country: 'Guatemala', flag: '🇬🇹',
+    slug: 'aula-sin-red', golive: 3, name: 'Aula Sin Red', sector: 'Educación offline', category: 'impacto', score: 78, country: 'Guatemala', flag: '🇬🇹',
     risk: 'high', status: 'Abierto', color: '255,160,90',
     summary: 'Tabletas con contenidos educativos que funcionan sin internet para escuelas rurales.',
     about: 'Aula Sin Red entrega kits de tabletas con un servidor local que funciona sin conexión a internet, con contenidos alineados al currículo oficial. Los municipios y fundaciones pagan una licencia anual por escuela. Hoy opera en 60 escuelas.',
@@ -108,7 +108,7 @@ window.PROJECTS = [
     ledger: [['22 sep', 'Aporte de participantes (lote 44)', 8600], ['09 sep', 'Aporte de participantes (lote 43)', 7300]]
   },
   {
-    slug: 'credito-vecino', golive: 1, name: 'Crédito Vecino', sector: 'Banca', country: 'Ecuador', flag: '🇪🇨',
+    slug: 'credito-vecino', golive: 1, name: 'Crédito Vecino', sector: 'Banca', category: 'tecnologia', score: 83, country: 'Ecuador', flag: '🇪🇨',
     risk: 'high', status: 'Abierto', color: '90,200,255',
     summary: 'Microcréditos digitales para pequeños comercios, evaluados con datos de ventas.',
     about: 'Crédito Vecino presta capital de trabajo a tiendas de barrio y pequeños comercios usando sus datos de ventas digitales para evaluar el riesgo. Opera con una cooperativa regulada y lleva 3 años con una mora controlada.',
@@ -121,7 +121,7 @@ window.PROJECTS = [
     ledger: [['30 sep', 'Aporte de participantes (lote 207)', 31800], ['30 sep', 'Cobros de cartera', 44250], ['16 sep', 'Aporte de participantes (lote 206)', 27400]]
   },
   {
-    slug: 'pausa', golive: 0, name: 'Pausa · meditación y sueño', sector: 'Salud mental', country: 'Latinoamérica', flag: '🌎',
+    slug: 'pausa', golive: 0, name: 'Pausa · meditación y sueño', sector: 'Salud mental', category: 'tecnologia', score: 82, country: 'Latinoamérica', flag: '🌎',
     risk: 'high', status: 'Abierto', color: '140,200,255',
     app: { price: 29.99, subsNow: 46200, subsTarget: 200000, churn: .06 },
     summary: 'App de meditación, respiración y sueño en español, con meta de 200.000 suscriptores a US$29,99 al mes.',
@@ -135,7 +135,7 @@ window.PROJECTS = [
     ledger: [['30 sep', 'Ingresos netos App Store (agosto)', 812400], ['30 sep', 'Comisiones Vox Populi pagadas', -129600], ['22 sep', 'Producción de contenido', -64200], ['15 sep', 'Aporte de participantes (lote 212)', 48900]]
   },
   {
-    slug: 'nutre', golive: 0, name: 'Nutre · nutrición con IA', sector: 'Bienestar', country: 'Colombia', flag: '🇨🇴',
+    slug: 'nutre', golive: 0, name: 'Nutre · nutrición con IA', sector: 'Bienestar', category: 'tecnologia', score: 76, country: 'Colombia', flag: '🇨🇴',
     risk: 'high', status: 'Abierto', color: '180,230,120',
     app: { price: 29.99, subsNow: 21800, subsTarget: 200000, churn: .07 },
     summary: 'Planes de alimentación personalizados con IA y nutricionistas, con meta de 200.000 suscriptores a US$29,99 al mes.',
@@ -149,7 +149,7 @@ window.PROJECTS = [
     ledger: [['30 sep', 'Ingresos netos App Store (agosto)', 371500], ['30 sep', 'Comisiones Vox Populi pagadas', -58300], ['18 sep', 'Aporte de participantes (lote 88)', 21400]]
   },
   {
-    slug: 'fuerza-libre', golive: 3, name: 'Fuerza Libre · calistenia', sector: 'Bienestar', country: 'Argentina', flag: '🇦🇷',
+    slug: 'fuerza-libre', golive: 3, name: 'Fuerza Libre · calistenia', sector: 'Bienestar', category: 'tecnologia', score: 74, country: 'Argentina', flag: '🇦🇷',
     risk: 'high', status: 'Próximamente', color: '255,170,90',
     app: { price: 29.99, subsNow: 9400, subsTarget: 200000, churn: .07 },
     summary: 'Entrenamiento de calistenia sin gimnasio, con progresiones guiadas y meta de 200.000 suscriptores a US$29,99 al mes.',

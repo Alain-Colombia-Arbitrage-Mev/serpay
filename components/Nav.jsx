@@ -29,7 +29,7 @@ export default function Nav() {
         </a>
         <div className="ik-links" id="links">
           {NAV_GROUPS.map((g) => (
-            <div className={'ng' + (g.items.some((i) => on(i.href)) ? ' on' : '')} key={g.title}>
+            <div className={'ng' + (g.items.some((i) => !i.href.includes('#') && on(i.href)) ? ' on' : '')} key={g.title}>
               <button type="button" className="ng-btn" aria-haspopup="true" aria-expanded="false">
                 {g.title} <span className="car">▾</span>
               </button>

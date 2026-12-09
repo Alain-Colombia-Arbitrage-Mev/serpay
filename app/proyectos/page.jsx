@@ -33,7 +33,20 @@ export default function Proyectos() {
           <button data-f="Financiado">Financiados</button>
           <button data-f="app">Apps de bienestar</button>
         </div>
-        <div className="projects" id="catalog"></div>
+        <div className="filters catfilters reveal" id="catfilters" role="group" aria-label="Categorías de proyectos">
+          <button className="on" data-c="all">Todas</button>
+          <button data-c="recomendado">★ Recomendado</button>
+          <button data-c="alto">Alto rendimiento</button>
+          <span className="filters-sep" aria-hidden="true"></span>
+          <button data-c="energia">Energía</button>
+          <button data-c="logistica">Logística</button>
+          <button data-c="agro">Agro</button>
+          <button data-c="inmobiliario">Inmobiliario</button>
+          <button data-c="tecnologia">Tecnología</button>
+          <button data-c="impacto">Impacto</button>
+        </div>
+        <p className="cat-count"><b id="cat-count">12</b> <span>proyectos en esta vista · ordenados por afinidad</span></p>
+        <div className="projects" id="catalog" data-api={process.env.NEXT_PUBLIC_PORTAL_API || ""}></div>
         <p className="note">
           Proyectos de ejemplo con fines ilustrativos. El retorno estimado es una estimación, no una promesa: puedes recibir menos de lo aportado o perderlo por completo.
         </p>

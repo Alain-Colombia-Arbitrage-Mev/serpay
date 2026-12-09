@@ -159,6 +159,7 @@ type projectInput struct {
 	Target     int64  `json:"target"`
 	TermMonths int    `json:"term_months"`
 	Ticket     int64  `json:"ticket"`
+	Status     string `json:"status"`
 }
 
 var slugRe = regexp.MustCompile(`[^a-z0-9]+`)
@@ -236,6 +237,12 @@ func (s *Server) updateProject(w http.ResponseWriter, r *http.Request) {
 		p.Category = in.Category
 	}
 	p.SoftCap, p.HardCap, p.Target, p.TermMonths, p.Ticket = in.SoftCap, in.HardCap, in.Target, in.TermMonths, in.Ticket
+	if in.Status != "" && s.isAdmin(r) {
+		switch store.Status(in.Status) {
+		case store.StatusDraft, store.StatusPending, store.StatusPaid, store.StatusPublished:
+			p.Status = store.Status(in.Status)
+		}
+	}
 	if err := s.store.UpdateProject(r.Context(), p); err != nil {
 		writeErr(w, http.StatusInternalServerError, "no_se_pudo_actualizar")
 		return

@@ -253,33 +253,89 @@ const SE = {
   }
 };
 
+/* Tarjetas de proyecto con categorías y ranking */
+const CAT_LABEL={energia:'Energía',logistica:'Logística',agro:'Agro',inmobiliario:'Inmobiliario',tecnologia:'Tecnología',impacto:'Impacto'};
+const maxTarget=p=>parseFloat(String(p.target||'').split('–').pop())||0;
+const isRec=p=>(p.score||0)>=86;
+const isHigh=p=>maxTarget(p)>=18;
+function projectBadges(p){
+  return (isRec(p)?'<span class="badge rec">★ Recomendado</span>':'')+(isHigh(p)?'<span class="badge high">Alto rendimiento</span>':'');
+}
+function projectCard(p){
+  const [rl,rc]=SE.riskLabel(p.risk);
+  return `<a href="/proyecto?p=${p.slug}" class="card proj reveal on">
+    <div class="top img" style="background:linear-gradient(180deg,rgba(10,11,12,.05) 30%,rgba(10,11,12,.85)),url(assets/img/${p.slug}-card.webp) center/cover,#171a1c">
+      <span class="pill">${p.flag} ${p.sector} · ${p.country}</span><span class="risk ${rc}">${rl}</span>
+      <span class="status ${SE.statusClass(p.status)}">${p.status}</span>
+    </div>
+    <div class="body">
+      <div class="bages">${projectBadges(p)}</div>
+      <div><h3>${p.name}</h3><p>${p.summary}</p></div>
+      <div class="kv"><div><small>Retorno estimado</small><b>${p.target}</b></div><div><small>Plazo</small><b>${p.term} meses</b></div><div><small>Ticket mín.</small><b>US$${p.ticket}</b></div></div>
+      <div>${SE.capmeter(p)}</div>
+      <div class="go-row"><span class="go">Ver proyecto →</span><span class="cat">${CAT_LABEL[p.category]||p.sector}</span></div>
+    </div></a>`;
+}
+
 /* ===== Catálogo ===== */
 (function () {
   const box = document.getElementById('catalog'); if (!box || !window.PROJECTS) return;
-  function render(f) {
-    box.innerHTML = PROJECTS.filter(p => f === 'all' || (f === 'app' ? p.app : p.status === f)).map(p => {
-      const [rl, rc] = SE.riskLabel(p.risk), pct = p.raised / p.hardcap * 100;
-      return `<a href="/proyecto?p=${p.slug}" class="card proj">
-        <div class="top img" style="background:linear-gradient(180deg,rgba(10,11,12,.05) 30%,rgba(10,11,12,.85)),url(assets/img/${p.slug}-card.webp) center/cover,#171a1c">
-          <span class="pill">${p.flag} ${p.sector} · ${p.country}</span><span class="risk ${rc}">${rl}</span>
-          <span class="status ${SE.statusClass(p.status)}">${p.status}</span>
-        </div>
-        <div class="body">
-          <div><h3>${p.name}</h3><p>${p.summary}</p></div>
-          <div class="kv"><div><small>Retorno estimado</small><b>${p.target}</b></div><div><small>Plazo</small><b>${p.term} meses</b></div><div><small>Ticket mín.</small><b>US$${p.ticket}</b></div></div>
-          <div>${SE.capmeter(p)}
-            <div class="capinfo mute"><span>${p.investors.toLocaleString('de-DE')} participantes</span><span>${p.status === 'Abierto' ? SE.daysLeft(p.deadline) + ' días restantes' : p.status}</span></div>
-            <div class="golive-chip"><span>◷</span>Al aire: ${SE.goLive(p).short}</div>
-          </div>
-          <span class="go">Ver proyecto →</span>
-        </div></a>`;
-    }).join('');
+  const state = { status: 'all', cat: 'all' };
+  let portal = [];
+
+  const matches = p => {
+    if (state.cat === 'recomendado' && !isRec(p)) return false;
+    if (state.cat === 'alto' && !isHigh(p)) return false;
+    if (state.cat !== 'all' && state.cat !== 'recomendado' && state.cat !== 'alto' && p.category !== state.cat) return false;
+    if (state.status === 'all') return true;
+    if (state.status === 'app') return !!p.app;
+    return p.status === state.status;
+  };
+
+  const portalCard = p => {
+    const cat = CAT_LABEL[p.category] || p.sector || 'Proyecto';
+    return `<a href="/oportunidad/${p.id}" class="card proj reveal on portal">
+      <div class="top img portal-top"><span class="pill">${p.country}</span><span class="status">Nuevo</span></div>
+      <div class="body">
+        <div class="bages"><span class="badge rec">★ Publicado</span></div>
+        <div><h3>${p.title}</h3><p>${p.summary}</p></div>
+        <div class="kv"><div><small>Retorno objetivo</small><b>${(p.target / 100).toFixed(1)} %</b></div><div><small>Plazo</small><b>${p.term_months} meses</b></div><div><small>Ticket mín.</small><b>US$${Math.round(p.ticket / 100)}</b></div></div>
+        <div class="capinfo mute"><span>Soft cap ${Math.round(p.soft_cap / 100).toLocaleString('de-DE')} USD</span><span>Hard cap ${Math.round(p.hard_cap / 100).toLocaleString('de-DE')} USD</span></div>
+        <div class="go-row"><span class="go">Ver proyecto →</span><span class="cat">${cat}</span></div>
+      </div></a>`;
+  };
+
+  function render() {
+    const list = PROJECTS.filter(matches).sort((a, b) => (b.score || 0) - (a.score || 0));
+    const showPortal = portal.length > 0 && state.cat === 'all' && state.status === 'all';
+    box.innerHTML =
+      (showPortal ? portal.map(portalCard).join('') : '') +
+      (list.length ? list.map(projectCard).join('') : (showPortal ? '' : '<p class="cat-empty">Todavía no hay proyectos en esta categoría.</p>'));
+    const n = document.getElementById('cat-count');
+    if (n) n.textContent = list.length + (showPortal ? portal.length : 0);
   }
-  document.getElementById('filters').addEventListener('click', e => {
+
+  const statusBar = document.getElementById('filters');
+  if (statusBar) statusBar.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x === b)); render(b.dataset.f);
+    statusBar.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    state.status = b.dataset.f; render();
   });
-  render('all');
+  const catBar = document.getElementById('catfilters');
+  if (catBar) catBar.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    catBar.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    state.cat = b.dataset.c; render();
+  });
+
+  const apiBase = (box.dataset.api || '').replace(/\/$/, '');
+  if (apiBase) {
+    fetch(apiBase + '/api/projects?status=published&limit=24')
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => { portal = (d && d.projects) || []; render(); })
+      .catch(() => {});
+  }
+  render();
 })();
 
 /* ===== Página de proyecto ===== */
@@ -468,15 +524,9 @@ const FORM = { endpoint: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 
 /* Destacados en la portada */
 (function(){
   const box=document.getElementById('featured'); if(!box||!window.PROJECTS)return;
-  document.getElementById('pcount').textContent=PROJECTS.length;
-  const cat=document.createElement('div'); cat.id='catalog';
-  const open=PROJECTS.filter(p=>p.status==='Abierto').sort((a,b)=>b.raised/b.hardcap-a.raised/a.hardcap).slice(0,3);
-  box.innerHTML=open.map(p=>{const [rl,rc]=SE.riskLabel(p.risk),pct=p.raised/p.hardcap*100;return `<a href="/proyecto?p=${p.slug}" class="card proj reveal on">
-    <div class="top img" style="background:linear-gradient(180deg,rgba(10,11,12,.05) 30%,rgba(10,11,12,.85)),url(assets/img/${p.slug}-card.webp) center/cover,#171a1c"><span class="pill">${p.flag} ${p.sector} · ${p.country}</span><span class="risk ${rc}">${rl}</span><span class="status ${SE.statusClass(p.status)}">${p.status}</span></div>
-    <div class="body"><div><h3>${p.name}</h3><p>${p.summary}</p></div>
-    <div class="kv"><div><small>Retorno estimado</small><b>${p.target}</b></div><div><small>Plazo</small><b>${p.term} meses</b></div><div><small>Ticket mín.</small><b>US$${p.ticket}</b></div></div>
-    <div>${SE.capmeter(p)}</div>
-    <span class="go">Ver proyecto →</span></div></a>`}).join('');
+  const count=document.getElementById('pcount'); if(count)count.textContent=PROJECTS.length;
+  const top=[...PROJECTS].sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,3);
+  box.innerHTML=top.map(projectCard).join('');
 })();
 
 /* Medidor de ejemplo en proyectos.html */
@@ -832,6 +882,7 @@ const INVESTORS={endpoint:'/assets/investors.json'};
   const when=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v||''));const d=m?new Date(+m[1],+m[2]-1,+m[3]):new Date(v);return isNaN(d)?String(v||''):d.getDate()+' '+MES[d.getMonth()]+' '+d.getFullYear()};
   const ini=n=>String(n||'').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
   const img=v=>typeof v==='string'&&/^(https:\/\/|\/|assets\/)/.test(v);
+  const abs=v=>v.startsWith('/')||v.startsWith('http')?v:'/'+v;
 
   const card=document.getElementById('inv-card'),photo=document.getElementById('inv-photo'),flagImg=document.getElementById('inv-flag');
   const iniEl=document.getElementById('inv-ini'),nameEl=document.getElementById('inv-name'),subEl=document.getElementById('inv-sub'),metaEl=document.getElementById('inv-meta');
@@ -843,9 +894,9 @@ const INVESTORS={endpoint:'/assets/investors.json'};
   function render(step){
     i=(i+(step||0)+list.length)%list.length;
     const p=list[i]||{};
-    if(img(p.photo)){photo.src=p.photo;photo.hidden=false;if(iniEl)iniEl.hidden=true}
+    if(img(p.photo)){photo.src=abs(p.photo);photo.hidden=false;if(iniEl)iniEl.hidden=true}
     else{photo.removeAttribute('src');photo.hidden=true;if(iniEl){iniEl.textContent=ini(p.name);iniEl.hidden=false}}
-    if(img(p.flag)){flagImg.src=p.flag;flagImg.hidden=false}else{flagImg.removeAttribute('src');flagImg.hidden=true}
+    if(img(p.flag)){flagImg.src=abs(p.flag);flagImg.hidden=false}else{flagImg.removeAttribute('src');flagImg.hidden=true}
     nameEl.textContent=(p.name||'')+(p.country?' · '+p.country:'');
     subEl.textContent=money(p.amount)+(p.project?' · '+p.project:'');
     metaEl.textContent=when(p.at);
