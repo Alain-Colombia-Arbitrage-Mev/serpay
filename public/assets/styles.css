@@ -5,10 +5,10 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ink);font-family:Sora,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+  .mono{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
   .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);font-weight:600}
   h2{font-size:clamp(30px,4.2vw,48px);font-weight:600;letter-spacing:-.03em;line-height:1.08;margin:14px 0 16px}
   .lead{color:var(--soft);font-size:17px;max-width:640px}
@@ -377,7 +377,7 @@
   .arch-row{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr 24px 1fr;align-items:stretch;min-width:760px}
   .arch .node{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:14px}
   .arch .node.hl{border-color:rgba(23,86,79,.4);background:rgba(23,86,79,.06)}
-  .arch .node small{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--lime)}
+  .arch .node small{display:block;font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:var(--lime)}
   .arch .node b{display:block;font-size:14px;font-weight:600;margin:4px 0 2px}
   .arch .node span{font-size:12px;color:var(--mute)}
   .arch .arrow{display:grid;place-items:center;color:var(--lime)}
@@ -623,7 +623,7 @@
   .ccard.dark .arcdeco{border-color:var(--lime);opacity:.5}
   .ccard .row1{display:flex;justify-content:space-between;align-items:center;position:relative}
   .ccard .chipc{width:40px;height:30px;border-radius:6px;background:linear-gradient(135deg,#d9dbd3,#9ea196);position:relative}
-  .ccard .num{font-family:"JetBrains Mono",monospace;font-size:15px;letter-spacing:2px;position:relative}
+  .ccard .num{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;letter-spacing:2px;position:relative}
   .ccard .row3{display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;letter-spacing:.08em;position:relative}
   .ccard .row3 b{font-size:13px;letter-spacing:.04em}
   .cards-stage{position:relative;display:grid;place-items:center;min-height:360px}
@@ -690,7 +690,7 @@
   .xs-case em{font-style:normal;color:var(--soft);font-size:12px}
   .xs{display:grid;grid-template-columns:44px 64px 1fr;gap:14px;height:460px}
   .xs-axis,.xs-bar,.xs-lab{display:flex;flex-direction:column}
-  .xs-axis{position:relative;font-size:11px;color:var(--mute);font-family:"JetBrains Mono",monospace;text-align:right}
+  .xs-axis{position:relative;font-size:11px;color:var(--mute);font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;text-align:right}
   .xs-axis span{display:block;border-top:1px dashed #CFDCD9;transform:translateY(-7px);padding-top:0;line-height:14px}
   .xs-axis span.top{border-top:0}
   .xs-axis .zero{flex:0 0 0;transform:translateY(-7px)}
@@ -1062,7 +1062,7 @@
   --ik-text:#123537;--ik-soft:#344F50;--ik-muted:#516867;--ik-control:#6A8985;
   --ik-line:#CFDCD9;--ik-line-strong:#90AAA4;--ik-accent:#17564F;
   --ik-warning:#875514;--ik-warning-soft:#FFF4D9;--ik-danger:#B83C32;--ik-danger-soft:#FFF0EE;--ik-info:#24618E;
-  --ik-font:var(--font-urbanist),Urbanist,system-ui,-apple-system,"Segoe UI",sans-serif;--ik-mono:var(--font-mono),"IBM Plex Mono",ui-monospace,monospace;
+  --ik-font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;--ik-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
   --ik-r:20px;--ik-r-lg:28px;--ik-shadow:0 1px 2px rgba(16,61,64,.06),0 12px 32px -12px rgba(16,61,64,.18);
   /* Variables heredadas, remapeadas al tema claro */
   --bg:var(--ik-paper);--panel:#fff;--panel-2:var(--ik-inset);--line:var(--ik-line);--ink:var(--ik-text);--soft:var(--ik-soft);--mute:var(--ik-muted);

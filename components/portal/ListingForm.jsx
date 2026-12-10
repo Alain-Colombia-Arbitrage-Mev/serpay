@@ -101,11 +101,13 @@ export default function ListingForm() {
     return '';
   }, [form.softcap, form.hardcap]);
 
-  const docList = useMemo(() => (isRE ? requiredDocs(form.re) : FINANCIAL_DOCS.filter((d) => d.required)), [isRE, form.re]);
+  const docList = useMemo(() => (isRE ? requiredDocs(form.re) : FINANCIAL_DOCS), [isRE, form.re]);
   const missingDocs = useMemo(
     () => (isRE ? docList.filter((d) => d.required && !docs[d.id]) : []),
     [isRE, docList, docs]
   );
+  const requiredDocsCount = docList.filter((d) => d.required).length;
+  const uploadedCount = Object.keys(docs).length;
 
   const reCheck = useMemo(() => (isRE ? validateRealEstate(form.re) : { ok: true }), [isRE, form.re]);
   const finCheck = useMemo(() => (isRE ? { ok: true } : validateFinancial(form.fin)), [isRE, form.fin]);
@@ -141,6 +143,10 @@ export default function ListingForm() {
     if (step === 3) return 'Completa los datos de contacto y empresa, y acepta que te contactemos.';
     return 'Tu hard cap debe estar entre $1M y $20M para calcular el plan.';
   }
+
+  const errLine = (id) => (fieldErrors[id] ? (
+    <p className="mt-1 text-[12px] font-semibold text-[#b3261e]">{fieldErrors[id]}</p>
+  ) : null);
 
   function focusField(id) {
     const el = document.getElementById(id);
@@ -323,6 +329,17 @@ export default function ListingForm() {
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-inset">
         <span className="block h-full rounded-full bg-lime transition-all duration-200" style={{ width: `${((step + 1) / steps.length) * 100}%` }} />
       </div>
+      <div className="mt-2 flex flex-wrap gap-1.5">
+        {steps.map((label, i) => (
+          <button key={label} type="button" disabled={i >= step}
+            onClick={() => { setFieldErrors({}); setError(''); setStep(i); }}
+            className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
+              i === step ? 'bg-petrol text-white' : i < step ? 'bg-inset text-petrol hover:bg-line' : 'text-muted/60'
+            }`}>
+            {i < step ? '↩ ' : ''}{label}
+          </button>
+        ))}
+      </div>
 
       {Object.keys(fieldErrors).filter((k) => !k.startsWith('doc_')).length > 0 && (
         <div role="alert" className="mt-4 rounded-lg border border-warning bg-warning-soft p-3">
@@ -343,37 +360,37 @@ export default function ListingForm() {
       <div className="mt-6 grid gap-5">
         {step === 0 && (
           <>
-            <Field id="project" label={<>Nombre del proyecto <span className="text-warning">*</span></>}><Input aria-invalid={fieldErrors['project'] ? 'true' : undefined} id="project" value={form.project} onChange={set('project')} placeholder="Torre Digital Andina" maxLength={120} /></Field>
+            <Field id="project" label={<>Nombre del proyecto <span className="text-warning">*</span></>}><Input aria-invalid={fieldErrors['project'] ? 'true' : undefined} id="project" value={form.project} onChange={set('project')} placeholder="Torre Digital Andina" maxLength={120} /></Field>{errLine('project')}
             <Field id="pitch" label={<span>Resumen del proyecto <span className="text-warning">*</span></span>} hint="Qué haces, a quién atiendes y qué permitiría lograr la inversión.">
               <textarea aria-invalid={fieldErrors['pitch'] ? 'true' : undefined} id="pitch" rows={4} value={form.pitch} onChange={set('pitch')} maxLength={3000} minLength={MIN_PITCH} required
                 aria-describedby="pitch-hint"
                 className={`w-full rounded-lg border bg-white px-3 py-2.5 text-sm text-ink outline-none ${
                   form.pitch.length > 0 && form.pitch.trim().length < MIN_PITCH ? 'border-warning' : 'border-line-strong focus:border-petrol'
                 }`} />
-              <div id="pitch-hint" className="mt-1 flex items-center justify-between text-[12px]">
-                <span className={form.pitch.length > 0 && form.pitch.trim().length < MIN_PITCH ? 'font-semibold text-warning' : 'text-muted'}>
-                  Mínimo {MIN_PITCH} caracteres {form.pitch.length > 0 && `· llevas ${form.pitch.trim().length}`}
+              <div id="pitch-hint" className="mt-1 flex flex-wrap items-center justify-between gap-1 text-[12px]">
+                <span className={form.pitch.trim().length < MIN_PITCH ? 'font-semibold text-[#b3261e]' : 'text-muted'}>
+                  {form.pitch.trim().length} caracteres · mínimo {MIN_PITCH}
                 </span>
-                <span className="tabular-nums text-muted">{form.pitch.length}/3000</span>
+                <span className="tabular-nums text-muted">máximo 3.000</span>
               </div>
-            </Field>
+            </Field>{errLine('pitch')}
             <Field id="category" label={<>Categoría <span className="text-warning">*</span></>}>
               <Select aria-invalid={fieldErrors['category'] ? 'true' : undefined} id="category" value={form.category} onChange={set('category')}>
                 <option value="">Elige una categoría</option>
                 {CATEGORY_OPTIONS.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </Select>
-            </Field>
+            </Field>{errLine('category')}
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field id="country" label={<>País <span className="text-warning">*</span></>}><Input aria-invalid={fieldErrors['country'] ? 'true' : undefined} id="country" value={form.country} onChange={set('country')} placeholder="Chile" /></Field>
-              <Field id="target" label={<>Interés anual estimado (%) <span className="text-warning">*</span></>} hint="Mínimo 20 % anual."><Input aria-invalid={fieldErrors['target'] ? 'true' : undefined} id="target" inputMode="decimal" value={form.target} onChange={set('target')} placeholder="20" /></Field>
+              <Field id="country" label={<>País <span className="text-warning">*</span></>}><Input aria-invalid={fieldErrors['country'] ? 'true' : undefined} id="country" value={form.country} onChange={set('country')} placeholder="Chile" /></Field>{errLine('country')}
+              <Field id="target" label={<>Interés anual estimado (%) <span className="text-warning">*</span></>} hint="Mínimo 20 % anual."><Input aria-invalid={fieldErrors['target'] ? 'true' : undefined} id="target" inputMode="decimal" value={form.target} onChange={set('target')} placeholder="20" /></Field>{errLine('target')}
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field id="softcap" label={<>Capital objetivo mínimo (soft cap, USD) <span className="text-warning">*</span></>} hint="Desde $1M.">
                 <Input aria-invalid={fieldErrors['softcap'] ? 'true' : undefined} id="softcap" inputMode="numeric" value={grouped(form.softcap)} onChange={(e) => setForm((f) => ({ ...f, softcap: digits(e.target.value) }))} placeholder="1,000,000" />
-              </Field>
+              </Field>{errLine('softcap')}
               <Field id="hardcap" label={<>Capital objetivo máximo (hard cap, USD) <span className="text-warning">*</span></>} hint="Hasta $20M. El plan se calcula con este valor.">
                 <Input aria-invalid={fieldErrors['hardcap'] ? 'true' : undefined} id="hardcap" inputMode="numeric" value={grouped(form.hardcap)} onChange={(e) => setForm((f) => ({ ...f, hardcap: digits(e.target.value) }))} placeholder="5,000,000" />
-              </Field>
+              </Field>{errLine('hardcap')}
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[12px] text-muted">Valores rápidos:</span>
@@ -387,8 +404,8 @@ export default function ListingForm() {
               ))}
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field id="term" label="Plazo estimado (meses)"><Input aria-invalid={fieldErrors['term'] ? 'true' : undefined} id="term" inputMode="numeric" value={form.term} onChange={set('term')} placeholder="48" /></Field>
-              <Field id="website" label="Sitio web (opcional)"><Input aria-invalid={fieldErrors['website'] ? 'true' : undefined} id="website" value={form.website} onChange={set('website')} placeholder="https://…" /></Field>
+              <Field id="term" label="Plazo estimado (meses)"><Input aria-invalid={fieldErrors['term'] ? 'true' : undefined} id="term" inputMode="numeric" value={form.term} onChange={set('term')} placeholder="48" /></Field>{errLine('term')}
+              <Field id="website" label="Sitio web (opcional)"><Input aria-invalid={fieldErrors['website'] ? 'true' : undefined} id="website" value={form.website} onChange={set('website')} placeholder="https://…" /></Field>{errLine('website')}
             </div>
             {!isRE && (
               <>
@@ -396,9 +413,11 @@ export default function ListingForm() {
                   <Select aria-invalid={fieldErrors['food_type'] ? 'true' : undefined} id="food_type" value={form.food_type} onChange={set('food_type')}>
                     {FOOD_OPTIONS.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
                   </Select>
-                </Field>
+                </Field>{errLine('food_type')}
                 {form.food_type === 'chain' && (
-                  <Field id="locations_count" label="Locales de la cadena"><Input aria-invalid={fieldErrors['locations_count'] ? 'true' : undefined} id="locations_count" inputMode="numeric" value={form.locations_count} onChange={set('locations_count')} placeholder="2" /></Field>
+                  <>
+                    <Field id="locations_count" label="Locales de la cadena"><Input aria-invalid={fieldErrors['locations_count'] ? 'true' : undefined} id="locations_count" inputMode="numeric" value={form.locations_count} onChange={set('locations_count')} placeholder="2" /></Field>{errLine('locations_count')}
+                  </>
                 )}
               </>
             )}
@@ -424,17 +443,17 @@ export default function ListingForm() {
                   <option value="">Elige el tipo</option>
                   {RE_TYPES.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
                 </Select>
-              </Field>
+              </Field>{errLine('re_type')}
               <Field id="re_status" label="Estado del inmueble">
                 <Select aria-invalid={fieldErrors['re_status'] ? 'true' : undefined} id="re_status" value={form.re.status} onChange={setRe('status')}>
                   <option value="">Elige el estado</option>
                   {RE_STATUS.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
                 </Select>
-              </Field>
+              </Field>{errLine('re_status')}
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
-              <Field id="re_address" label="Dirección completa"><Input aria-invalid={fieldErrors['re_address'] ? 'true' : undefined} id="re_address" value={form.re.address} onChange={setRe('address')} placeholder="Calle 93 # 11-27" /></Field>
-              <Field id="re_city" label="Ciudad"><Input aria-invalid={fieldErrors['re_city'] ? 'true' : undefined} id="re_city" value={form.re.city} onChange={setRe('city')} placeholder="Bogotá" /></Field>
+              <Field id="re_address" label="Dirección completa"><Input aria-invalid={fieldErrors['re_address'] ? 'true' : undefined} id="re_address" value={form.re.address} onChange={setRe('address')} placeholder="Calle 93 # 11-27" /></Field>{errLine('re_address')}
+              <Field id="re_city" label="Ciudad"><Input aria-invalid={fieldErrors['re_city'] ? 'true' : undefined} id="re_city" value={form.re.city} onChange={setRe('city')} placeholder="Bogotá" /></Field>{errLine('re_city')}
               <MoneyField id="re_units" label="Unidades" value={form.re.units} onChange={setReNum('units')} />
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
@@ -456,7 +475,7 @@ export default function ListingForm() {
                   <option value="no">No</option>
                   <option value="si">Sí, compra–reforma–venta</option>
                 </Select>
-              </Field>
+              </Field>{errLine('re_flipping')}
             </div>
             {form.re.flipping === 'si' && (
               <div className="grid gap-4 sm:grid-cols-4">
@@ -476,19 +495,19 @@ export default function ListingForm() {
                   <option value="">Elige el tipo</option>
                   {TOKEN_TYPES.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
                 </Select>
-              </Field>
+              </Field>{errLine('re_token_type')}
               <Field id="re_chain" label="Red">
                 <Select aria-invalid={fieldErrors['re_chain'] ? 'true' : undefined} id="re_chain" value={form.re.chain} onChange={setRe('chain')}>
                   <option value="">Elige la red</option>
                   {CHAINS.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                 </Select>
-              </Field>
+              </Field>{errLine('re_chain')}
               <Field id="re_distribution" label="Distribución de renta">
                 <Select aria-invalid={fieldErrors['re_distribution'] ? 'true' : undefined} id="re_distribution" value={form.re.distribution} onChange={setRe('distribution')}>
                   <option value="">Elige la frecuencia</option>
                   {DISTRIBUTIONS.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
                 </Select>
-              </Field>
+              </Field>{errLine('re_distribution')}
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
               <MoneyField id="re_num_tokens" label="Número de tokens" value={form.re.num_tokens} onChange={setReNum('num_tokens')} />
@@ -511,19 +530,24 @@ export default function ListingForm() {
                   <option value="">Elige la etapa</option>
                   {STAGES.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
                 </Select>
-              </Field>
+              </Field>{errLine('fin_stage')}
               <Field id="fin_model" label="Modelo de negocio">
                 <Select aria-invalid={fieldErrors['fin_model'] ? 'true' : undefined} id="fin_model" value={form.fin.business_model} onChange={setFin('business_model')}>
                   <option value="">Elige el modelo</option>
                   {BUSINESS_MODELS.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
                 </Select>
-              </Field>
+              </Field>{errLine('fin_model')}
             </div>
             <Field id="fin_plan" label="Business plan (problema, solución, cliente y monetización)" hint="Mínimo 60 caracteres. Nos interesa el razonamiento, no el pitch.">
               <textarea aria-invalid={fieldErrors['fin_plan'] ? 'true' : undefined} id="fin_plan" rows={4} value={form.fin.plan_summary} onChange={setFin('plan_summary')} maxLength={3000}
                 className="w-full rounded-lg border border-line-strong bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-petrol" />
-              <p className="mt-1 text-[12px] text-muted">{form.fin.plan_summary.trim().length}/60 mínimo · {form.fin.plan_summary.length}/3000</p>
-            </Field>
+              <div className="mt-1 flex flex-wrap items-center justify-between gap-1 text-[12px]">
+                <span className={form.fin.plan_summary.trim().length < 60 ? 'font-semibold text-[#b3261e]' : 'text-muted'}>
+                  {form.fin.plan_summary.trim().length} caracteres · mínimo 60
+                </span>
+                <span className="tabular-nums text-muted">máximo 3.000</span>
+              </div>
+            </Field>{errLine('fin_plan')}
             <div className="grid gap-4 sm:grid-cols-4">
               <MoneyField id="fin_mrr" label="MRR (USD/mes)" value={form.fin.mrr} onChange={setFinNum('mrr')} />
               <MoneyField id="fin_growth" label="Crecimiento mensual (%)" value={form.fin.growth_mom} onChange={setFinNum('growth_mom')} />
@@ -548,17 +572,42 @@ export default function ListingForm() {
                 <p className="mt-0.5 text-petrol">LTV/CAC: <b>{ltcac !== null ? `${ltcac}x` : '—'}</b></p>
               </div>
             </div>
-            {runway !== null && runway < 9 && (
-              <Notice tone="warning">Runway menor a 9 meses: para un fondo, el levantamiento debe cubrir al menos 12–18 meses de operación o mostrar el siguiente hito de ingresos.</Notice>
+            {runway !== null && (
+              <div className="rounded-card border border-line bg-white p-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="text-[13px] font-semibold text-petrol">Runway: {runway} meses</p>
+                  <p className={`text-[12px] font-semibold ${runway >= 12 ? 'text-accent' : runway >= 9 ? 'text-warning' : 'text-[#b3261e]'}`}>
+                    {runway >= 12 ? 'Suficiente para un fondo' : runway >= 9 ? 'Justo: apunta a 12–18 meses' : 'Corto para un fondo'}
+                  </p>
+                </div>
+                <div className="relative mt-3">
+                  <div className="flex h-3 overflow-hidden rounded-full">
+                    <span className="block bg-[#f3c7c2]" style={{ width: '50%' }} />
+                    <span className="block bg-warning/40" style={{ width: '16.6%' }} />
+                    <span className="block flex-1 bg-lime" />
+                  </div>
+                  <span className="absolute top-[-4px] h-5 w-[3px] rounded-full bg-petrol" style={{ left: `${Math.min(100, (runway / 18) * 100)}%` }} />
+                </div>
+                <div className="mt-1.5 flex justify-between text-[10px] font-medium text-muted">
+                  <span>0</span><span>9 meses</span><span>12 meses</span><span>18 meses</span>
+                </div>
+                <p className="mt-2 text-[12px] text-soft">
+                  {runway >= 12
+                    ? 'Cumples la referencia de 12–18 meses de operación que suele pedir un fondo.'
+                    : runway >= 9
+                      ? 'Estás cerca: muchos fondos piden 12–18 meses. Muestra el hito con el que llegas a ese rango.'
+                      : `La caja alcanza para ${runway} meses. Para un fondo conviene mostrar cómo llegas a 12–18 meses o el siguiente hito de ingresos.`}
+                </p>
+              </div>
             )}
             <Field id="fin_use" label="Uso de fondos" hint="Mínimo 40 caracteres: contratación, producto, marketing, expansión.">
               <textarea aria-invalid={fieldErrors['fin_use'] ? 'true' : undefined} id="fin_use" rows={3} value={form.fin.use_of_funds} onChange={setFin('use_of_funds')} maxLength={2000}
                 className="w-full rounded-lg border border-line-strong bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-petrol" />
-            </Field>
+            </Field>{errLine('fin_use')}
             <Field id="fin_projection" label="Proyección 12–24 meses (opcional)" hint="Hitos de ingresos, clientes y contrataciones.">
               <textarea aria-invalid={fieldErrors['fin_projection'] ? 'true' : undefined} id="fin_projection" rows={3} value={form.fin.projection} onChange={setFin('projection')} maxLength={2000}
                 className="w-full rounded-lg border border-line-strong bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-petrol" />
-            </Field>
+            </Field>{errLine('fin_projection')}
             {!finCheck.ok && <Notice tone="warning">{finCheck.message}</Notice>}
           </div>
         )}
@@ -568,10 +617,21 @@ export default function ListingForm() {
             <div>
               <h2 className="text-[15px] font-semibold text-petrol">Documentación profesional</h2>
               <p className="mt-1 text-[13px] text-muted">
-                {isRE ? 'Sube la documentación que respalda el inmueble y su tokenización. Se guarda cifrada.' : 'Adjunta la documentación de soporte (opcional pero recomendada). Se guarda cifrada.'}
+                {isRE
+                  ? 'Sube la documentación que respalda el inmueble y su tokenización. Se guarda cifrada.'
+                  : 'Adjunta el business plan y las proyecciones (recomendado). Un analista también puede solicitarlos después.'}
               </p>
             </div>
-            {['Legal', 'Técnico', 'Financiero', 'Tokenización', 'Proyecto'].filter((g) => docList.some((d) => d.group === g)).map((group) => (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-white px-3 py-2 text-[12px]">
+              <span className="font-semibold text-petrol">{uploadedCount} de {docList.length} documentos adjuntos</span>
+              <span className={missingDocs.length ? 'text-warning' : 'text-accent'}>
+                {missingDocs.length ? `Faltan ${missingDocs.length} obligatorios` : isRE ? 'Documentación obligatoria completa' : 'Puedes continuar cuando quieras'}
+              </span>
+            </div>
+            <div className="h-1.5 overflow-hidden rounded-full bg-inset">
+              <span className="block h-full rounded-full bg-lime transition-all" style={{ width: `${docList.length ? (uploadedCount / docList.length) * 100 : 0}%` }} />
+            </div>
+            {['Legal', 'Técnico', 'Financiero', 'Tokenización', 'Business plan'].filter((g) => docList.some((d) => d.group === g)).map((group) => (
               <div key={group}>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">{group}</p>
                 <div className="mt-2 grid gap-2">
@@ -604,18 +664,18 @@ export default function ListingForm() {
         {step === 3 && (
           <>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field id="name" label={<>Nombre y apellido <span className="text-warning">*</span></>}><Input aria-invalid={fieldErrors['name'] ? 'true' : undefined} id="name" value={form.name} onChange={set('name')} autoComplete="name" /></Field>
-              <Field id="email" label={<>Email <span className="text-warning">*</span></>}><Input aria-invalid={fieldErrors['email'] ? 'true' : undefined} id="email" type="email" value={form.email} onChange={set('email')} placeholder="tu@empresa.com" autoComplete="email" /></Field>
+              <Field id="name" label={<>Nombre y apellido <span className="text-warning">*</span></>}><Input aria-invalid={fieldErrors['name'] ? 'true' : undefined} id="name" value={form.name} onChange={set('name')} autoComplete="name" /></Field>{errLine('name')}
+              <Field id="email" label={<>Email <span className="text-warning">*</span></>}><Input aria-invalid={fieldErrors['email'] ? 'true' : undefined} id="email" type="email" value={form.email} onChange={set('email')} placeholder="tu@empresa.com" autoComplete="email" /></Field>{errLine('email')}
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field id="phone" label={<>Teléfono / WhatsApp <span className="text-warning">*</span></>}><Input aria-invalid={fieldErrors['phone'] ? 'true' : undefined} id="phone" value={form.phone} onChange={set('phone')} placeholder="+57 300 123 4567" autoComplete="tel" /></Field>
-              <Field id="company" label={<>Empresa <span className="text-warning">*</span></>}><Input aria-invalid={fieldErrors['company'] ? 'true' : undefined} id="company" value={form.company} onChange={set('company')} /></Field>
+              <Field id="phone" label={<>Teléfono / WhatsApp <span className="text-warning">*</span></>}><Input aria-invalid={fieldErrors['phone'] ? 'true' : undefined} id="phone" value={form.phone} onChange={set('phone')} placeholder="+57 300 123 4567" autoComplete="tel" /></Field>{errLine('phone')}
+              <Field id="company" label={<>Empresa <span className="text-warning">*</span></>}><Input aria-invalid={fieldErrors['company'] ? 'true' : undefined} id="company" value={form.company} onChange={set('company')} /></Field>{errLine('company')}
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field id="taxid" label={<>Identificación fiscal <span className="text-warning">*</span></>}><Input aria-invalid={fieldErrors['taxid'] ? 'true' : undefined} id="taxid" value={form.taxid} onChange={set('taxid')} placeholder="NIT / RUT / VAT" /></Field>
-              <Field id="city" label={<>Ciudad <span className="text-warning">*</span></>}><Input aria-invalid={fieldErrors['city'] ? 'true' : undefined} id="city" value={form.city} onChange={set('city')} autoComplete="address-level2" /></Field>
+              <Field id="taxid" label={<>Identificación fiscal <span className="text-warning">*</span></>}><Input aria-invalid={fieldErrors['taxid'] ? 'true' : undefined} id="taxid" value={form.taxid} onChange={set('taxid')} placeholder="NIT / RUT / VAT" /></Field>{errLine('taxid')}
+              <Field id="city" label={<>Ciudad <span className="text-warning">*</span></>}><Input aria-invalid={fieldErrors['city'] ? 'true' : undefined} id="city" value={form.city} onChange={set('city')} autoComplete="address-level2" /></Field>{errLine('city')}
             </div>
-            <Field id="legal" label={<>Representante legal <span className="text-warning">*</span></>}><Input aria-invalid={fieldErrors['legal'] ? 'true' : undefined} id="legal" value={form.legal} onChange={set('legal')} placeholder="Nombre completo" /></Field>
+            <Field id="legal" label={<>Representante legal <span className="text-warning">*</span></>}><Input aria-invalid={fieldErrors['legal'] ? 'true' : undefined} id="legal" value={form.legal} onChange={set('legal')} placeholder="Nombre completo" /></Field>{errLine('legal')}
             <label id="consent" className={`flex items-start gap-3 rounded-lg border p-3 text-[13px] text-soft ${fieldErrors.consent ? 'border-warning bg-warning-soft' : 'border-line'}`}>
               <input type="checkbox" checked={form.consent} onChange={set('consent')} className="mt-0.5 h-4 w-4 accent-[#103d40]" />
               <span>Acepto que inkuby me contacte por email o WhatsApp sobre esta solicitud y los siguientes pasos.</span>

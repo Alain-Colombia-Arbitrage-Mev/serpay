@@ -82,16 +82,8 @@ export async function POST(request) {
   if (!isRealEstate) {
     const fin = validateFinancial(a.financial_profile);
     if (!fin.ok) return json({ ok: false, error: fin.error, message: fin.message }, 422);
-    const need = FINANCIAL_DOCS.filter((doc) => doc.required).map((doc) => doc.id);
-    const got = new Set(a.docs.map((doc) => doc.kind));
-    const missing = need.filter((id) => !got.has(id));
-    if (missing.length) {
-      const names = FINANCIAL_DOCS.filter((doc) => missing.includes(doc.id)).map((doc) => doc.name);
-      return json(
-        { ok: false, error: 'documentacion_faltante', message: `Falta documentación obligatoria: ${names.join(', ')}.`, missing },
-        422
-      );
-    }
+    // La documentación de estos proyectos es recomendada: un analista la solicita después,
+    // así el pago no se bloquea por documentos.
   }
 
   if (isRealEstate) {

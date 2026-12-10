@@ -22,8 +22,9 @@
   --color-warning: #875514;
   --color-warning-soft: #fff4d9;
 
-  --font-sans: var(--font-urbanist), Urbanist, system-ui, sans-serif;
-  --font-mono: var(--font-mono), 'IBM Plex Mono', ui-monospace, monospace;
+  /* Tipografía tipo Apple: SF Pro en Apple, Segoe UI/Roboto en el resto. */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
 
   --radius-card: 14px;
   --shadow-card: 0 2px 6px rgb(16 61 64 / 0.07), 0 20px 44px -22px rgb(16 61 64 / 0.5);

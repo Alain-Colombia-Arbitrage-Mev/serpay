@@ -1,14 +1,11 @@
 import Script from 'next/script';
 import './tailwind.css';
-import { Urbanist, IBM_Plex_Mono } from 'next/font/google';
 import Defs from '@/components/Defs';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Community from '@/components/Community';
 import InvestorsFloat from '@/components/InvestorsFloat';
 
-const urbanist = Urbanist({ subsets: ['latin'], variable: '--font-urbanist', display: 'swap' });
-const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-mono', display: 'swap' });
 
 const V = process.env.ASSET_V || '1';
 
@@ -27,7 +24,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es" className={`${urbanist.variable} ${mono.variable}`}>
+    <html lang="es">
       <head>
         <link rel="stylesheet" href={`/assets/styles.css?v=${V}`} />
       </head>
