@@ -11,8 +11,10 @@ import ProjectForm from '@/components/portal/ProjectForm';
 
 const UPLOADS = [
   { kind: 'brochure', label: 'Brochure (PDF)', accept: 'application/pdf', hint: 'La ficha completa en PDF.' },
-  { kind: 'video', label: 'Vídeo de marketing', accept: 'video/mp4,video/webm,video/quicktime', hint: 'MP4, WebM o MOV · hasta 100 MB.' },
-  { kind: 'image', label: 'Imagen de portada', accept: 'image/jpeg,image/png,image/webp', hint: 'JPG, PNG o WebP.' },
+  { kind: 'video', label: 'Vídeo profesional', accept: 'video/mp4,video/webm,video/quicktime', hint: 'MP4, WebM o MOV · hasta 100 MB.' },
+  { kind: 'logo', label: 'Logo del proyecto', accept: 'image/jpeg,image/png,image/webp', hint: 'PNG, JPG o WebP con fondo transparente.' },
+  { kind: 'banner', label: 'Banner de promoción', accept: 'image/jpeg,image/png,image/webp', hint: 'Imagen horizontal para la ficha y el catálogo.' },
+  { kind: 'image', label: 'Imagen de portada', accept: 'image/jpeg,image/png,image/webp', hint: 'Foto principal del proyecto.' },
 ];
 
 const toForm = (p) => ({
@@ -202,6 +204,21 @@ export default function Proyecto({ params }) {
       </dl>
 
       {paidNotice && <div className="mt-6"><Notice tone="warning">{paidNotice}</Notice></div>}
+
+      {project.category === 'real-estate' && Array.isArray(project.disbursement_stages) && project.disbursement_stages.length > 0 && (
+        <div className="mt-6 rounded-card border border-line bg-white p-5">
+          <h2 className="text-[15px] font-semibold text-petrol">Desembolsos por etapas</h2>
+          <p className="mt-1 text-[13px] text-muted">El capital se libera por etapas. El dinero se envía a tu vault o por pay-out internacional.</p>
+          <ol className="mt-3 grid list-none gap-2 pl-0">
+            {project.disbursement_stages.map((st, i) => (
+              <li key={i} className="flex items-center justify-between rounded-lg border border-line px-4 py-2 text-[13px]">
+                <span className="font-medium text-petrol">{st.name}</span>
+                <span className="tabular-nums font-semibold text-petrol">{st.percent} %</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
 
       <div className="mt-8">
         <h2 className="text-lg font-semibold text-petrol">Documentos y vídeos</h2>

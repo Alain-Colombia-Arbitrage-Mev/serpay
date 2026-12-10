@@ -13,7 +13,7 @@ export default function FinalCta({ authenticated, categoryId, targetCents }) {
         <p className="mx-auto mt-3 max-w-xl text-[15px] text-white/70">Conoce las condiciones económicas aplicables a tu proyecto.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Button as="a" href={mainHref} variant="accent" size="lg">Iniciar evaluación</Button>
-          <Button as="a" href="/#contacto" variant="ghost" size="lg" className="border-white/20 bg-transparent text-white hover:border-white">Hablar con un especialista</Button>
+          <Button as="a" href="/#contacto" variant="onDark" size="lg">Hablar con un especialista</Button>
         </div>
       </div>
     </section>

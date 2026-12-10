@@ -16,7 +16,7 @@ const ALLOWED = new Set([
   'image/png',
   'image/webp',
 ]);
-const KINDS = new Set(['brochure', 'video', 'image']);
+const KINDS = new Set(['brochure', 'video', 'image', 'logo', 'banner']);
 const MAX_BYTES = 100 * 1024 * 1024; // límite de cuerpo del Worker
 
 export async function POST(request, { params }) {
@@ -52,8 +52,11 @@ export async function POST(request, { params }) {
      returning id, kind, name, content_type, size_bytes as size, created_at`,
     [inserted.id, objectKey]
   );
-  if (kind === 'image') {
-    await query('update projects set cover_file_id = $2 where id = $1', [id, inserted.id]);
+  if (kind === 'image' || kind === 'banner') {
+    await query(
+      `update projects set cover_file_id = coalesce(cover_file_id, $2) where id = $1`,
+      [id, inserted.id]
+    );
   }
   await recordEvent(id, 'file_uploaded', {
     actor: admin ? 'admin' : 'user',

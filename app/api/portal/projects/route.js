@@ -5,6 +5,7 @@ import { newWrappedKey } from '@/lib/portal/crypto';
 import { PROJECT_COLUMNS, PUBLIC_PROJECT_COLUMNS } from '@/lib/portal/queries';
 import { recordEvent } from '@/lib/portal/events';
 import { checkEligibility } from '@/lib/portal/eligibility';
+import { normalizeStages } from '@/lib/portal/stages';
 
 export const dynamic = 'force-dynamic';
 
@@ -54,6 +55,9 @@ export async function POST(request) {
   const eligibility = checkEligibility({ categoryId: category, targetBps, foodType, locationsCount });
   if (!eligibility.ok) return json({ ok: false, error: eligibility.error, message: eligibility.message }, 422);
 
+  const stages = normalizeStages(category, body.stages);
+  if (!stages.ok) return json({ ok: false, error: stages.error, message: stages.message }, 422);
+
   const { wrapped } = await newWrappedKey();
 
   // El slug es único: si ya existe se prueba con sufijo.
@@ -65,15 +69,15 @@ export async function POST(request) {
       project = await one(
         `insert into projects (user_id, slug, title, summary, sector, country, category, status,
                                currency, soft_cap, hard_cap, target_bps, term_months, ticket_min,
-                               is_food_business, is_chain, locations_count, wrapped_key)
-         values ($1,$2,$3,$4,$5,$6,$7,'draft','USD',$8,$9,$10,$11,$12,$13,$14,$15,$16)
+                               is_food_business, is_chain, locations_count, disbursement_stages, wrapped_key)
+         values ($1,$2,$3,$4,$5,$6,$7,'draft','USD',$8,$9,$10,$11,$12,$13,$14,$15,$16::jsonb,$17)
          returning ${PROJECT_COLUMNS}`,
         [
           user.id, slug, title, String(body.summary || ''), String(body.sector || ''),
           String(body.country || ''), category,
           softCap, hardCap, targetBps, Number(body.term_months || 0),
           Number(body.ticket || 0),
-          eligibility.isFood, eligibility.isChain, eligibility.locations, wrapped,
+          eligibility.isFood, eligibility.isChain, eligibility.locations, JSON.stringify(stages.stages), wrapped,
         ]
       );
     } catch (err) {

@@ -113,6 +113,20 @@ export default function PricingPage() {
         description="Se calcula sobre el capital efectivamente levantado. Las tarifas por categoría se configuran desde administración."
       >
         <CategoryGrid categories={pricing.categories} selectedId={categoryId} onSelect={setCategoryId} />
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-card border border-line bg-white p-4">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">Real Estate</p>
+            <p className="mt-1 text-[13px] text-soft">
+              Comisión del 5 % sobre el capital desembolsado, con liberación por etapas (2 o 4 según el avance del proyecto).
+            </p>
+          </div>
+          <div className="rounded-card border border-line bg-white p-4">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">Desembolsos</p>
+            <p className="mt-1 text-[13px] text-soft">
+              Enviamos el capital recaudado a tu vault o mediante pay-out internacional, siempre ligado a las etapas acordadas.
+            </p>
+          </div>
+        </div>
       </Section>
 
       <Section

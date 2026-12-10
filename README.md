@@ -65,6 +65,18 @@ Reglas de elegibilidad (validadas en el cliente y en la API):
 | Interés anual menor al **20 %** | `422 retorno_minimo` |
 | Restaurante o comida rápida no declarado como cadena (≥ 2 locales) | `422 comida_sin_cadena` |
 
+**Real Estate**: comisión de Inkuby del **5 % sobre el capital desembolsado**, con liberación por
+**2 o 4 etapas** que deben sumar 100 % (`422 etapas_invalidas` si no). El capital recaudado se
+envía al vault del proyecto o por pay-out internacional. El porcentaje de Inkuby es la misma
+comisión (no hay cargos paralelos).
+
+**Material de marketing**: brochure PDF, vídeo profesional, logo, banner e imagen de portada;
+todos se guardan cifrados en R2 y se muestran en la ficha pública.
+
+**Registro** (`/registro`): alta en 3 pasos para **persona o empresa** con datos internacionales
+(documento/fiscal, dirección, ciudad, código postal, teléfono) y contacto por correo, **WhatsApp**
+y **Telegram**. Se guarda en la tabla `registrations`.
+
 ## Docker
 
 ```bash

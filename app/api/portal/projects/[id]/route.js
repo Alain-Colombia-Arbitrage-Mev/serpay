@@ -3,7 +3,8 @@ import { json, fail, userRow, isAdmin } from '@/lib/portal/auth-helpers';
 import { query, one } from '@/lib/db';
 import { PROJECT_COLUMNS } from '@/lib/portal/queries';
 import { recordEvent } from '@/lib/portal/events';
-import { ALLOWED_CATEGORIES, checkEligibility } from '@/lib/portal/eligibility';
+import { checkEligibility } from '@/lib/portal/eligibility';
+import { normalizeStages } from '@/lib/portal/stages';
 
 export const dynamic = 'force-dynamic';
 
@@ -47,6 +48,9 @@ export async function PATCH(request, { params }) {
   const eligibility = checkEligibility({ categoryId: nextCategory, targetBps: nextTarget, foodType, locationsCount: locations });
   if (!eligibility.ok) return json({ ok: false, error: eligibility.error, message: eligibility.message }, 422);
 
+  const stages = normalizeStages(nextCategory, body.stages !== undefined ? body.stages : project.disbursement_stages);
+  if (!stages.ok) return json({ ok: false, error: stages.error, message: stages.message }, 422);
+
   const status = admin && STATUSES.includes(body.status) ? body.status : project.status;
   const score = admin && Number.isInteger(body.score) ? Math.max(0, Math.min(100, body.score)) : project.score;
   const publishedAt = status === 'published' && project.status !== 'published' ? new Date().toISOString() : project.published_at;
@@ -59,8 +63,8 @@ export async function PATCH(request, { params }) {
        country = $5,
        category = $6,
        soft_cap = $7, hard_cap = $8, target_bps = $9, term_months = $10, ticket_min = $11,
-       is_food_business = $12, is_chain = $13, locations_count = $14,
-       status = $15, score = $16, published_at = $17
+       is_food_business = $12, is_chain = $13, locations_count = $14, disbursement_stages = $15::jsonb,
+       status = $16, score = $17, published_at = $18
      where id = $1 returning ${PROJECT_COLUMNS}`,
     [
       id, String(body.title || '').trim(), String(body.summary || ''), String(body.sector || ''),
@@ -68,7 +72,7 @@ export async function PATCH(request, { params }) {
       Number(body.soft_cap ?? project.soft_cap), Number(body.hard_cap ?? project.hard_cap),
       nextTarget, Number(body.term_months ?? project.term_months),
       Number(body.ticket ?? project.ticket),
-      eligibility.isFood, eligibility.isChain, eligibility.locations,
+      eligibility.isFood, eligibility.isChain, eligibility.locations, JSON.stringify(stages.stages),
       status, score, publishedAt,
     ]
   );

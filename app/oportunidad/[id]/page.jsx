@@ -22,14 +22,27 @@ export default function Oportunidad({ params }) {
   const files = p.files || [];
   const brochure = files.find((f) => f.kind === 'brochure');
   const video = files.find((f) => f.kind === 'video');
+  const banner = files.find((f) => f.kind === 'banner');
+  const logo = files.find((f) => f.kind === 'logo');
 
   return (
     <main className="bg-paper">
       <div className="mx-auto max-w-4xl px-6 py-16">
         <a href="/proyectos" className="text-sm font-semibold text-accent">← Proyectos</a>
-        <p className="mt-4 text-[13px] font-semibold uppercase tracking-[0.1em] text-accent">{p.sector} · {p.country}</p>
+        <div className="mt-4 flex items-center gap-3">
+          {logo && <img src={fileUrl(logo.id)} alt={`Logo de ${p.title}`} className="h-10 w-10 rounded-lg border border-line object-cover" />}
+          <p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-accent">{p.sector} · {p.country}</p>
+        </div>
         <h1 className="mt-2 font-sans text-4xl font-semibold tracking-tight text-petrol">{p.title}</h1>
         <p className="mt-3 max-w-2xl text-[17px] leading-relaxed text-soft">{p.summary}</p>
+
+        {banner && (
+          <img
+            src={fileUrl(banner.id)}
+            alt={`Banner de ${p.title}`}
+            className="mt-6 w-full rounded-card border border-line object-cover"
+          />
+        )}
 
         <dl className="mt-8 grid grid-cols-2 gap-4 rounded-card border border-line bg-white p-6 sm:grid-cols-4">
           {[

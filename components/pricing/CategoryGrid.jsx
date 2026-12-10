@@ -23,7 +23,9 @@ export default function CategoryGrid({ categories, selectedId, onSelect }) {
             <span>
               <span className="block text-[14px] font-semibold text-petrol">{c.name}</span>
               <span className="mt-0.5 block text-[12px] text-muted">
-                {bps === null || bps === undefined ? COMMISSION_PENDING_LABEL : `${(Number(bps) / 100).toFixed(2)} % sobre levantado`}
+                {bps === null || bps === undefined
+                  ? COMMISSION_PENDING_LABEL
+                  : `${(Number(bps) / 100).toFixed(2)} % ${c.id === 'real-estate' ? 'sobre desembolsado' : 'sobre levantado'}`}
               </span>
             </span>
           </button>

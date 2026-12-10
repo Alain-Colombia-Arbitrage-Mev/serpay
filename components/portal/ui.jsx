@@ -18,6 +18,7 @@ export function Button({ as = 'button', variant = 'primary', size = 'md', classN
     accent: 'bg-lime text-petrol hover:bg-lime-soft',
     ghost: 'border border-line bg-white text-muted hover:border-petrol',
     danger: 'border border-line bg-white text-danger hover:border-danger',
+    onDark: 'border border-white/30 bg-transparent text-white hover:border-white',
   };
   const cls = `${base} ${sizes[size] || sizes.md} ${variants[variant] || variants.primary} ${className}`;
   if (as === 'a') return <a className={cls} {...props}>{children}</a>;
