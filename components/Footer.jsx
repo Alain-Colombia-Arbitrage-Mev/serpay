@@ -40,7 +40,6 @@ export default function Footer() {
             <a href="/presentar-proyecto">Presentar mi proyecto</a>
             <a href="/lanza-tu-proyecto">Lanza tu proyecto</a>
             <a href="/pricing">Economía de proyectos</a>
-            <a href="/filantropia">Filantropía</a>
             <a href="https://github.com/Alain-Colombia-Arbitrage-Mev/serpay" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
           <div>
