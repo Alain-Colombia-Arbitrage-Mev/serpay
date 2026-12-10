@@ -3,6 +3,8 @@ import { cfEnv, cfRequest } from '../../../../lib/cf.js';
 import { apiBase, json, key, kv } from '../../../../lib/listing.js';
 import { feeForCapital } from '../../../../lib/listing-tiers.js';
 import { checkEligibility } from '../../../../lib/portal/eligibility.js';
+import { validateRealEstate, requiredDocs, DOC_IDS } from '../../../../lib/real-estate.js';
+import { ID_RE } from '../../../../lib/listing.js';
 
 export const dynamic = 'force-dynamic';
 
@@ -47,15 +49,46 @@ export async function POST(request) {
     food_type: clean(d.food_type, 20) || 'no',
     locations_count: Math.round(Number(d.locations_count || 0)),
     consent_contact: d.consent_contact === true,
+    draft_id: ID_RE.test(String(d.draft_id || '')) ? String(d.draft_id) : null,
+    docs: Array.isArray(d.docs)
+      ? d.docs
+          .filter((x) => x && DOC_IDS.includes(String(x.kind)) && ID_RE.test(String(x.id)))
+          .slice(0, 40)
+          .map((x) => ({
+            id: String(x.id),
+            kind: String(x.kind),
+            name: clean(x.name, 120),
+            size: Number(x.size) || 0,
+            content_type: clean(x.content_type, 80),
+          }))
+      : [],
+    real_estate: sanitizeRealEstate(d.real_estate),
   };
 
+  const isRealEstate = a.category === 'real-estate';
   const eligibility = checkEligibility({
     categoryId: a.category,
     targetBps: a.target_bps,
-    foodType: a.food_type,
-    locationsCount: a.locations_count,
+    // En Real Estate no preguntamos por comida: la ficha inmobiliaria la reemplaza.
+    foodType: isRealEstate ? 'no' : a.food_type,
+    locationsCount: isRealEstate ? 0 : a.locations_count,
   });
   if (!eligibility.ok) return json({ ok: false, error: eligibility.error, message: eligibility.message }, 422);
+
+  if (isRealEstate) {
+    const re = validateRealEstate(a.real_estate);
+    if (!re.ok) return json({ ok: false, error: re.error, message: re.message }, 422);
+    const need = requiredDocs(a.real_estate).filter((doc) => doc.required).map((doc) => doc.id);
+    const got = new Set(a.docs.map((doc) => doc.kind));
+    const missing = need.filter((id) => !got.has(id));
+    if (missing.length) {
+      const names = requiredDocs(a.real_estate).filter((doc) => missing.includes(doc.id)).map((doc) => doc.name);
+      return json(
+        { ok: false, error: 'documentacion_faltante', message: `Falta documentación obligatoria: ${names.join(', ')}.`, missing },
+        422
+      );
+    }
+  }
   const missing = ['name', 'email', 'phone', 'project', 'pitch', 'company', 'taxid', 'city', 'legal'].filter((k) => !a[k]);
   if (missing.length || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a.email) || a.phone.replace(/\D/g, '').length < 7)
     return json({ ok: false, error: 'Revisa los datos de contacto y de la empresa.' }, 422);
@@ -128,6 +161,22 @@ export async function POST(request) {
   };
   await store.put(key(id), JSON.stringify(record), { metadata: { status: 'pending', email: a.email, project: a.project } });
   return json({ ok: true, id, invoice_url: inv.invoice_url });
+}
+
+const RE_STR = ['type', 'status', 'address', 'city', 'token_type', 'chain', 'distribution', 'flipping', 'owner_kind'];
+const RE_NUM = ['units', 'bedrooms', 'bathrooms', 'm2_built', 'm2_lot', 'appraisal', 'monthly_rent', 'occupancy',
+  'monthly_expenses', 'max_investors', 'flip_buy_price', 'flip_renovation', 'flip_months', 'flip_target_sale',
+  'num_tokens', 'token_price', 'min_investment'];
+
+function sanitizeRealEstate(raw) {
+  if (!raw || typeof raw !== 'object') return {};
+  const out = {};
+  for (const k of RE_STR) if (raw[k] !== undefined) out[k] = clean(raw[k], 120);
+  for (const k of RE_NUM) {
+    const n = money(Number(String(raw[k] ?? '').replace(/[^\d.]/g, '')));
+    if (n !== null) out[k] = n;
+  }
+  return out;
 }
 
 export async function GET() {

@@ -3,32 +3,53 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Button, Card, Field, Input, Notice, Select } from './ui';
 import { CATEGORY_OPTIONS, FOOD_OPTIONS, checkEligibility } from '@/lib/portal/eligibility';
-import { MIN_CAPITAL_CENTS, MAX_CAPITAL_CENTS, feeForCapital, tierForCapital, usd } from '@/lib/listing-tiers';
+import { feeForCapital, usd } from '@/lib/listing-tiers';
+import { RE_TYPES, RE_STATUS, TOKEN_TYPES, CHAINS, DISTRIBUTIONS, requiredDocs, validateRealEstate } from '@/lib/real-estate';
 
-const STEPS = ['Proyecto', 'Contacto', 'Plan y pago'];
-const EMPTY = {
-  project: '', category: '', country: '', pitch: '', target: '', softcap: '', hardcap: '',
-  term: '', website: '', food_type: 'no', locations_count: '',
-  name: '', email: '', phone: '', company: '', taxid: '', city: '', legal: '', consent: false,
-};
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const digits = (v) => String(v ?? '').replace(/[^\d]/g, '');
 const grouped = (v) => (digits(v) ? Number(digits(v)).toLocaleString('en-US') : '');
-const CAP_PRESETS = [
-  { label: '$1M', value: 1000000 },
-  { label: '$5M', value: 5000000 },
-  { label: '$15M', value: 15000000 },
-  { label: '$20M', value: 20000000 },
-];
+const CAP_PRESETS = [1000000, 5000000, 15000000, 20000000];
+const DOC_TYPES = 'application/pdf,image/png,image/jpeg,image/webp';
+
+const EMPTY = {
+  project: '', category: '', country: '', pitch: '', target: '', softcap: '', hardcap: '',
+  term: '', website: '', food_type: 'no', locations_count: '',
+  re: {
+    type: '', status: '', address: '', city: '', units: '', bedrooms: '', bathrooms: '', m2_built: '', m2_lot: '',
+    appraisal: '', monthly_rent: '', occupancy: '', monthly_expenses: '', max_investors: '',
+    flipping: 'no', flip_buy_price: '', flip_renovation: '', flip_months: '', flip_target_sale: '',
+    token_type: '', chain: '', num_tokens: '', token_price: '', min_investment: '', distribution: '',
+  },
+  name: '', email: '', phone: '', company: '', taxid: '', city: '', legal: '', consent: false,
+};
+
+function MoneyField({ id, label, hint, value, onChange }) {
+  return (
+    <Field id={id} label={label} hint={hint}>
+      <Input id={id} inputMode="numeric" value={grouped(value)} onChange={(e) => onChange(digits(e.target.value))} />
+    </Field>
+  );
+}
 
 export default function ListingForm() {
   const [step, setStep] = useState(0);
   const [form, setForm] = useState(EMPTY);
+  const [docs, setDocs] = useState({});
+  const [uploading, setUploading] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [solicitud, setSolicitud] = useState(null);
+  const [draftId] = useState(() => {
+    try { return crypto.randomUUID(); } catch { return '00000000-0000-4000-8000-000000000000'; }
+  });
 
-  // Al volver de NOWPayments mostramos el estado del pago.
+  const isRE = form.category === 'real-estate';
+  const steps = useMemo(
+    () => (isRE ? ['Proyecto', 'Real Estate', 'Documentación', 'Contacto', 'Plan y pago'] : ['Proyecto', 'Documentación', 'Contacto', 'Plan y pago']),
+    [isRE]
+  );
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const id = params.get('solicitud');
@@ -39,15 +60,17 @@ export default function ListingForm() {
     const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
     setForm((f) => ({ ...f, [key]: value }));
   };
+  const setRe = (key) => (e) => setForm((f) => ({ ...f, re: { ...f.re, [key]: e.target.value } }));
+  const setReNum = (key) => (value) => setForm((f) => ({ ...f, re: { ...f.re, [key]: value } }));
 
   const eligibility = useMemo(
     () => checkEligibility({
       categoryId: form.category,
       targetBps: Math.round(Number(form.target || 0) * 100),
-      foodType: form.food_type,
-      locationsCount: Number(form.locations_count || 0),
+      foodType: isRE ? 'no' : form.food_type,
+      locationsCount: isRE ? 0 : Number(form.locations_count || 0),
     }),
-    [form.category, form.target, form.food_type, form.locations_count]
+    [form.category, form.target, form.food_type, form.locations_count, isRE]
   );
 
   // El plan se calcula con el HARD CAP (capital objetivo máximo).
@@ -60,33 +83,71 @@ export default function ListingForm() {
     return '';
   }, [form.softcap, form.hardcap]);
 
+  const docList = useMemo(() => {
+    if (isRE) return requiredDocs(form.re);
+    return [
+      { id: 'pitch_deck', group: 'Proyecto', name: 'Pitch deck o presentación ejecutiva', required: false },
+      { id: 'financieros', group: 'Financiero', name: 'Estados financieros o proyecciones', required: false },
+      { id: 'kyc_emisor', group: 'Legal', name: 'KYC/KYB del fundador o empresa', required: false },
+    ];
+  }, [isRE, form.re]);
+  const missingDocs = useMemo(
+    () => (isRE ? docList.filter((d) => d.required && !docs[d.id]) : []),
+    [isRE, docList, docs]
+  );
+
+  const reCheck = useMemo(() => (isRE ? validateRealEstate(form.re) : { ok: true }), [isRE, form.re]);
+
   const stepValid = useMemo(() => {
     if (step === 0) {
       return form.project.trim().length >= 3 && form.pitch.trim().length >= 30 && Boolean(form.country.trim())
         && eligibility.ok && Number(digits(form.softcap)) > 0 && Number(digits(form.softcap)) <= Number(digits(form.hardcap))
         && Number(digits(form.hardcap)) >= 1000000 && Number(digits(form.hardcap)) <= 20000000;
     }
-    if (step === 1) {
+    if (isRE && step === 1) return reCheck.ok;
+    if (step === (isRE ? 2 : 1)) return missingDocs.length === 0;
+    if (step === (isRE ? 3 : 2)) {
       return form.name.trim().length >= 3 && EMAIL.test(form.email) && form.phone.replace(/\D/g, '').length >= 7
         && Boolean(form.company.trim()) && Boolean(form.taxid.trim()) && Boolean(form.city.trim())
         && Boolean(form.legal.trim()) && form.consent;
     }
     return Boolean(feeInfo);
-  }, [step, form, eligibility, feeInfo]);
+  }, [step, form, eligibility, feeInfo, isRE, reCheck, missingDocs]);
+
+  function stepMessage() {
+    if (step === 0) return capitalAlerts || 'Completa proyecto, resumen, categoría, retorno ≥ 20 % y los caps (hard cap entre $1M y $20M).';
+    if (isRE && step === 1) return reCheck.message || 'Completa los datos del inmueble y de la tokenización.';
+    if (step === (isRE ? 2 : 1)) return `Sube la documentación obligatoria: ${missingDocs.map((d) => d.name).join(', ')}.`;
+    if (step === (isRE ? 3 : 2)) return 'Completa los datos de contacto y empresa, y acepta que te contactemos.';
+    return 'Tu hard cap debe estar entre $1M y $20M para calcular el plan.';
+  }
 
   function next() {
     setError('');
-    if (!stepValid) {
-      setError(
-        step === 0
-          ? (capitalAlerts || 'Completa proyecto, resumen, categoría, retorno ≥ 20 % y los caps (hard cap entre $1M y $20M).')
-          : step === 1
-            ? 'Completa los datos de contacto y empresa, y acepta que te contactemos.'
-            : 'Tu capital debe estar entre $1M y $20M. Fuera de ese rango hacemos una evaluación a medida.'
-      );
-      return;
+    if (!stepValid) { setError(stepMessage()); return; }
+    setStep((s) => Math.min(s + 1, steps.length - 1));
+  }
+
+  async function uploadDoc(kind, file) {
+    if (!file) return;
+    setUploading(kind);
+    setError('');
+    try {
+      const fd = new FormData();
+      fd.append('draft_id', draftId);
+      fd.append('kind', kind);
+      fd.append('file', file);
+      const res = await fetch('/api/listing/docs', { method: 'POST', body: fd });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.ok) {
+        setError(data?.message || 'No pudimos subir el documento.');
+      } else {
+        setDocs((d) => ({ ...d, [kind]: data.doc }));
+      }
+    } catch {
+      setError('No pudimos subir el documento. Revisa tu conexión.');
     }
-    setStep((s) => Math.min(s + 1, STEPS.length - 1));
+    setUploading('');
   }
 
   async function pay() {
@@ -100,7 +161,10 @@ export default function ListingForm() {
           project: form.project, category: form.category, country: form.country, pitch: form.pitch,
           target: Math.round(Number(form.target || 0) * 100), softcap: Number(digits(form.softcap)),
           hardcap: Number(digits(form.hardcap)), horizon: Number(form.term || 0), url: form.website,
-          food_type: form.food_type, locations_count: Number(form.locations_count || 0),
+          food_type: isRE ? 'no' : form.food_type, locations_count: isRE ? 0 : Number(form.locations_count || 0),
+          real_estate: isRE ? form.re : undefined,
+          draft_id: draftId,
+          docs: Object.values(docs),
           name: form.name, email: form.email, phone: form.phone, company: form.company,
           taxid: form.taxid, city: form.city, legal: form.legal, consent_contact: form.consent,
           website: '',
@@ -124,17 +188,17 @@ export default function ListingForm() {
   return (
     <Card className="p-6 sm:p-8">
       <div className="flex items-center justify-between">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-accent">Paso {step + 1} de {STEPS.length}</p>
-        <span className="text-[12px] text-muted">{STEPS[step]}</span>
+        <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-accent">Paso {step + 1} de {steps.length}</p>
+        <span className="text-[12px] text-muted">{steps[step]}</span>
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-inset">
-        <span className="block h-full rounded-full bg-lime transition-all duration-200" style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} />
+        <span className="block h-full rounded-full bg-lime transition-all duration-200" style={{ width: `${((step + 1) / steps.length) * 100}%` }} />
       </div>
 
       <div className="mt-6 grid gap-5">
         {step === 0 && (
           <>
-            <Field id="project" label="Nombre del proyecto"><Input id="project" value={form.project} onChange={set('project')} placeholder="Parque Solar Atacama II" maxLength={120} /></Field>
+            <Field id="project" label="Nombre del proyecto"><Input id="project" value={form.project} onChange={set('project')} placeholder="Torre Digital Andina" maxLength={120} /></Field>
             <Field id="pitch" label="Resumen del proyecto" hint="Qué haces, a quién atiendes y qué permitiría lograr la inversión.">
               <textarea id="pitch" rows={4} value={form.pitch} onChange={set('pitch')} maxLength={3000}
                 className="w-full rounded-lg border border-line-strong bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-petrol" />
@@ -159,13 +223,12 @@ export default function ListingForm() {
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[12px] text-muted">Valores rápidos:</span>
-              {CAP_PRESETS.map((p) => (
-                <button key={p.label} type="button"
-                  onClick={() => setForm((f) => ({ ...f, hardcap: String(p.value) }))}
+              {CAP_PRESETS.map((v) => (
+                <button key={v} type="button" onClick={() => setForm((f) => ({ ...f, hardcap: String(v) }))}
                   className={`rounded-full border px-3 py-1 text-[12px] font-semibold transition ${
-                    digits(form.hardcap) === String(p.value) ? 'border-petrol bg-petrol text-white' : 'border-line bg-white text-muted hover:border-petrol'
+                    digits(form.hardcap) === String(v) ? 'border-petrol bg-petrol text-white' : 'border-line bg-white text-muted hover:border-petrol'
                   }`}>
-                  {p.label}
+                  ${v / 1000000}M
                 </button>
               ))}
             </div>
@@ -173,13 +236,17 @@ export default function ListingForm() {
               <Field id="term" label="Plazo estimado (meses)"><Input id="term" inputMode="numeric" value={form.term} onChange={set('term')} placeholder="48" /></Field>
               <Field id="website" label="Sitio web (opcional)"><Input id="website" value={form.website} onChange={set('website')} placeholder="https://…" /></Field>
             </div>
-            <Field id="food_type" label="¿Es un restaurante o negocio de comida?">
-              <Select id="food_type" value={form.food_type} onChange={set('food_type')}>
-                {FOOD_OPTIONS.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
-              </Select>
-            </Field>
-            {form.food_type === 'chain' && (
-              <Field id="locations_count" label="Locales de la cadena"><Input id="locations_count" inputMode="numeric" value={form.locations_count} onChange={set('locations_count')} placeholder="2" /></Field>
+            {!isRE && (
+              <>
+                <Field id="food_type" label="¿Es un restaurante o negocio de comida?">
+                  <Select id="food_type" value={form.food_type} onChange={set('food_type')}>
+                    {FOOD_OPTIONS.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
+                  </Select>
+                </Field>
+                {form.food_type === 'chain' && (
+                  <Field id="locations_count" label="Locales de la cadena"><Input id="locations_count" inputMode="numeric" value={form.locations_count} onChange={set('locations_count')} placeholder="2" /></Field>
+                )}
+              </>
             )}
             {!eligibility.ok && <Notice tone="warning">{eligibility.message}</Notice>}
             {capitalAlerts && <Notice tone="warning">{capitalAlerts}</Notice>}
@@ -191,7 +258,131 @@ export default function ListingForm() {
           </>
         )}
 
-        {step === 1 && (
+        {isRE && step === 1 && (
+          <div className="grid gap-5">
+            <div className="rounded-card border border-line bg-white p-4">
+              <p className="text-[13px] font-semibold text-petrol">Ficha del inmueble y tokenización (RWA)</p>
+              <p className="mt-0.5 text-[12px] text-muted">Estos datos permiten tokenizar el activo y estructurar la propiedad fraccionada.</p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field id="re_type" label="¿Qué tipo de real estate estás construyendo o tokenizando?">
+                <Select id="re_type" value={form.re.type} onChange={setRe('type')}>
+                  <option value="">Elige el tipo</option>
+                  {RE_TYPES.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+                </Select>
+              </Field>
+              <Field id="re_status" label="Estado del inmueble">
+                <Select id="re_status" value={form.re.status} onChange={setRe('status')}>
+                  <option value="">Elige el estado</option>
+                  {RE_STATUS.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+                </Select>
+              </Field>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-3">
+              <Field id="re_address" label="Dirección completa"><Input id="re_address" value={form.re.address} onChange={setRe('address')} placeholder="Calle 93 # 11-27" /></Field>
+              <Field id="re_city" label="Ciudad"><Input id="re_city" value={form.re.city} onChange={setRe('city')} placeholder="Bogotá" /></Field>
+              <MoneyField id="re_units" label="Unidades" value={form.re.units} onChange={setReNum('units')} />
+            </div>
+            <div className="grid gap-4 sm:grid-cols-3">
+              <MoneyField id="re_bedrooms" label="Habitaciones por unidad" value={form.re.bedrooms} onChange={setReNum('bedrooms')} hint="Obligatorio en casas y residencial." />
+              <MoneyField id="re_bathrooms" label="Baños por unidad" value={form.re.bathrooms} onChange={setReNum('bathrooms')} />
+              <MoneyField id="re_m2_built" label="m² construidos" value={form.re.m2_built} onChange={setReNum('m2_built')} />
+            </div>
+            <div className="grid gap-4 sm:grid-cols-3">
+              <MoneyField id="re_m2_lot" label="m² de lote" value={form.re.m2_lot} onChange={setReNum('m2_lot')} />
+              <MoneyField id="re_appraisal" label="Avalúo comercial (USD)" value={form.re.appraisal} onChange={setReNum('appraisal')} />
+              <MoneyField id="re_max_investors" label="Máximo de inversionistas por propiedad" value={form.re.max_investors} onChange={setReNum('max_investors')} />
+            </div>
+            <div className="grid gap-4 sm:grid-cols-4">
+              <MoneyField id="re_monthly_rent" label="Renta mensual actual (USD)" value={form.re.monthly_rent} onChange={setReNum('monthly_rent')} />
+              <MoneyField id="re_occupancy" label="Ocupación (%)" value={form.re.occupancy} onChange={setReNum('occupancy')} />
+              <MoneyField id="re_monthly_expenses" label="Gastos mensuales (USD)" value={form.re.monthly_expenses} onChange={setReNum('monthly_expenses')} />
+              <Field id="re_flipping" label="¿Harán flipping inmobiliario?">
+                <Select id="re_flipping" value={form.re.flipping} onChange={setRe('flipping')}>
+                  <option value="no">No</option>
+                  <option value="si">Sí, compra–reforma–venta</option>
+                </Select>
+              </Field>
+            </div>
+            {form.re.flipping === 'si' && (
+              <div className="grid gap-4 sm:grid-cols-4">
+                <MoneyField id="re_flip_buy" label="Precio de compra (USD)" value={form.re.flip_buy_price} onChange={setReNum('flip_buy_price')} />
+                <MoneyField id="re_flip_renovation" label="Presupuesto de reforma (USD)" value={form.re.flip_renovation} onChange={setReNum('flip_renovation')} />
+                <MoneyField id="re_flip_months" label="Horizonte (meses)" value={form.re.flip_months} onChange={setReNum('flip_months')} />
+                <MoneyField id="re_flip_sale" label="Venta objetivo (USD)" value={form.re.flip_target_sale} onChange={setReNum('flip_target_sale')} />
+              </div>
+            )}
+            <div className="rounded-card border border-line bg-white p-4">
+              <p className="text-[13px] font-semibold text-petrol">Diseño del token</p>
+              <p className="mt-0.5 text-[12px] text-muted">Así distribuimos la propiedad y los ingresos entre inversionistas.</p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-3">
+              <Field id="re_token_type" label="Tipo de token">
+                <Select id="re_token_type" value={form.re.token_type} onChange={setRe('token_type')}>
+                  <option value="">Elige el tipo</option>
+                  {TOKEN_TYPES.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+                </Select>
+              </Field>
+              <Field id="re_chain" label="Red">
+                <Select id="re_chain" value={form.re.chain} onChange={setRe('chain')}>
+                  <option value="">Elige la red</option>
+                  {CHAINS.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+                </Select>
+              </Field>
+              <Field id="re_distribution" label="Distribución de renta">
+                <Select id="re_distribution" value={form.re.distribution} onChange={setRe('distribution')}>
+                  <option value="">Elige la frecuencia</option>
+                  {DISTRIBUTIONS.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
+                </Select>
+              </Field>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-3">
+              <MoneyField id="re_num_tokens" label="Número de tokens" value={form.re.num_tokens} onChange={setReNum('num_tokens')} />
+              <MoneyField id="re_token_price" label="Precio por token (USD)" value={form.re.token_price} onChange={setReNum('token_price')} />
+              <MoneyField id="re_min_investment" label="Inversión mínima (USD)" value={form.re.min_investment} onChange={setReNum('min_investment')} />
+            </div>
+            {!reCheck.ok && <Notice tone="warning">{reCheck.message}</Notice>}
+          </div>
+        )}
+
+        {(step === (isRE ? 2 : 1)) && (
+          <div className="grid gap-4">
+            <div>
+              <h2 className="text-[15px] font-semibold text-petrol">Documentación profesional</h2>
+              <p className="mt-1 text-[13px] text-muted">
+                {isRE ? 'Sube la documentación que respalda el inmueble y su tokenización. Se guarda cifrada.' : 'Adjunta la documentación de soporte (opcional pero recomendada). Se guarda cifrada.'}
+              </p>
+            </div>
+            {['Legal', 'Técnico', 'Financiero', 'Tokenización', 'Proyecto'].filter((g) => docList.some((d) => d.group === g)).map((group) => (
+              <div key={group}>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">{group}</p>
+                <div className="mt-2 grid gap-2">
+                  {docList.filter((d) => d.group === group).map((doc) => (
+                    <div key={doc.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-white p-3">
+                      <div>
+                        <p className="text-[13px] font-medium text-petrol">
+                          {doc.name} {doc.required && <span className="ml-1 rounded bg-warning-soft px-1.5 py-0.5 text-[10px] font-semibold uppercase text-warning">Obligatorio</span>}
+                        </p>
+                        <p className="text-[11px] text-muted">PDF, JPG, PNG o WebP · máx. 10 MB</p>
+                      </div>
+                      {docs[doc.id] ? (
+                        <span className="rounded-full bg-inset px-3 py-1 text-[12px] font-semibold text-accent">Subido ✓</span>
+                      ) : (
+                        <label className="cursor-pointer rounded-lg border border-line-strong px-3 py-1.5 text-[12px] font-semibold text-petrol hover:border-petrol">
+                          {uploading === doc.id ? 'Subiendo…' : 'Adjuntar'}
+                          <input type="file" className="sr-only" accept={DOC_TYPES} onChange={(e) => uploadDoc(doc.id, e.target.files?.[0])} />
+                        </label>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+            {missingDocs.length > 0 && <Notice tone="warning">Faltan documentos obligatorios para continuar.</Notice>}
+          </div>
+        )}
+
+        {(step === (isRE ? 3 : 2)) && (
           <>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field id="name" label="Nombre y apellido"><Input id="name" value={form.name} onChange={set('name')} autoComplete="name" /></Field>
@@ -213,7 +404,7 @@ export default function ListingForm() {
           </>
         )}
 
-        {step === 2 && (
+        {step === steps.length - 1 && (
           <div>
             <h2 className="text-[16px] font-semibold text-petrol">Plan y pago</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -227,19 +418,14 @@ export default function ListingForm() {
                 <p className="text-[12px] text-[#c6d5d2]">{feeInfo ? `Plan ${feeInfo.tier.name} · una sola vez` : 'Fuera de $1M–$20M'}</p>
               </div>
             </div>
-            {!feeInfo && (
-              <div className="mt-3">
-                <Notice tone="warning">Tu capital está fuera de $1M–$20M. Escríbenos y evaluamos tu caso a medida.</Notice>
+            {isRE && (
+              <div className="mt-3 rounded-card border border-line bg-white p-4 text-[13px] text-soft">
+                <p><b className="text-petrol">Token:</b> {TOKEN_TYPES.find((t) => t.id === form.re.token_type)?.name || '—'} · {CHAINS.find((c) => c.id === form.re.chain)?.name || '—'}</p>
+                <p className="mt-1"><b className="text-petrol">Documentos adjuntos:</b> {Object.keys(docs).length}</p>
               </div>
             )}
-            <ul className="mt-4 grid list-none gap-2 pl-0 text-[13px] text-soft">
-              <li>• Incluye evaluación, tokenización y 60 días de visibilidad destacada.</li>
-              <li>• Pagas con la criptomoneda que elijas dentro de NOWPayments.</li>
-              <li>• Si se solicita revisión, recibes el informe de validación con los ajustes.</li>
-            </ul>
-            <p className="mt-4 text-[12px] text-muted">
-              Al continuar abrimos la factura de NOWPayments. {feeInfo ? `Importe: ${usd(feeInfo.fee_cents)}.` : ''}
-            </p>
+            {!feeInfo && <div className="mt-3"><Notice tone="warning">Tu hard cap está fuera de $1M–$20M. Escríbenos y evaluamos tu caso a medida.</Notice></div>}
+            <p className="mt-4 text-[12px] text-muted">Al continuar abrimos la factura de NOWPayments. {feeInfo ? `Importe: ${usd(feeInfo.fee_cents)}.` : ''}</p>
           </div>
         )}
 
@@ -247,7 +433,7 @@ export default function ListingForm() {
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Button type="button" variant="ghost" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0 || busy}>Atrás</Button>
-          {step < STEPS.length - 1 ? (
+          {step < steps.length - 1 ? (
             <Button type="button" onClick={next} disabled={!stepValid}>Continuar</Button>
           ) : (
             <Button type="button" variant="accent" onClick={pay} disabled={busy || !feeInfo}>{busy ? 'Abriendo pago…' : `Pagar ${feeInfo ? usd(feeInfo.fee_cents) : ''}`}</Button>
@@ -291,9 +477,6 @@ function PaymentStatus({ id, onReset }) {
       <h2 className="mt-2 font-sans text-2xl font-semibold text-petrol">{copy[0]}</h2>
       <p className="mt-2 text-sm text-muted">{copy[1]}</p>
       <div className="mt-5 flex flex-wrap gap-2">
-        {status !== 'paid' && status !== 'failed' && (
-          <Button as="a" href={`https://nowpayments.io`} target="_blank" rel="noopener">Abrir pago</Button>
-        )}
         <Button variant="ghost" onClick={onReset}>Nueva solicitud</Button>
       </div>
       {status === 'paid' && <Notice tone="success">Pago recibido. Te contactamos en 24–48 h.</Notice>}
