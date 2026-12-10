@@ -29,14 +29,15 @@ export async function POST(request) {
   if (!project) return Response.json({ ok: true, ignored: 'orden_desconocida' });
 
   const status = mapStatus(payload.payment_status);
-  const providerStatus = status === 'confirming' ? 'pending' : status;
+  // El CHECK de payments usa 'confirmed'; mapStatus devuelve 'paid' para el proyecto.
+  const paymentStatus = status === 'paid' ? 'confirmed' : status === 'confirming' ? 'pending' : status;
   await query(
     `update payments set status = $2, provider_payment_id = $3, raw = $4::jsonb, updated_at = now()
      where project_id = $1 and (provider_invoice_id = $5 or provider_invoice_id is null)`,
-    [project.id, providerStatus, String(payload.payment_id || ''), JSON.stringify(payload), String(payload.invoice_id || '')]
+    [project.id, paymentStatus, String(payload.payment_id || ''), JSON.stringify(payload), String(payload.invoice_id || '')]
   );
 
-  if (providerStatus === 'paid' && project.status !== 'published') {
+  if (status === 'paid' && project.status !== 'published') {
     await query(`update projects set status = 'paid' where id = $1`, [project.id]);
     await recordEvent(project.id, 'payment_confirmed', {
       actor: 'system',

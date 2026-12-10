@@ -10,6 +10,8 @@ export default function PanelHome() {
   const [projects, setProjects] = useState(null);
   const [email, setEmail] = useState('');
   const [link, setLink] = useState('');
+  const [sent, setSent] = useState(false);
+  const [code, setCode] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -33,11 +35,56 @@ export default function PanelHome() {
     setError('');
     try {
       const res = await api('/api/auth/email', { method: 'POST', body: JSON.stringify({ email }) });
-      setLink(res.dev_link || 'Revisa tu correo: te enviamos el enlace de acceso.');
+      setSent(true);
+      setLink(res.dev_link || '');
+      if (res.dev_code) setCode(res.dev_code);
     } catch (err) {
-      setError(err.status === 422 ? 'Ese correo no parece válido.' : 'No pudimos enviar el enlace.');
+      const map = {
+        422: 'Ese correo no parece válido.',
+        429: 'Has pedido varios códigos seguidos. Espera unos minutos.',
+      };
+      setError(map[err.status] || 'No pudimos enviar el acceso.');
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function verifyCode(e) {
+    e.preventDefault();
+    setBusy(true);
+    setError('');
+    try {
+      await api('/api/auth/otp/verify', { method: 'POST', body: JSON.stringify({ email, code }) });
+      await load();
+    } catch (err) {
+      const map = {
+        codigo_invalido: `Código incorrecto.${err.data?.intentos >= 0 ? ` Te quedan ${err.data.intentos} intentos.` : ''}`,
+        codigo_expirado: 'El código caducó. Pide otro.',
+        demasiados_intentos_otp: 'Demasiados intentos con este código. Pide uno nuevo.',
+      };
+      setError(map[err.data?.error] || 'No pudimos validar el código.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function walletLogin() {
+    setError('');
+    if (!window.ethereum) {
+      setError('No detectamos una wallet en este navegador.');
+      return;
+    }
+    try {
+      const [address] = await window.ethereum.request({ method: 'eth_requestAccounts' });
+      const challenge = await api(`/api/auth/wallet/challenge?address=${address}`);
+      const signature = await window.ethereum.request({ method: 'personal_sign', params: [challenge.message, address] });
+      await api('/api/auth/wallet/verify', {
+        method: 'POST',
+        body: JSON.stringify({ address, signature, nonce: challenge.nonce }),
+      });
+      await load();
+    } catch {
+      setError('No pudimos verificar la firma de tu wallet.');
     }
   }
 
@@ -54,16 +101,41 @@ export default function PanelHome() {
   if (user === null) {
     return (
       <div className="mx-auto max-w-md">
-        <SectionTitle title="Acceso al panel" description="Te enviamos un enlace de un solo uso. También puedes entrar con tu wallet." />
+        <SectionTitle title="Acceso al panel" description="Te enviamos un código de 6 dígitos y un enlace de un solo uso. También puedes entrar con tu wallet." />
         <Card as="form" onSubmit={sendLink} className="mt-8 p-6">
           <label className="block text-[13px] font-semibold uppercase tracking-[0.08em] text-muted" htmlFor="email">Correo</label>
           <Input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="tu@proyecto.com" className="mt-2" />
           <Button type="submit" variant="accent" size="lg" className="mt-5 w-full" disabled={busy}>
-            {busy ? 'Enviando…' : 'Enviar enlace de acceso'}
+            {busy ? 'Enviando…' : 'Enviar código de acceso'}
           </Button>
-          {link && <p className="mt-4 break-all text-[13px] text-accent">{link}</p>}
+          <Button type="button" variant="ghost" size="lg" className="mt-3 w-full" onClick={walletLogin}>
+            Entrar con wallet
+          </Button>
           {error && <p className="mt-3 text-[13px] text-danger">{error}</p>}
         </Card>
+
+        {sent && (
+          <Card as="form" onSubmit={verifyCode} className="mt-4 p-6">
+            <p className="text-sm text-muted">
+              Te enviamos un código de 6 dígitos a <b className="text-petrol">{email}</b>. Escríbelo aquí:
+            </p>
+            <Input
+              id="otp"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              maxLength={6}
+              placeholder="000000"
+              value={code}
+              onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+              className="mt-3 text-center text-[22px] tracking-[10px]"
+            />
+            <Button type="submit" size="lg" className="mt-4 w-full" disabled={busy || code.length !== 6}>
+              {busy ? 'Validando…' : 'Entrar con código'}
+            </Button>
+            <p className="mt-3 text-[12px] text-muted">También puedes abrir el enlace del correo: caduca en 30 minutos.</p>
+            {link && <p className="mt-2 break-all text-[13px] text-accent">{link}</p>}
+          </Card>
+        )}
       </div>
     );
   }
