@@ -50,6 +50,7 @@ export default function ListingForm() {
   const [busy, setBusy] = useState(false);
   const [payAck, setPayAck] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
+  const [finSkipped, setFinSkipped] = useState(false);
   const [solicitud, setSolicitud] = useState(null);
   const { planId, setPlanId, setAutoPlanId, selected } = usePlan();
   const [draftId] = useState(() => {
@@ -122,7 +123,7 @@ export default function ListingForm() {
         && eligibility.ok && Number(digits(form.softcap)) > 0 && Number(digits(form.softcap)) <= Number(digits(form.hardcap))
         && Number(digits(form.hardcap)) >= 1000000 && Number(digits(form.hardcap)) <= 20000000;
     }
-    if (step === 1) return isRE ? reCheck.ok : finCheck.ok;
+    if (step === 1) return isRE ? reCheck.ok : (finSkipped || finCheck.ok);
     if (step === 2) return missingDocs.length === 0;
     if (step === 3) {
       return form.name.trim().length >= 3 && EMAIL.test(form.email) && form.phone.replace(/\D/g, '').length >= 7
@@ -138,7 +139,7 @@ export default function ListingForm() {
       if (form.pitch.trim().length < MIN_PITCH) return `El resumen del proyecto debe tener al menos ${MIN_PITCH} caracteres (llevas ${form.pitch.trim().length}).`;
       return capitalAlerts || 'Completa proyecto, resumen, categoría, retorno ≥ 20 % y los caps (hard cap entre $1M y $20M).';
     }
-    if (step === 1) return isRE ? (reCheck.message || 'Completa los datos del inmueble y de la tokenización.') : (finCheck.message || 'Completa el modelo financiero: etapa, métricas y uso de fondos.');
+    if (step === 1) return isRE ? (reCheck.message || 'Completa los datos del inmueble y de la tokenización.') : (finCheck.message || 'Completa el modelo financiero o pulsa Omitir esta información.');
     if (step === 2) return `Sube la documentación obligatoria: ${missingDocs.map((d) => d.name).join(', ')}.`;
     if (step === 3) return 'Completa los datos de contacto y empresa, y acepta que te contactemos.';
     return 'Tu hard cap debe estar entre $1M y $20M para calcular el plan.';
@@ -182,7 +183,7 @@ export default function ListingForm() {
           flip_venta: 're_flip_sale', renta: 're_monthly_rent', ocupacion: 're_occupancy',
         };
         if (!reCheck.ok) e[map[reCheck.error] || 're_type'] = reCheck.message;
-      } else if (!finCheck.ok) {
+      } else if (!finSkipped && !finCheck.ok) {
         const map = {
           etapa: 'fin_stage', modelo: 'fin_model', plan: 'fin_plan', uso: 'fin_use', caja: 'fin_cash',
           burn: 'fin_burn', margen: 'fin_margin', crecimiento: 'fin_growth', churn: 'fin_churn',
@@ -269,7 +270,8 @@ export default function ListingForm() {
           food_type: isRE ? 'no' : form.food_type, locations_count: isRE ? 0 : Number(form.locations_count || 0),
           plan_id: chosenPlan?.id,
           real_estate: isRE ? form.re : undefined,
-          financial_profile: isRE ? undefined : form.fin,
+          financial_profile: isRE || finSkipped ? undefined : form.fin,
+          financial_skipped: !isRE && finSkipped,
           draft_id: draftId,
           docs: Object.values(docs),
           name: form.name, email: form.email, phone: form.phone, company: form.company,
@@ -608,7 +610,23 @@ export default function ListingForm() {
               <textarea aria-invalid={fieldErrors['fin_projection'] ? 'true' : undefined} id="fin_projection" rows={3} value={form.fin.projection} onChange={setFin('projection')} maxLength={2000}
                 className="w-full rounded-lg border border-line-strong bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-petrol" />
             </Field>{errLine('fin_projection')}
-            {!finCheck.ok && <Notice tone="warning">{finCheck.message}</Notice>}
+            {!finSkipped && !finCheck.ok && <Notice tone="warning">{finCheck.message}</Notice>}
+            {finSkipped ? (
+              <div className="rounded-card border border-line bg-white p-4">
+                <p className="text-[13px] font-semibold text-petrol">Modelo financiero omitido</p>
+                <p className="mt-1 text-[12px] text-soft">Lo revisaremos en privado con tu equipo o cuando lo tengas listo, antes de subir el proyecto manualmente.</p>
+                <button type="button" onClick={() => setFinSkipped(false)}
+                  className="mt-2 text-[12px] font-semibold text-accent underline">Completar el modelo ahora</button>
+              </div>
+            ) : (
+              <button type="button" onClick={() => { setFinSkipped(true); setFieldErrors({}); }}
+                className="w-full rounded-xl border-2 border-line-strong bg-white px-5 py-5 text-left transition hover:border-petrol">
+                <span className="block text-[15px] font-semibold text-petrol">Omitir esta información</span>
+                <span className="mt-1 block text-[12px] font-normal text-muted">
+                  Si todavía no tienes claro el modelo financiero, puedes omitirlo. Parte de esta información se presenta en privado o más adelante con el equipo.
+                </span>
+              </button>
+            )}
           </div>
         )}
 
@@ -712,9 +730,14 @@ export default function ListingForm() {
                 </Notice>
               </div>
             )}
-            {isRE && (
+            {isRE ? (
               <div className="mt-3 rounded-card border border-line bg-white p-4 text-[13px] text-soft">
                 <p><b className="text-petrol">Token:</b> {TOKEN_TYPES.find((t) => t.id === form.re.token_type)?.name || '—'} · {CHAINS.find((c) => c.id === form.re.chain)?.name || '—'}</p>
+                <p className="mt-1"><b className="text-petrol">Documentos adjuntos:</b> {Object.keys(docs).length}</p>
+              </div>
+            ) : (
+              <div className="mt-3 rounded-card border border-line bg-white p-4 text-[13px] text-soft">
+                <p><b className="text-petrol">Modelo financiero:</b> {finSkipped ? 'se compartirá en privado con el equipo' : 'completado en el formulario'}</p>
                 <p className="mt-1"><b className="text-petrol">Documentos adjuntos:</b> {Object.keys(docs).length}</p>
               </div>
             )}

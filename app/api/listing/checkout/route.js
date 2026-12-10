@@ -67,6 +67,7 @@ export async function POST(request) {
       : [],
     real_estate: sanitizeRealEstate(d.real_estate),
     financial_profile: sanitizeFinancial(d.financial_profile),
+    financial_skipped: d.financial_skipped === true || Object.keys(sanitizeFinancial(d.financial_profile)).length === 0,
   };
 
   const isRealEstate = a.category === 'real-estate';
@@ -79,7 +80,7 @@ export async function POST(request) {
   });
   if (!eligibility.ok) return json({ ok: false, error: eligibility.error, message: eligibility.message }, 422);
 
-  if (!isRealEstate) {
+  if (!isRealEstate && !a.financial_skipped) {
     const fin = validateFinancial(a.financial_profile);
     if (!fin.ok) return json({ ok: false, error: fin.error, message: fin.message }, 422);
     // La documentación de estos proyectos es recomendada: un analista la solicita después,
