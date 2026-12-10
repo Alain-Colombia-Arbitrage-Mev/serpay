@@ -94,6 +94,8 @@ Secretos del Worker (`wrangler secret put <NOMBRE> --config wrangler.jsonc`):
 | `SITE_URL` | base de las URLs de retorno e IPN |
 | `LISTING_FEE_USD` | importe (15.000 por defecto) |
 | `NOWPAYMENTS_SANDBOX` | `true` para api-sandbox |
+| `RESEND_API_KEY` | envío del enlace mágico del panel (dominio inkuby.com verificado) |
+| `EMAIL_FROM` | remitente del correo (`inkuby <hola@inkuby.com>`) |
 | `OKX_API_KEY` / `OKX_API_SECRET` / `OKX_API_PASSPHRASE` | lectura de tesorería |
 | `OKX_INST_TYPE` | `SWAP` (por defecto) o `SPOT` |
 
