@@ -2,6 +2,11 @@ export default function Footer() {
   return (
     <footer className="ik-foot">
       <div className="wrap">
+        <div className="ik-foot-cta">
+          <p className="ik-foot-cta-k">Project Economics</p>
+          <p className="ik-foot-cta-t">Claridad en cada etapa de tu proyecto.</p>
+          <a className="ik-foot-cta-b" href="/pricing">Ver costos e infraestructura →</a>
+        </div>
         <div className="ik-foot-top">
           <div>
             <a href="/" className="ik-brand">

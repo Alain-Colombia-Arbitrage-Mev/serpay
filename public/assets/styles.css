@@ -1692,3 +1692,47 @@ footer.ik-foot{
   .ik-foot-top{gap:26px}
   .ik-foot-legal{font-size:12px}
 }
+
+/* Banda superior del footer: economía de proyectos */
+.ik-foot-cta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+  padding:0 0 26px;
+  margin-bottom:30px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.ik-foot-cta-k{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#ccf36b;
+  margin:0;
+}
+.ik-foot-cta-t{
+  font-size:17px;
+  font-weight:500;
+  letter-spacing:-.01em;
+  color:#eef4f2;
+  margin:0;
+}
+.ik-foot-cta-b{
+  display:inline-flex;
+  align-items:center;
+  height:40px;
+  padding:0 18px;
+  border-radius:999px;
+  background:#ccf36b;
+  color:#103d40;
+  font-weight:600;
+  font-size:13.5px;
+  text-decoration:none;
+  transition:transform .18s ease, background .18s ease;
+}
+.ik-foot-cta-b:hover{background:#d9f78c;transform:translateY(-1px)}
+@media (max-width:720px){
+  .ik-foot-cta{align-items:flex-start;flex-direction:column;gap:10px}
+}

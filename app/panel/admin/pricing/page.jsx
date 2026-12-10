@@ -103,7 +103,10 @@ export default function AdminPricing() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <SectionTitle eyebrow="Administración" title="Economía de proyectos" description="Tramos de fee, porcentajes por categoría y condiciones de pago." />
-        <Button variant="ghost" onClick={() => { sessionStorage.removeItem('inkuby_admin'); setReady(false); setToken(''); }}>Salir</Button>
+        <div className="flex gap-2">
+          <Button as="a" href="/panel/admin/profitability" variant="ghost">Rentabilidad</Button>
+          <Button variant="ghost" onClick={() => { sessionStorage.removeItem('inkuby_admin'); setReady(false); setToken(''); }}>Salir</Button>
+        </div>
       </div>
 
       {error && <p className="mt-4 text-sm text-danger">{error}</p>}

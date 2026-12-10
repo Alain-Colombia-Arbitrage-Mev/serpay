@@ -32,6 +32,32 @@ tools/
 test/listing.test.mjs            pruebas del cobro del listing fee
 ```
 
+## Pricing & Project Economics
+
+Página `/pricing` (enlazada en el menú Programa y en el footer) con:
+
+- Tarjetas Starter/Growth/Enterprise ($5.000/$15.000/$20.000) y rangos sin solapamiento.
+- Categorías de proyecto con porcentaje configurable; sin porcentaje aprobado muestran
+  «Tarifa personalizada».
+- Infraestructura operativa incluida en cuatro grupos.
+- **Project Economics Simulator**: slider $1M–$20M, capital a levantar y desglose en vivo
+  (fee, comisión, costo total, capital neto), con aritmética en centavos compartida entre
+  cliente y servidor.
+- Configuración administrable en `/panel/admin/pricing` (tramos, porcentajes, condiciones del
+  fee y seguro del Vault) con audit log.
+- **Rentabilidad interna** en `/panel/admin/profitability`: costos por servicio, costos por
+  proyecto, comisión con override y margen bruto. Solo administración.
+
+Migraciones: `db/migrations` (0001 a 0005) con `node tools/db-migrate.mjs`.
+
+## Docker
+
+```bash
+cp docker.env.example .env    # define MASTER_KEY, SESSION_SECRET, ADMIN_TOKEN
+./tools/docker-up.sh          # app (front + API) + PostgreSQL + migraciones
+# app → http://localhost:3000   logs → docker compose -f $TMPDIR/inkuby-docker/docker-compose.yml logs -f app
+```
+
 ## Scripts
 
 ```bash

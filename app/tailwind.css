@@ -38,3 +38,8 @@
 /* Tipografía: suavizado y cifras tabulares en datos financieros. */
 html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 .tabular-nums,.ik-ledger td,.ik-ledger th,.ik-kv b{font-variant-numeric:tabular-nums}
+
+/* Tipografía moderna: equilibrio de titulares y evita huérfanas en párrafos. */
+h1, h2, h3, .ik-h1, .ik-h2, .ik-h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+body { letter-spacing: -0.002em; }
