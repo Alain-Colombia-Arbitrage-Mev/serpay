@@ -1,7 +1,7 @@
 // POST /api/listing/checkout — guarda la solicitud y crea la factura de NOWPayments del listing fee.
 import { cfEnv, cfRequest } from '../../../../lib/cf.js';
 import { apiBase, json, key, kv } from '../../../../lib/listing.js';
-import { feeForCapital, planById } from '../../../../lib/listing-tiers.js';
+import { feeForCapital, planById, usd } from '../../../../lib/listing-tiers.js';
 import { checkEligibility } from '../../../../lib/portal/eligibility.js';
 import { validateRealEstate, requiredDocs, DOC_IDS } from '../../../../lib/real-estate.js';
 import { ID_RE } from '../../../../lib/listing.js';
