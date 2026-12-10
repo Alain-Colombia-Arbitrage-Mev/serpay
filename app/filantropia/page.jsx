@@ -37,7 +37,7 @@ export default function Filantropia() {
             src="https://pub-6ced3f181a69453faa39a33f1c190a0f.r2.dev/WhatsApp%20Video%202026-12-01%20at%2011.06.27%20AM.mp4"
           />
         </div>
-        <p style={{marginTop: "10px", fontSize: "13px", color: "var(--ik-soft)"}}>Vídeo de SER ESPECIAL · alojado en el bucket público <b>inkuby-marketing</b>.</p>
+        <p style={{marginTop: "10px", fontSize: "13px", color: "var(--ik-soft)"}}>Vídeo de SER ESPECIAL</p>
       </div>
     </section>
     <section className="ik-sec inset" style={{padding: "64px 0"}}>
