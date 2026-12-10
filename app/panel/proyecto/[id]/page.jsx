@@ -1,7 +1,7 @@
 'use client';
 
 import { use, useCallback, useEffect, useState } from 'react';
-import { api, API, isConfigured, money, STATUS_LABEL, STATUS_STYLE } from '@/lib/portal';
+import { api, fileUrl, isConfigured, money, STATUS_LABEL, STATUS_STYLE } from '@/lib/portal';
 
 const UPLOADS = [
   { kind: 'brochure', label: 'Brochure (PDF)', accept: 'application/pdf', hint: 'La ficha completa en PDF.' },
@@ -96,7 +96,7 @@ export default function Proyecto({ params }) {
     body.append('kind', kind);
     body.append('file', file);
     const xhr = new XMLHttpRequest();
-    xhr.open('POST', `${API}/api/projects/${id}/files`);
+    xhr.open('POST', `/api/portal/projects/${id}/files`);
     xhr.withCredentials = true;
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable) setProgress({ kind, pct: Math.round((e.loaded / e.total) * 100) });
@@ -244,7 +244,7 @@ export default function Proyecto({ params }) {
             controls
             preload="metadata"
             playsInline
-            src={`${API}/api/files/${files.find((f) => f.kind === 'video').id}`}
+            src={fileUrl(files.find((f) => f.kind === 'video').id)}
           />
         )}
 
@@ -255,7 +255,7 @@ export default function Proyecto({ params }) {
                 <span className="truncate">
                   <b className="font-semibold text-petrol">{f.kind}</b> · {f.name}
                 </span>
-                <a className="font-semibold text-accent" href={`${API}/api/files/${f.id}`} target="_blank" rel="noopener">Abrir ↗</a>
+                <a className="font-semibold text-accent" href={fileUrl(f.id)} target="_blank" rel="noopener">Abrir ↗</a>
               </li>
             ))}
           </ul>

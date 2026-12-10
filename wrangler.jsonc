@@ -14,6 +14,9 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "r2_buckets": [
+    { "binding": "MEDIA", "bucket_name": "inkuby-media" }
+  ],
   "kv_namespaces": [
     { "binding": "LEADS", "id": "f4475e4e52e24cbba500b1e69c3d24e9" }
   ],

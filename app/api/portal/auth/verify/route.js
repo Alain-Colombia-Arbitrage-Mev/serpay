@@ -1,0 +1,31 @@
+// Canjea el enlace mágico por una sesión.
+import { createHash } from 'node:crypto';
+import { NextResponse } from 'next/server';
+import { one, query } from '@/lib/db';
+import { createSession, cookieName, cookieOptions } from '@/lib/portal/session';
+
+export const dynamic = 'force-dynamic';
+
+export async function GET(request) {
+  const token = new URL(request.url).searchParams.get('token') || '';
+  const hash = createHash('sha256').update(token).digest('hex');
+  const row = await one(
+    `update login_tokens set used_at = now()
+     where token_hash = $1 and used_at is null and expires_at > now()
+     returning email`,
+    [hash]
+  );
+  const site = process.env.SITE_URL || new URL(request.url).origin;
+  if (!row) return NextResponse.redirect(`${site}/panel?error=enlace_invalido`, 303);
+
+  const user = await one(
+    `insert into users (email) values ($1)
+     on conflict (email) do update set email = excluded.email
+     returning id, email`,
+    [row.email]
+  );
+  const session = await createSession(user.id);
+  const res = NextResponse.redirect(`${site}/panel`, 303);
+  res.cookies.set(cookieName, session, cookieOptions);
+  return res;
+}

@@ -1,7 +1,7 @@
 'use client';
 
 import { use, useEffect, useState } from 'react';
-import { api, API, money, isConfigured } from '@/lib/portal';
+import { api, fileUrl, money, isConfigured } from '@/lib/portal';
 
 export default function Oportunidad({ params }) {
   const { id } = use(params);
@@ -51,13 +51,13 @@ export default function Oportunidad({ params }) {
             controls
             preload="metadata"
             playsInline
-            src={`${API}/api/files/${video.id}`}
+            src={fileUrl(video.id)}
           />
         )}
 
         {brochure && (
           <div className="mt-6">
-            <a href={`${API}/api/files/${brochure.id}`} target="_blank" rel="noopener"
+            <a href={fileUrl(brochure.id)} target="_blank" rel="noopener"
               className="inline-flex h-12 items-center rounded-full border border-line bg-white px-6 font-semibold text-petrol hover:border-petrol">
               Brochure (PDF) ↗
             </a>

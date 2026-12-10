@@ -3,6 +3,9 @@
 .DS_Store
 *.log
 
+# Datos locales de desarrollo
+.dev-media/
+
 # Node y Next.js
 node_modules/
 .next/
