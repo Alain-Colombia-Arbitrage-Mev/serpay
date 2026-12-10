@@ -68,6 +68,8 @@ export async function POST(request) {
       : [],
     real_estate: sanitizeRealEstate(d.real_estate),
     financial_profile: sanitizeFinancial(d.financial_profile),
+    social: sanitizeSocial(d.social),
+    media: sanitizeMedia(d.media),
     financial_skipped: d.financial_skipped === true || Object.keys(sanitizeFinancial(d.financial_profile)).length === 0,
     docs_skipped: Array.isArray(d.docs_skipped)
       ? d.docs_skipped.filter((k) => DOC_IDS.includes(String(k))).slice(0, 40).map(String)
@@ -236,6 +238,39 @@ function sanitizeRealEstate(raw) {
   for (const k of RE_NUM) {
     const n = money(Number(String(raw[k] ?? '').replace(/[^\d.]/g, '')));
     if (n !== null) out[k] = n;
+  }
+  return out;
+}
+
+const SOCIAL_KEYS = ['website', 'instagram', 'linkedin', 'x', 'tiktok', 'youtube', 'facebook', 'whatsapp'];
+const SOCIAL_URL_KEYS = ['website', 'instagram', 'linkedin', 'x', 'tiktok', 'youtube', 'facebook'];
+const MEDIA_NUM = ['size'];
+
+function sanitizeSocial(raw) {
+  const out = {};
+  if (!raw || typeof raw !== 'object') return out;
+  for (const k of SOCIAL_KEYS) {
+    const v = clean(raw[k], 300);
+    if (!v) continue;
+    if (SOCIAL_URL_KEYS.includes(k) && !/^https?:\/\//i.test(v) && !/^@/.test(v)) continue;
+    out[k] = v;
+  }
+  return out;
+}
+
+function sanitizeMedia(raw) {
+  const out = {};
+  if (!raw || typeof raw !== 'object') return out;
+  for (const kind of ['logo', 'banner']) {
+    const m = raw[kind];
+    if (m && typeof m === 'object' && ID_RE.test(String(m.id || ''))) {
+      out[kind] = { id: String(m.id), name: clean(m.name, 120), size: Number(m.size) || 0, content_type: clean(m.content_type, 80) };
+    }
+  }
+  const video = clean(raw.video_url, 400);
+  if (video && /^https?:\/\//i.test(video)) {
+    out.video_url = video;
+    out.video_provider = /youtu\.?be/i.test(video) ? 'youtube' : /vimeo/i.test(video) ? 'vimeo' : 'link';
   }
   return out;
 }

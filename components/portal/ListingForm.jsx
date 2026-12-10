@@ -20,6 +20,8 @@ const MIN_NAME = 3;
 const EMPTY = {
   project: '', category: '', country: '', pitch: '', target: '', softcap: '', hardcap: '',
   term: '', website: '', food_type: 'no', locations_count: '',
+  social: { website: '', instagram: '', linkedin: '', x: '', tiktok: '', youtube: '', facebook: '' },
+  media: { logo: null, banner: null, video_url: '' },
   re: {
     type: '', status: '', address: '', city: '', units: '', bedrooms: '', bathrooms: '', m2_built: '', m2_lot: '',
     appraisal: '', monthly_rent: '', occupancy: '', monthly_expenses: '', max_investors: '',
@@ -61,7 +63,7 @@ export default function ListingForm() {
   const isRE = form.category === 'real-estate';
   const isInstitution = ['colegios', 'clinicas', 'ong'].includes(form.category);
   const steps = useMemo(
-    () => ['Proyecto', isRE ? 'Real Estate' : 'Modelo financiero', 'Documentación', 'Contacto', 'Plan y pago'],
+    () => ['Proyecto', 'Marca', isRE ? 'Real Estate' : 'Modelo financiero', 'Documentación', 'Contacto', 'Plan y pago'],
     [isRE]
   );
 
@@ -127,9 +129,10 @@ export default function ListingForm() {
         && eligibility.ok && Number(digits(form.softcap)) > 0 && Number(digits(form.softcap)) <= Number(digits(form.hardcap))
         && Number(digits(form.hardcap)) >= 1000000 && Number(digits(form.hardcap)) <= 20000000;
     }
-    if (step === 1) return isRE ? reCheck.ok : (finSkipped || finCheck.ok);
-    if (step === 2) return missingDocs.length === 0;
-    if (step === 3) {
+    if (step === 1) return true;
+    if (step === 2) return isRE ? reCheck.ok : (finSkipped || finCheck.ok);
+    if (step === 3) return missingDocs.length === 0;
+    if (step === 4) {
       return form.name.trim().length >= 3 && EMAIL.test(form.email) && form.phone.replace(/\D/g, '').length >= 7
         && Boolean(form.company.trim()) && Boolean(form.taxid.trim()) && Boolean(form.city.trim())
         && Boolean(form.legal.trim()) && form.consent;
@@ -143,9 +146,9 @@ export default function ListingForm() {
       if (form.pitch.trim().length < MIN_PITCH) return `El resumen del proyecto debe tener al menos ${MIN_PITCH} caracteres (llevas ${form.pitch.trim().length}).`;
       return capitalAlerts || 'Completa proyecto, resumen, categoría, retorno ≥ 20 % y los caps (hard cap entre $1M y $20M).';
     }
-    if (step === 1) return isRE ? (reCheck.message || 'Completa los datos del inmueble y de la tokenización.') : (finCheck.message || 'Completa el modelo financiero o pulsa Omitir esta información.');
-    if (step === 2) return `Sube la documentación obligatoria: ${missingDocs.map((d) => d.name).join(', ')}.`;
-    if (step === 3) return 'Completa los datos de contacto y empresa, y acepta que te contactemos.';
+    if (step === 2) return isRE ? (reCheck.message || 'Completa los datos del inmueble y de la tokenización.') : (finCheck.message || 'Completa el modelo financiero o pulsa Omitir esta información.');
+    if (step === 3) return `Sube la documentación obligatoria: ${missingDocs.map((d) => d.name).join(', ')}.`;
+    if (step === 4) return 'Completa los datos de contacto y empresa, y acepta que te contactemos.';
     return 'Tu hard cap debe estar entre $1M y $20M para calcular el plan.';
   }
 
@@ -176,7 +179,7 @@ export default function ListingForm() {
       if (!(num(form.hardcap) >= 1000000 && num(form.hardcap) <= 20000000)) e.hardcap = 'El hard cap debe estar entre $1M y $20M.';
       else if (num(form.softcap) > num(form.hardcap)) e.softcap = 'El soft cap no puede superar el hard cap.';
     }
-    if (step === 1) {
+    if (step === 2) {
       if (isRE) {
         const map = {
           tipo_inmueble: 're_type', direccion: 're_address', ciudad: 're_city', estado_inmueble: 're_status',
@@ -196,10 +199,10 @@ export default function ListingForm() {
         e[map[finCheck.error] || 'fin_stage'] = finCheck.message;
       }
     }
-    if (step === 2 && missingDocs.length) {
+    if (step === 3 && missingDocs.length) {
       missingDocs.forEach((d) => { e[`doc_${d.id}`] = 'Documento obligatorio: adjúntalo para continuar.'; });
     }
-    if (step === 3) {
+    if (step === 4) {
       if (form.name.trim().length < MIN_NAME) e.name = 'Escribe tu nombre completo.';
       if (!EMAIL.test(form.email)) e.email = 'Correo no válido.';
       if (form.phone.replace(/\D/g, '').length < 7) e.phone = 'Teléfono con al menos 7 dígitos.';
@@ -238,6 +241,34 @@ export default function ListingForm() {
     setStep((s) => Math.min(s + 1, steps.length - 1));
   }
 
+  const [mediaBusy, setMediaBusy] = useState('');
+  const [previews, setPreviews] = useState({});
+  const setSocial = (key) => (e) => setForm((f) => ({ ...f, social: { ...f.social, [key]: e.target.value } }));
+  const setVideo = (e) => setForm((f) => ({ ...f, media: { ...f.media, video_url: e.target.value } }));
+
+  async function uploadMedia(kind, file) {
+    if (!file) return;
+    setMediaBusy(kind);
+    setError('');
+    try {
+      const fd = new FormData();
+      fd.append('draft_id', draftId);
+      fd.append('kind', kind);
+      fd.append('file', file);
+      const res = await fetch('/api/listing/media', { method: 'POST', body: fd });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.ok) {
+        setError(data?.message || 'No pudimos subir la imagen.');
+      } else {
+        setForm((f) => ({ ...f, media: { ...f.media, [kind]: data.media } }));
+        setPreviews((p) => ({ ...p, [kind]: URL.createObjectURL(file) }));
+      }
+    } catch {
+      setError('No pudimos subir la imagen. Revisa tu conexión.');
+    }
+    setMediaBusy('');
+  }
+
   async function uploadDoc(kind, file) {
     if (!file) return;
     setUploading(kind);
@@ -270,7 +301,7 @@ export default function ListingForm() {
         body: JSON.stringify({
           project: form.project, category: form.category, country: form.country, pitch: form.pitch,
           target: Math.round(Number(form.target || 0) * 100), softcap: Number(digits(form.softcap)),
-          hardcap: Number(digits(form.hardcap)), horizon: Number(form.term || 0), url: form.website,
+          hardcap: Number(digits(form.hardcap)), horizon: Number(form.term || 0), url: form.social.website || form.website,
           food_type: isRE || isInstitution ? 'no' : form.food_type, locations_count: isRE || isInstitution ? 0 : Number(form.locations_count || 0),
           plan_id: chosenPlan?.id,
           real_estate: isRE ? form.re : undefined,
@@ -279,6 +310,8 @@ export default function ListingForm() {
           draft_id: draftId,
           docs: Object.values(docs),
           docs_skipped: Object.keys(skippedDocs).filter((k) => !docs[k]),
+          social: form.social,
+          media: form.media,
           name: form.name, email: form.email, phone: form.phone, company: form.company,
           taxid: form.taxid, city: form.city, legal: form.legal, consent_contact: form.consent,
           website: '',
@@ -410,10 +443,7 @@ export default function ListingForm() {
                 </button>
               ))}
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Field id="term" label="Plazo estimado (meses)"><Input aria-invalid={fieldErrors['term'] ? 'true' : undefined} id="term" inputMode="numeric" value={form.term} onChange={set('term')} placeholder="48" /></Field>{errLine('term')}
-              <Field id="website" label="Sitio web (opcional)"><Input aria-invalid={fieldErrors['website'] ? 'true' : undefined} id="website" value={form.website} onChange={set('website')} placeholder="https://…" /></Field>{errLine('website')}
-            </div>
+            <Field id="term" label="Plazo estimado (meses)"><Input aria-invalid={fieldErrors['term'] ? 'true' : undefined} id="term" inputMode="numeric" value={form.term} onChange={set('term')} placeholder="48" /></Field>{errLine('term')}
             {!isRE && !isInstitution && (
               <>
                 <Field id="food_type" label="¿Es un restaurante o negocio de comida?">
@@ -438,7 +468,72 @@ export default function ListingForm() {
           </>
         )}
 
-        {isRE && step === 1 && (
+
+        {step === 1 && (
+          <div className="grid gap-5">
+            <div className="rounded-card border border-line bg-white p-4">
+              <p className="text-[13px] font-semibold text-petrol">Marca y multimedia</p>
+              <p className="mt-0.5 text-[12px] text-muted">Presenta tu empresa y tu proyecto con logo, banner, vídeo y redes. Mejora cómo te ven los inversores; puedes completarlo ahora o después.</p>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="rounded-card border border-line bg-white p-4">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">Logo de la empresa</p>
+                <div className="mt-3 flex items-center gap-4">
+                  <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-inset">
+                    {previews.logo ? <img src={previews.logo} alt="Logo" className="h-full w-full object-cover" /> : <span className="text-[11px] text-muted">Logo</span>}
+                  </div>
+                  <div>
+                    <label className="cursor-pointer rounded-lg border border-line-strong px-3 py-1.5 text-[12px] font-semibold text-petrol hover:border-petrol">
+                      {mediaBusy === 'logo' ? 'Subiendo…' : form.media.logo ? 'Reemplazar' : 'Subir logo'}
+                      <input type="file" className="sr-only" accept="image/png,image/jpeg,image/webp" onChange={(e) => uploadMedia('logo', e.target.files?.[0])} />
+                    </label>
+                    <p className="mt-1 text-[11px] text-muted">PNG, JPG o WebP · máx. 5 MB</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-card border border-line bg-white p-4">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">Banner promocional</p>
+                <div className="mt-3 flex items-center gap-4">
+                  <div className="flex h-16 w-28 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-inset">
+                    {previews.banner ? <img src={previews.banner} alt="Banner" className="h-full w-full object-cover" /> : <span className="text-[11px] text-muted">16:9</span>}
+                  </div>
+                  <div>
+                    <label className="cursor-pointer rounded-lg border border-line-strong px-3 py-1.5 text-[12px] font-semibold text-petrol hover:border-petrol">
+                      {mediaBusy === 'banner' ? 'Subiendo…' : form.media.banner ? 'Reemplazar' : 'Subir banner'}
+                      <input type="file" className="sr-only" accept="image/png,image/jpeg,image/webp" onChange={(e) => uploadMedia('banner', e.target.files?.[0])} />
+                    </label>
+                    <p className="mt-1 text-[11px] text-muted">Horizontal · PNG, JPG o WebP · máx. 8 MB</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <Field id="video_url" label="Vídeo promocional (YouTube, Vimeo o enlace directo)" hint="Pega el enlace del vídeo de presentación de tu empresa o proyecto.">
+              <Input id="video_url" value={form.media.video_url} onChange={setVideo} placeholder="https://youtube.com/watch?v=…" />
+              {form.media.video_url && <p className="mt-1 text-[11px] font-semibold text-accent">{/youtu/.test(form.media.video_url) ? 'Vídeo de YouTube' : /vimeo/.test(form.media.video_url) ? 'Vídeo de Vimeo' : 'Enlace de vídeo'}</p>}
+            </Field>
+
+            <div>
+              <p className="text-[13px] font-semibold text-petrol">Redes sociales</p>
+              <p className="mt-0.5 text-[12px] text-muted">Opcional, pero ayuda a que los inversores conozcan tu empresa.</p>
+              <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                <Field id="soc_website" label="Sitio web"><Input id="soc_website" value={form.social.website} onChange={setSocial('website')} placeholder="https://tuempresa.com" /></Field>
+                <Field id="soc_instagram" label="Instagram"><Input id="soc_instagram" value={form.social.instagram} onChange={setSocial('instagram')} placeholder="https://instagram.com/tuempresa" /></Field>
+                <Field id="soc_linkedin" label="LinkedIn"><Input id="soc_linkedin" value={form.social.linkedin} onChange={setSocial('linkedin')} placeholder="https://linkedin.com/company/…" /></Field>
+                <Field id="soc_youtube" label="YouTube"><Input id="soc_youtube" value={form.social.youtube} onChange={setSocial('youtube')} placeholder="https://youtube.com/@tuempresa" /></Field>
+                <Field id="soc_x" label="X / Twitter"><Input id="soc_x" value={form.social.x} onChange={setSocial('x')} placeholder="https://x.com/tuempresa" /></Field>
+                <Field id="soc_tiktok" label="TikTok"><Input id="soc_tiktok" value={form.social.tiktok} onChange={setSocial('tiktok')} placeholder="https://tiktok.com/@tuempresa" /></Field>
+                <Field id="soc_facebook" label="Facebook"><Input id="soc_facebook" value={form.social.facebook} onChange={setSocial('facebook')} placeholder="https://facebook.com/tuempresa" /></Field>
+              </div>
+            </div>
+
+            <p className="text-[12px] text-muted">Las imágenes se guardan cifradas y solo las usa el equipo para preparar tu presentación.</p>
+          </div>
+        )}
+
+        {isRE && step === 2 && (
           <div className="grid gap-5">
             <div className="rounded-card border border-line bg-white p-4">
               <p className="text-[13px] font-semibold text-petrol">Ficha del inmueble y tokenización (RWA)</p>
@@ -525,7 +620,7 @@ export default function ListingForm() {
           </div>
         )}
 
-        {!isRE && step === 1 && (
+        {!isRE && step === 2 && (
           <div className="grid gap-5">
             <div className="rounded-card border border-line bg-white p-4">
               <p className="text-[13px] font-semibold text-petrol">Modelo financiero del negocio</p>
@@ -635,7 +730,7 @@ export default function ListingForm() {
           </div>
         )}
 
-        {step === 2 && (
+        {step === 3 && (
           <div id="documents" className="grid gap-4">
             <div>
               <h2 className="text-[15px] font-semibold text-petrol">Documentación profesional</h2>
@@ -712,7 +807,7 @@ export default function ListingForm() {
           </div>
         )}
 
-        {step === 3 && (
+        {step === 4 && (
           <>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field id="name" label={<>Nombre y apellido <span className="text-warning">*</span></>}><Input aria-invalid={fieldErrors['name'] ? 'true' : undefined} id="name" value={form.name} onChange={set('name')} autoComplete="name" /></Field>{errLine('name')}

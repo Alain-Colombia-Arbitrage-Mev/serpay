@@ -1772,3 +1772,14 @@ body.agente-activo .comm{
   .chat{height:auto;max-height:560px}
   .msgs{min-height:230px;max-height:330px}
 }
+
+/* Tipografía: ajuste óptico y jerarquía más profesional */
+body{letter-spacing:-.008em;font-optical-sizing:auto}
+p,li,dd,dt,label,small{letter-spacing:-.004em}
+h1,h2,h3,h4,.ik-h1,.ik-h2,.ik-h3{letter-spacing:-.035em;text-wrap:balance}
+p{text-wrap:pretty}
+.tabular-nums,.ik-ledger td,.ik-ledger th,.ik-kv b{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+/* Formularios largos: sin tarjetas flotantes encima de los campos */
+body.floats-hidden .ik-inv-float,
+body.floats-hidden .comm{display:none!important}

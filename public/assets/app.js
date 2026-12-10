@@ -216,6 +216,9 @@ const DEMO_LB=[
   }
 })();
 
+/* En formularios largos ocultamos las tarjetas flotantes para no tapar campos */
+if(/^\/(presentar-proyecto|registro)/.test(location.pathname))document.body.classList.add('floats-hidden');
+
 /* Menú móvil */
 (function(){
   const b=document.getElementById('menu'),l=document.getElementById('links');if(!b)return;

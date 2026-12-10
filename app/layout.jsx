@@ -1,4 +1,5 @@
 import Script from 'next/script';
+import FontLoader from '@/components/FontLoader';
 import './tailwind.css';
 import Defs from '@/components/Defs';
 import Nav from '@/components/Nav';
@@ -29,6 +30,7 @@ export default function RootLayout({ children }) {
         <link rel="stylesheet" href={`/assets/styles.css?v=${V}`} />
       </head>
       <body className="antialiased">
+        <FontLoader />
         <Defs />
         <Nav />
         {children}
