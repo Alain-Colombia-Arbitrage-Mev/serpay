@@ -128,8 +128,8 @@ export default function Proyecto({ params }) {
       setProject(fresh);
       setEditing(false);
       setNotice('Ficha actualizada.');
-    } catch {
-      setError('No pudimos guardar los cambios.');
+    } catch (err) {
+      setError(err.data?.message || 'No pudimos guardar los cambios.');
     }
   }
 

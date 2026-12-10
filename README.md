@@ -50,6 +50,21 @@ Página `/pricing` (enlazada en el menú Programa y en el footer) con:
 
 Migraciones: `db/migrations` (0001 a 0005) con `node tools/db-migrate.mjs`.
 
+## Subida de proyectos
+
+Formulario **multi-paso** en `/panel/nuevo` (categoría → negocio y retorno → datos → revisión) con borrador en
+`localStorage` para no perder lo avanzado al cerrar o recargar.
+
+Categorías cerradas: **Real Estate**, **Productos digitales** y **Productos financieros**.
+
+Reglas de elegibilidad (validadas en el cliente y en la API):
+
+| Regla | Resultado |
+|---|---|
+| Categoría fuera de las tres | `422 categoria_no_permitida` |
+| Interés anual menor al **20 %** | `422 retorno_minimo` |
+| Restaurante o comida rápida no declarado como cadena (≥ 2 locales) | `422 comida_sin_cadena` |
+
 ## Docker
 
 ```bash

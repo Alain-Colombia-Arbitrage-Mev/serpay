@@ -4,6 +4,7 @@ import { query, one } from '@/lib/db';
 import { newWrappedKey } from '@/lib/portal/crypto';
 import { PROJECT_COLUMNS, PUBLIC_PROJECT_COLUMNS } from '@/lib/portal/queries';
 import { recordEvent } from '@/lib/portal/events';
+import { checkEligibility } from '@/lib/portal/eligibility';
 
 export const dynamic = 'force-dynamic';
 
@@ -46,7 +47,13 @@ export async function POST(request) {
   const hardCap = Number(body.hard_cap || 0);
   if (title.length < 3 || softCap <= 0 || hardCap < softCap) return fail('revisa_titulo_y_caps', 422);
 
-  const category = String(body.category || 'recomendado');
+  const category = String(body.category || '');
+  const targetBps = Number(body.target || 0);
+  const foodType = String(body.food_type || 'no');
+  const locationsCount = Number(body.locations_count || 0);
+  const eligibility = checkEligibility({ categoryId: category, targetBps, foodType, locationsCount });
+  if (!eligibility.ok) return json({ ok: false, error: eligibility.error, message: eligibility.message }, 422);
+
   const { wrapped } = await newWrappedKey();
 
   // El slug es único: si ya existe se prueba con sufijo.
@@ -57,14 +64,16 @@ export async function POST(request) {
     try {
       project = await one(
         `insert into projects (user_id, slug, title, summary, sector, country, category, status,
-                               currency, soft_cap, hard_cap, target_bps, term_months, ticket_min, wrapped_key)
-         values ($1,$2,$3,$4,$5,$6,$7,'draft','USD',$8,$9,$10,$11,$12,$13)
+                               currency, soft_cap, hard_cap, target_bps, term_months, ticket_min,
+                               is_food_business, is_chain, locations_count, wrapped_key)
+         values ($1,$2,$3,$4,$5,$6,$7,'draft','USD',$8,$9,$10,$11,$12,$13,$14,$15,$16)
          returning ${PROJECT_COLUMNS}`,
         [
           user.id, slug, title, String(body.summary || ''), String(body.sector || ''),
           String(body.country || ''), category,
-          softCap, hardCap, Number(body.target || 0), Number(body.term_months || 0),
-          Number(body.ticket || 0), wrapped,
+          softCap, hardCap, targetBps, Number(body.term_months || 0),
+          Number(body.ticket || 0),
+          eligibility.isFood, eligibility.isChain, eligibility.locations, wrapped,
         ]
       );
     } catch (err) {

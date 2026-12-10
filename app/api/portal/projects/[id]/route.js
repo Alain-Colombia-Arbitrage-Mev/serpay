@@ -3,6 +3,7 @@ import { json, fail, userRow, isAdmin } from '@/lib/portal/auth-helpers';
 import { query, one } from '@/lib/db';
 import { PROJECT_COLUMNS } from '@/lib/portal/queries';
 import { recordEvent } from '@/lib/portal/events';
+import { ALLOWED_CATEGORIES, checkEligibility } from '@/lib/portal/eligibility';
 
 export const dynamic = 'force-dynamic';
 
@@ -37,6 +38,15 @@ export async function PATCH(request, { params }) {
   const body = await request.json().catch(() => null);
   if (!body) return fail('json_invalido', 400);
 
+  const nextCategory = String(body.category || project.category || '');
+  const nextTarget = Number(body.target ?? project.target);
+  const foodType = body.food_type !== undefined
+    ? String(body.food_type)
+    : (project.is_food_business ? (project.is_chain ? 'chain' : 'independent') : 'no');
+  const locations = Number(body.locations_count ?? project.locations_count ?? 0);
+  const eligibility = checkEligibility({ categoryId: nextCategory, targetBps: nextTarget, foodType, locationsCount: locations });
+  if (!eligibility.ok) return json({ ok: false, error: eligibility.error, message: eligibility.message }, 422);
+
   const status = admin && STATUSES.includes(body.status) ? body.status : project.status;
   const score = admin && Number.isInteger(body.score) ? Math.max(0, Math.min(100, body.score)) : project.score;
   const publishedAt = status === 'published' && project.status !== 'published' ? new Date().toISOString() : project.published_at;
@@ -47,16 +57,19 @@ export async function PATCH(request, { params }) {
        summary = $3,
        sector = $4,
        country = $5,
-       category = coalesce(nullif($6, ''), category),
+       category = $6,
        soft_cap = $7, hard_cap = $8, target_bps = $9, term_months = $10, ticket_min = $11,
-       status = $12, score = $13, published_at = $14
+       is_food_business = $12, is_chain = $13, locations_count = $14,
+       status = $15, score = $16, published_at = $17
      where id = $1 returning ${PROJECT_COLUMNS}`,
     [
       id, String(body.title || '').trim(), String(body.summary || ''), String(body.sector || ''),
-      String(body.country || ''), String(body.category || ''),
+      String(body.country || ''), nextCategory,
       Number(body.soft_cap ?? project.soft_cap), Number(body.hard_cap ?? project.hard_cap),
-      Number(body.target ?? project.target), Number(body.term_months ?? project.term_months),
-      Number(body.ticket ?? project.ticket), status, score, publishedAt,
+      nextTarget, Number(body.term_months ?? project.term_months),
+      Number(body.ticket ?? project.ticket),
+      eligibility.isFood, eligibility.isChain, eligibility.locations,
+      status, score, publishedAt,
     ]
   );
   await recordEvent(id, 'project_updated', { actor: admin ? 'admin' : 'user', actorId: user ? user.id : null });
