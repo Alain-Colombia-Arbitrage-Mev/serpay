@@ -22,6 +22,8 @@ const nextConfig = {
       { source: '/assets/app.js', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       { source: '/assets/projects.js', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       { source: '/assets/img/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] },
+      // HTML siempre fresco: los cambios del sitio no deben quedar cacheados un año en el borde.
+      { source: '/:path((?!assets/|_next/).*)', headers: [{ key: 'Cache-Control', value: 'no-store' }] },
     ];
   },
 };

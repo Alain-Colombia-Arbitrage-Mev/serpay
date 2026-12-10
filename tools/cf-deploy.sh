@@ -18,7 +18,7 @@ SRC="$(cd "$(dirname "$0")/.." && pwd)"
 TMP="${TMPDIR:-/tmp}/inkuby-next-build"
 
 mkdir -p "$TMP"
-rsync -a --delete --exclude node_modules --exclude .next --exclude .open-next \
+rsync -a --checksum --delete --exclude node_modules --exclude .next --exclude .open-next \
       --exclude '._*' --exclude '.DS_Store' "$SRC/" "$TMP/"
 
 # node_modules se copia la primera vez y se refresca si cambió package-lock.json
@@ -30,6 +30,8 @@ fi
 
 cd "$TMP"
 if [ "${SKIP_BUILD:-}" != "1" ]; then
+  # Build limpio: no reutilizar .next/.open-next de despliegues anteriores.
+  rm -rf .next .open-next
   ./node_modules/.bin/opennextjs-cloudflare build
 fi
 ./node_modules/.bin/wrangler deploy "$@"
