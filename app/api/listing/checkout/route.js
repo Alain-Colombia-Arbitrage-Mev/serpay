@@ -1,6 +1,8 @@
 // POST /api/listing/checkout — guarda la solicitud y crea la factura de NOWPayments del listing fee.
 import { cfEnv, cfRequest } from '../../../../lib/cf.js';
-import { apiBase, feeUsd, json, key, kv } from '../../../../lib/listing.js';
+import { apiBase, json, key, kv } from '../../../../lib/listing.js';
+import { feeForCapital } from '../../../../lib/listing-tiers.js';
+import { checkEligibility } from '../../../../lib/portal/eligibility.js';
 
 export const dynamic = 'force-dynamic';
 
@@ -40,17 +42,43 @@ export async function POST(request) {
     valuation: money(d.valuation),
     horizon: money(d.horizon),
     use: clean(d.use, 3000),
+    category: clean(d.category, 40),
+    target_bps: Math.round(Number(d.target || 0)),
+    food_type: clean(d.food_type, 20) || 'no',
+    locations_count: Math.round(Number(d.locations_count || 0)),
     consent_contact: d.consent_contact === true,
   };
+
+  const eligibility = checkEligibility({
+    categoryId: a.category,
+    targetBps: a.target_bps,
+    foodType: a.food_type,
+    locationsCount: a.locations_count,
+  });
+  if (!eligibility.ok) return json({ ok: false, error: eligibility.error, message: eligibility.message }, 422);
   const missing = ['name', 'email', 'phone', 'project', 'pitch', 'company', 'taxid', 'city', 'legal'].filter((k) => !a[k]);
   if (missing.length || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a.email) || a.phone.replace(/\D/g, '').length < 7)
     return json({ ok: false, error: 'Revisa los datos de contacto y de la empresa.' }, 422);
   if (!(a.softcap > 0) || !(a.hardcap >= a.softcap)) return json({ ok: false, error: 'Revisa el soft cap y el hard cap.' }, 422);
   if (a.url && !/^https?:\/\/\S+\.\S+/.test(a.url)) a.url = '';
 
+  // El listing fee depende del capital objetivo (soft cap): Starter 5K, Growth 15K, Enterprise 20K.
+  const capitalCents = Math.round(a.softcap * 100);
+  const feeInfo = feeForCapital(capitalCents);
+  if (!feeInfo) {
+    return json(
+      {
+        ok: false,
+        error: 'capital_fuera_de_rango',
+        message: 'El capital objetivo debe estar entre $1M y $20M. Fuera de ese rango hacemos una evaluación personalizada.',
+      },
+      422
+    );
+  }
+
   const cf = await cfRequest(request);
   const id = crypto.randomUUID();
-  const fee = feeUsd(env);
+  const fee = feeInfo.fee_cents / 100;
   const origin = (env.SITE_URL || new URL(request.url).origin).replace(/\/$/, '');
   const back = `${origin}/presentar-proyecto?solicitud=${id}`;
 
@@ -79,6 +107,10 @@ export async function POST(request) {
     status: 'pending',
     np_status: 'waiting',
     fee_usd: fee,
+    fee_cents: feeInfo.fee_cents,
+    tier_id: feeInfo.tier.id,
+    tier_name: feeInfo.tier.name,
+    capital_cents: capitalCents,
     invoice_id: String(inv.id),
     invoice_url: inv.invoice_url,
     application: a,
