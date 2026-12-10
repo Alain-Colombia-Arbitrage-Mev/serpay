@@ -1,4 +1,5 @@
 import DonationForm from '@/components/DonationForm';
+import VideoPlayer from '@/components/VideoPlayer';
 
 // Generado desde se-pay-landing/filantropia.html por tools/html2jsx.py
 export const metadata = {
@@ -24,23 +25,39 @@ export default function Filantropia() {
         </p>
       </div>
     </section>
-    <section className="ik-sec" style={{padding: "48px 0 8px"}}>
+    <section className="ik-sec" style={{padding: "56px 0 24px"}}>
       <div className="wrap">
         <span className="ik-kicker">Conoce su trabajo</span>
-        <h2 className="ik-h2" style={{fontSize: "clamp(30px,3.4vw,42px)", marginTop: "10px"}}>Oportunidades reales para personas con capacidades reducidas.</h2>
-        <div style={{marginTop: "22px", borderRadius: "18px", overflow: "hidden", border: "1px solid var(--ik-line)", background: "#000"}}>
-          <video
-            controls
-            playsInline
-            preload="metadata"
-            style={{display: "block", width: "100%", maxHeight: "520px"}}
-            src="https://pub-6ced3f181a69453faa39a33f1c190a0f.r2.dev/WhatsApp%20Video%202026-12-01%20at%2011.06.27%20AM.mp4"
-          />
+        <div className="mt-6 grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+          <div className="mx-auto w-full max-w-[340px]">
+            <VideoPlayer
+              src="https://pub-6ced3f181a69453faa39a33f1c190a0f.r2.dev/marketing/videos/9803ee6b-fc10-4b11-9a2d-976f8facf98e/video-746955f2-8073-49b1-9550-18e056dd5623.mp4"
+              poster="https://pub-6ced3f181a69453faa39a33f1c190a0f.r2.dev/marketing/media/9803ee6b-fc10-4b11-9a2d-976f8facf98e/banner-9a9d876e-d217-42e1-bb8a-237c0791c0c9.png"
+              title="Vídeo de SER ESPECIAL"
+            />
+            <p className="mt-3 text-center text-[12px] text-muted">Vídeo de SER ESPECIAL</p>
+          </div>
+          <div>
+            <h2 className="ik-h2" style={{fontSize: "clamp(30px,3.4vw,42px)", marginTop: "4px", textAlign: "left"}}>Oportunidades reales para personas con capacidades reducidas.</h2>
+            <p className="mt-4 text-[16px] leading-relaxed" style={{color: "var(--ik-soft)", maxWidth: "560px"}}>
+              SER ESPECIAL es una asociación sin fines de lucro fundada en 2002 en Brasil. Forma a personas con discapacidad, las prepara para entrevistas y acompaña a trabajadores y empresas después de la contratación.
+            </p>
+            <ul className="mt-5 grid list-none gap-2 pl-0 text-[15px]" style={{color: "var(--ik-soft)"}}>
+              <li>✓ Formación y preparación para entrevistas.</li>
+              <li>✓ Búsqueda de empleo y acompañamiento en la contratación.</li>
+              <li>✓ Apoyo continuo a la persona y a la empresa.</li>
+              <li>✓ Tu donación se transfiere íntegramente a la asociación.</li>
+            </ul>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a href="#donar" className="btn btn-lime">Donar a SER ESPECIAL <span className="arrow">→</span></a>
+              <span className="text-[13px] text-muted">Aceptamos desde US$5 con NOWPayments.</span>
+            </div>
+          </div>
         </div>
-        <p style={{marginTop: "10px", fontSize: "13px", color: "var(--ik-soft)"}}>Vídeo de SER ESPECIAL</p>
       </div>
     </section>
-    <section className="ik-sec inset" style={{padding: "64px 0"}}>
+
+    <section className="ik-sec inset" id="donar" style={{padding: "64px 0", scrollMarginTop: "96px"}}>
       <div className="wrap ik-donate">
         <div>
           <span className="ik-kicker" style={{color: "var(--ik-text)"}}>Ser Especial · Brasil</span>

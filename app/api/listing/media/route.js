@@ -6,10 +6,11 @@ import { putObject, publicObjectUrl } from '../../../../lib/portal/storage.js';
 export const dynamic = 'force-dynamic';
 
 const KINDS = {
-  logo: { max: 5 * 1024 * 1024, types: ['image/png', 'image/jpeg', 'image/webp'], ext: 'png' },
-  banner: { max: 8 * 1024 * 1024, types: ['image/png', 'image/jpeg', 'image/webp'], ext: 'png' },
-  video: { max: 60 * 1024 * 1024, types: ['video/mp4', 'video/webm', 'video/quicktime'], ext: 'mp4' },
+  logo: { max: 5 * 1024 * 1024, types: ['image/png', 'image/jpeg', 'image/webp'] },
+  banner: { max: 8 * 1024 * 1024, types: ['image/png', 'image/jpeg', 'image/webp'] },
+  video: { max: 60 * 1024 * 1024, types: ['video/mp4', 'video/webm', 'video/quicktime'] },
 };
+const EXT = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'video/mp4': 'mp4', 'video/webm': 'webm', 'video/quicktime': 'mov' };
 
 export async function POST(request) {
   const form = await request.formData().catch(() => null);
@@ -31,7 +32,7 @@ export async function POST(request) {
 
   const id = crypto.randomUUID();
   const base = kind === 'video' ? 'videos' : 'media';
-  const key = `marketing/${base}/${draftId}/${kind}-${id}.${conf.ext}`;
+  const key = `marketing/${base}/${draftId}/${kind}-${id}.${EXT[file.type] || 'bin'}`;
   await putObject(key, new Uint8Array(await file.arrayBuffer()), { bucket: 'MARKETING', contentType: file.type });
   return json({
     ok: true,
