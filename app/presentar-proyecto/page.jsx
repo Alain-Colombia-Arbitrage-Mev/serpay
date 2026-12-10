@@ -133,12 +133,12 @@ export default function PresentarProyecto() {
           <aside className="ik-side" aria-label="Qué pasa después">
             <dl>
               <div>
-                <dt>Si se solicitan cambios</dt>
-                <dd>El informe identifica los ajustes para presentar una propuesta revisada.</dd>
+                <dt>Análisis previo</dt>
+                <dd>Analizamos cada proyecto antes de permitir subirlo manualmente.</dd>
               </div>
               <div>
-                <dt>Si se rechaza</dt>
-                <dd>Recibes el informe con los motivos y las recomendaciones. Puedes mejorar el proyecto y volver a presentarlo.</dd>
+                <dt>Si se solicitan cambios</dt>
+                <dd>El informe identifica los ajustes para presentar una propuesta revisada.</dd>
               </div>
               <div>
                 <dt>Si se aprueba</dt>
