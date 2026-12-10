@@ -53,3 +53,11 @@ CREATE TABLE IF NOT EXISTS files (
 );
 
 CREATE INDEX IF NOT EXISTS idx_files_project ON files(project_id);
+
+CREATE TABLE IF NOT EXISTS wallet_challenges (
+  nonce      text PRIMARY KEY,
+  address    text NOT NULL,
+  message    text NOT NULL,
+  expires_at timestamptz NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
