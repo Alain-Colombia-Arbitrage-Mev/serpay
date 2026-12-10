@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Button, Card, Field, Input, Notice, Select } from './ui';
 import { CATEGORY_OPTIONS, FOOD_OPTIONS, checkEligibility } from '@/lib/portal/eligibility';
-import { LISTING_TIERS, feeForCapital, usd } from '@/lib/listing-tiers';
+import { MIN_CAPITAL_CENTS, MAX_CAPITAL_CENTS, feeForCapital, tierForCapital, usd } from '@/lib/listing-tiers';
 
 const STEPS = ['Proyecto', 'Contacto', 'Plan y pago'];
 const EMPTY = {
@@ -12,6 +12,14 @@ const EMPTY = {
   name: '', email: '', phone: '', company: '', taxid: '', city: '', legal: '', consent: false,
 };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const digits = (v) => String(v ?? '').replace(/[^\d]/g, '');
+const grouped = (v) => (digits(v) ? Number(digits(v)).toLocaleString('en-US') : '');
+const CAP_PRESETS = [
+  { label: '$1M', value: 1000000 },
+  { label: '$5M', value: 5000000 },
+  { label: '$15M', value: 15000000 },
+  { label: '$20M', value: 20000000 },
+];
 
 export default function ListingForm() {
   const [step, setStep] = useState(0);
@@ -42,12 +50,21 @@ export default function ListingForm() {
     [form.category, form.target, form.food_type, form.locations_count]
   );
 
-  const feeInfo = useMemo(() => feeForCapital(Math.round(Number(form.softcap || 0) * 100)), [form.softcap]);
+  // El plan se calcula con el HARD CAP (capital objetivo máximo).
+  const feeInfo = useMemo(() => feeForCapital(Math.round(Number(digits(form.hardcap)) * 100)), [form.hardcap]);
+  const capitalAlerts = useMemo(() => {
+    const soft = Number(digits(form.softcap));
+    const hard = Number(digits(form.hardcap));
+    if (hard > 0 && (hard < 1000000 || hard > 20000000)) return 'El hard cap debe estar entre $1M y $20M.';
+    if (soft > 0 && hard > 0 && soft > hard) return 'El soft cap no puede ser mayor que el hard cap.';
+    return '';
+  }, [form.softcap, form.hardcap]);
 
   const stepValid = useMemo(() => {
     if (step === 0) {
       return form.project.trim().length >= 3 && form.pitch.trim().length >= 30 && Boolean(form.country.trim())
-        && eligibility.ok && Number(form.softcap) > 0 && Number(form.hardcap) >= Number(form.softcap);
+        && eligibility.ok && Number(digits(form.softcap)) > 0 && Number(digits(form.softcap)) <= Number(digits(form.hardcap))
+        && Number(digits(form.hardcap)) >= 1000000 && Number(digits(form.hardcap)) <= 20000000;
     }
     if (step === 1) {
       return form.name.trim().length >= 3 && EMAIL.test(form.email) && form.phone.replace(/\D/g, '').length >= 7
@@ -62,7 +79,7 @@ export default function ListingForm() {
     if (!stepValid) {
       setError(
         step === 0
-          ? 'Completa proyecto, resumen, categoría, retorno ≥ 20 % y los caps (hard cap ≥ soft cap).'
+          ? (capitalAlerts || 'Completa proyecto, resumen, categoría, retorno ≥ 20 % y los caps (hard cap entre $1M y $20M).')
           : step === 1
             ? 'Completa los datos de contacto y empresa, y acepta que te contactemos.'
             : 'Tu capital debe estar entre $1M y $20M. Fuera de ese rango hacemos una evaluación a medida.'
@@ -81,8 +98,8 @@ export default function ListingForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           project: form.project, category: form.category, country: form.country, pitch: form.pitch,
-          target: Math.round(Number(form.target || 0) * 100), softcap: Number(form.softcap),
-          hardcap: Number(form.hardcap), horizon: Number(form.term || 0), url: form.website,
+          target: Math.round(Number(form.target || 0) * 100), softcap: Number(digits(form.softcap)),
+          hardcap: Number(digits(form.hardcap)), horizon: Number(form.term || 0), url: form.website,
           food_type: form.food_type, locations_count: Number(form.locations_count || 0),
           name: form.name, email: form.email, phone: form.phone, company: form.company,
           taxid: form.taxid, city: form.city, legal: form.legal, consent_contact: form.consent,
@@ -133,8 +150,24 @@ export default function ListingForm() {
               <Field id="target" label="Interés anual estimado (%)" hint="Mínimo 20 % anual."><Input id="target" inputMode="decimal" value={form.target} onChange={set('target')} placeholder="20" /></Field>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field id="softcap" label="Capital objetivo mínimo (soft cap, USD)"><Input id="softcap" inputMode="decimal" value={form.softcap} onChange={set('softcap')} placeholder="4000000" /></Field>
-              <Field id="hardcap" label="Capital objetivo máximo (hard cap, USD)"><Input id="hardcap" inputMode="decimal" value={form.hardcap} onChange={set('hardcap')} placeholder="8000000" /></Field>
+              <Field id="softcap" label="Capital objetivo mínimo (soft cap, USD)" hint="Desde $1M.">
+                <Input id="softcap" inputMode="numeric" value={grouped(form.softcap)} onChange={(e) => setForm((f) => ({ ...f, softcap: digits(e.target.value) }))} placeholder="1,000,000" />
+              </Field>
+              <Field id="hardcap" label="Capital objetivo máximo (hard cap, USD)" hint="Hasta $20M. El plan se calcula con este valor.">
+                <Input id="hardcap" inputMode="numeric" value={grouped(form.hardcap)} onChange={(e) => setForm((f) => ({ ...f, hardcap: digits(e.target.value) }))} placeholder="5,000,000" />
+              </Field>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[12px] text-muted">Valores rápidos:</span>
+              {CAP_PRESETS.map((p) => (
+                <button key={p.label} type="button"
+                  onClick={() => setForm((f) => ({ ...f, hardcap: String(p.value) }))}
+                  className={`rounded-full border px-3 py-1 text-[12px] font-semibold transition ${
+                    digits(form.hardcap) === String(p.value) ? 'border-petrol bg-petrol text-white' : 'border-line bg-white text-muted hover:border-petrol'
+                  }`}>
+                  {p.label}
+                </button>
+              ))}
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field id="term" label="Plazo estimado (meses)"><Input id="term" inputMode="numeric" value={form.term} onChange={set('term')} placeholder="48" /></Field>
@@ -149,7 +182,12 @@ export default function ListingForm() {
               <Field id="locations_count" label="Locales de la cadena"><Input id="locations_count" inputMode="numeric" value={form.locations_count} onChange={set('locations_count')} placeholder="2" /></Field>
             )}
             {!eligibility.ok && <Notice tone="warning">{eligibility.message}</Notice>}
-            {feeInfo && <Notice tone="success">Tu capital entra en el plan <b>{feeInfo.tier.name}</b>: {usd(feeInfo.fee_cents)}.</Notice>}
+            {capitalAlerts && <Notice tone="warning">{capitalAlerts}</Notice>}
+            {!capitalAlerts && feeInfo && (
+              <Notice tone="success">
+                Con tu hard cap de <b>{usd(Math.round(Number(digits(form.hardcap)) * 100))}</b> el plan es <b>{feeInfo.tier.name}</b>: {usd(feeInfo.fee_cents)}.
+              </Notice>
+            )}
           </>
         )}
 
@@ -180,8 +218,8 @@ export default function ListingForm() {
             <h2 className="text-[16px] font-semibold text-petrol">Plan y pago</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <div className="rounded-card border border-line bg-white p-4">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">Capital objetivo (soft cap)</p>
-                <p className="mt-1 text-[22px] font-semibold tabular-nums text-petrol">${Number(form.softcap || 0).toLocaleString('en-US')}</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">Capital objetivo (hard cap)</p>
+                <p className="mt-1 text-[22px] font-semibold tabular-nums text-petrol">${Number(digits(form.hardcap) || 0).toLocaleString('en-US')}</p>
               </div>
               <div className="rounded-card border border-petrol bg-petrol p-4 text-white">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#a9c1bd]">Valor a pagar</p>

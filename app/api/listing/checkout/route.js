@@ -60,10 +60,17 @@ export async function POST(request) {
   if (missing.length || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a.email) || a.phone.replace(/\D/g, '').length < 7)
     return json({ ok: false, error: 'Revisa los datos de contacto y de la empresa.' }, 422);
   if (!(a.softcap > 0) || !(a.hardcap >= a.softcap)) return json({ ok: false, error: 'Revisa el soft cap y el hard cap.' }, 422);
+  if (a.hardcap < 1000000 || a.hardcap > 20000000) {
+    return json({
+      ok: false,
+      error: 'capital_fuera_de_rango',
+      message: 'El hard cap debe estar entre $1M y $20M. Fuera de ese rango hacemos una evaluación personalizada.',
+    }, 422);
+  }
   if (a.url && !/^https?:\/\/\S+\.\S+/.test(a.url)) a.url = '';
 
-  // El listing fee depende del capital objetivo (soft cap): Starter 5K, Growth 15K, Enterprise 20K.
-  const capitalCents = Math.round(a.softcap * 100);
+  // El listing fee se calcula con el HARD CAP (capital objetivo máximo): Starter 5K, Growth 15K, Enterprise 20K.
+  const capitalCents = Math.round(a.hardcap * 100);
   const feeInfo = feeForCapital(capitalCents);
   if (!feeInfo) {
     return json(
