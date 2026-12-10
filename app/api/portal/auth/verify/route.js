@@ -18,12 +18,12 @@ export async function GET(request) {
   const site = process.env.SITE_URL || new URL(request.url).origin;
   if (!row) return NextResponse.redirect(`${site}/panel?error=enlace_invalido`, 303);
 
-  const user = await one(
+  await query(
     `insert into users (email) values ($1)
-     on conflict (email) do update set email = excluded.email
-     returning id, email`,
+     on conflict ((lower(email))) where email is not null do nothing`,
     [row.email]
   );
+  const user = await one('select id, email from users where lower(email) = lower($1)', [row.email]);
   const session = await createSession(user.id);
   const res = NextResponse.redirect(`${site}/panel`, 303);
   res.cookies.set(cookieName, session, cookieOptions);

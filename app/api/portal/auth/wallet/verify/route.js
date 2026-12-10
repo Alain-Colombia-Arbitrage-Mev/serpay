@@ -31,13 +31,14 @@ export async function POST(request) {
   }
   if (!valid) return fail('firma_invalida', 401);
 
-  const user = await query(
+  await query(
     `insert into users (wallet) values ($1)
-     on conflict (wallet) do update set wallet = excluded.wallet
-     returning id`,
+     on conflict ((lower(wallet))) where wallet is not null do nothing`,
     [address.toLowerCase()]
   );
-  const session = await createSession(user.rows[0].id);
+  const user = await one('select id from users where lower(wallet) = lower($1)', [address.toLowerCase()]);
+  if (!user) return fail('no_se_pudo_crear_usuario', 500);
+  const session = await createSession(user.id);
   const res = json({ ok: true, wallet: address });
   res.cookies.set(cookieName, session, cookieOptions);
   return res;

@@ -8,9 +8,10 @@ export async function GET() {
   try {
     const { rows } = await query(
       `select
-         (select count(*) from users)::int   as usuarios,
+         (select count(*) from users)::int    as usuarios,
          (select count(*) from projects)::int as proyectos,
-         (select count(*) from files)::int    as archivos`
+         (select count(*) from files)::int    as archivos,
+         (select count(*) from categories)::int as categorias`
     );
     return NextResponse.json({ ok: true, db: 'ok', ...rows[0] });
   } catch (err) {

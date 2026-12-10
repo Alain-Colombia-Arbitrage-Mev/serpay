@@ -1,7 +1,8 @@
-// Webhook de NOWPayments: verifica la firma y marca el proyecto como pagado.
+// Webhook de NOWPayments: verifica la firma, actualiza el pago y el proyecto.
 import { one, query } from '@/lib/db';
 import { env } from '@/lib/portal/env';
-import { hmacSha512Hex, safeEqual, sortKeys } from '@/lib/listing';
+import { recordEvent } from '@/lib/portal/events';
+import { hmacSha512Hex, mapStatus, safeEqual, sortKeys } from '@/lib/listing';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,13 +28,20 @@ export async function POST(request) {
   const project = await one('select id, status from projects where id = $1', [orderId]);
   if (!project) return Response.json({ ok: true, ignored: 'orden_desconocida' });
 
-  const paid =
-    (payload.payment_status === 'finished' || payload.payment_status === 'confirmed') &&
-    String(payload.price_currency || '').toLowerCase() === 'usd' &&
-    Number(payload.price_amount || 0) >= Number(e.LISTING_FEE_USD || 15000);
+  const status = mapStatus(payload.payment_status);
+  const providerStatus = status === 'confirming' ? 'pending' : status;
+  await query(
+    `update payments set status = $2, provider_payment_id = $3, raw = $4::jsonb, updated_at = now()
+     where project_id = $1 and (provider_invoice_id = $5 or provider_invoice_id is null)`,
+    [project.id, providerStatus, String(payload.payment_id || ''), JSON.stringify(payload), String(payload.invoice_id || '')]
+  );
 
-  if (paid && project.status !== 'published') {
-    await query(`update projects set status = 'paid', updated_at = now() where id = $1`, [project.id]);
+  if (providerStatus === 'paid' && project.status !== 'published') {
+    await query(`update projects set status = 'paid' where id = $1`, [project.id]);
+    await recordEvent(project.id, 'payment_confirmed', {
+      actor: 'system',
+      data: { paymentStatus: payload.payment_status, amount: payload.price_amount },
+    });
   }
   return Response.json({ ok: true });
 }

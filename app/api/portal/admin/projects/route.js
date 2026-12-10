@@ -8,8 +8,9 @@ export async function GET(request) {
   const status = new URL(request.url).searchParams.get('status');
   const params = [];
   let sql = `select p.id, p.slug, p.title, p.summary, p.sector, p.country, p.category, p.status,
-                    p.currency, p.soft_cap, p.hard_cap, p.target, p.term_months, p.ticket, p.score,
-                    p.cover_file_id, p.created_at, p.updated_at, u.email as owner_email,
+                    p.currency, p.soft_cap, p.hard_cap, p.target_bps as target, p.term_months,
+                    p.ticket_min as ticket, p.score, p.cover_file_id, p.published_at,
+                    p.created_at, p.updated_at, u.email as owner_email, u.wallet as owner_wallet,
                     (select count(*)::int from files f where f.project_id = p.id) as files_count
              from projects p left join users u on u.id = p.user_id`;
   if (status) {

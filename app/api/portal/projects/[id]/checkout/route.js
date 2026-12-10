@@ -1,9 +1,9 @@
 // Factura del listing fee con NOWPayments para un proyecto del portal.
-import { randomUUID } from 'node:crypto';
 import { json, fail, userRow, isAdmin } from '@/lib/portal/auth-helpers';
 import { one, query } from '@/lib/db';
 import { env } from '@/lib/portal/env';
-import { feeUsd, apiBase } from '@/lib/listing';
+import { recordEvent } from '@/lib/portal/events';
+import { apiBase, feeUsd } from '@/lib/listing';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,6 +14,7 @@ export async function POST(request, { params }) {
 
   const user = await userRow();
   if (!(isAdmin(request) || (user && user.id === project.user_id))) return fail('sin_permiso', 403);
+  if (project.status === 'published' || project.status === 'paid') return fail('ya_pagado', 409);
 
   const brochure = await one(`select id from files where project_id = $1 and kind = 'brochure' limit 1`, [id]);
   if (!brochure) return fail('se_requiere_brochure', 409);
@@ -39,6 +40,18 @@ export async function POST(request, { params }) {
   const invoice = await res.json().catch(() => null);
   if (!res.ok || !invoice || !invoice.invoice_url) return fail('no_se_pudo_crear_factura', 502);
 
-  await query(`update projects set status = 'pending', updated_at = now() where id = $1`, [id]);
+  await query(
+    `insert into payments (project_id, provider, provider_invoice_id, amount_cents, currency, status, raw)
+     values ($1, 'nowpayments', $2, $3, 'USD', 'pending', $4::jsonb)
+     on conflict (provider, provider_invoice_id) where provider_invoice_id is not null
+     do update set status = 'pending', updated_at = now()`,
+    [id, String(invoice.id || ''), Math.round(amount * 100), JSON.stringify(invoice)]
+  );
+  await query(`update projects set status = 'pending' where id = $1 and status = 'draft'`, [id]);
+  await recordEvent(id, 'checkout_created', {
+    actor: user ? 'user' : 'admin',
+    actorId: user ? user.id : null,
+    data: { invoiceId: invoice.id, amount },
+  });
   return json({ invoice_url: invoice.invoice_url, invoice_id: invoice.id, order_id: id });
 }

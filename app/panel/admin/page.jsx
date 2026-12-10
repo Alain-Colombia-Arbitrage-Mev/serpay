@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { api, isConfigured, money, STATUS_LABEL, STATUS_STYLE } from '@/lib/portal';
+import { Button, Card, EmptyState, SectionTitle } from '@/components/portal/ui';
 
 const TABS = [
   ['paid', 'Pagados · por publicar'],
@@ -74,13 +75,12 @@ export default function AdminPanel() {
   if (!ready) {
     return (
       <div className="mx-auto max-w-md">
-        <h1 className="font-sans text-3xl font-semibold tracking-tight text-petrol">Revisión de proyectos</h1>
-        <p className="mt-2 text-sm text-muted">Acceso del equipo de inkuby.</p>
+        <SectionTitle title="Revisión de proyectos" description="Acceso del equipo de inkuby." />
         <form onSubmit={enter} className="mt-8 rounded-card border border-line bg-white p-6 shadow-card">
           <label htmlFor="token" className="block text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">Token de administración</label>
           <input id="token" type="password" required value={token} onChange={(e) => setToken(e.target.value)}
             className="mt-2 h-12 w-full rounded-lg border border-line px-4 text-[15px] outline-none focus:border-petrol" />
-          <button className="mt-5 h-12 w-full rounded-full border-0 bg-petrol px-6 font-semibold text-white hover:bg-petrol-deep">Entrar</button>
+          <Button type="submit" size="lg" className="mt-5 w-full">Entrar</Button>
         </form>
       </div>
     );
@@ -89,14 +89,10 @@ export default function AdminPanel() {
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-accent">Equipo inkuby</p>
-          <h1 className="mt-1 font-sans text-3xl font-semibold tracking-tight text-petrol">Revisión de proyectos</h1>
-        </div>
-        <button onClick={() => { sessionStorage.removeItem('inkuby_admin'); setReady(false); setToken(''); setProjects(null); }}
-          className="h-11 rounded-full border border-line bg-white px-5 text-sm font-semibold text-muted hover:border-petrol">
+        <SectionTitle eyebrow="Equipo inkuby" title="Revisión de proyectos" />
+        <Button variant="ghost" onClick={() => { sessionStorage.removeItem('inkuby_admin'); setReady(false); setToken(''); setProjects(null); }}>
           Salir
-        </button>
+        </Button>
       </div>
 
       <div className="mt-6 flex flex-wrap gap-2">
@@ -113,7 +109,7 @@ export default function AdminPanel() {
       {projects === null ? (
         <p className="mt-8 text-sm text-muted">Cargando…</p>
       ) : projects.length === 0 ? (
-        <p className="mt-8 rounded-card border border-dashed border-line bg-white p-8 text-center text-sm text-muted">No hay proyectos en esta vista.</p>
+        <div className="mt-8"><EmptyState title="No hay proyectos en esta vista" /></div>
       ) : (
         <ul className="mt-6 grid list-none gap-3 pl-0">
           {projects.map((p) => (

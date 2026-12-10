@@ -3,6 +3,7 @@ import { json, fail, userRow, isAdmin } from '@/lib/portal/auth-helpers';
 import { query, one } from '@/lib/db';
 import { unwrapKey, seal } from '@/lib/portal/crypto';
 import { putObject } from '@/lib/portal/storage';
+import { recordEvent } from '@/lib/portal/events';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,7 +25,8 @@ export async function POST(request, { params }) {
   if (!project) return fail('no_encontrado', 404);
 
   const user = await userRow();
-  if (!(isAdmin(request) || (user && user.id === project.user_id))) return fail('sin_permiso', 403);
+  const admin = isAdmin(request);
+  if (!(admin || (user && user.id === project.user_id))) return fail('sin_permiso', 403);
 
   const form = await request.formData();
   const kind = String(form.get('kind') || '');
@@ -39,19 +41,24 @@ export async function POST(request, { params }) {
   const cipher = await seal(key, plain, `${id}:${kind}`);
 
   const inserted = await one(
-    `insert into files (project_id, kind, name, content_type, size, r2_key)
+    `insert into files (project_id, kind, name, content_type, size_bytes, object_key)
      values ($1,$2,$3,$4,$5,$6) returning id`,
-    [id, kind, file.name || 'archivo', file.type, file.size, `${id}/${kind}`]
+    [id, kind, file.name || 'archivo', file.type, file.size, 'pending']
   );
-  const r2Key = `${id}/${inserted.id}.bin`;
-  await putObject(r2Key, cipher, 'application/octet-stream');
+  const objectKey = `${id}/${inserted.id}.bin`;
+  await putObject(objectKey, cipher, 'application/octet-stream');
   const saved = await one(
-    `update files set r2_key = $2 where id = $1
-     returning id, kind, name, content_type, size, created_at`,
-    [inserted.id, r2Key]
+    `update files set object_key = $2 where id = $1
+     returning id, kind, name, content_type, size_bytes as size, created_at`,
+    [inserted.id, objectKey]
   );
   if (kind === 'image') {
-    await query('update projects set cover_file_id = $2, updated_at = now() where id = $1', [id, inserted.id]);
+    await query('update projects set cover_file_id = $2 where id = $1', [id, inserted.id]);
   }
+  await recordEvent(id, 'file_uploaded', {
+    actor: admin ? 'admin' : 'user',
+    actorId: user ? user.id : null,
+    data: { kind, fileId: inserted.id, size: file.size },
+  });
   return json(saved, 201);
 }
