@@ -15,13 +15,28 @@ if (fs.existsSync(envFile)) {
 }
 
 const { Pool } = await import('pg');
-const url = new URL(process.env.CONNECTION_URI);
-url.searchParams.delete('sslrootcert');
-url.searchParams.delete('sslmode');
-url.port = '6432';
+
+// Conexión: CONNECTION_URI (PlanetScale) o DATABASE_* (Postgres local en Docker).
+function poolConfig() {
+  if (process.env.CONNECTION_URI) {
+    const url = new URL(process.env.CONNECTION_URI);
+    url.searchParams.delete('sslrootcert');
+    url.searchParams.delete('sslmode');
+    url.port = '6432';
+    return { connectionString: url.toString(), ssl: { rejectUnauthorized: false } };
+  }
+  return {
+    host: process.env.DATABASE_HOST || 'localhost',
+    port: Number(process.env.DATABASE_PORT || 5432),
+    database: process.env.DATABASE_NAME || 'inkuby',
+    user: process.env.DATABASE_USERNAME || 'inkuby',
+    password: process.env.DATABASE_PASSWORD || 'inkuby',
+    ssl: false,
+  };
+}
 
 const dryRun = process.argv.includes('--dry-run');
-const pool = new Pool({ connectionString: url.toString(), ssl: { rejectUnauthorized: false } });
+const pool = new Pool(poolConfig());
 const dir = path.join(root, 'db/migrations');
 
 try {

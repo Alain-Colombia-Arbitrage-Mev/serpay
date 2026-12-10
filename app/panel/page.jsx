@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { api, isConfigured } from '@/lib/portal';
 import { Button, Card, EmptyState, Input, SectionTitle } from '@/components/portal/ui';
 import ProjectCard from '@/components/portal/ProjectCard';
@@ -48,6 +48,15 @@ export default function PanelHome() {
       setBusy(false);
     }
   }
+
+  // Con 6 dígitos se envía solo y el campo acepta pegar el código completo.
+  useEffect(() => {
+    if (sent && code.length === 6 && !busy && !error) {
+      const timer = setTimeout(() => verifyCode({ preventDefault() {} }), 250);
+      return () => clearTimeout(timer);
+    }
+    return undefined;
+  }, [code, sent, busy, error]);
 
   async function verifyCode(e) {
     e.preventDefault();

@@ -1,0 +1,10 @@
+node_modules
+.next
+.open-next
+.wrangler
+.git
+.dev-media
+db/.keep
+*.log
+._*
+.DS_Store
