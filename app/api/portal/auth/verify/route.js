@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { one, query } from '@/lib/db';
 import { createSession, cookieName, cookieOptions } from '@/lib/portal/session';
+import { isAllowedLoginEmail } from '@/lib/portal/allowed-emails';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,6 +18,7 @@ export async function GET(request) {
   );
   const site = process.env.SITE_URL || new URL(request.url).origin;
   if (!row) return NextResponse.redirect(`${site}/panel?error=enlace_invalido`, 303);
+  if (!isAllowedLoginEmail(row.email)) return NextResponse.redirect(`${site}/panel?error=acceso_restringido`, 303);
 
   await query(
     `insert into users (email) values ($1)

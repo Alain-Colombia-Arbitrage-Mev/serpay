@@ -4,6 +4,7 @@
 import { cfEnv } from '../../../../lib/cf.js';
 import { ID_RE, json, key, kv, mapStatus, verifyIpn } from '../../../../lib/listing.js';
 import { sendReceiptEmail } from '../../../../lib/listing-receipt.js';
+import { query } from '../../../../lib/db.js';
 
 export const dynamic = 'force-dynamic';
 
@@ -59,6 +60,18 @@ export async function POST(request) {
     }
   }
   await store.put(key(id), JSON.stringify(r), { metadata: { status: r.status, email: r.application?.email, project: r.application?.project } });
+
+  // Actualiza el espejo de finanzas con el estado del pago.
+  try {
+    await query(
+      `update listing_orders set status = $2, np_status = $3,
+         paid_at = case when $2 = 'paid' then coalesce(paid_at, now()) else paid_at end,
+         updated_at = now() where id = $1`,
+      [id, r.status, r.np_status || '']
+    );
+  } catch (err) {
+    console.error('[ipn] espejo finanzas falló', err.message);
+  }
   return json({ ok: true });
 }
 

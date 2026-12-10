@@ -51,6 +51,7 @@ export default function ListingForm() {
   const [payAck, setPayAck] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
   const [finSkipped, setFinSkipped] = useState(false);
+  const [skippedDocs, setSkippedDocs] = useState({});
   const [solicitud, setSolicitud] = useState(null);
   const { planId, setPlanId, setAutoPlanId, selected } = usePlan();
   const [draftId] = useState(() => {
@@ -103,12 +104,14 @@ export default function ListingForm() {
   }, [form.softcap, form.hardcap]);
 
   const docList = useMemo(() => (isRE ? requiredDocs(form.re) : FINANCIAL_DOCS), [isRE, form.re]);
+  const kycId = isRE ? 'kyc' : 'kyc_emisor';
   const missingDocs = useMemo(
     () => (isRE ? docList.filter((d) => d.required && !docs[d.id]) : []),
     [isRE, docList, docs]
   );
   const requiredDocsCount = docList.filter((d) => d.required).length;
   const uploadedCount = Object.keys(docs).length;
+  const pendingOptional = docList.filter((d) => !d.required && !docs[d.id] && !skippedDocs[d.id]);
 
   const reCheck = useMemo(() => (isRE ? validateRealEstate(form.re) : { ok: true }), [isRE, form.re]);
   const finCheck = useMemo(() => (isRE ? { ok: true } : validateFinancial(form.fin)), [isRE, form.fin]);
@@ -274,6 +277,7 @@ export default function ListingForm() {
           financial_skipped: !isRE && finSkipped,
           draft_id: draftId,
           docs: Object.values(docs),
+          docs_skipped: Object.keys(skippedDocs).filter((k) => !docs[k]),
           name: form.name, email: form.email, phone: form.phone, company: form.company,
           taxid: form.taxid, city: form.city, legal: form.legal, consent_contact: form.consent,
           website: '',
@@ -643,7 +647,7 @@ export default function ListingForm() {
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-white px-3 py-2 text-[12px]">
               <span className="font-semibold text-petrol">{uploadedCount} de {docList.length} documentos adjuntos</span>
               <span className={missingDocs.length ? 'text-warning' : 'text-accent'}>
-                {missingDocs.length ? `Faltan ${missingDocs.length} obligatorios` : isRE ? 'Documentación obligatoria completa' : 'Puedes continuar cuando quieras'}
+                {missingDocs.length ? 'KYC/KYB obligatorio' : 'Ya puedes continuar'}
               </span>
             </div>
             <div className="h-1.5 overflow-hidden rounded-full bg-inset">
@@ -664,18 +668,46 @@ export default function ListingForm() {
                       </div>
                       {docs[doc.id] ? (
                         <span className="rounded-full bg-inset px-3 py-1 text-[12px] font-semibold text-accent">Subido ✓</span>
+                      ) : skippedDocs[doc.id] ? (
+                        <div className="flex items-center gap-2">
+                          <span className="rounded-full bg-inset px-3 py-1 text-[12px] font-semibold text-muted">Omitido</span>
+                          <label className="cursor-pointer text-[12px] font-semibold text-accent underline">
+                            Adjuntar
+                            <input type="file" className="sr-only" accept={DOC_TYPES} onChange={(e) => uploadDoc(doc.id, e.target.files?.[0])} />
+                          </label>
+                        </div>
                       ) : (
-                        <label className="cursor-pointer rounded-lg border border-line-strong px-3 py-1.5 text-[12px] font-semibold text-petrol hover:border-petrol">
-                          {uploading === doc.id ? 'Subiendo…' : 'Adjuntar'}
-                          <input type="file" className="sr-only" accept={DOC_TYPES} onChange={(e) => uploadDoc(doc.id, e.target.files?.[0])} />
-                        </label>
+                        <div className="flex items-center gap-2">
+                          <label className="cursor-pointer rounded-lg border border-line-strong px-3 py-1.5 text-[12px] font-semibold text-petrol hover:border-petrol">
+                            {uploading === doc.id ? 'Subiendo…' : 'Adjuntar'}
+                            <input type="file" className="sr-only" accept={DOC_TYPES} onChange={(e) => uploadDoc(doc.id, e.target.files?.[0])} />
+                          </label>
+                          {!doc.required && (
+                            <button type="button" onClick={() => setSkippedDocs((d) => ({ ...d, [doc.id]: true }))}
+                              className="text-[12px] font-medium text-muted underline hover:text-petrol">Omitir</button>
+                          )}
+                        </div>
                       )}
                     </div>
                   ))}
                 </div>
               </div>
             ))}
-            {missingDocs.length > 0 && <Notice tone="warning">Faltan documentos obligatorios para continuar.</Notice>}
+            {missingDocs.length > 0 && <Notice tone="warning">Solo necesitamos el documento KYC/KYB. Los demás se pueden subir después o presentarse en privado.</Notice>}
+            {pendingOptional.length > 0 && (
+              <button type="button"
+                onClick={() => setSkippedDocs((d) => {
+                  const next = { ...d };
+                  pendingOptional.forEach((x) => { next[x.id] = true; });
+                  return next;
+                })}
+                className="w-full rounded-xl border-2 border-line-strong bg-white px-5 py-4 text-left transition hover:border-petrol">
+                <span className="block text-[14px] font-semibold text-petrol">Omitir el resto de documentos</span>
+                <span className="mt-0.5 block text-[12px] font-normal text-muted">
+                  Sube el KYC/KYB ahora y el resto cuando lo tengas. Un analista los solicitará en privado.
+                </span>
+              </button>
+            )}
           </div>
         )}
 

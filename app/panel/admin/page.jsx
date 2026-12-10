@@ -89,7 +89,10 @@ export default function AdminPanel() {
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <SectionTitle eyebrow="Equipo inkuby" title="Revisión de proyectos" />
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <SectionTitle eyebrow="Equipo inkuby" title="Revisión de proyectos" />
+          <Button as="a" href="/panel/admin/finanzas" variant="ghost" size="sm">Finanzas y caja</Button>
+        </div>
         <Button variant="ghost" onClick={() => { sessionStorage.removeItem('inkuby_admin'); setReady(false); setToken(''); setProjects(null); }}>
           Salir
         </Button>

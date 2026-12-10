@@ -3,6 +3,7 @@ import { json, fail } from '@/lib/portal/auth-helpers';
 import { one, query } from '@/lib/db';
 import { checkCode } from '@/lib/portal/otp';
 import { createSession, cookieName, cookieOptions } from '@/lib/portal/session';
+import { RESTRICTED_MESSAGE, isAllowedLoginEmail } from '@/lib/portal/allowed-emails';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,6 +14,7 @@ export async function POST(request) {
   const email = String((body && body.email) || '').trim().toLowerCase();
   const code = String((body && body.code) || '').replace(/\s/g, '');
   if (!emailRe.test(email) || !/^\d{6}$/.test(code)) return fail('codigo_invalido', 422);
+  if (!isAllowedLoginEmail(email)) return fail('acceso_restringido', 403, RESTRICTED_MESSAGE);
 
   const result = await checkCode(email, code);
   if (!result.ok) {

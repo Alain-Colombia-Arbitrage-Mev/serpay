@@ -4,6 +4,7 @@ import { json, fail } from '@/lib/portal/auth-helpers';
 import { query } from '@/lib/db';
 import { canRequestCode, createCode } from '@/lib/portal/otp';
 import { renderAccessEmail } from '@/lib/portal/email-template';
+import { RESTRICTED_MESSAGE, isAllowedLoginEmail } from '@/lib/portal/allowed-emails';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,6 +14,7 @@ export async function POST(request) {
   const body = await request.json().catch(() => null);
   const email = String((body && body.email) || '').trim().toLowerCase();
   if (!emailRe.test(email)) return fail('email_invalido', 422);
+  if (!isAllowedLoginEmail(email)) return fail('acceso_restringido', 403, RESTRICTED_MESSAGE);
 
   if (!(await canRequestCode(email))) {
     return fail('demasiados_envios', 429);

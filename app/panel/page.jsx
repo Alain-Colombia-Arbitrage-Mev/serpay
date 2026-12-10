@@ -39,7 +39,7 @@ export default function PanelHome() {
       setLink(res.dev_link || '');
       if (res.dev_code) setCode(res.dev_code);
     } catch (err) {
-      const map = {
+      const map = { acceso_restringido: 'Este correo no está autorizado para entrar al panel.',
         422: 'Ese correo no parece válido.',
         429: 'Has pedido varios códigos seguidos. Espera unos minutos.',
       };
@@ -66,7 +66,7 @@ export default function PanelHome() {
       await api('/api/auth/otp/verify', { method: 'POST', body: JSON.stringify({ email, code }) });
       await load();
     } catch (err) {
-      const map = {
+      const map = { acceso_restringido: 'Este correo no está autorizado para entrar al panel.',
         codigo_invalido: `Código incorrecto.${err.data?.intentos >= 0 ? ` Te quedan ${err.data.intentos} intentos.` : ''}`,
         codigo_expirado: 'El código caducó. Pide otro.',
         demasiados_intentos_otp: 'Demasiados intentos con este código. Pide uno nuevo.',

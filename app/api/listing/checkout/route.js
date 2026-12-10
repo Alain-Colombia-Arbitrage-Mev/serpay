@@ -6,6 +6,7 @@ import { checkEligibility } from '../../../../lib/portal/eligibility.js';
 import { validateRealEstate, requiredDocs, DOC_IDS } from '../../../../lib/real-estate.js';
 import { validateFinancial, FINANCIAL_DOCS } from '../../../../lib/financials.js';
 import { BILLING } from '../../../../lib/billing.js';
+import { one } from '../../../../lib/db.js';
 import { ID_RE } from '../../../../lib/listing.js';
 
 export const dynamic = 'force-dynamic';
@@ -68,6 +69,9 @@ export async function POST(request) {
     real_estate: sanitizeRealEstate(d.real_estate),
     financial_profile: sanitizeFinancial(d.financial_profile),
     financial_skipped: d.financial_skipped === true || Object.keys(sanitizeFinancial(d.financial_profile)).length === 0,
+    docs_skipped: Array.isArray(d.docs_skipped)
+      ? d.docs_skipped.filter((k) => DOC_IDS.includes(String(k))).slice(0, 40).map(String)
+      : [],
   };
 
   const isRealEstate = a.category === 'real-estate';
@@ -83,8 +87,21 @@ export async function POST(request) {
   if (!isRealEstate && !a.financial_skipped) {
     const fin = validateFinancial(a.financial_profile);
     if (!fin.ok) return json({ ok: false, error: fin.error, message: fin.message }, 422);
-    // La documentación de estos proyectos es recomendada: un analista la solicita después,
-    // así el pago no se bloquea por documentos.
+  }
+
+  // Solo KYC/KYB es obligatorio para cobrar: el resto se puede adjuntar después.
+  const requiredKyc = isRealEstate ? 'kyc' : 'kyc_emisor';
+  const gotDocs = new Set(a.docs.map((doc) => doc.kind));
+  if (!gotDocs.has(requiredKyc)) {
+    return json(
+      {
+        ok: false,
+        error: 'kyc_faltante',
+        message: 'Para continuar necesitamos el documento KYC/KYB. El resto de documentos se puede subir después.',
+        missing: [requiredKyc],
+      },
+      422
+    );
   }
 
   if (isRealEstate) {
@@ -185,6 +202,25 @@ export async function POST(request) {
     events: [],
   };
   await store.put(key(id), JSON.stringify(record), { metadata: { status: 'pending', email: a.email, project: a.project } });
+
+  // Espejo en base de datos para el panel de finanzas (no bloquea el cobro si falla).
+  try {
+    await one(
+      `insert into listing_orders
+         (id, email, project, category, plan_id, tier_name, fee_cents, fee_usd, status, np_status,
+          invoice_id, invoice_url, docs_count, docs_skipped, financial_skipped, real_estate_type)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,'pending','waiting',$9,$10,$11,$12::jsonb,$13,$14)
+       on conflict (id) do nothing`,
+      [
+        id, a.email, a.project, a.category, feeInfo.tier.id, feeInfo.tier.name,
+        feeInfo.fee_cents, fee, String(inv.id), inv.invoice_url,
+        a.docs.length, JSON.stringify(a.docs_skipped), a.financial_skipped,
+        isRealEstate ? (a.real_estate.type || null) : null,
+      ]
+    );
+  } catch (err) {
+    console.error('[listing] espejo finanzas falló', err.message);
+  }
   return json({ ok: true, id, invoice_url: inv.invoice_url });
 }
 
