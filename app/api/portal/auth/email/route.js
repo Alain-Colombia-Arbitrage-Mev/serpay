@@ -33,7 +33,12 @@ export async function POST(request) {
         html: `<p>Entra a tu panel de proyectos:</p><p><a href="${link}">Abrir mi panel</a></p><p>El enlace caduca en 30 minutos.</p>`,
       }),
     });
-    if (!res.ok) return fail('no_se_pudo_enviar_email', 502);
+    const sent = await res.json().catch(() => null);
+    if (!res.ok) {
+      console.error('[portal] error de Resend', res.status, sent && sent.message);
+      return fail('no_se_pudo_enviar_email', 502);
+    }
+    console.log('[portal] enlace enviado', email, '· resend:', sent && sent.id);
     return json({ ok: true });
   }
 
