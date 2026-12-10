@@ -8,6 +8,7 @@ import CategoryGrid from './CategoryGrid';
 import Infrastructure from './Infrastructure';
 import { Simulator, BreakdownBar } from './Calculator';
 import Trust from './Trust';
+import CommissionChart from './CommissionChart';
 import FinalCta from './FinalCta';
 
 function Section({ id, eyebrow, title, description, children }) {
@@ -82,13 +83,13 @@ export default function PricingPage() {
 
   return (
     <main className="bg-paper">
-      <Hero onSimulate={scrollToSimulator} />
+      <Hero onSimulate={scrollToSimulator} tiers={pricing.tiers} />
 
       <Section
         id="planes"
         eyebrow="Costos de ingreso"
-        title="Un fee de entrada según el tamaño de tu levantamiento."
-        description="La diferenciación es por volumen de capital objetivo. Los costos operativos están incluidos en el modelo."
+        title="Un fee de entrada según el tamaño."
+        description="La diferencia es solo el volumen de capital objetivo."
       >
         <TierCards
           tiers={pricing.tiers}
@@ -108,32 +109,21 @@ export default function PricingPage() {
 
       <Section
         id="categorias"
-        eyebrow="Categorías"
-        title="El porcentaje depende del tipo de proyecto."
-        description="Se calcula sobre el capital efectivamente levantado. Las tarifas por categoría se configuran desde administración."
+        eyebrow="Comisiones"
+        title="Cada categoría tiene su porcentaje."
+        description="Real Estate 5 %, productos digitales 30 %, productos financieros 8 %."
       >
         <CategoryGrid categories={pricing.categories} selectedId={categoryId} onSelect={setCategoryId} />
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-card border border-line bg-white p-4">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">Real Estate</p>
-            <p className="mt-1 text-[13px] text-soft">
-              Comisión del 5 % sobre el capital desembolsado, con liberación por etapas (2 o 4 según el avance del proyecto).
-            </p>
-          </div>
-          <div className="rounded-card border border-line bg-white p-4">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">Desembolsos</p>
-            <p className="mt-1 text-[13px] text-soft">
-              Enviamos el capital recaudado a tu vault o mediante pay-out internacional, siempre ligado a las etapas acordadas.
-            </p>
-          </div>
+        <div className="mt-4">
+          <CommissionChart categories={pricing.categories} />
         </div>
       </Section>
 
       <Section
         id="infraestructura"
         eyebrow="Infraestructura operativa"
-        title="Todo lo que incluye el modelo económico."
-        description="Custodia, cumplimiento, distribución y operación financiera: servicios incluidos, no cargos adicionales."
+        title="Todo incluido, sin cargos extra."
+        description="Custodia, cumplimiento, distribución y operación financiera."
       >
         <Infrastructure />
       </Section>
@@ -173,8 +163,8 @@ export default function PricingPage() {
       <Section
         id="confianza"
         eyebrow="Transparencia"
-        title="Controles que respaldan cada operación."
-        description="Información verificable. Ninguna de estas capas garantiza el capital ni elimina el riesgo."
+        title="Controles en cada operación."
+        description="Ninguna capa garantiza el capital ni elimina el riesgo."
       >
         <Trust />
       </Section>
