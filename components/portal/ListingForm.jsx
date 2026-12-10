@@ -6,6 +6,8 @@ import { CATEGORY_OPTIONS, FOOD_OPTIONS, checkEligibility } from '@/lib/portal/e
 import { LISTING_TIERS, planById, tierForCapital, usdBand, usd } from '@/lib/listing-tiers';
 import { usePlan } from '@/components/portal/plan-context';
 import { RE_TYPES, RE_STATUS, TOKEN_TYPES, CHAINS, DISTRIBUTIONS, requiredDocs, validateRealEstate } from '@/lib/real-estate';
+import { STAGES, BUSINESS_MODELS, FINANCIAL_DOCS, runwayMonths, ltvCac, validateFinancial } from '@/lib/financials';
+import { BILLING } from '@/lib/billing';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const digits = (v) => String(v ?? '').replace(/[^\d]/g, '');
@@ -23,6 +25,10 @@ const EMPTY = {
     appraisal: '', monthly_rent: '', occupancy: '', monthly_expenses: '', max_investors: '',
     flipping: 'no', flip_buy_price: '', flip_renovation: '', flip_months: '', flip_target_sale: '',
     token_type: '', chain: '', num_tokens: '', token_price: '', min_investment: '', distribution: '',
+  },
+  fin: {
+    stage: '', business_model: '', plan_summary: '', mrr: '', growth_mom: '', customers: '', cash: '', burn: '',
+    gross_margin: '', cac: '', ltv: '', churn: '', use_of_funds: '', projection: '',
   },
   name: '', email: '', phone: '', company: '', taxid: '', city: '', legal: '', consent: false,
 };
@@ -50,7 +56,7 @@ export default function ListingForm() {
 
   const isRE = form.category === 'real-estate';
   const steps = useMemo(
-    () => (isRE ? ['Proyecto', 'Real Estate', 'Documentación', 'Contacto', 'Plan y pago'] : ['Proyecto', 'Documentación', 'Contacto', 'Plan y pago']),
+    () => ['Proyecto', isRE ? 'Real Estate' : 'Modelo financiero', 'Documentación', 'Contacto', 'Plan y pago'],
     [isRE]
   );
 
@@ -66,6 +72,8 @@ export default function ListingForm() {
   };
   const setRe = (key) => (e) => setForm((f) => ({ ...f, re: { ...f.re, [key]: e.target.value } }));
   const setReNum = (key) => (value) => setForm((f) => ({ ...f, re: { ...f.re, [key]: value } }));
+  const setFin = (key) => (e) => setForm((f) => ({ ...f, fin: { ...f.fin, [key]: e.target.value } }));
+  const setFinNum = (key) => (value) => setForm((f) => ({ ...f, fin: { ...f.fin, [key]: value } }));
 
   const eligibility = useMemo(
     () => checkEligibility({
@@ -91,20 +99,18 @@ export default function ListingForm() {
     return '';
   }, [form.softcap, form.hardcap]);
 
-  const docList = useMemo(() => {
-    if (isRE) return requiredDocs(form.re);
-    return [
-      { id: 'pitch_deck', group: 'Proyecto', name: 'Pitch deck o presentación ejecutiva', required: false },
-      { id: 'financieros', group: 'Financiero', name: 'Estados financieros o proyecciones', required: false },
-      { id: 'kyc_emisor', group: 'Legal', name: 'KYC/KYB del fundador o empresa', required: false },
-    ];
-  }, [isRE, form.re]);
+  const docList = useMemo(() => (isRE ? requiredDocs(form.re) : FINANCIAL_DOCS.filter((d) => d.required)), [isRE, form.re]);
   const missingDocs = useMemo(
     () => (isRE ? docList.filter((d) => d.required && !docs[d.id]) : []),
     [isRE, docList, docs]
   );
 
   const reCheck = useMemo(() => (isRE ? validateRealEstate(form.re) : { ok: true }), [isRE, form.re]);
+  const finCheck = useMemo(() => (isRE ? { ok: true } : validateFinancial(form.fin)), [isRE, form.fin]);
+  const runway = runwayMonths(form.fin.cash, form.fin.burn);
+  const arr = Math.round(Number(digits(form.fin.mrr)) * 12);
+  const arpu = Number(digits(form.fin.customers)) > 0 ? Math.round(Number(digits(form.fin.mrr)) / Number(digits(form.fin.customers))) : null;
+  const ltcac = ltvCac(form.fin.ltv, form.fin.cac);
 
   const stepValid = useMemo(() => {
     if (step === 0) {
@@ -112,15 +118,15 @@ export default function ListingForm() {
         && eligibility.ok && Number(digits(form.softcap)) > 0 && Number(digits(form.softcap)) <= Number(digits(form.hardcap))
         && Number(digits(form.hardcap)) >= 1000000 && Number(digits(form.hardcap)) <= 20000000;
     }
-    if (isRE && step === 1) return reCheck.ok;
-    if (step === (isRE ? 2 : 1)) return missingDocs.length === 0;
-    if (step === (isRE ? 3 : 2)) {
+    if (step === 1) return isRE ? reCheck.ok : finCheck.ok;
+    if (step === 2) return missingDocs.length === 0;
+    if (step === 3) {
       return form.name.trim().length >= 3 && EMAIL.test(form.email) && form.phone.replace(/\D/g, '').length >= 7
         && Boolean(form.company.trim()) && Boolean(form.taxid.trim()) && Boolean(form.city.trim())
         && Boolean(form.legal.trim()) && form.consent;
     }
     return Boolean(feeInfo);
-  }, [step, form, eligibility, feeInfo, isRE, reCheck, missingDocs]);
+  }, [step, form, eligibility, feeInfo, isRE, reCheck, finCheck, missingDocs]);
 
   function stepMessage() {
     if (step === 0) {
@@ -128,9 +134,9 @@ export default function ListingForm() {
       if (form.pitch.trim().length < MIN_PITCH) return `El resumen del proyecto debe tener al menos ${MIN_PITCH} caracteres (llevas ${form.pitch.trim().length}).`;
       return capitalAlerts || 'Completa proyecto, resumen, categoría, retorno ≥ 20 % y los caps (hard cap entre $1M y $20M).';
     }
-    if (isRE && step === 1) return reCheck.message || 'Completa los datos del inmueble y de la tokenización.';
-    if (step === (isRE ? 2 : 1)) return `Sube la documentación obligatoria: ${missingDocs.map((d) => d.name).join(', ')}.`;
-    if (step === (isRE ? 3 : 2)) return 'Completa los datos de contacto y empresa, y acepta que te contactemos.';
+    if (step === 1) return isRE ? (reCheck.message || 'Completa los datos del inmueble y de la tokenización.') : (finCheck.message || 'Completa el modelo financiero: etapa, métricas y uso de fondos.');
+    if (step === 2) return `Sube la documentación obligatoria: ${missingDocs.map((d) => d.name).join(', ')}.`;
+    if (step === 3) return 'Completa los datos de contacto y empresa, y acepta que te contactemos.';
     return 'Tu hard cap debe estar entre $1M y $20M para calcular el plan.';
   }
 
@@ -176,6 +182,7 @@ export default function ListingForm() {
           food_type: isRE ? 'no' : form.food_type, locations_count: isRE ? 0 : Number(form.locations_count || 0),
           plan_id: chosenPlan?.id,
           real_estate: isRE ? form.re : undefined,
+          financial_profile: isRE ? undefined : form.fin,
           draft_id: draftId,
           docs: Object.values(docs),
           name: form.name, email: form.email, phone: form.phone, company: form.company,
@@ -368,7 +375,71 @@ export default function ListingForm() {
           </div>
         )}
 
-        {(step === (isRE ? 2 : 1)) && (
+        {!isRE && step === 1 && (
+          <div className="grid gap-5">
+            <div className="rounded-card border border-line bg-white p-4">
+              <p className="text-[13px] font-semibold text-petrol">Modelo financiero del negocio</p>
+              <p className="mt-0.5 text-[12px] text-muted">Datos verificables para analizar el negocio como lo haría un fondo: métricas, runway y uso de fondos.</p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field id="fin_stage" label="Etapa del negocio">
+                <Select id="fin_stage" value={form.fin.stage} onChange={setFin('stage')}>
+                  <option value="">Elige la etapa</option>
+                  {STAGES.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
+                </Select>
+              </Field>
+              <Field id="fin_model" label="Modelo de negocio">
+                <Select id="fin_model" value={form.fin.business_model} onChange={setFin('business_model')}>
+                  <option value="">Elige el modelo</option>
+                  {BUSINESS_MODELS.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
+                </Select>
+              </Field>
+            </div>
+            <Field id="fin_plan" label="Business plan (problema, solución, cliente y monetización)" hint="Mínimo 60 caracteres. Nos interesa el razonamiento, no el pitch.">
+              <textarea id="fin_plan" rows={4} value={form.fin.plan_summary} onChange={setFin('plan_summary')} maxLength={3000}
+                className="w-full rounded-lg border border-line-strong bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-petrol" />
+              <p className="mt-1 text-[12px] text-muted">{form.fin.plan_summary.trim().length}/60 mínimo · {form.fin.plan_summary.length}/3000</p>
+            </Field>
+            <div className="grid gap-4 sm:grid-cols-4">
+              <MoneyField id="fin_mrr" label="MRR (USD/mes)" value={form.fin.mrr} onChange={setFinNum('mrr')} />
+              <MoneyField id="fin_growth" label="Crecimiento mensual (%)" value={form.fin.growth_mom} onChange={setFinNum('growth_mom')} />
+              <MoneyField id="fin_customers" label="Clientes de pago" value={form.fin.customers} onChange={setFinNum('customers')} />
+              <MoneyField id="fin_churn" label="Churn mensual (%)" value={form.fin.churn} onChange={setFinNum('churn')} />
+            </div>
+            <div className="grid gap-4 sm:grid-cols-4">
+              <MoneyField id="fin_cash" label="Caja disponible (USD)" value={form.fin.cash} onChange={setFinNum('cash')} />
+              <MoneyField id="fin_burn" label="Burn mensual (USD)" value={form.fin.burn} onChange={setFinNum('burn')} />
+              <MoneyField id="fin_margin" label="Margen bruto (%)" value={form.fin.gross_margin} onChange={setFinNum('gross_margin')} />
+              <MoneyField id="fin_cac" label="CAC (USD)" value={form.fin.cac} onChange={setFinNum('cac')} />
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <MoneyField id="fin_ltv" label="LTV (USD)" value={form.fin.ltv} onChange={setFinNum('ltv')} />
+              <div className="rounded-card border border-line bg-white p-4 text-[13px]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">Lectura rápida</p>
+                <p className="mt-1 text-petrol">ARR: <b>{usd(arr * 100)}</b></p>
+                <p className="mt-0.5 text-petrol">ARPU: <b>{arpu !== null ? usd(arpu * 100) : '—'}</b></p>
+                <p className={`mt-0.5 ${runway !== null && runway < 9 ? 'font-semibold text-warning' : 'text-petrol'}`}>
+                  Runway: <b>{runway !== null ? `${runway} meses` : '—'}</b>
+                </p>
+                <p className="mt-0.5 text-petrol">LTV/CAC: <b>{ltcac !== null ? `${ltcac}x` : '—'}</b></p>
+              </div>
+            </div>
+            {runway !== null && runway < 9 && (
+              <Notice tone="warning">Runway menor a 9 meses: para un fondo, el levantamiento debe cubrir al menos 12–18 meses de operación o mostrar el siguiente hito de ingresos.</Notice>
+            )}
+            <Field id="fin_use" label="Uso de fondos" hint="Mínimo 40 caracteres: contratación, producto, marketing, expansión.">
+              <textarea id="fin_use" rows={3} value={form.fin.use_of_funds} onChange={setFin('use_of_funds')} maxLength={2000}
+                className="w-full rounded-lg border border-line-strong bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-petrol" />
+            </Field>
+            <Field id="fin_projection" label="Proyección 12–24 meses (opcional)" hint="Hitos de ingresos, clientes y contrataciones.">
+              <textarea id="fin_projection" rows={3} value={form.fin.projection} onChange={setFin('projection')} maxLength={2000}
+                className="w-full rounded-lg border border-line-strong bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-petrol" />
+            </Field>
+            {!finCheck.ok && <Notice tone="warning">{finCheck.message}</Notice>}
+          </div>
+        )}
+
+        {step === 2 && (
           <div className="grid gap-4">
             <div>
               <h2 className="text-[15px] font-semibold text-petrol">Documentación profesional</h2>
@@ -405,7 +476,7 @@ export default function ListingForm() {
           </div>
         )}
 
-        {(step === (isRE ? 3 : 2)) && (
+        {step === 3 && (
           <>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field id="name" label={<>Nombre y apellido <span className="text-warning">*</span></>}><Input id="name" value={form.name} onChange={set('name')} autoComplete="name" /></Field>
@@ -462,6 +533,12 @@ export default function ListingForm() {
                 <p className="mt-1"><b className="text-petrol">Documentos adjuntos:</b> {Object.keys(docs).length}</p>
               </div>
             )}
+            <div className="mt-3 rounded-card border border-line bg-white p-4 text-[12px] text-soft">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">Datos de facturación</p>
+              <p className="mt-1"><b className="text-petrol">{BILLING.company}</b> · NIT {BILLING.nit}-{BILLING.dv}</p>
+              <p>{BILLING.address} · {BILLING.city}, {BILLING.department}, {BILLING.country}</p>
+              <p className="mt-1 text-muted">Al confirmarse el pago enviamos el comprobante profesional a tu email.</p>
+            </div>
             {!feeInfo && <div className="mt-3"><Notice tone="warning">Tu hard cap está fuera de $1M–$20M. Escríbenos y evaluamos tu caso a medida.</Notice></div>}
             <p className="mt-4 text-[12px] text-muted">Al continuar abrimos la factura de NOWPayments. {feeInfo ? `Importe: ${usd(feeInfo.fee_cents)}.` : ''}</p>
           </div>

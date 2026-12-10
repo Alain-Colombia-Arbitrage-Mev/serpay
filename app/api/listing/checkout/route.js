@@ -4,6 +4,8 @@ import { apiBase, json, key, kv } from '../../../../lib/listing.js';
 import { feeForCapital, planById, usd } from '../../../../lib/listing-tiers.js';
 import { checkEligibility } from '../../../../lib/portal/eligibility.js';
 import { validateRealEstate, requiredDocs, DOC_IDS } from '../../../../lib/real-estate.js';
+import { validateFinancial, FINANCIAL_DOCS } from '../../../../lib/financials.js';
+import { BILLING } from '../../../../lib/billing.js';
 import { ID_RE } from '../../../../lib/listing.js';
 
 export const dynamic = 'force-dynamic';
@@ -64,6 +66,7 @@ export async function POST(request) {
           }))
       : [],
     real_estate: sanitizeRealEstate(d.real_estate),
+    financial_profile: sanitizeFinancial(d.financial_profile),
   };
 
   const isRealEstate = a.category === 'real-estate';
@@ -75,6 +78,21 @@ export async function POST(request) {
     locationsCount: isRealEstate ? 0 : a.locations_count,
   });
   if (!eligibility.ok) return json({ ok: false, error: eligibility.error, message: eligibility.message }, 422);
+
+  if (!isRealEstate) {
+    const fin = validateFinancial(a.financial_profile);
+    if (!fin.ok) return json({ ok: false, error: fin.error, message: fin.message }, 422);
+    const need = FINANCIAL_DOCS.filter((doc) => doc.required).map((doc) => doc.id);
+    const got = new Set(a.docs.map((doc) => doc.kind));
+    const missing = need.filter((id) => !got.has(id));
+    if (missing.length) {
+      const names = FINANCIAL_DOCS.filter((doc) => missing.includes(doc.id)).map((doc) => doc.name);
+      return json(
+        { ok: false, error: 'documentacion_faltante', message: `Falta documentación obligatoria: ${names.join(', ')}.`, missing },
+        422
+      );
+    }
+  }
 
   if (isRealEstate) {
     const re = validateRealEstate(a.real_estate);
@@ -159,6 +177,9 @@ export async function POST(request) {
     tier_name: feeInfo.tier.name,
     commission_deducted_later: true,
     capital_cents: capitalCents,
+    billing: BILLING,
+    invoice_amount: inv.price_amount ?? fee,
+    invoice_currency: String(inv.price_currency || 'usd'),
     invoice_id: String(inv.id),
     invoice_url: inv.invoice_url,
     application: a,
@@ -181,6 +202,20 @@ function sanitizeRealEstate(raw) {
   const out = {};
   for (const k of RE_STR) if (raw[k] !== undefined) out[k] = clean(raw[k], 120);
   for (const k of RE_NUM) {
+    const n = money(Number(String(raw[k] ?? '').replace(/[^\d.]/g, '')));
+    if (n !== null) out[k] = n;
+  }
+  return out;
+}
+
+const FIN_STR = ['stage', 'business_model', 'plan_summary', 'use_of_funds', 'projection'];
+const FIN_NUM = ['mrr', 'growth_mom', 'customers', 'cash', 'burn', 'gross_margin', 'cac', 'ltv', 'churn'];
+
+function sanitizeFinancial(raw) {
+  if (!raw || typeof raw !== 'object') return {};
+  const out = {};
+  for (const k of FIN_STR) if (raw[k] !== undefined) out[k] = clean(raw[k], 4000);
+  for (const k of FIN_NUM) {
     const n = money(Number(String(raw[k] ?? '').replace(/[^\d.]/g, '')));
     if (n !== null) out[k] = n;
   }

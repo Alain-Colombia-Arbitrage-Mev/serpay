@@ -3,6 +3,7 @@
 // La solicitud queda pagada solo con estado confirmed/finished, en USD y por el importe completo del fee.
 import { cfEnv } from '../../../../lib/cf.js';
 import { ID_RE, json, key, kv, mapStatus, verifyIpn } from '../../../../lib/listing.js';
+import { sendReceiptEmail } from '../../../../lib/listing-receipt.js';
 
 export const dynamic = 'force-dynamic';
 
@@ -47,6 +48,16 @@ export async function POST(request) {
   if (next === 'paid' && r.status !== 'paid') r.paid_at = now;
   r.status = next;
   r.updated_at = now;
+  if (r.status === 'paid' && !r.receipt_sent_at) {
+    try {
+      if (await sendReceiptEmail(env, r)) {
+        r.receipt_sent_at = now;
+        r.receipt_channel = 'email';
+      }
+    } catch (err) {
+      console.error('[ipn] comprobante falló', err.message);
+    }
+  }
   await store.put(key(id), JSON.stringify(r), { metadata: { status: r.status, email: r.application?.email, project: r.application?.project } });
   return json({ ok: true });
 }
