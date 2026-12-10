@@ -47,7 +47,7 @@ export async function POST(request) {
     [
       data.kind, data.full_name || null, data.company_name || null, data.tax_id, data.country,
       data.address, data.city, data.postal_code, data.phone, data.email, data.whatsapp,
-      data.telegram || null, data.interest, data.consent,
+      data.telegram, data.interest, data.consent,
     ]
   );
   return json({ ok: true, id: row.id }, 201);
