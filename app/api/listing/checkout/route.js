@@ -152,7 +152,10 @@ export async function POST(request) {
       price_amount: fee,
       price_currency: 'usd',
       order_id: id,
-      order_description: `Listing fee inkuby (neto) · ${feeInfo.tier.name} · ${usd(feeInfo.fee_cents)} · ${a.project}`.slice(0, 200),
+      order_description: `Fee de ingreso inkuby (neto) · Plan ${feeInfo.tier.name} · ${usd(feeInfo.fee_cents)} · ${a.project}`.slice(0, 200),
+      // Cobro exacto del plan: tarifa fija y sin comisiones de NOWPayments sumadas al pagador.
+      is_fixed_rate: true,
+      is_fee_paid_by_user: false,
       ipn_callback_url: `${origin}/api/nowpayments/ipn`,
       success_url: `${back}&pago=ok#solicitud`,
       cancel_url: `${back}&pago=cancelado#solicitud`,
