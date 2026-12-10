@@ -1,5 +1,6 @@
 import ListingForm from '@/components/portal/ListingForm';
 import BentoPlans from '@/components/pricing/BentoPlans';
+import { PlanProvider } from '@/components/portal/plan-context';
 
 export const metadata = {
   title: 'Presentar proyecto — inkuby',
@@ -50,6 +51,7 @@ export default function PresentarProyecto() {
         </div>
       </section>
 
+      <PlanProvider>
       {/* COSTOS · TARJETAS BENTO */}
       <section className="ik-sec white" id="costos" style={{ padding: '56px 0 64px' }}>
         <div className="wrap">
@@ -165,6 +167,7 @@ export default function PresentarProyecto() {
           </aside>
         </div>
       </section>
+      </PlanProvider>
     </main>
   );
 }

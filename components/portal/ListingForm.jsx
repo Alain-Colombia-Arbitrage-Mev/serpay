@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Button, Card, Field, Input, Notice, Select } from './ui';
 import { CATEGORY_OPTIONS, FOOD_OPTIONS, checkEligibility } from '@/lib/portal/eligibility';
-import { feeForCapital, usd } from '@/lib/listing-tiers';
+import { LISTING_TIERS, planById, tierForCapital, usdBand, usd } from '@/lib/listing-tiers';
+import { usePlan } from '@/components/portal/plan-context';
 import { RE_TYPES, RE_STATUS, TOKEN_TYPES, CHAINS, DISTRIBUTIONS, requiredDocs, validateRealEstate } from '@/lib/real-estate';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -11,6 +12,8 @@ const digits = (v) => String(v ?? '').replace(/[^\d]/g, '');
 const grouped = (v) => (digits(v) ? Number(digits(v)).toLocaleString('en-US') : '');
 const CAP_PRESETS = [1000000, 5000000, 15000000, 20000000];
 const DOC_TYPES = 'application/pdf,image/png,image/jpeg,image/webp';
+const MIN_PITCH = 30;
+const MIN_NAME = 3;
 
 const EMPTY = {
   project: '', category: '', country: '', pitch: '', target: '', softcap: '', hardcap: '',
@@ -40,6 +43,7 @@ export default function ListingForm() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [solicitud, setSolicitud] = useState(null);
+  const { planId, setPlanId, setAutoPlanId, selected } = usePlan();
   const [draftId] = useState(() => {
     try { return crypto.randomUUID(); } catch { return '00000000-0000-4000-8000-000000000000'; }
   });
@@ -73,8 +77,12 @@ export default function ListingForm() {
     [form.category, form.target, form.food_type, form.locations_count, isRE]
   );
 
-  // El plan se calcula con el HARD CAP (capital objetivo máximo).
-  const feeInfo = useMemo(() => feeForCapital(Math.round(Number(digits(form.hardcap)) * 100)), [form.hardcap]);
+  // Plan sugerido según el HARD CAP y plan elegido en las tarjetas.
+  const autoTier = useMemo(() => tierForCapital(Math.round(Number(digits(form.hardcap)) * 100)), [form.hardcap]);
+  useEffect(() => { setAutoPlanId(autoTier ? autoTier.id : null); }, [autoTier, setAutoPlanId]);
+  const chosenPlan = useMemo(() => (planId ? planById(planId) : autoTier), [planId, autoTier]);
+  const feeInfo = chosenPlan ? { tier: chosenPlan, fee_cents: chosenPlan.fee_cents } : null;
+  const planMismatch = Boolean(chosenPlan && autoTier && chosenPlan.id !== autoTier.id);
   const capitalAlerts = useMemo(() => {
     const soft = Number(digits(form.softcap));
     const hard = Number(digits(form.hardcap));
@@ -100,7 +108,7 @@ export default function ListingForm() {
 
   const stepValid = useMemo(() => {
     if (step === 0) {
-      return form.project.trim().length >= 3 && form.pitch.trim().length >= 30 && Boolean(form.country.trim())
+      return form.project.trim().length >= MIN_NAME && form.pitch.trim().length >= MIN_PITCH && Boolean(form.country.trim())
         && eligibility.ok && Number(digits(form.softcap)) > 0 && Number(digits(form.softcap)) <= Number(digits(form.hardcap))
         && Number(digits(form.hardcap)) >= 1000000 && Number(digits(form.hardcap)) <= 20000000;
     }
@@ -115,7 +123,11 @@ export default function ListingForm() {
   }, [step, form, eligibility, feeInfo, isRE, reCheck, missingDocs]);
 
   function stepMessage() {
-    if (step === 0) return capitalAlerts || 'Completa proyecto, resumen, categoría, retorno ≥ 20 % y los caps (hard cap entre $1M y $20M).';
+    if (step === 0) {
+      if (form.project.trim().length < MIN_NAME) return `El nombre del proyecto debe tener al menos ${MIN_NAME} caracteres.`;
+      if (form.pitch.trim().length < MIN_PITCH) return `El resumen del proyecto debe tener al menos ${MIN_PITCH} caracteres (llevas ${form.pitch.trim().length}).`;
+      return capitalAlerts || 'Completa proyecto, resumen, categoría, retorno ≥ 20 % y los caps (hard cap entre $1M y $20M).';
+    }
     if (isRE && step === 1) return reCheck.message || 'Completa los datos del inmueble y de la tokenización.';
     if (step === (isRE ? 2 : 1)) return `Sube la documentación obligatoria: ${missingDocs.map((d) => d.name).join(', ')}.`;
     if (step === (isRE ? 3 : 2)) return 'Completa los datos de contacto y empresa, y acepta que te contactemos.';
@@ -162,6 +174,7 @@ export default function ListingForm() {
           target: Math.round(Number(form.target || 0) * 100), softcap: Number(digits(form.softcap)),
           hardcap: Number(digits(form.hardcap)), horizon: Number(form.term || 0), url: form.website,
           food_type: isRE ? 'no' : form.food_type, locations_count: isRE ? 0 : Number(form.locations_count || 0),
+          plan_id: chosenPlan?.id,
           real_estate: isRE ? form.re : undefined,
           draft_id: draftId,
           docs: Object.values(docs),
@@ -191,6 +204,7 @@ export default function ListingForm() {
         <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-accent">Paso {step + 1} de {steps.length}</p>
         <span className="text-[12px] text-muted">{steps[step]}</span>
       </div>
+      <p className="mt-1 text-[12px] text-muted"><span className="text-warning">*</span> Campos obligatorios · avance paso a paso; puedes volver atrás sin perder datos.</p>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-inset">
         <span className="block h-full rounded-full bg-lime transition-all duration-200" style={{ width: `${((step + 1) / steps.length) * 100}%` }} />
       </div>
@@ -198,26 +212,35 @@ export default function ListingForm() {
       <div className="mt-6 grid gap-5">
         {step === 0 && (
           <>
-            <Field id="project" label="Nombre del proyecto"><Input id="project" value={form.project} onChange={set('project')} placeholder="Torre Digital Andina" maxLength={120} /></Field>
-            <Field id="pitch" label="Resumen del proyecto" hint="Qué haces, a quién atiendes y qué permitiría lograr la inversión.">
-              <textarea id="pitch" rows={4} value={form.pitch} onChange={set('pitch')} maxLength={3000}
-                className="w-full rounded-lg border border-line-strong bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-petrol" />
+            <Field id="project" label={<>Nombre del proyecto <span className="text-warning">*</span></>}><Input id="project" value={form.project} onChange={set('project')} placeholder="Torre Digital Andina" maxLength={120} /></Field>
+            <Field id="pitch" label={<span>Resumen del proyecto <span className="text-warning">*</span></span>} hint="Qué haces, a quién atiendes y qué permitiría lograr la inversión.">
+              <textarea id="pitch" rows={4} value={form.pitch} onChange={set('pitch')} maxLength={3000} minLength={MIN_PITCH} required
+                aria-describedby="pitch-hint"
+                className={`w-full rounded-lg border bg-white px-3 py-2.5 text-sm text-ink outline-none ${
+                  form.pitch.length > 0 && form.pitch.trim().length < MIN_PITCH ? 'border-warning' : 'border-line-strong focus:border-petrol'
+                }`} />
+              <div id="pitch-hint" className="mt-1 flex items-center justify-between text-[12px]">
+                <span className={form.pitch.length > 0 && form.pitch.trim().length < MIN_PITCH ? 'font-semibold text-warning' : 'text-muted'}>
+                  Mínimo {MIN_PITCH} caracteres {form.pitch.length > 0 && `· llevas ${form.pitch.trim().length}`}
+                </span>
+                <span className="tabular-nums text-muted">{form.pitch.length}/3000</span>
+              </div>
             </Field>
-            <Field id="category" label="Categoría">
+            <Field id="category" label={<>Categoría <span className="text-warning">*</span></>}>
               <Select id="category" value={form.category} onChange={set('category')}>
                 <option value="">Elige una categoría</option>
                 {CATEGORY_OPTIONS.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </Select>
             </Field>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field id="country" label="País"><Input id="country" value={form.country} onChange={set('country')} placeholder="Chile" /></Field>
-              <Field id="target" label="Interés anual estimado (%)" hint="Mínimo 20 % anual."><Input id="target" inputMode="decimal" value={form.target} onChange={set('target')} placeholder="20" /></Field>
+              <Field id="country" label={<>País <span className="text-warning">*</span></>}><Input id="country" value={form.country} onChange={set('country')} placeholder="Chile" /></Field>
+              <Field id="target" label={<>Interés anual estimado (%) <span className="text-warning">*</span></>} hint="Mínimo 20 % anual."><Input id="target" inputMode="decimal" value={form.target} onChange={set('target')} placeholder="20" /></Field>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field id="softcap" label="Capital objetivo mínimo (soft cap, USD)" hint="Desde $1M.">
+              <Field id="softcap" label={<>Capital objetivo mínimo (soft cap, USD) <span className="text-warning">*</span></>} hint="Desde $1M.">
                 <Input id="softcap" inputMode="numeric" value={grouped(form.softcap)} onChange={(e) => setForm((f) => ({ ...f, softcap: digits(e.target.value) }))} placeholder="1,000,000" />
               </Field>
-              <Field id="hardcap" label="Capital objetivo máximo (hard cap, USD)" hint="Hasta $20M. El plan se calcula con este valor.">
+              <Field id="hardcap" label={<>Capital objetivo máximo (hard cap, USD) <span className="text-warning">*</span></>} hint="Hasta $20M. El plan se calcula con este valor.">
                 <Input id="hardcap" inputMode="numeric" value={grouped(form.hardcap)} onChange={(e) => setForm((f) => ({ ...f, hardcap: digits(e.target.value) }))} placeholder="5,000,000" />
               </Field>
             </div>
@@ -385,18 +408,18 @@ export default function ListingForm() {
         {(step === (isRE ? 3 : 2)) && (
           <>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field id="name" label="Nombre y apellido"><Input id="name" value={form.name} onChange={set('name')} autoComplete="name" /></Field>
-              <Field id="email" label="Email"><Input id="email" type="email" value={form.email} onChange={set('email')} placeholder="tu@empresa.com" autoComplete="email" /></Field>
+              <Field id="name" label={<>Nombre y apellido <span className="text-warning">*</span></>}><Input id="name" value={form.name} onChange={set('name')} autoComplete="name" /></Field>
+              <Field id="email" label={<>Email <span className="text-warning">*</span></>}><Input id="email" type="email" value={form.email} onChange={set('email')} placeholder="tu@empresa.com" autoComplete="email" /></Field>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field id="phone" label="Teléfono / WhatsApp"><Input id="phone" value={form.phone} onChange={set('phone')} placeholder="+57 300 123 4567" autoComplete="tel" /></Field>
-              <Field id="company" label="Empresa"><Input id="company" value={form.company} onChange={set('company')} /></Field>
+              <Field id="phone" label={<>Teléfono / WhatsApp <span className="text-warning">*</span></>}><Input id="phone" value={form.phone} onChange={set('phone')} placeholder="+57 300 123 4567" autoComplete="tel" /></Field>
+              <Field id="company" label={<>Empresa <span className="text-warning">*</span></>}><Input id="company" value={form.company} onChange={set('company')} /></Field>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field id="taxid" label="Identificación fiscal"><Input id="taxid" value={form.taxid} onChange={set('taxid')} placeholder="NIT / RUT / VAT" /></Field>
-              <Field id="city" label="Ciudad"><Input id="city" value={form.city} onChange={set('city')} autoComplete="address-level2" /></Field>
+              <Field id="taxid" label={<>Identificación fiscal <span className="text-warning">*</span></>}><Input id="taxid" value={form.taxid} onChange={set('taxid')} placeholder="NIT / RUT / VAT" /></Field>
+              <Field id="city" label={<>Ciudad <span className="text-warning">*</span></>}><Input id="city" value={form.city} onChange={set('city')} autoComplete="address-level2" /></Field>
             </div>
-            <Field id="legal" label="Representante legal"><Input id="legal" value={form.legal} onChange={set('legal')} placeholder="Nombre completo" /></Field>
+            <Field id="legal" label={<>Representante legal <span className="text-warning">*</span></>}><Input id="legal" value={form.legal} onChange={set('legal')} placeholder="Nombre completo" /></Field>
             <label className="flex items-start gap-3 rounded-lg border border-line p-3 text-[13px] text-soft">
               <input type="checkbox" checked={form.consent} onChange={set('consent')} className="mt-0.5 h-4 w-4 accent-[#103d40]" />
               <span>Acepto que inkuby me contacte por email o WhatsApp sobre esta solicitud y los siguientes pasos.</span>
@@ -415,9 +438,24 @@ export default function ListingForm() {
               <div className="rounded-card border border-petrol bg-petrol p-4 text-white">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#a9c1bd]">Valor a pagar</p>
                 <p className="mt-1 text-[22px] font-semibold tabular-nums text-white">{feeInfo ? usd(feeInfo.fee_cents) : 'A medida'}</p>
-                <p className="text-[12px] text-[#c6d5d2]">{feeInfo ? `Plan ${feeInfo.tier.name} · una sola vez` : 'Fuera de $1M–$20M'}</p>
+                <p className="text-[12px] text-[#c6d5d2]">{feeInfo ? `Plan ${feeInfo.tier.name} · pago único neto` : 'Elige o calcula tu plan'}</p>
               </div>
             </div>
+            {chosenPlan && (
+              <div className="mt-3 rounded-card border border-line bg-white p-4 text-[13px] text-soft">
+                <p><b className="text-petrol">Plan seleccionado:</b> {chosenPlan.name} · {usd(chosenPlan.fee_cents)} netos · capital objetivo {usdBand(chosenPlan)}</p>
+                <p className="mt-1">Cobramos este fee neto. Los fees de éxito y comisiones se descuentan después, del desembolso efectivo.</p>
+                <a href="#costos" className="mt-2 inline-block text-[12px] font-semibold text-accent underline">Cambiar plan</a>
+              </div>
+            )}
+            {planMismatch && (
+              <div className="mt-3">
+                <Notice tone="warning">
+                  Tu hard cap está en el rango de <b>{autoTier?.name}</b>, pero elegiste <b>{chosenPlan?.name}</b>.
+                  Ajusta el hard cap o elige el plan sugerido para que el fee corresponda a tu capital.
+                </Notice>
+              </div>
+            )}
             {isRE && (
               <div className="mt-3 rounded-card border border-line bg-white p-4 text-[13px] text-soft">
                 <p><b className="text-petrol">Token:</b> {TOKEN_TYPES.find((t) => t.id === form.re.token_type)?.name || '—'} · {CHAINS.find((c) => c.id === form.re.chain)?.name || '—'}</p>

@@ -1,7 +1,7 @@
 // POST /api/listing/checkout — guarda la solicitud y crea la factura de NOWPayments del listing fee.
 import { cfEnv, cfRequest } from '../../../../lib/cf.js';
 import { apiBase, json, key, kv } from '../../../../lib/listing.js';
-import { feeForCapital } from '../../../../lib/listing-tiers.js';
+import { feeForCapital, planById } from '../../../../lib/listing-tiers.js';
 import { checkEligibility } from '../../../../lib/portal/eligibility.js';
 import { validateRealEstate, requiredDocs, DOC_IDS } from '../../../../lib/real-estate.js';
 import { ID_RE } from '../../../../lib/listing.js';
@@ -50,6 +50,7 @@ export async function POST(request) {
     locations_count: Math.round(Number(d.locations_count || 0)),
     consent_contact: d.consent_contact === true,
     draft_id: ID_RE.test(String(d.draft_id || '')) ? String(d.draft_id) : null,
+    plan_id: clean(d.plan_id, 20),
     docs: Array.isArray(d.docs)
       ? d.docs
           .filter((x) => x && DOC_IDS.includes(String(x.kind)) && ID_RE.test(String(x.id)))
@@ -102,9 +103,13 @@ export async function POST(request) {
   }
   if (a.url && !/^https?:\/\/\S+\.\S+/.test(a.url)) a.url = '';
 
-  // El listing fee se calcula con el HARD CAP (capital objetivo máximo): Starter 5K, Growth 15K, Enterprise 20K.
+  // El listing fee se cobra NETO según el plan seleccionado (Starter 5K, Growth 15K, Enterprise 20K).
+  // Los fees de éxito y comisiones se descuentan después, del desembolso efectivo.
   const capitalCents = Math.round(a.hardcap * 100);
-  const feeInfo = feeForCapital(capitalCents);
+  const selectedPlan = planById(String(d.plan_id || ''));
+  const feeInfo = selectedPlan
+    ? { tier: selectedPlan, fee_cents: selectedPlan.fee_cents }
+    : feeForCapital(capitalCents);
   if (!feeInfo) {
     return json(
       {
@@ -129,7 +134,7 @@ export async function POST(request) {
       price_amount: fee,
       price_currency: 'usd',
       order_id: id,
-      order_description: `Listing fee inkuby · ${a.project}`.slice(0, 200),
+      order_description: `Listing fee inkuby (neto) · ${feeInfo.tier.name} · ${usd(feeInfo.fee_cents)} · ${a.project}`.slice(0, 200),
       ipn_callback_url: `${origin}/api/nowpayments/ipn`,
       success_url: `${back}&pago=ok#solicitud`,
       cancel_url: `${back}&pago=cancelado#solicitud`,
@@ -148,8 +153,11 @@ export async function POST(request) {
     np_status: 'waiting',
     fee_usd: fee,
     fee_cents: feeInfo.fee_cents,
+    fee_net: true,
+    plan_id: feeInfo.tier.id,
     tier_id: feeInfo.tier.id,
     tier_name: feeInfo.tier.name,
+    commission_deducted_later: true,
     capital_cents: capitalCents,
     invoice_id: String(inv.id),
     invoice_url: inv.invoice_url,
