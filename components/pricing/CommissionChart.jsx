@@ -11,6 +11,9 @@ export default function CommissionChart({ categories }) {
     'real-estate': { icon: 'building', color: '#103d40', note: 'Sobre capital desembolsado · 2–4 etapas' },
     'productos-digitales': { icon: 'chip', color: '#ccf36b', note: 'Sobre capital levantado' },
     'productos-financieros': { icon: 'card', color: '#90aaa4', note: 'Sobre capital levantado · riesgo de crash' },
+    colegios: { icon: 'users', color: '#17564f', note: 'Sector educativo · comisión por definir' },
+    clinicas: { icon: 'shield', color: '#2f6f68', note: 'Sector salud · comisión por definir' },
+    ong: { icon: 'heart', color: '#6f8f88', note: 'Impacto social · comisión por definir' },
   };
 
   return (

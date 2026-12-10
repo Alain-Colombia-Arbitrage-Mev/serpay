@@ -7,13 +7,14 @@ export const dynamic = 'force-dynamic';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const REQ_PERSON = ['full_name', 'tax_id', 'country', 'address', 'city', 'postal_code', 'phone', 'email', 'whatsapp'];
 const REQ_COMPANY = ['company_name', 'tax_id', 'country', 'address', 'city', 'postal_code', 'phone', 'email', 'whatsapp'];
+const KINDS = ['person', 'company', 'colegios', 'clinicas', 'ong'];
 
 export async function POST(request) {
   const body = await request.json().catch(() => null);
   if (!body) return fail('json_invalido', 400);
 
   const kind = String(body.kind || '');
-  if (kind !== 'person' && kind !== 'company') return fail('tipo_invalido', 422);
+  if (!KINDS.includes(kind)) return fail('tipo_invalido', 422);
 
   const data = {
     kind,

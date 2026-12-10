@@ -63,6 +63,7 @@ export default function ProjectWizard() {
   const [pricing, setPricing] = useState(null);
 
   const steps = useMemo(() => stepList(form.category), [form.category]);
+  const isInstitution = ['colegios', 'clinicas', 'ong'].includes(form.category);
   const current = steps[Math.min(index, steps.length - 1)];
 
   useEffect(() => {
@@ -93,7 +94,7 @@ export default function ProjectWizard() {
     () => checkEligibility({
       categoryId: form.category,
       targetBps: Math.round(Number(form.target || 0) * 100),
-      foodType: form.food_type,
+      foodType: isInstitution ? 'no' : form.food_type,
       locationsCount: Number(form.locations_count || 0),
     }),
     [form.category, form.target, form.food_type, form.locations_count]
@@ -177,7 +178,7 @@ export default function ProjectWizard() {
           soft_cap: usd(form.soft_cap),
           hard_cap: usd(form.hard_cap),
           ticket: usd(form.ticket),
-          food_type: form.food_type,
+          food_type: isInstitution ? 'no' : form.food_type,
           locations_count: Number(form.locations_count || 0),
           stages: form.category === 'real-estate' ? form.stages.map((s) => ({ name: s.name, percent: Number(s.percent) })) : [],
         }),
@@ -231,20 +232,24 @@ export default function ProjectWizard() {
             <Field id="target" label="Interés anual estimado (%)" hint="Mínimo aceptado: 20 % anual. Los proyectos por debajo no entran al catálogo.">
               <Input id="target" inputMode="decimal" value={form.target} onChange={set('target')} placeholder="20" />
             </Field>
-            <Field id="food_type" label="¿Es un restaurante o negocio de comida?">
-              <div className="grid gap-2">
-                {FOOD_OPTIONS.map((f) => (
-                  <label key={f.id} className={`flex cursor-pointer items-center gap-3 rounded-lg border p-3 text-[14px] ${form.food_type === f.id ? 'border-petrol bg-white' : 'border-line bg-white'}`}>
-                    <input type="radio" name="food_type" value={f.id} checked={form.food_type === f.id} onChange={set('food_type')} className="h-4 w-4 accent-[#103d40]" />
-                    <span className={f.id === 'independent' ? 'text-muted' : 'text-petrol'}>{f.name}</span>
-                  </label>
-                ))}
-              </div>
-            </Field>
-            {form.food_type === 'chain' && (
-              <Field id="locations_count" label="Número de locales de la cadena" hint="Solo aceptamos cadenas con 2 o más locales.">
-                <Input id="locations_count" inputMode="numeric" value={form.locations_count} onChange={set('locations_count')} placeholder="2" />
-              </Field>
+            {!isInstitution && (
+              <>
+                <Field id="food_type" label="¿Es un restaurante o negocio de comida?">
+                  <div className="grid gap-2">
+                    {FOOD_OPTIONS.map((f) => (
+                      <label key={f.id} className={`flex cursor-pointer items-center gap-3 rounded-lg border p-3 text-[14px] ${form.food_type === f.id ? 'border-petrol bg-white' : 'border-line bg-white'}`}>
+                        <input type="radio" name="food_type" value={f.id} checked={form.food_type === f.id} onChange={set('food_type')} className="h-4 w-4 accent-[#103d40]" />
+                        <span className={f.id === 'independent' ? 'text-muted' : 'text-petrol'}>{f.name}</span>
+                      </label>
+                    ))}
+                  </div>
+                </Field>
+                {form.food_type === 'chain' && (
+                  <Field id="locations_count" label="Número de locales de la cadena" hint="Solo aceptamos cadenas con 2 o más locales.">
+                    <Input id="locations_count" inputMode="numeric" value={form.locations_count} onChange={set('locations_count')} placeholder="2" />
+                  </Field>
+                )}
+              </>
             )}
             {!eligibility.ok ? (
               <Notice tone="warning">{eligibility.message}</Notice>

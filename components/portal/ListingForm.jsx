@@ -59,6 +59,7 @@ export default function ListingForm() {
   });
 
   const isRE = form.category === 'real-estate';
+  const isInstitution = ['colegios', 'clinicas', 'ong'].includes(form.category);
   const steps = useMemo(
     () => ['Proyecto', isRE ? 'Real Estate' : 'Modelo financiero', 'Documentación', 'Contacto', 'Plan y pago'],
     [isRE]
@@ -83,8 +84,8 @@ export default function ListingForm() {
     () => checkEligibility({
       categoryId: form.category,
       targetBps: Math.round(Number(form.target || 0) * 100),
-      foodType: isRE ? 'no' : form.food_type,
-      locationsCount: isRE ? 0 : Number(form.locations_count || 0),
+      foodType: isRE || isInstitution ? 'no' : form.food_type,
+      locationsCount: isRE || isInstitution ? 0 : Number(form.locations_count || 0),
     }),
     [form.category, form.target, form.food_type, form.locations_count, isRE]
   );
@@ -270,7 +271,7 @@ export default function ListingForm() {
           project: form.project, category: form.category, country: form.country, pitch: form.pitch,
           target: Math.round(Number(form.target || 0) * 100), softcap: Number(digits(form.softcap)),
           hardcap: Number(digits(form.hardcap)), horizon: Number(form.term || 0), url: form.website,
-          food_type: isRE ? 'no' : form.food_type, locations_count: isRE ? 0 : Number(form.locations_count || 0),
+          food_type: isRE || isInstitution ? 'no' : form.food_type, locations_count: isRE || isInstitution ? 0 : Number(form.locations_count || 0),
           plan_id: chosenPlan?.id,
           real_estate: isRE ? form.re : undefined,
           financial_profile: isRE || finSkipped ? undefined : form.fin,
@@ -413,7 +414,7 @@ export default function ListingForm() {
               <Field id="term" label="Plazo estimado (meses)"><Input aria-invalid={fieldErrors['term'] ? 'true' : undefined} id="term" inputMode="numeric" value={form.term} onChange={set('term')} placeholder="48" /></Field>{errLine('term')}
               <Field id="website" label="Sitio web (opcional)"><Input aria-invalid={fieldErrors['website'] ? 'true' : undefined} id="website" value={form.website} onChange={set('website')} placeholder="https://…" /></Field>{errLine('website')}
             </div>
-            {!isRE && (
+            {!isRE && !isInstitution && (
               <>
                 <Field id="food_type" label="¿Es un restaurante o negocio de comida?">
                   <Select aria-invalid={fieldErrors['food_type'] ? 'true' : undefined} id="food_type" value={form.food_type} onChange={set('food_type')}>

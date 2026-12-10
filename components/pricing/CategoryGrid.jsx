@@ -5,6 +5,9 @@ const META = {
   'real-estate': { icon: 'building', risk: 'Riesgo bajo' },
   'productos-digitales': { icon: 'chip', risk: 'Riesgo medio' },
   'productos-financieros': { icon: 'card', risk: 'Riesgo de crash' },
+  'colegios': { icon: 'users', risk: 'Educación' },
+  'clinicas': { icon: 'shield', risk: 'Salud' },
+  'ong': { icon: 'heart', risk: 'Impacto social' },
 };
 
 export default function CategoryGrid({ categories, selectedId, onSelect }) {

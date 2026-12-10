@@ -40,7 +40,8 @@ export default function RegistrationForm() {
     if (step === 0 && !form.kind) list.kind = 'Elige persona o empresa.';
     if (step === 1) {
       if (form.kind === 'person' && form.full_name.trim().length < 3) list.full_name = 'Escribe tu nombre completo.';
-      if (form.kind === 'company' && form.company_name.trim().length < 2) list.company_name = 'Escribe la razón social.';
+      if (form.kind !== 'person' && form.company_name.trim().length < 2) list.company_name = 'Escribe la razón social.';
+      if (form.kind !== 'person' && form.full_name.trim().length > 0 && form.full_name.trim().length < 3) list.full_name = 'Revisa el nombre del representante legal.';
       if (form.tax_id.trim().length < 3) list.tax_id = 'Escribe tu documento o identificación fiscal.';
       if (!form.country) list.country = 'Elige tu país.';
       if (!form.address.trim()) list.address = 'Escribe la dirección.';
@@ -131,9 +132,15 @@ export default function RegistrationForm() {
       <form onSubmit={submit} className="mt-6 grid gap-5">
         {step === 0 && (
           <>
-            <Field id="kind" label="¿Te registras como persona o como empresa?">
+            <Field id="kind" label="¿Cómo te registras?">
               <div className="grid gap-3 sm:grid-cols-2">
-                {[['person', 'Persona', 'Inversor individual'], ['company', 'Empresa', 'Fondo, family office o sociedad']].map(([id, title, desc]) => (
+                {[
+                  ['person', 'Persona', 'Inversor individual'],
+                  ['company', 'Empresa', 'Fondo, family office o sociedad'],
+                  ['colegios', 'Colegio', 'Institución educativa'],
+                  ['clinicas', 'Clínica', 'Centro de salud o clínica'],
+                  ['ong', 'ONG', 'Fundación u organización social'],
+                ].map(([id, title, desc]) => (
                   <label key={id} className={`flex cursor-pointer items-start gap-3 rounded-card border p-4 ${form.kind === id ? 'border-petrol ring-1 ring-petrol' : 'border-line'}`}>
                     <input type="radio" name="kind" value={id} checked={form.kind === id} onChange={set('kind')} className="mt-1 h-4 w-4 accent-[#103d40]" />
                     <span>
@@ -155,8 +162,8 @@ export default function RegistrationForm() {
 
         {step === 1 && (
           <>
-            {form.kind === 'company' ? (
-              <Field id="company_name" label="Razón social">
+            {form.kind !== 'person' ? (
+              <Field id="company_name" label="Razón social de la institución">
                 <Input id="company_name" value={form.company_name} onChange={set('company_name')} placeholder="Inversiones Andinas S.A.S." />
               </Field>
             ) : (
@@ -164,13 +171,13 @@ export default function RegistrationForm() {
                 <Input id="full_name" value={form.full_name} onChange={set('full_name')} placeholder="Ana María Restrepo" autoComplete="name" />
               </Field>
             )}
-            {form.kind === 'company' && (
+            {form.kind !== 'person' && (
               <Field id="full_name" label="Representante legal (opcional)">
                 <Input id="full_name" value={form.full_name} onChange={set('full_name')} placeholder="Ana María Restrepo" />
               </Field>
             )}
-            <Field id="tax_id" label={form.kind === 'company' ? 'Identificación fiscal / VAT / RUT' : 'Documento de identidad'}>
-              <Input id="tax_id" value={form.tax_id} onChange={set('tax_id')} placeholder={form.kind === 'company' ? 'NIT / VAT / Tax ID' : 'Cédula / DNI / Pasaporte'} />
+            <Field id="tax_id" label={form.kind !== 'person' ? 'Identificación fiscal / VAT / RUT' : 'Documento de identidad'}>
+              <Input id="tax_id" value={form.tax_id} onChange={set('tax_id')} placeholder={form.kind !== 'person' ? 'NIT / VAT / Tax ID' : 'Cédula / DNI / Pasaporte'} />
             </Field>
             <Field id="address" label="Dirección">
               <Input id="address" value={form.address} onChange={set('address')} placeholder="Calle 93 # 11-27, oficina 502" autoComplete="street-address" />

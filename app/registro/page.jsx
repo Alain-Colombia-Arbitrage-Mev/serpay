@@ -2,7 +2,7 @@ import RegistrationForm from '@/components/portal/RegistrationForm';
 
 export const metadata = {
   title: 'Registro de personas y empresas · inkuby',
-  description: 'Regístrate como persona o empresa con tus datos internacionales y tu contacto de WhatsApp y Telegram.',
+  description: 'Regístrate como persona, empresa, colegio, clínica u ONG con tus datos internacionales y tu contacto de WhatsApp y Telegram.',
 };
 
 export default function Registro() {
@@ -16,11 +16,11 @@ export default function Registro() {
               Tu cuenta, con los datos que importan.
             </h1>
             <p className="mt-4 max-w-md text-[15px] leading-relaxed text-soft">
-              Registrar personas y empresas con datos internacionales nos permite verificar identidad, cumplir con KYC/KYB y contactarte por el canal que prefieras.
+              Registrar personas, empresas, colegios, clínicas y ONG con datos internacionales nos permite verificar identidad, cumplir con KYC/KYB y contactarte por el canal que prefieras.
             </p>
             <ul className="mt-6 grid list-none gap-3 pl-0">
               {[
-                ['Datos de persona o empresa', 'Documento de identidad o identificación fiscal, dirección y ciudad.'],
+                ['Datos de persona o institución', 'Documento de identidad o identificación fiscal, dirección y ciudad.'],
                 ['Contacto directo', 'Correo, WhatsApp y Telegram para responderte rápido.'],
                 ['Sin compromiso', 'Registrarte no te obliga a invertir ni a presentar un proyecto.'],
               ].map(([title, desc]) => (
