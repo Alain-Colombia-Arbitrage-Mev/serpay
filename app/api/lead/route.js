@@ -1,5 +1,6 @@
 // POST /api/lead — guarda un registro del formulario en Workers KV (binding LEADS).
 import { cfEnv, cfRequest } from '../../../lib/cf.js';
+import { subscribe } from '../../../lib/portal/subscriptions.js';
 
 export const dynamic = 'force-dynamic';
 
@@ -50,6 +51,20 @@ export async function POST(request) {
 
   const key = `lead:${lead.created_at}:${crypto.randomUUID().slice(0, 8)}`;
   await env.LEADS.put(key, JSON.stringify(lead), { metadata: { email: lead.email, interest: lead.interest, goal: lead.goal } });
+
+  // Email marketing: el lead queda suscrito si aceptó contacto.
+  try {
+    await subscribe({
+      email: lead.email,
+      source: 'lead',
+      interest: lead.interest || lead.goal,
+      tags: [lead.goal, lead.channel, lead.frequency].filter(Boolean),
+      metadata: { page: lead.page, ref: lead.ref, country: lead.country },
+      consent: lead.consent_contact === true,
+    });
+  } catch (err) {
+    console.error('[lead] suscripción fallida', err.message);
+  }
   return json({ ok: true });
 }
 

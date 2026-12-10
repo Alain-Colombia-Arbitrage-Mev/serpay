@@ -15,11 +15,11 @@ export default function Red() {
             <span className="dot"></span>
             {" Programa de referidos · Vox Populi"}
           </span>
-          <h2 style={{marginTop: "20px"}}>
+          <h1 className="ik-h2" style={{marginTop: "20px"}}>
             Recomienda una vez.
             <br />
             <span style={{color: "var(--lime)"}}>Cobra por tres caminos.</span>
-          </h2>
+          </h1>
           <p className="lead" style={{margin: "0 auto"}}>
             No necesitas aportar. Cobras al instante una parte de cada suscripción a nuestras apps y, cuando los aportes de tu comunidad generan ganancias, una parte del success fee que cobramos. Hasta 5 niveles.
           </p>

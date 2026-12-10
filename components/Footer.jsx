@@ -1,3 +1,5 @@
+import Newsletter from './portal/Newsletter';
+
 export default function Footer() {
   return (
     <footer className="ik-foot">

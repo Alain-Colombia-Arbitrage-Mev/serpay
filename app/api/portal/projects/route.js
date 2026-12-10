@@ -5,6 +5,7 @@ import { newWrappedKey } from '@/lib/portal/crypto';
 import { PROJECT_COLUMNS, PUBLIC_PROJECT_COLUMNS } from '@/lib/portal/queries';
 import { recordEvent } from '@/lib/portal/events';
 import { checkEligibility } from '@/lib/portal/eligibility';
+import { subscribe } from '@/lib/portal/subscriptions';
 import { normalizeStages } from '@/lib/portal/stages';
 
 export const dynamic = 'force-dynamic';
@@ -90,7 +91,21 @@ export async function POST(request) {
     console.error('[portal] no se pudo crear el proyecto', lastError && lastError.message);
     return fail('no_se_pudo_guardar', 500);
   }
-  await recordEvent(project.id, 'project_created', { actor: user.email ? 'user' : 'user', actorId: user.id });
+  await recordEvent(project.id, 'project_created', { actor: 'user', actorId: user.id });
+  if (user.email) {
+    try {
+      await subscribe({
+        email: user.email,
+        source: 'proyecto',
+        interest: 'fundador',
+        tags: ['owner', category],
+        metadata: { project_id: project.id },
+        consent: true,
+      });
+    } catch (err) {
+      console.error('[projects] suscripción fallida', err.message);
+    }
+  }
   return json(project, 201);
 }
 

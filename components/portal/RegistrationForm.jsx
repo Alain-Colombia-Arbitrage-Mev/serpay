@@ -82,6 +82,19 @@ export default function RegistrationForm() {
         setBusy(false);
         return;
       }
+      // Email marketing: misma alta con consentimiento, origen del formulario.
+      fetch('/api/portal/subscriptions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: form.email,
+          source: 'registro',
+          interest: form.interest,
+          tags: [form.kind, form.interest].filter(Boolean),
+          metadata: { country: form.country },
+          consent: true,
+        }),
+      }).catch(() => {});
       setDone(true);
     } catch {
       setError('No pudimos guardar el registro. Revisa tu conexión.');
