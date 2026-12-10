@@ -1704,6 +1704,7 @@ footer.ik-foot{
   margin-bottom:30px;
   border-bottom:1px solid rgba(255,255,255,.1);
 }
+.ik-foot-cta-copy{display:flex;flex-direction:column;gap:6px}
 .ik-foot-cta-k{
   font-size:11px;
   font-weight:600;
