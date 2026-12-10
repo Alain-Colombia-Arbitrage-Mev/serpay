@@ -21,7 +21,9 @@ const EMPTY = {
   project: '', category: '', country: '', pitch: '', target: '', softcap: '', hardcap: '',
   term: '', website: '', food_type: 'no', locations_count: '',
   social: { website: '', instagram: '', linkedin: '', x: '', tiktok: '', youtube: '', facebook: '' },
-  media: { logo: null, banner: null, video_url: '' },
+  media: { logo: null, banner: null, video: null, video_url: '' },
+  representative: { name: '', document: '', nationality: '', role: 'Representante legal', email: '', phone: '' },
+  ubos: [],
   re: {
     type: '', status: '', address: '', city: '', units: '', bedrooms: '', bathrooms: '', m2_built: '', m2_lot: '',
     appraisal: '', monthly_rent: '', occupancy: '', monthly_expenses: '', max_investors: '',
@@ -63,7 +65,7 @@ export default function ListingForm() {
   const isRE = form.category === 'real-estate';
   const isInstitution = ['colegios', 'clinicas', 'ong'].includes(form.category);
   const steps = useMemo(
-    () => ['Proyecto', 'Marca', isRE ? 'Real Estate' : 'Modelo financiero', 'Documentación', 'Contacto', 'Plan y pago'],
+    () => ['Proyecto', 'Marca', isRE ? 'Real Estate' : 'Modelo financiero', 'Documentación', 'Contacto y UBOs', 'Plan y pago'],
     [isRE]
   );
 
@@ -148,7 +150,7 @@ export default function ListingForm() {
     }
     if (step === 2) return isRE ? (reCheck.message || 'Completa los datos del inmueble y de la tokenización.') : (finCheck.message || 'Completa el modelo financiero o pulsa Omitir esta información.');
     if (step === 3) return `Sube la documentación obligatoria: ${missingDocs.map((d) => d.name).join(', ')}.`;
-    if (step === 4) return 'Completa los datos de contacto y empresa, y acepta que te contactemos.';
+    if (step === 4) return 'Completa contacto, representante legal y UBOs (participación total 100 %), y acepta que te contactemos.';
     return 'Tu hard cap debe estar entre $1M y $20M para calcular el plan.';
   }
 
@@ -210,6 +212,15 @@ export default function ListingForm() {
       if (!form.taxid.trim()) e.taxid = 'Indica la identificación fiscal.';
       if (!form.city.trim()) e.city = 'Indica la ciudad.';
       if (!form.legal.trim()) e.legal = 'Indica el representante legal.';
+      if (form.representative.document.trim().length < 4) e.rep_document = 'Indica el documento del representante.';
+      if (form.representative.nationality.trim().length < 2) e.rep_nationality = 'Indica la nacionalidad del representante.';
+      if (form.ubos.length === 0) e.ubos = 'Añade al menos un UBO o usa el botón de propietario único.';
+      else {
+        if (form.ubos.some((u) => u.name.trim().length < 3)) e.ubos = 'Completa el nombre de cada UBO.';
+        else if (form.ubos.some((u) => u.document.trim().length < 4)) e.ubos = 'Completa el documento de cada UBO.';
+        else if (form.ubos.some((u) => u.nationality.trim().length < 2)) e.ubos = 'Completa la nacionalidad de cada UBO.';
+        else if (Math.abs(uboSum - 100) > 1) e.ubos = `La participación de los UBOs debe sumar 100 % (ahora ${uboSum} %).`;
+      }
       if (!form.consent) e.consent = 'Acepta el contacto para continuar.';
     }
     if (step === steps.length - 1) {
@@ -245,6 +256,16 @@ export default function ListingForm() {
   const [previews, setPreviews] = useState({});
   const setSocial = (key) => (e) => setForm((f) => ({ ...f, social: { ...f.social, [key]: e.target.value } }));
   const setVideo = (e) => setForm((f) => ({ ...f, media: { ...f.media, video_url: e.target.value } }));
+  const setRep = (key) => (e) => setForm((f) => ({ ...f, representative: { ...f.representative, [key]: e.target.value } }));
+  const addUbo = () => setForm((f) => ({ ...f, ubos: [...f.ubos, { name: '', document: '', nationality: '', ownership: '', pep: false }] }));
+  const updateUbo = (i, key, value) => setForm((f) => ({ ...f, ubos: f.ubos.map((u, j) => (j === i ? { ...u, [key]: value } : u)) }));
+  const removeUbo = (i) => setForm((f) => ({ ...f, ubos: f.ubos.filter((_, j) => j !== i) }));
+  const setUboSoleOwner = () => setForm((f) => ({
+    ...f,
+    representative: { ...f.representative, name: f.representative.name || f.legal },
+    ubos: [{ name: f.representative.name || f.legal, document: f.representative.document, nationality: f.representative.nationality, ownership: '100', pep: false }],
+  }));
+  const uboSum = form.ubos.reduce((acc, u) => acc + Number(String(u.ownership || '').replace(/[^\d.]/g, '') || 0), 0);
 
   async function uploadMedia(kind, file) {
     if (!file) return;
@@ -258,7 +279,7 @@ export default function ListingForm() {
       const res = await fetch('/api/listing/media', { method: 'POST', body: fd });
       const data = await res.json().catch(() => null);
       if (!res.ok || !data?.ok) {
-        setError(data?.message || 'No pudimos subir la imagen.');
+        setError(data?.message || 'No pudimos subir el archivo.');
       } else {
         setForm((f) => ({ ...f, media: { ...f.media, [kind]: data.media } }));
         setPreviews((p) => ({ ...p, [kind]: URL.createObjectURL(file) }));
@@ -312,6 +333,8 @@ export default function ListingForm() {
           docs_skipped: Object.keys(skippedDocs).filter((k) => !docs[k]),
           social: form.social,
           media: form.media,
+          representative: { ...form.representative, name: form.legal },
+          ubos: form.ubos,
           name: form.name, email: form.email, phone: form.phone, company: form.company,
           taxid: form.taxid, city: form.city, legal: form.legal, consent_contact: form.consent,
           website: '',
@@ -510,7 +533,23 @@ export default function ListingForm() {
               </div>
             </div>
 
-            <Field id="video_url" label="Vídeo promocional (YouTube, Vimeo o enlace directo)" hint="Pega el enlace del vídeo de presentación de tu empresa o proyecto.">
+            <div className="rounded-card border border-line bg-white p-4">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">Vídeo promocional · subir archivo</p>
+              <div className="mt-3 flex flex-wrap items-center gap-4">
+                <div className="flex h-16 w-28 items-center justify-center overflow-hidden rounded-xl border border-line bg-inset">
+                  {previews.video ? <video src={previews.video} className="h-full w-full object-cover" muted /> : <span className="text-[11px] text-muted">MP4/WebM</span>}
+                </div>
+                <div>
+                  <label className="cursor-pointer rounded-lg border border-line-strong px-3 py-1.5 text-[12px] font-semibold text-petrol hover:border-petrol">
+                    {mediaBusy === 'video' ? 'Subiendo…' : form.media.video ? 'Reemplazar vídeo' : 'Subir vídeo'}
+                    <input type="file" className="sr-only" accept="video/mp4,video/webm,video/quicktime" onChange={(e) => uploadMedia('video', e.target.files?.[0])} />
+                  </label>
+                  <p className="mt-1 text-[11px] text-muted">MP4, WebM o MOV · máx. 60 MB · se publica en inkuby-marketing</p>
+                </div>
+              </div>
+            </div>
+
+            <Field id="video_url" label="o pega el enlace del vídeo (YouTube, Vimeo o directo)" hint="Si subiste un archivo, puedes dejar este campo vacío.">
               <Input id="video_url" value={form.media.video_url} onChange={setVideo} placeholder="https://youtube.com/watch?v=…" />
               {form.media.video_url && <p className="mt-1 text-[11px] font-semibold text-accent">{/youtu/.test(form.media.video_url) ? 'Vídeo de YouTube' : /vimeo/.test(form.media.video_url) ? 'Vídeo de Vimeo' : 'Enlace de vídeo'}</p>}
             </Field>
@@ -822,6 +861,55 @@ export default function ListingForm() {
               <Field id="city" label={<>Ciudad <span className="text-warning">*</span></>}><Input aria-invalid={fieldErrors['city'] ? 'true' : undefined} id="city" value={form.city} onChange={set('city')} autoComplete="address-level2" /></Field>{errLine('city')}
             </div>
             <Field id="legal" label={<>Representante legal <span className="text-warning">*</span></>}><Input aria-invalid={fieldErrors['legal'] ? 'true' : undefined} id="legal" value={form.legal} onChange={set('legal')} placeholder="Nombre completo" /></Field>{errLine('legal')}
+            <div className="rounded-card border border-line bg-white p-4">
+              <p className="text-[13px] font-semibold text-petrol">Representante legal</p>
+              <p className="mt-0.5 text-[12px] text-muted">Datos de la persona que firma en nombre de la empresa.</p>
+              <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                <Field id="rep_document" label="Documento del representante *"><Input aria-invalid={fieldErrors['rep_document'] ? 'true' : undefined} id="rep_document" value={form.representative.document} onChange={setRep('document')} placeholder="Cédula / pasaporte" /></Field>{errLine('rep_document')}
+                <Field id="rep_nationality" label="Nacionalidad *"><Input aria-invalid={fieldErrors['rep_nationality'] ? 'true' : undefined} id="rep_nationality" value={form.representative.nationality} onChange={setRep('nationality')} placeholder="Colombiana" /></Field>{errLine('rep_nationality')}
+                <Field id="rep_role" label="Cargo"><Input id="rep_role" value={form.representative.role} onChange={setRep('role')} placeholder="Representante legal" /></Field>
+                <Field id="rep_email" label="Email del representante (opcional)"><Input id="rep_email" type="email" value={form.representative.email} onChange={setRep('email')} placeholder="representante@empresa.com" /></Field>
+              </div>
+            </div>
+
+            <div className="rounded-card border border-[#cfdcd9] bg-white p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="text-[13px] font-semibold text-petrol">UBOs · beneficiarios finales</p>
+                  <p className="mt-0.5 text-[12px] text-muted">Personas con participación o control. Deben sumar 100 %.</p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" onClick={setUboSoleOwner} className="rounded-full border border-line-strong px-3 py-1.5 text-[12px] font-semibold text-petrol hover:border-petrol">Soy el propietario único (100 %)</button>
+                  <button type="button" onClick={addUbo} className="rounded-full bg-petrol px-3 py-1.5 text-[12px] font-semibold text-white">+ Añadir UBO</button>
+                </div>
+              </div>
+              {form.ubos.length === 0 ? (
+                <p className="mt-3 rounded-lg bg-inset p-3 text-[12px] text-muted">Aún no hay UBOs. Usa “Añadir UBO” o el botón de propietario único.</p>
+              ) : (
+                <div className="mt-3 grid gap-3">
+                  {form.ubos.map((u, i) => (
+                    <div key={i} className="rounded-lg border border-line p-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-[12px] font-semibold text-petrol">UBO {i + 1}</p>
+                        <button type="button" onClick={() => removeUbo(i)} className="text-[12px] font-semibold text-danger underline">Quitar</button>
+                      </div>
+                      <div className="mt-2 grid gap-3 sm:grid-cols-2">
+                        <Input value={u.name} onChange={(e) => updateUbo(i, 'name', e.target.value)} placeholder="Nombre completo" aria-label="Nombre del UBO" />
+                        <Input value={u.document} onChange={(e) => updateUbo(i, 'document', e.target.value)} placeholder="Documento" aria-label="Documento del UBO" />
+                        <Input value={u.nationality} onChange={(e) => updateUbo(i, 'nationality', e.target.value)} placeholder="Nacionalidad" aria-label="Nacionalidad del UBO" />
+                        <Input value={u.ownership} onChange={(e) => updateUbo(i, 'ownership', e.target.value.replace(/[^\d.]/g, ''))} placeholder="Participación %" inputMode="decimal" aria-label="Participación del UBO" />
+                      </div>
+                      <label className="mt-2 flex items-center gap-2 text-[12px] text-soft">
+                        <input type="checkbox" checked={u.pep} onChange={(e) => updateUbo(i, 'pep', e.target.checked)} /> Persona expuesta políticamente (PEP)
+                      </label>
+                    </div>
+                  ))}
+                  <p className={`text-[12px] font-semibold ${Math.abs(uboSum - 100) <= 1 ? 'text-accent' : 'text-warning'}`}>Participación total: {uboSum} %</p>
+                </div>
+              )}
+              {errLine('ubos')}
+            </div>
+
             <label id="consent" className={`flex items-start gap-3 rounded-lg border p-3 text-[13px] text-soft ${fieldErrors.consent ? 'border-warning bg-warning-soft' : 'border-line'}`}>
               <input type="checkbox" checked={form.consent} onChange={set('consent')} className="mt-0.5 h-4 w-4 accent-[#103d40]" />
               <span>Acepto que inkuby me contacte por email o WhatsApp sobre esta solicitud y los siguientes pasos.</span>

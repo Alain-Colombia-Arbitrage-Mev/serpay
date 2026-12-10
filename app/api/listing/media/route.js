@@ -1,12 +1,15 @@
-// POST /api/listing/media — sube logo o banner de la empresa para la solicitud.
-import { cfEnv } from '../../../../lib/cf.js';
+// POST /api/listing/media — material promocional público en el bucket inkuby-marketing.
+// Los documentos sensibles siguen cifrados en inkuby-media (sin acceso público).
 import { json, ID_RE } from '../../../../lib/listing.js';
-import { storeMedia, readMedia } from '../../../../lib/portal/listing-media.js';
+import { putObject, publicObjectUrl } from '../../../../lib/portal/storage.js';
 
 export const dynamic = 'force-dynamic';
 
-const KINDS = { logo: 5 * 1024 * 1024, banner: 8 * 1024 * 1024 };
-const TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);
+const KINDS = {
+  logo: { max: 5 * 1024 * 1024, types: ['image/png', 'image/jpeg', 'image/webp'], ext: 'png' },
+  banner: { max: 8 * 1024 * 1024, types: ['image/png', 'image/jpeg', 'image/webp'], ext: 'png' },
+  video: { max: 60 * 1024 * 1024, types: ['video/mp4', 'video/webm', 'video/quicktime'], ext: 'mp4' },
+};
 
 export async function POST(request) {
   const form = await request.formData().catch(() => null);
@@ -16,36 +19,36 @@ export async function POST(request) {
   const file = form.get('file');
 
   if (!ID_RE.test(draftId)) return json({ ok: false, error: 'draft_invalido' }, 422);
-  if (!KINDS[kind]) return json({ ok: false, error: 'tipo_invalido', message: 'Solo aceptamos logo o banner.' }, 422);
+  const conf = KINDS[kind];
+  if (!conf) return json({ ok: false, error: 'tipo_invalido', message: 'Solo aceptamos logo, banner o vídeo.' }, 422);
   if (!file || typeof file === 'string') return json({ ok: false, error: 'archivo_requerido' }, 422);
-  if (!TYPES.has(file.type)) return json({ ok: false, error: 'formato_invalido', message: 'Aceptamos PNG, JPG o WebP.' }, 422);
-  if (file.size > KINDS[kind]) {
-    return json({ ok: false, error: 'archivo_grande', message: kind === 'logo' ? 'El logo no puede superar 5 MB.' : 'El banner no puede superar 8 MB.' }, 422);
+  if (!conf.types.includes(file.type)) {
+    return json({ ok: false, error: 'formato_invalido', message: kind === 'video' ? 'Aceptamos MP4, WebM o MOV.' : 'Aceptamos PNG, JPG o WebP.' }, 422);
+  }
+  if (file.size > conf.max) {
+    return json({ ok: false, error: 'archivo_grande', message: kind === 'video' ? 'El vídeo no puede superar 60 MB.' : kind === 'logo' ? 'El logo no puede superar 5 MB.' : 'El banner no puede superar 8 MB.' }, 422);
   }
 
   const id = crypto.randomUUID();
-  await storeMedia({ draftId, kind, id, bytes: new Uint8Array(await file.arrayBuffer()) });
+  const base = kind === 'video' ? 'videos' : 'media';
+  const key = `marketing/${base}/${draftId}/${kind}-${id}.${conf.ext}`;
+  await putObject(key, new Uint8Array(await file.arrayBuffer()), { bucket: 'MARKETING', contentType: file.type });
   return json({
     ok: true,
-    media: { id, kind, name: String(file.name || kind).slice(0, 120), size: file.size, content_type: file.type },
+    media: {
+      id,
+      kind,
+      name: String(file.name || kind).slice(0, 120),
+      size: file.size,
+      content_type: file.type,
+      url: publicObjectUrl(key),
+    },
   }, 201);
 }
 
-// GET interno para administración.
+// Los objetos de marketing son públicos: el GET redirige a su URL pública.
 export async function GET(request) {
-  const env = await cfEnv();
-  const admin = request.headers.get('x-admin-token');
-  if (!env.ADMIN_TOKEN || admin !== env.ADMIN_TOKEN) return json({ ok: false, error: 'no_autorizado' }, 401);
-  const url = new URL(request.url);
-  const draftId = url.searchParams.get('draft') || '';
-  const kind = url.searchParams.get('kind') || '';
-  const id = url.searchParams.get('id') || '';
-  if (!ID_RE.test(draftId) || !ID_RE.test(id) || !KINDS[kind]) return json({ ok: false, error: 'solicitud_invalida' }, 422);
-  try {
-    const bytes = await readMedia({ draftId, kind, id });
-    if (!bytes) return json({ ok: false, error: 'no_encontrado' }, 404);
-    return new Response(bytes, { headers: { 'Content-Type': 'application/octet-stream', 'Cache-Control': 'no-store' } });
-  } catch {
-    return json({ ok: false, error: 'no_encontrado' }, 404);
-  }
+  const key = new URL(request.url).searchParams.get('key') || '';
+  if (!/^marketing\//.test(key)) return json({ ok: false, error: 'solicitud_invalida' }, 422);
+  return Response.redirect(publicObjectUrl(key), 308);
 }

@@ -69,12 +69,27 @@ export async function POST(request) {
     real_estate: sanitizeRealEstate(d.real_estate),
     financial_profile: sanitizeFinancial(d.financial_profile),
     social: sanitizeSocial(d.social),
+    representative: sanitizeRepresentative(d.representative),
+    ubos: sanitizeUbos(d.ubos),
     media: sanitizeMedia(d.media),
     financial_skipped: d.financial_skipped === true || Object.keys(sanitizeFinancial(d.financial_profile)).length === 0,
     docs_skipped: Array.isArray(d.docs_skipped)
       ? d.docs_skipped.filter((k) => DOC_IDS.includes(String(k))).slice(0, 40).map(String)
       : [],
   };
+
+  if (!a.representative || String(a.representative.name || '').trim().length < 3 || String(a.representative.document || '').trim().length < 4 || String(a.representative.nationality || '').trim().length < 2) {
+    return json({ ok: false, error: 'representante', message: 'Completa el onboarding del representante legal: nombre, documento y nacionalidad.' }, 422);
+  }
+  if (!Array.isArray(a.ubos) || a.ubos.length === 0) {
+    return json({ ok: false, error: 'ubos', message: 'Indica al menos un UBO (beneficiario final) con su participación.' }, 422);
+  }
+  if (Array.isArray(a.ubos) && a.ubos.length > 0) {
+    const sum = a.ubos.reduce((acc, u) => acc + Number(u.ownership || 0), 0);
+    if (Math.abs(sum - 100) > 1) {
+      return json({ ok: false, error: 'ubos', message: `La participación de los UBOs debe sumar 100 % (suma ${sum} %).` }, 422);
+    }
+  }
 
   const isRealEstate = a.category === 'real-estate';
   const eligibility = checkEligibility({
@@ -263,16 +278,51 @@ function sanitizeMedia(raw) {
   if (!raw || typeof raw !== 'object') return out;
   for (const kind of ['logo', 'banner']) {
     const m = raw[kind];
-    if (m && typeof m === 'object' && ID_RE.test(String(m.id || ''))) {
-      out[kind] = { id: String(m.id), name: clean(m.name, 120), size: Number(m.size) || 0, content_type: clean(m.content_type, 80) };
+    if (m && typeof m === 'object' && ID_RE.test(String(m.id || '')) && /^https?:\/\//i.test(String(m.url || ''))) {
+      out[kind] = {
+        id: String(m.id),
+        name: clean(m.name, 120),
+        size: Number(m.size) || 0,
+        content_type: clean(m.content_type, 80),
+        url: clean(m.url, 500),
+      };
     }
   }
-  const video = clean(raw.video_url, 400);
-  if (video && /^https?:\/\//i.test(video)) {
+  const uploaded = raw.video && typeof raw.video === 'object' ? String(raw.video.url || '') : '';
+  const linked = clean(raw.video_url, 500);
+  const video = /^https?:\/\//i.test(uploaded) ? uploaded : /^https?:\/\//i.test(linked) ? linked : '';
+  if (video) {
     out.video_url = video;
-    out.video_provider = /youtu\.?be/i.test(video) ? 'youtube' : /vimeo/i.test(video) ? 'vimeo' : 'link';
+    out.video_provider = /youtu\.?be/i.test(video) ? 'youtube' : /vimeo/i.test(video) ? 'vimeo' : /r2\.dev/i.test(video) ? 'r2' : 'link';
+    if (uploaded) out.video = { url: video, name: clean(raw.video.name, 120), size: Number(raw.video.size) || 0, content_type: clean(raw.video.content_type, 80) };
   }
   return out;
+}
+
+function sanitizeRepresentative(raw) {
+  if (!raw || typeof raw !== 'object') return {};
+  const out = {};
+  for (const k of ['name', 'document', 'nationality', 'role', 'email', 'phone']) {
+    const v = clean(raw[k], 160);
+    if (v) out[k] = v;
+  }
+  return out;
+}
+
+function sanitizeUbos(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .slice(0, 10)
+    .map((u) => (u && typeof u === 'object'
+      ? {
+          name: clean(u.name, 160),
+          document: clean(u.document, 80),
+          nationality: clean(u.nationality, 80),
+          ownership: Math.round(Number(String(u.ownership ?? '').replace(/[^\d.]/g, '')) * 100) / 100 || 0,
+          pep: u.pep === true,
+        }
+      : null))
+    .filter((u) => u && u.name && u.document);
 }
 
 const FIN_STR = ['stage', 'business_model', 'plan_summary', 'use_of_funds', 'projection'];

@@ -20,8 +20,24 @@ export default function Filantropia() {
           </h1>
         </div>
         <p className="r">
-          En Brasil, inkuby colabora con Ser Especial, una asociación sin fines de lucro fundada en 2002. Ahora puedes <b>donar desde aquí</b>: inkuby recauda el aporte con NOWPayments y lo transfiere a la asociación.
+          En Brasil, inkuby colabora con Ser Especial, una asociación sin fines de lucro fundada en 2002 que ofrece <b>oportunidades profesionales a personas con capacidades reducidas</b>. Ahora puedes donar desde aquí: inkuby recauda el aporte con NOWPayments y lo transfiere a la asociación.
         </p>
+      </div>
+    </section>
+    <section className="ik-sec" style={{padding: "48px 0 8px"}}>
+      <div className="wrap">
+        <span className="ik-kicker">Conoce su trabajo</span>
+        <h2 className="ik-h2" style={{fontSize: "clamp(30px,3.4vw,42px)", marginTop: "10px"}}>Oportunidades reales para personas con capacidades reducidas.</h2>
+        <div style={{marginTop: "22px", borderRadius: "18px", overflow: "hidden", border: "1px solid var(--ik-line)", background: "#000"}}>
+          <video
+            controls
+            playsInline
+            preload="metadata"
+            style={{display: "block", width: "100%", maxHeight: "520px"}}
+            src="https://pub-6ced3f181a69453faa39a33f1c190a0f.r2.dev/WhatsApp%20Video%202026-12-01%20at%2011.06.27%20AM.mp4"
+          />
+        </div>
+        <p style={{marginTop: "10px", fontSize: "13px", color: "var(--ik-soft)"}}>Vídeo de SER ESPECIAL · alojado en el bucket público <b>inkuby-marketing</b>.</p>
       </div>
     </section>
     <section className="ik-sec inset" style={{padding: "64px 0"}}>
