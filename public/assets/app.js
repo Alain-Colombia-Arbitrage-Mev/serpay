@@ -169,7 +169,9 @@ const DEMO_LB=[
   const link=(href,text)=>'<a href="'+href+'" style="color:inherit;font-weight:700;text-decoration:underline">'+text+'</a>';
   const kb=[
     [/categor|acept|sector|real estate|digital|financier|colegio|cl[ií]nica|clinica|ong/i,'Trabajamos con seis categorías: <b>Real Estate</b> (5 % sobre capital desembolsado, con 2–4 etapas), <b>Productos digitales</b> (30 %), <b>Productos financieros</b> (8 %, por riesgo de crash) y <b>Colegios, Clínicas y ONG</b> con tarifa personalizada. Solo aceptamos proyectos con interés anual mínimo del 20 % y no aceptamos restaurantes o comida rápida independientes (solo cadenas de 2 o más locales). '+link('/pricing','Ver comisiones')],
-    [/comisi|fee|cu[aá]nto cobr|cu[aá]nto cuesta|precio|vale|presentar|listing|plan|starter|growth|enterprise/i,'Cobramos un <b>fee de ingreso neto</b> según el capital objetivo: <b>Starter US$5.000</b> (hard cap US$1M–5M), <b>Growth US$15.000</b> (US$5M–15M) y <b>Enterprise US$20.000</b> (US$15M–20M). Se paga una vez con NOWPayments; las comisiones de éxito se descuentan después, del desembolso efectivo. '+link('/presentar-proyecto','Presentar proyecto')],
+    [/filantrop|donaci|ser especial|brasil/i,'La filantropía está activa: puedes <b>donar a SER ESPECIAL (Brasil)</b> desde '+link('/filantropia','la página de Filantropía')+'. inkuby recauda la donación con NOWPayments y transfiere el aporte a la asociación. Desde US$5 y con confirmación por email si dejas tu correo.'],
+    [/dep[oó]sit|retir|rampa|wallet|saldo/i,'En las rampas de dinero cobramos <b>1,5 % al depositar</b> y <b>1,5 % al retirar</b>. En proyectos, el fee de ingreso se cobra además según el plan, y las comisiones por categoría se descuentan del desembolso efectivo: Real Estate 5 %, digitales 30 %, financieros 8 %; colegios, clínicas y ONG con tarifa personalizada. Si una ronda no alcanza su soft cap, se devuelve el 100 %, fee incluido.'],
+    [/comisi|fee|cu[aá]nto cobr|cu[aá]nto cuesta|precio|vale|presentar|listing|plan|starter|growth|enterprise/i,'Nuestros costos actuales: <b>fee de ingreso por proyecto</b> según el hard cap: Starter <b>US$5.000</b> (US$1M–5M), Growth <b>US$15.000</b> (US$5M–15M) y Enterprise <b>US$20.000</b> (US$15M–20M), cobrado neto con NOWPayments. Después, <b>comisión por categoría sobre el desembolso</b>: Real Estate 5 %, productos digitales 30 %, productos financieros 8 % y colegios/clínicas/ONG con tarifa personalizada. Depósito y retiro: 1,5 % cada uno. Si una ronda no alcanza el soft cap, se devuelve el 100 %, fee incluido. '+link('/pricing','Ver comisiones')+' · '+link('/presentar-proyecto','Presentar proyecto')],
     [/interes|inter[eé]s|rendimiento|20 ?%|retorno|anual/i,'El interés anual mínimo que aceptamos es del <b>20 %</b>. El plan de pago se calcula con tu <b>hard cap</b> (capital objetivo máximo). '+link('/presentar-proyecto','Calcular mi plan')],
     [/real estate|inmobili|tokeniz|rwa|inmueble|flipping|habitaci|apartamento|oficina|bodega|local/i,'Real Estate se tokeniza como RWA: pedimos tipo de inmueble (oficinas, casas, bodegas, consultorios, residencial, locales, mixto o terreno), unidades y habitaciones, avalúo, renta, ocupación, máximo de inversionistas, si harán flipping y el diseño del token: renta, fraccionamiento o flipping en <b>Ethereum o Bitcoin Lightning</b>. El KYC/KYB es obligatorio; el resto de documentos se puede subir después. '+link('/presentar-proyecto','Empezar')],
     [/runway|caja|burn|business plan|modelo financiero|mrr|arr|ltv|churn/i,'El runway es <b>caja disponible ÷ burn mensual</b>. Un fondo suele pedir 12–18 meses de operación o el siguiente hito de ingresos. En el formulario pedimos MRR/ARR, crecimiento, clientes, caja, burn, margen, CAC, LTV y churn; si aún no lo tienes claro, puedes omitirlo y compartirlo en privado. '+link('/presentar-proyecto','Completar modelo')],
@@ -196,9 +198,9 @@ const DEMO_LB=[
   function answer(q){
     const typing=say('<span class="ag-dots">Escribiendo…</span>','a');
     setTimeout(function(){
-      const p=projectAnswer(q);
       const hit=kb.find((r)=>r[0].test(q));
-      typing.innerHTML=p||(hit?hit[1]:'No tengo una respuesta exacta para eso todavía. Puedo ayudarte con: categorías aceptadas, comisiones (5 %/30 %/8 %), planes de pago (US$5.000/15.000/20.000), requisitos, runway, documentación, tokenización RWA o el registro. También puedes escribir a <b>hola@inkuby.com</b>.');
+      const p=hit?'':projectAnswer(q);
+      typing.innerHTML=hit?hit[1]:(p||'No tengo una respuesta exacta para eso todavía. Puedo ayudarte con: categorías aceptadas, comisiones (5 %/30 %/8 %), planes de pago (US$5.000/15.000/20.000), requisitos, runway, documentación, tokenización RWA o el registro. También puedes escribir a <b>hola@inkuby.com</b>. Temas: categorías, comisiones y planes, requisitos, runway, RWA, documentos, pagos, registro, donaciones y proyectos.');
       msgs.scrollTop=msgs.scrollHeight;
     },550);
   }
@@ -842,7 +844,7 @@ const INV_DEMO=[{"name":"Andrés M.","country":"Colombia","amount":2500,"project
     ['/remesas','Remesas','Envía dinero desde 1,2 %'],['/negocio','Cómo ganamos','Modelo de negocio y comisiones'],['/negocio#comisiones','Comisiones por operación','Venta, liberación de fondos y utilidades'],
     ['/vox-populi','Comercialización de proyectos','Ventas atribuidas y campañas'],['/tesoreria','Tesorería','Nuestro dinero, en vivo'],['/tecnologia','Tecnología','Blockchain, contratos y repositorio'],
     ['/safe','Smart wallet','Firmas, límites y recuperación'],['/economia-apps','Ingresos recurrentes','Economía de las apps por suscripción'],['/red','Comunidad','Programa de recomendación'],
-    ['/registro','Empezar','Crea tu cuenta en 2 minutos']];
+    ['/filantropia','Filantropía','Donaciones para Ser Especial · Brasil'],['/registro','Empezar','Crea tu cuenta en 2 minutos']];
   const so=document.getElementById('srch'),sb=document.getElementById('srch-btn');
   if(so&&sb){
     const inp=so.querySelector('input'),res=so.querySelector('.ik-search-res');

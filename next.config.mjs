@@ -8,8 +8,6 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/index.html', destination: '/', permanent: true },
-      // Filantropía desactivada temporalmente: el enlace se retiró del sitio.
-      { source: '/filantropia', destination: '/', permanent: false },
       { source: '/:page.html', destination: '/:page', permanent: true },
       // Red de seguridad: HTML cacheado antiguo pedía las fotos en .jpg (ahora son .webp)
       { source: '/assets/img/:file.jpg', destination: '/assets/img/:file.webp', permanent: false },

@@ -1,7 +1,9 @@
+import DonationForm from '@/components/DonationForm';
+
 // Generado desde se-pay-landing/filantropia.html por tools/html2jsx.py
 export const metadata = {
   title: "Filantropía — inkuby",
-  description: "Educación y empleo digno: inkuby colabora con Ser Especial en Brasil.",
+  description: "Donaciones para SER ESPECIAL (Brasil): inkuby recauda con NOWPayments y transfiere el importe a la asociación.",
 };
 
 export default function Filantropia() {
@@ -18,7 +20,7 @@ export default function Filantropia() {
           </h1>
         </div>
         <p className="r">
-          En Brasil, inkuby colabora con Ser Especial, una asociación sin fines de lucro fundada en 2002. Su equipo acompaña a personas con discapacidad desde la formación y la búsqueda de empleo hasta su incorporación al trabajo.
+          En Brasil, inkuby colabora con Ser Especial, una asociación sin fines de lucro fundada en 2002. Ahora puedes <b>donar desde aquí</b>: inkuby recauda el aporte con NOWPayments y lo transfiere a la asociación.
         </p>
       </div>
     </section>
@@ -32,30 +34,13 @@ export default function Filantropia() {
             una donación
           </h2>
           <p className="ik-p" style={{fontSize: "17px", maxWidth: "500px"}}>
-            Ser Especial prepara a personas con discapacidad para entrevistas y acompaña a trabajadores y empresas después de la contratación. Puedes comunicarte directamente con su equipo para apoyar esta labor.
+            Ser Especial prepara a personas con discapacidad para entrevistas y acompaña a trabajadores y empresas después de la contratación. Elige un importe y dona en cripto: el 100 % del aporte se transfiere a la asociación.
           </p>
           <p style={{marginTop: "22px"}}>
             <a className="ik-link" data-se="site" href="#" target="_blank" rel="noopener">Conocer la asociación ↗</a>
           </p>
         </div>
-        <div className="ik-donate-box">
-          <h3>Prepara tu aporte</h3>
-          <p style={{fontWeight: "700", fontSize: "15px", color: "var(--ik-petrol)"}} id="dn-l">Importe en dólares estadounidenses (USD)</p>
-          <div className="ik-amts" role="group" aria-labelledby="dn-l">
-            <button type="button" data-v="25" aria-pressed="true">25 USD</button>
-            <button type="button" data-v="50" aria-pressed="false">50 USD</button>
-            <button type="button" data-v="100" aria-pressed="false">100 USD</button>
-            <button type="button" data-v="" aria-pressed="false">Otro importe</button>
-          </div>
-          <div className="ik-field" id="dn-other" hidden>
-            <label htmlFor="dn-amt">Otro importe (USD)</label>
-            <input id="dn-amt" inputMode="decimal" placeholder="Por ejemplo, 250" />
-          </div>
-          <p style={{fontSize: "15px", color: "var(--ik-soft)", marginBottom: "18px"}}>
-            Se abrirá un mensaje en portugués para que lo revises y envíes. La asociación te indicará cómo completar la donación.
-          </p>
-          <a className="btn btn-lime" id="dn-go" href="#" target="_blank" rel="noopener">Consultar por WhatsApp ↗</a>
-        </div>
+        <DonationForm />
       </div>
     </section>
     <section className="ik-sec" style={{padding: "64px 0"}}>
