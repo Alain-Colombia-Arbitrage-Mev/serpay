@@ -1758,3 +1758,17 @@ textarea[aria-invalid="true"]{
   border-color:#b3261e !important;
   box-shadow:0 0 0 3px rgba(179,38,30,.14);
 }
+
+/* Agente: widgets flotantes ocultos mientras el chat está a la vista */
+.ag-dots{opacity:.65;font-size:13px}
+body.agente-activo .ik-inv-float,
+body.agente-activo .comm{
+  opacity:0!important;
+  transform:translateY(16px);
+  pointer-events:none!important;
+  transition:opacity .25s ease,transform .25s ease;
+}
+@media (max-width:640px){
+  .chat{height:auto;max-height:560px}
+  .msgs{min-height:230px;max-height:330px}
+}

@@ -162,32 +162,56 @@ const DEMO_LB=[
   document.querySelectorAll('#simulador input').forEach(el=>el.addEventListener('input',calc));calc();
 })();
 
-/* Agente inkuby (demo con respuestas predefinidas) */
+/* Agente inkuby · respuestas guiadas sobre categorías, planes, requisitos y proyectos */
 (function(){
   const msgs=document.getElementById('msgs');if(!msgs)return;
-  const say=(t,who)=>{const d=document.createElement('div');d.className='m '+who;d.innerHTML=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight};
+  const say=(t,who)=>{const d=document.createElement('div');d.className='m '+who;d.innerHTML=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
+  const link=(href,text)=>'<a href="'+href+'" style="color:inherit;font-weight:700;text-decoration:underline">'+text+'</a>';
   const kb=[
-    [/cobra|comisi|fee|cuota|costo|precio/i,'Al depositar cobramos <b>1,5 %</b> y al retirar <b>1,5 %</b>. En proyectos: <b>2 % anual</b> de administración y <b>20 % del excedente</b> solo si superas el 8 % anual. El proyecto paga una comisión de desembolso de 3 %. Si una ronda no alcanza su soft cap, te devolvemos el 100 %, fee incluido. Todo está en la página Cómo ganamos.'],
-    [/riesgo|perder|seguro|garant/i,'Son participaciones de <b>alto riesgo</b>: un proyecto puede rendir menos de lo esperado o fracasar, y podrías perder parte o todo tu capital. Por eso cada ficha muestra el nivel de riesgo, los supuestos y la contabilidad completa. La regla de oro: diversifica y aporta solo lo que puedas permitirte perder.'],
-    [/retir|salir|liquidez|vender|antes/i,'Tu capital queda comprometido durante el plazo del proyecto. Si necesitas salir antes, puedes vender tus tokens en el <b>mercado secundario</b> (0,75 % por operación), siempre que haya un comprador interesado.'],
-    [/vox|populi|campa|promo|marketing/i,'<b>Vox Populi</b> es nuestro programa de marketing de comunidad. Cada proyecto aprobado paga US$15.000 y el 40 % (US$6.000) se reparte en la comunidad, en garantía on-chain: cobras por cada acción verificada: contenido, personas registradas y eventos. Además ganas hasta 5 niveles sobre la actividad de tu equipo (10 %, 6 %, 4 %, 3 % y 2 %). En proyectos tokenizados nunca se paga por el monto aportado.'],
-    [/red|refer|nivel|ganar|invit|rango/i,'Vox Populi te paga por tres caminos y <b>no necesitas aportar</b>: 1) hasta el 18 % del ingreso neto de cada suscripción a nuestras apps (5 niveles: 18, 7, 5, 3 y 2 %), y 2) hasta el 15 % del success fee que inkuby cobra cuando los aportes de tu comunidad generan ganancias (15, 6, 4, 3 y 2 %), y 3) un bonus del 50 % del excedente de inkuby Quant sobre 39 % (20, 12, 8, 6 y 4 %). Todo se paga al instante en USDC, y inkuby se reserva su parte antes de repartir. Nunca pagamos sobre el dinero depositado. Rangos: Conector, Comunidad, Esmeralda, Rubí, Diamante y Embajador Corona.'],
-    [/token/i,'Un token representa una fracción de los derechos económicos del proyecto. Queda en tu wallet y el contrato te envía automáticamente tu parte de cada distribución en USDC.'],
-    [/m[ií]nimo|cu[aá]nto necesito|empezar/i,'Puedes empezar desde <b>US$100</b> según el proyecto. La cuenta Explorador es gratis.'],
-    [/contab|transparen|audit|hash/i,'Cada ingreso, gasto y distribución se registra en blockchain con un hash verificable, y auditores externos revisan cada proyecto cada trimestre. Puedes verlo en la sección Transparencia de cada ficha.'],
-    [/trading|ea|bot|algoritm|forex|quant|multisig|safe/i,'inkuby Quant es opcional y opera desde tu propia <b>Safe multisig</b> en Avalanche. El reparto anual va en este orden: <b>tú cobras primero</b> hasta 30 % anual; después inkuby cobra 30 % sobre ese 30 % (9 puntos); lo que supere 39 % se divide 50 % para inkuby y 50 % como bonus para la comunidad Vox Populi. Sin cuota de administración. Límites: 1 % de riesgo por operación, −3 % diario, freno a −15 %. El 30 % es un objetivo, no una garantía: es operación cripto de alto riesgo.'],
-    [/cr[eé]dito|prest|lending|borrow|pr[eé]stamo|tarjeta|remesa/i,'Puedes prestar en dos pools. <b>Tarjeta inkuby:</b> recibes 15 % anual; los titulares pagan 1,8 % mensual y están evaluados en buró y con garantía. <b>Empresas de remesas:</b> recibes 1,3 % mensual (≈15,6 % anual); las empresas pagan 2,7 % mensual por liquidez de corto plazo y inkuby toma el resto. Ambos pools tienen fondo de protección y el respaldo del capital de inkuby. No es un depósito bancario: si las pérdidas superan esas protecciones, podrías recibir menos.'],
-    [/remesa|enviar dinero|env[ií]o|transfer/i,'Las remesas de inkuby cuestan desde <b>1,2 %</b>: EE. UU. 1,2 %, Colombia 1,9 %, Brasil 2,2 %, Asia 2,5 % y resto del mundo 3,5 %, con un mínimo por envío. La comisión no depende del tipo de cambio: la cotización es la del mercado, sin recargo. Prueba la calculadora en la página de Remesas.'],
-    [/tesorer|okx|nuestro dinero/i,'La tesorería de inkuby es dinero propio (las comisiones que cobramos) y se opera en OKX solo en BTC/USD y AVAX/USD. En la página de Tesorería ves cada posición y cada resultado, leídos del exchange con una clave de solo lectura. Nunca operamos con dinero de clientes.'],
-    [/lanzar|aplicar|mi proyecto|fundador|revisi[oó]n/i,'Para lanzar tu proyecto en inkuby pagas <b>US$15.000</b>: nuestro agente experto revisa negocio, runway y finanzas, con informe completo aunque no se apruebe. Si se aprueba, sin costo adicional, mejoramos el proyecto, la landing, los anuncios y las redes, activamos un bot de atención 24/7 y hacemos 4 campañas por email y WhatsApp a un mínimo de 100.000 personas con permiso.'],
+    [/categor|acept|sector|real estate|digital|financier|colegio|cl[ií]nica|clinica|ong/i,'Trabajamos con seis categorías: <b>Real Estate</b> (5 % sobre capital desembolsado, con 2–4 etapas), <b>Productos digitales</b> (30 %), <b>Productos financieros</b> (8 %, por riesgo de crash) y <b>Colegios, Clínicas y ONG</b> con tarifa personalizada. Solo aceptamos proyectos con interés anual mínimo del 20 % y no aceptamos restaurantes o comida rápida independientes (solo cadenas de 2 o más locales). '+link('/pricing','Ver comisiones')],
+    [/comisi|fee|cu[aá]nto cobr|precio|plan|starter|growth|enterprise/i,'Cobramos un <b>fee de ingreso neto</b> según el capital objetivo: <b>Starter US$5.000</b> (hard cap US$1M–5M), <b>Growth US$15.000</b> (US$5M–15M) y <b>Enterprise US$20.000</b> (US$15M–20M). Se paga una vez con NOWPayments; las comisiones de éxito se descuentan después, del desembolso efectivo. '+link('/presentar-proyecto','Presentar proyecto')],
+    [/interes|inter[eé]s|rendimiento|20 ?%|retorno|anual/i,'El interés anual mínimo que aceptamos es del <b>20 %</b>. El plan de pago se calcula con tu <b>hard cap</b> (capital objetivo máximo). '+link('/presentar-proyecto','Calcular mi plan')],
+    [/real estate|inmobili|tokeniz|rwa|inmueble|flipping|habitaci|apartamento|oficina|bodega|local/i,'Real Estate se tokeniza como RWA: pedimos tipo de inmueble (oficinas, casas, bodegas, consultorios, residencial, locales, mixto o terreno), unidades y habitaciones, avalúo, renta, ocupación, máximo de inversionistas, si harán flipping y el diseño del token: renta, fraccionamiento o flipping en <b>Ethereum o Bitcoin Lightning</b>. El KYC/KYB es obligatorio; el resto de documentos se puede subir después. '+link('/presentar-proyecto','Empezar')],
+    [/runway|caja|burn|business plan|modelo financiero|mrr|arr|ltv|churn/i,'El runway es <b>caja disponible ÷ burn mensual</b>. Un fondo suele pedir 12–18 meses de operación o el siguiente hito de ingresos. En el formulario pedimos MRR/ARR, crecimiento, clientes, caja, burn, margen, CAC, LTV y churn; si aún no lo tienes claro, puedes omitirlo y compartirlo en privado. '+link('/presentar-proyecto','Completar modelo')],
+    [/document|kyc|kyb|papel|escritura|aval[uú]o/i,'Para cobrar solo exigimos el <b>KYC/KYB</b>. Los demás documentos (escritura, avalúo, estados financieros, business plan, proyecciones) se pueden omitir; un analista los solicita en privado o después. '+link('/presentar-proyecto','Ver el formulario')],
+    [/pago|pagar|nowpayments|factura|comprobante|cripto|lightning|ethereum/i,'El pago se hace con <b>NOWPayments</b> por el valor exacto del plan, sin sumarle comisiones de la pasarela (las asume inkuby). Al confirmarse te enviamos por email un <b>comprobante de pago</b> con los datos del emisor (VANDERCORE S.A.S, NIT 902085630-7). '+link('/presentar-proyecto','Ir al pago')],
+    [/registro|registr|mi cuenta/i,'Puedes registrarte como <b>persona, empresa, colegio, clínica u ONG</b>. Pedimos datos internacionales (identificación fiscal, dirección, ciudad, código postal) y contacto por email, WhatsApp y Telegram. '+link('/registro','Registrarme')],
+    [/riesgo|perder|garant|seguro/i,'Son inversiones de alto riesgo: un proyecto puede rendir menos de lo esperado o fracasar, y podrías perder capital. Cada ficha muestra riesgo, supuestos y contabilidad. Diversifica y aporta solo lo que puedas permitirte perder. '+link('/proyectos','Ver proyectos')],
+    [/qui[eé]nes son|equipo|empresa|inkuby es|qui[eé]n es/i,'inkuby es una plataforma de financiamiento de proyectos con fichas claras, tokenización y comisiones basadas en resultados. '+link('/negocio','Así ganamos')],
+    [/contacto|hablar|email|correo|whatsapp|telegram|soporte/i,'Escríbenos a <b>hola@inkuby.com</b> o únete a la comunidad desde el botón <b>Comunidad</b> (WhatsApp, Telegram, Discord). También puedes registrarte en '+link('/registro','/registro')+'.'],
+    [/proyecto|oportunidad|invertir|ronda|cat[aá]logo/i,'En el catálogo ves cada proyecto con su soft cap, hard cap, plazo y ficha de riesgo. Pregúntame por un proyecto por su nombre y te doy el resumen. '+link('/proyectos','Ver catálogo')],
+    [/gracias|genial|perfecto|listo/i,'¡Con gusto! Si quieres, te explico comisiones, los planes de presentación o cómo tokenizar un proyecto.'],
+    [/hola|buenas|hey|qu[eé] tal/i,'Hola 👋 Soy el Agente inkuby. Puedo explicarte las categorías, comisiones, planes de pago, requisitos, runway, RWA y los proyectos del catálogo. ¿Qué quieres saber?']
   ];
-  function answer(q){
-    const hit=kb.find(([r])=>r.test(q));
-    setTimeout(()=>say(hit?hit[1]:'Buena pregunta. Puedo explicarte comisiones, riesgos, liquidez, tokens, contabilidad o el programa Vox Populi. ¿Sobre cuál quieres saber más?','a'),500);
+  function projectAnswer(q){
+    const list=(typeof window!=='undefined'&&Array.isArray(window.PROJECTS))?window.PROJECTS:[];
+    if(!list.length)return '';
+    const norm=(x)=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    const words=norm(q).split(/[^a-z0-9]+/).filter((w)=>w.length>3);
+    if(!words.length)return '';
+    const hit=list.find((p)=>words.some((w)=>norm(p.name+' '+(p.sector||'')+' '+(p.summary||'')).includes(w)));
+    if(!hit)return '';
+    return '<b>'+hit.name+'</b> · '+(hit.sector||'')+'<br>'+String(hit.summary||'').slice(0,220)+' '+link('/proyecto?p='+hit.slug,'Ver ficha del proyecto');
   }
-  say('Hola, soy el <b>Agente inkuby</b>. Te explico cualquier proyecto, sus números y sus riesgos antes de que decidas. ¿Qué quieres saber?','a');
-  document.getElementById('sugg').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){say(e.target.textContent,'u');answer(e.target.textContent)}});
-  document.getElementById('chatf').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('chati');const q=i.value.trim();if(!q)return;say(q.replace(/</g,'&lt;'),'u');i.value='';answer(q)});
+  function answer(q){
+    const typing=say('<span class="ag-dots">Escribiendo…</span>','a');
+    setTimeout(function(){
+      const p=projectAnswer(q);
+      const hit=kb.find((r)=>r[0].test(q));
+      typing.innerHTML=p||(hit?hit[1]:'No tengo una respuesta exacta para eso todavía. Puedo ayudarte con: categorías aceptadas, comisiones (5 %/30 %/8 %), planes de pago (US$5.000/15.000/20.000), requisitos, runway, documentación, tokenización RWA o el registro. También puedes escribir a <b>hola@inkuby.com</b>.');
+      msgs.scrollTop=msgs.scrollHeight;
+    },550);
+  }
+  say('Hola, soy el <b>Agente inkuby</b>. Te explico las categorías, comisiones, planes y requisitos de un proyecto antes de que decidas. ¿Qué quieres saber?','a');
+  const sugg=document.getElementById('sugg');
+  if(sugg)sugg.addEventListener('click',function(e){if(e.target.tagName==='BUTTON'){say(e.target.textContent,'u');answer(e.target.textContent)}});
+  const chatf=document.getElementById('chatf');
+  if(chatf)chatf.addEventListener('submit',function(e){e.preventDefault();const i=document.getElementById('chati');const q=i.value.trim();if(!q)return;say(q.replace(/</g,'&lt;'),'u');i.value='';answer(q)});
+  /* Evita que las tarjetas flotantes tapen el chat mientras el agente está en pantalla. */
+  const agente=document.getElementById('agente');
+  if(agente&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){entries.forEach(function(en){document.body.classList.toggle('agente-activo',en.isIntersecting)})},{threshold:0.25}).observe(agente);
+  }
 })();
 
 /* Menú móvil */

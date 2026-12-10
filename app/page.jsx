@@ -444,10 +444,10 @@ export default function Home() {
             </div>
             <div className="msgs" id="msgs"></div>
             <div className="sugg" id="sugg">
-              <button>¿Cuánto cobra inkuby?</button>
-              <button>¿Qué riesgos tiene?</button>
-              <button>¿Puedo retirar antes?</button>
-              <button>¿Cómo funciona Vox Populi?</button>
+              <button>¿Qué categorías aceptan?</button>
+              <button>¿Cuánto cuesta presentar un proyecto?</button>
+              <button>¿Qué es el runway?</button>
+              <button>¿Cómo tokenizan un inmueble?</button>
             </div>
             <form id="chatf">
               <input id="chati" placeholder="Escribe tu pregunta…" autoComplete="off" />
