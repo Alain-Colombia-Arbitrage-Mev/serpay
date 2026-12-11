@@ -1,0 +1,5 @@
+Fotos de inversionistas reales que autorizaron aparecer en inkuby.com.
+Formato: JPG o WebP cuadrado, mínimo 160x160. Nombre de archivo sin espacios (ej. andres-m.jpg).
+Cada foto se referencia en ../investors.json:
+[{"name":"Andrés M.","country":"Colombia","flag":"🇨🇴","amount":2500,"project":"Parque Solar Atacama II","at":"2026-12-07T15:30:00Z","photo":"/assets/inversionistas/andres-m.jpg"}]
+Solo aportes confirmados. Si el archivo está vacío ([]), el sitio muestra los perfiles DEMO sin fotos.
