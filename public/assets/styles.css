@@ -1792,3 +1792,16 @@ body.floats-hidden .comm{display:none!important}
 .vp-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:13px;height:13px;border-radius:50%;background:#ccf36b;border:2px solid #103d40;box-shadow:0 0 0 2px rgba(204,243,107,.25)}
 .vp-range::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#ccf36b;border:2px solid #103d40}
 .vp-range:focus-visible{outline:2px solid #ccf36b;outline-offset:2px}
+
+/* Riesgo con contexto: tarjetas sobrias y tranquilas */
+.ik-risks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:32px}
+.ik-risk{background:#fff;border:1px solid var(--ik-line);border-radius:18px;padding:22px;transition:border-color .2s,box-shadow .2s}
+.ik-risk:hover{border-color:#AFBFBB;box-shadow:0 18px 40px -30px rgba(16,61,64,.45)}
+.ik-risk-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ik-risk-ic{display:inline-flex;width:34px;height:34px;flex:none;align-items:center;justify-content:center;border-radius:11px;background:var(--ik-inset);color:var(--ik-petrol)}
+.ik-risk b{display:block;font-size:18px;font-weight:600;color:var(--ik-petrol);margin:0}
+.ik-risk p{font-size:14.5px;line-height:1.55;color:var(--ik-soft);margin:0}
+.ik-risks-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px}
+.ik-risks-chip{font-size:13px;color:var(--ik-soft)}
+.ik-risks-foot{margin-top:18px;max-width:920px;font-size:12.5px;line-height:1.6;color:var(--ik-mute)}
+@media (max-width:820px){.ik-risks{grid-template-columns:1fr}}

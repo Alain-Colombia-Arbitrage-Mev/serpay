@@ -460,31 +460,60 @@ export default function Home() {
     {/* RIESGOS */}
     <section className="ik-sec" id="riesgos" style={{paddingTop: "24px"}}>
       <div className="wrap">
-        <h2 className="ik-h2 reveal" style={{fontSize: "clamp(34px,3.6vw,44px)"}}>
-          Conoce los riesgos.
+        <span className="eyebrow">Riesgo con contexto</span>
+        <h2 className="ik-h2 reveal" style={{fontSize: "clamp(34px,3.6vw,44px)", marginTop: "10px"}}>
+          Decide con información.
           <br />
-          Decide con contexto.
+          Sin sorpresas.
         </h2>
+        <p className="ik-p reveal" style={{maxWidth: "660px", marginTop: "12px"}}>
+          No escondemos el riesgo: lo mostramos con reglas, números y salidas claras. Así la decisión es tuya, a tu ritmo y con el contexto completo.
+        </p>
         <div className="ik-risks">
           <div className="ik-risk reveal">
-            <b>Puedes perder capital</b>
-            <p>
-              El desempeño puede ser inferior al previsto. Puedes perder parte o todo el capital aportado.
-            </p>
+            <div className="ik-risk-head">
+              <span className="ik-risk-ic" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3 20 6v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="M9 12l2 2 4-4"/></svg>
+              </span>
+              <b>Cada proyecto, su perfil</b>
+            </div>
+            <p>Nivel de riesgo, reglas de entrada y salida y factores clave en una misma ficha. Compara antes de decidir.</p>
           </div>
           <div className="ik-risk reveal">
-            <b>Liquidez limitada</b>
-            <p>
-              Tu capital queda comprometido durante el plazo. Vender antes depende de que exista un comprador.
-            </p>
+            <div className="ik-risk-head">
+              <span className="ik-risk-ic" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-5 3 3 5-7"/></svg>
+              </span>
+              <b>Tu capital busca rendimiento</b>
+            </div>
+            <p>Trabajamos para generar valor. Los resultados no están garantizados y el valor de tu participación puede variar con el desempeño del proyecto.</p>
           </div>
           <div className="ik-risk reveal">
-            <b>Diversifica</b>
-            <p>
-              Reparte entre varios proyectos y no concentres una parte relevante de tu patrimonio en esta clase de activos.
-            </p>
+            <div className="ik-risk-head">
+              <span className="ik-risk-ic" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+              <b>Liquidez con calendario</b>
+            </div>
+            <p>Conoces el plazo desde el inicio. Si quieres salir antes, el mercado secundario depende de encontrar contraparte y de las condiciones de la ficha.</p>
+          </div>
+          <div className="ik-risk reveal">
+            <div className="ik-risk-head">
+              <span className="ik-risk-ic" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 18 9 5 9-5"/></svg>
+              </span>
+              <b>Diversificar suma calma</b>
+            </div>
+            <p>Reparte entre varios proyectos y evita concentrar una parte importante de tu patrimonio en una sola decisión.</p>
           </div>
         </div>
+        <div className="ik-risks-cta">
+          <a href="/proyectos" className="btn btn-lime">Ver proyectos y comparar perfiles <span className="arrow">→</span></a>
+          <span className="ik-risks-chip">Ficha con supuestos · Reglas de salida · Contabilidad visible</span>
+        </div>
+        <p className="ik-risks-foot">
+          Invertir conlleva riesgo, incluida la posible pérdida del capital aportado. Esta información no constituye asesoramiento financiero personalizado: revisa la ficha y los documentos de cada proyecto antes de decidir.
+        </p>
       </div>
     </section>
     {/* FAQ */}
