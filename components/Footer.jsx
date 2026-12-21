@@ -53,7 +53,7 @@ export default function Footer() {
           <div>
             <h4>Confianza y legal</h4>
             <a href="/confianza">Centro de confianza</a>
-            <a href="/confianza#regulacion">Estado regulatorio</a>
+            <a href="/legal">Estado regulatorio</a>
             <a href="/confianza#seguridad">Cómo reconocer a inkuby</a>
             {legal.map((l) => (
               <a href={l.href} key={l.href}>{l.label}</a>
