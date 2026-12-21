@@ -14,22 +14,22 @@ export default function Proyecto() {
     <section id="final" className="cta-end">
       <div className="wrap">
         <div className="card cta-card reveal">
-          <span className="eyebrow">Las rondas tienen cupo</span>
+          <span className="eyebrow">Rondas con hard cap</span>
           <h2>
             Cuando llega al hard cap,
             <br />
             <em>la ronda se cierra.</em>
           </h2>
           <p className="lead">
-            No es una táctica: es una regla escrita en el contrato. Déjanos tu contacto y te avisamos de esta ronda y de las próximas.
+            El límite está escrito en el contrato desde el primer día. Déjanos tu contacto y te avisamos cuando abra una ronda, sin compromiso de aportar.
           </p>
           <div className="cta-row">
-            <a href="registro.html?goal=proyectos" className="btn btn-lime btn-lg">Avisarme de esta ronda →</a>
+            <a href="/registro?goal=proyectos" className="btn btn-lime btn-lg">Avisarme de esta ronda →</a>
             <a href="/proyectos" className="btn btn-ghost btn-lg">Ver otros proyectos</a>
           </div>
           <ul className="cta-trust">
-            <li>2 minutos</li>
             <li>Sin compromiso de aportar</li>
+            <li>Identidad verificada por un proveedor KYC</li>
             <li>Tú eliges canal y frecuencia</li>
           </ul>
         </div>

@@ -1,7 +1,7 @@
 // Generado desde se-pay-landing/trading.html por tools/html2jsx.py
 export const metadata = {
   title: "inkuby Quant — inkuby",
-  description: "Trading algorítmico cripto opcional desde tu propia wallet multisig, con terminal transparente de ganancias y pérdidas.",
+  description: "Trading algorítmico cripto opcional desde una wallet multisig a tu nombre, con terminal transparente de ganancias y pérdidas.",
 };
 
 export default function Trading() {
@@ -15,15 +15,15 @@ export default function Trading() {
           {" inkuby Quant · fondo de trading algorítmico cripto"}
         </span>
         <h1 className="page-title">
-          Primero tu 30 %.
+          Si el bot no rinde,
           <br />
-          <em>Después cobramos nosotros.</em>
+          <em>inkuby no cobra.</em>
         </h1>
         <p className="lead" style={{margin: "0 auto"}}>
-          inkuby Quant opera criptoactivos 24/7 con reglas de riesgo que nadie puede saltarse. El objetivo es pagarte 30 % anual, y el orden del reparto está escrito en el contrato: tú cobras primero, inkuby solo gana si tú llegas a tu 30 %.
+          inkuby Quant opera criptoactivos 24/7 desde una wallet multisig a tu nombre, con un freno automático de pérdidas. El contrato fija el orden del reparto: el resultado hasta un objetivo de 30 % anual es tuyo, e inkuby solo cobra sobre lo que pase de ahí. El objetivo no es una promesa: en un año malo puedes perder capital.
         </p>
         <div style={{display: "flex", gap: "12px", justifyContent: "center", marginTop: "34px", flexWrap: "wrap"}}>
-          <a href="registro.html?goal=quant" className="btn btn-lime">Activar inkuby Quant →</a>
+          <a href="/registro?goal=quant" className="btn btn-lime">Activar inkuby Quant →</a>
           <a href="#reparto" className="btn btn-ghost">Ver cómo se reparte</a>
         </div>
         <p className="fine" style={{marginTop: "22px", color: "var(--amber)"}}>
@@ -455,13 +455,13 @@ export default function Trading() {
           <h2>
             Tú cobras primero.
             <br />
-            <em>Nosotros, solo si llegas al 30 %.</em>
+            <em>Nosotros, solo sobre lo que pase de tu objetivo.</em>
           </h2>
           <p className="lead">
             Si prefieres un socio que gane contigo y no a costa tuya, empieza por conocer tu Safe y los límites del bot. Te escribimos cuando haya cupo.
           </p>
           <div className="cta-row">
-            <a href="registro.html?goal=quant" className="btn btn-lime btn-lg">Quiero activar inkuby Quant →</a>
+            <a href="/registro?goal=quant" className="btn btn-lime btn-lg">Quiero activar inkuby Quant →</a>
             <a href="/safe" className="btn btn-ghost btn-lg">Cómo se protege mi dinero</a>
           </div>
           <ul className="cta-trust">

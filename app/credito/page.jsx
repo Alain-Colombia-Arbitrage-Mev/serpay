@@ -443,7 +443,7 @@ export default function Credito() {
             Para quienes quieren un retorno claro y saber exactamente a quién le prestan: titulares de la tarjeta o empresas de remesas. Te avisamos cuando haya cupo.
           </p>
           <div className="cta-row">
-            <a href="registro.html?goal=credito" className="btn btn-lime btn-lg">Quiero prestar y ganar intereses →</a>
+            <a href="/registro?goal=credito" className="btn btn-lime btn-lg">Quiero prestar y ganar intereses →</a>
             <a href="/credito#pedir" className="btn btn-ghost btn-lg">Quiero mi línea de crédito</a>
           </div>
           <ul className="cta-trust">

@@ -245,7 +245,7 @@ export default function EconomiaApps() {
             Si quieres ser parte de la comunidad que recomienda estas apps, tu código Vox Populi llega con tu acceso.
           </p>
           <div className="cta-row">
-            <a href="registro.html?goal=vox" className="btn btn-lime btn-lg">Obtener mi código Vox Populi →</a>
+            <a href="/registro?goal=vox" className="btn btn-lime btn-lg">Obtener mi código Vox Populi →</a>
           </div>
           <ul className="cta-trust">
             <li>2 minutos</li>

@@ -41,7 +41,7 @@ export default function Red() {
             </div>
           </div>
           <div style={{display: "flex", gap: "12px", justifyContent: "center", marginTop: "30px", flexWrap: "wrap"}}>
-            <a href="registro.html?goal=vox" className="btn btn-lime">Obtener mi código ⇄</a>
+            <a href="/registro?goal=vox" className="btn btn-lime">Obtener mi código ⇄</a>
             <a href="#simulador" className="btn btn-ghost">Calcular mis ingresos</a>
           </div>
         </div>
@@ -727,7 +727,7 @@ export default function Red() {
             Vox Populi es para quienes comparten lo que les funciona. Tu código llega con tu acceso, sin aportar un dólar.
           </p>
           <div className="cta-row">
-            <a href="registro.html?goal=vox" className="btn btn-lime btn-lg">Obtener mi código Vox Populi →</a>
+            <a href="/registro?goal=vox" className="btn btn-lime btn-lg">Obtener mi código Vox Populi →</a>
             <a href="/red#simulador" className="btn btn-ghost btn-lg">Calcular mis ingresos</a>
           </div>
           <ul className="cta-trust">

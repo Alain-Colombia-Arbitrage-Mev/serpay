@@ -585,7 +585,7 @@ export default function Tecnologia() {
             Cuéntanos qué te interesa y te escribimos solo para eso, por el canal y con la frecuencia que elijas.
           </p>
           <div className="cta-row">
-            <a href="registro.html?goal=explorar" className="btn btn-lime btn-lg">Empezar en 2 minutos →</a>
+            <a href="/registro?goal=explorar" className="btn btn-lime btn-lg">Empezar en 2 minutos →</a>
             <a href="/safe" className="btn btn-ghost btn-lg">Cómo funciona la multisig</a>
           </div>
           <ul className="cta-trust">

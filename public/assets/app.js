@@ -168,6 +168,7 @@ const DEMO_LB=[
   const say=(t,who)=>{const d=document.createElement('div');d.className='m '+who;d.innerHTML=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
   const link=(href,text)=>'<a href="'+href+'" style="color:inherit;font-weight:700;text-decoration:underline">'+text+'</a>';
   const kb=[
+    [/regulad|regulaci|licencia|\bsec\b|\bria\b|legal|fraude|estafa|scam|confiable|leg[ií]tim|custodi/i,'inkuby tiene <b>en trámite</b> su solicitud de registro como asesor de inversiones (RIA) ante la SEC; todavía no está registrada como RIA. También tiene <b>en trámite</b> su registro MSB; mientras tanto, las remesas se prestan con socios regulados. <b>No custodiamos tus fondos</b>: los pagos van de tu wallet a la del proyecto o comercio. El KYC y KYB lo hacen proveedores especializados. Nunca te pediremos tu frase semilla. Todo el detalle, en '+link('/confianza','el centro de confianza')+'.'],
     [/categor|acept|sector|real estate|digital|financier|colegio|cl[ií]nica|clinica|ong/i,'Trabajamos con seis categorías: <b>Real Estate</b> (5 % sobre capital desembolsado, con 2–4 etapas), <b>Productos digitales</b> (30 %), <b>Productos financieros</b> (8 %, por riesgo de crash) y <b>Colegios, Clínicas y ONG</b> con tarifa personalizada. Solo aceptamos proyectos con interés anual mínimo del 20 % y no aceptamos restaurantes o comida rápida independientes (solo cadenas de 2 o más locales). '+link('/pricing','Ver comisiones')],
     [/filantrop|donaci|ser especial|brasil/i,'La filantropía está activa: puedes <b>donar a SER ESPECIAL (Brasil)</b> desde '+link('/filantropia','la página de Filantropía')+'. inkuby recauda la donación con NOWPayments y transfiere el aporte a la asociación. Desde US$5 y con confirmación por email si dejas tu correo.'],
     [/dep[oó]sit|retir|rampa|wallet|saldo/i,'En las rampas de dinero cobramos <b>1,5 % al depositar</b> y <b>1,5 % al retirar</b>. En proyectos, el fee de ingreso se cobra además según el plan, y las comisiones por categoría se descuentan del desembolso efectivo: Real Estate 5 %, digitales 30 %, financieros 8 %; colegios, clínicas y ONG con tarifa personalizada. Si una ronda no alcanza su soft cap, se devuelve el 100 %, fee incluido.'],
@@ -180,7 +181,7 @@ const DEMO_LB=[
     [/registro|registr|mi cuenta/i,'Puedes registrarte como <b>persona, empresa, colegio, clínica u ONG</b>. Pedimos datos internacionales (identificación fiscal, dirección, ciudad, código postal) y contacto por email, WhatsApp y Telegram. '+link('/registro','Registrarme')],
     [/riesgo|perder|garant|seguro/i,'Son inversiones de alto riesgo: un proyecto puede rendir menos de lo esperado o fracasar, y podrías perder capital. Cada ficha muestra riesgo, supuestos y contabilidad. Diversifica y aporta solo lo que puedas permitirte perder. '+link('/proyectos','Ver proyectos')],
     [/qui[eé]nes son|equipo|empresa|inkuby es|qui[eé]n es/i,'inkuby es una plataforma de financiamiento de proyectos con fichas claras, tokenización y comisiones basadas en resultados. '+link('/negocio','Así ganamos')],
-    [/contacto|hablar|email|correo|whatsapp|telegram|soporte/i,'Escríbenos a <b>hola@inkuby.com</b> o únete a la comunidad desde el botón <b>Comunidad</b> (WhatsApp, Telegram, Discord). También puedes registrarte en '+link('/registro','/registro')+'.'],
+    [/contacto|hablar|email|correo|whatsapp|telegram|soporte/i,'Escríbenos a <b>hola@inkuby.com</b> y verifica que el correo termine en <b>@inkuby.com</b>. También puedes registrarte en '+link('/registro','/registro')+'.'],
     [/proyecto|oportunidad|invertir|ronda|cat[aá]logo/i,'En el catálogo ves cada proyecto con su soft cap, hard cap, plazo y ficha de riesgo. Pregúntame por un proyecto por su nombre y te doy el resumen. '+link('/proyectos','Ver catálogo')],
     [/gracias|genial|perfecto|listo/i,'¡Con gusto! Si quieres, te explico comisiones, los planes de presentación o cómo tokenizar un proyecto.'],
     [/hola|buenas|hey|qu[eé] tal/i,'Hola 👋 Soy el Agente inkuby. Puedo explicarte las categorías, comisiones, planes de pago, requisitos, runway, RWA y los proyectos del catálogo. ¿Qué quieres saber?']
@@ -288,7 +289,8 @@ const maxTarget=p=>parseFloat(String(p.target||'').split('–').pop())||0;
 const isRec=p=>(p.score||0)>=86;
 const isHigh=p=>((typeof p.targetMax==='number')?p.targetMax:maxTarget(p))>=18;
 function projectBadges(p){
-  return (isRec(p)?'<span class="badge rec">★ Recomendado</span>':'')+(isHigh(p)?'<span class="badge high">Alto rendimiento</span>':'');
+  // Los proyectos del catálogo estático son ejemplos: se marcan siempre para no confundirlos con rondas reales.
+  return (p.real?'':'<span class="badge demo">Ejemplo</span>')+(isRec(p)?'<span class="badge rec">★ Recomendado</span>':'')+(isHigh(p)?'<span class="badge high">Mayor retorno estimado</span>':'');
 }
 function projectCard(p){
   const [rl,rc]=SE.riskLabel(p.risk);
@@ -385,7 +387,8 @@ function projectCard(p){
   const p = PROJECTS.find(x => x.slug === slug) || PROJECTS[0];
   document.title = p.name + ' — inkuby';
   const [rl, rc] = SE.riskLabel(p.risk), pct = p.raised / p.hardcap * 100, days = SE.daysLeft(p.deadline);
-  const cta = p.status === 'Abierto' ? `<a href="/registro?p=${p.slug}" class="btn btn-lime" style="justify-content:center;width:100%">Participar en este proyecto →</a>`
+  const cta = !p.real ? `<a href="/registro?goal=proyectos" class="btn btn-lime" style="justify-content:center;width:100%">Avisarme cuando abra una ronda →</a>`
+    : p.status === 'Abierto' ? `<a href="/registro?p=${p.slug}" class="btn btn-lime" style="justify-content:center;width:100%">Participar en este proyecto →</a>`
     : p.status === 'Próximamente' ? `<a href="/registro?p=${p.slug}" class="btn btn-lime" style="justify-content:center;width:100%">Avisarme cuando abra →</a>`
     : `<span class="btn btn-ghost" style="justify-content:center;width:100%;cursor:default">Ronda completada</span><a href="/registro?p=${p.slug}" class="btn btn-ghost" style="justify-content:center;width:100%">Comprar en mercado secundario</a>`;
   root.innerHTML = `
@@ -393,6 +396,7 @@ function projectCard(p){
   <div class="pd-hero-img" style="background-image:linear-gradient(180deg,rgba(10,11,12,0) 50%,rgba(10,11,12,.6)),url(assets/img/${p.slug}.webp)" role="img" aria-label="${p.name}"></div>
   <div class="pd-head" style="--c:${p.color}">
     <div class="tags"><span class="pill">${p.flag} ${p.sector} · ${p.country}</span><span class="status ${SE.statusClass(p.status)}">${p.status}</span><span class="risk ${rc}">${rl}</span></div>
+    ${p.real ? '' : '<p style="margin-top:14px"><span class="ik-example">ⓘ Proyecto de ejemplo: muestra cómo se ve una ficha. Las cifras son ilustrativas y no se aceptan aportes.</span></p>'}
     <h1 class="page-title" style="margin:18px 0 12px;text-align:left">${p.name}</h1>
     <p class="lead">${p.summary}</p>
   </div>
@@ -481,7 +485,7 @@ function projectCard(p){
           <div class="r"><span>Soft cap</span><span>${p.raised >= p.softcap ? '<b class="up">Alcanzado ✓</b>' : 'Faltan ' + SE.usd(p.softcap - p.raised)}</span></div>
           <div class="r"><span>${days > 0 ? 'Cierra en' : 'Cerró'}</span><span>${days > 0 ? days + ' días' : new Date(p.deadline + 'T12:00').toLocaleDateString('es-ES')}</span></div>
         </div>
-        ${p.status === 'Abierto' ? `<div class="field" style="margin-top:18px"><label for="amt">¿Cuánto quieres depositar? <b id="amt-v"></b></label><input type="range" id="amt" min="${p.ticket}" max="20000" step="50" value="1000"></div>
+        ${p.real && p.status === 'Abierto' ? `<div class="field" style="margin-top:18px"><label for="amt">¿Cuánto quieres depositar? <b id="amt-v"></b></label><input type="range" id="amt" min="${p.ticket}" max="20000" step="50" value="1000"></div>
         <div class="flow" id="amt-flow"></div>` : ''}
         <div style="display:grid;gap:10px;margin-top:18px">${cta}<a href="#calc" class="btn btn-ghost" style="justify-content:center;width:100%">Calcular mi retorno estimado ↓</a></div>
         <small class="fine">Retorno estimado, no garantizado. Puedes perder parte o todo tu capital.</small>
@@ -847,7 +851,7 @@ const INV_DEMO=[{"name":"Andrés M.","country":"Colombia","amount":2500,"project
     ['/remesas','Remesas','Envía dinero desde 1,2 %'],['/negocio','Cómo ganamos','Modelo de negocio y comisiones'],['/negocio#comisiones','Comisiones por operación','Venta, liberación de fondos y utilidades'],
     ['/vox-populi','Comercialización de proyectos','Ventas atribuidas y campañas'],['/tesoreria','Tesorería','Nuestro dinero, en vivo'],['/tecnologia','Tecnología','Blockchain, contratos y repositorio'],
     ['/safe','Smart wallet','Firmas, límites y recuperación'],['/economia-apps','Ingresos recurrentes','Economía de las apps por suscripción'],['/red','Comunidad','Programa de recomendación'],
-    ['/filantropia','Filantropía','Donaciones para Ser Especial · Brasil'],['/registro','Empezar','Crea tu cuenta en 2 minutos']];
+    ['/confianza','Centro de confianza','Regulación, custodia, KYC y cómo reconocer a inkuby'],['/filantropia','Filantropía','Donaciones para Ser Especial · Brasil'],['/registro','Empezar','Crea tu cuenta en 2 minutos']];
   const so=document.getElementById('srch'),sb=document.getElementById('srch-btn');
   if(so&&sb){
     const inp=so.querySelector('input'),res=so.querySelector('.ik-search-res');
@@ -905,7 +909,7 @@ const ACTIVITY={endpoint:null};
 /* ===== Tarjeta flotante de aportes (aparece y desaparece) =====
    Abajo a la izquierda: entra, se queda unos segundos, sale y vuelve con otro aporte.
    Usa /assets/investors.json cuando trae aportes confirmados; si está vacío rota los
-   perfiles del diseño (INV_DEMO). */
+   perfiles del diseño (INV_DEMO), marcados como ejemplo ilustrativo. */
 const INVESTORS={endpoint:'/assets/investors.json'};
 (async function(){
   const box=document.getElementById('inv-float');if(!box)return;
@@ -939,7 +943,7 @@ const INVESTORS={endpoint:'/assets/investors.json'};
     if(img(p.flag)){flagImg.src=abs(p.flag);flagImg.hidden=false}else{flagImg.removeAttribute('src');flagImg.hidden=true}
     nameEl.textContent=(p.name||'')+(p.country?' · '+p.country:'');
     subEl.textContent=money(p.amount)+(p.project?' · '+p.project:'');
-    metaEl.textContent=when(p.at);
+    metaEl.textContent=demo?'Perfil de ejemplo · ilustrativo':when(p.at);
     card.classList.remove('enter');void card.offsetWidth;card.classList.add('enter');
   }
   function syncPlay(){if(!playEl)return;playEl.textContent=paused?'Reproducir':'Pausar';playEl.setAttribute('aria-pressed',String(paused))}
@@ -1071,12 +1075,10 @@ const INVESTORS={endpoint:'/assets/investors.json'};
   poll();
 })();
 
-/* Botón de comunidad. Reemplaza los enlaces por los de tus grupos. */
-const COMMUNITY={whatsapp:'https://wa.me/', discord:'https://discord.gg/', telegram:'https://t.me/'};
+/* Botón de comunidad. Los enlaces salen de lib/company.js (COMMUNITY_LINKS). */
 (function(){
   const w=document.getElementById('comm'); if(!w)return;
   const b=document.getElementById('comm-btn');
-  w.querySelectorAll('[data-net]').forEach(a=>a.href=COMMUNITY[a.dataset.net]||'#');
   const set=o=>{w.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
   b.onclick=e=>{e.stopPropagation();set(!w.classList.contains('open'))};
   document.addEventListener('click',e=>{if(!w.contains(e.target))set(false)});
