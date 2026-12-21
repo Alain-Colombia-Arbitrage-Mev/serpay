@@ -1,0 +1,46 @@
+/* Tailwind v4 sin preflight: el sitio ya trae su propio reset y su CSS.
+   Las utilidades se cargan SIN capa a propósito: el CSS heredado es unlayered y
+   un `*{padding:0}` suyo ganaría a cualquier utilidad que estuviera en @layer. */
+@layer theme;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css';
+
+@theme {
+  --color-petrol: #103d40;
+  --color-petrol-deep: #0d292c;
+  --color-lime: #ccf36b;
+  --color-lime-soft: #d9f78c;
+  --color-paper: #f4f7f6;
+  --color-inset: #eaf1ef;
+  --color-line: #cfdcd9;
+  --color-line-strong: #90aaa4;
+  --color-ink: #123537;
+  --color-muted: #516867;
+  --color-accent: #17564f;
+  --color-danger: #b83c32;
+  --color-warning: #875514;
+  --color-warning-soft: #fff4d9;
+
+  /* Tipografía tipo Apple: SF Pro en Apple, Segoe UI/Roboto en el resto. */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-card: 14px;
+  --shadow-card: 0 2px 6px rgb(16 61 64 / 0.07), 0 20px 44px -22px rgb(16 61 64 / 0.5);
+}
+
+/* El CSS heredado del sitio aplica `section{padding:110px 0}` a todo el documento. */
+#panel ul{list-style:none;padding-left:0}
+
+/* Los campos del panel usan la tipografía del sitio, no la monoespaciada heredada. */
+#panel input, #panel textarea, #panel select{font-family:var(--font-sans)}
+
+/* Tipografía: suavizado y cifras tabulares en datos financieros. */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+.tabular-nums,.ik-ledger td,.ik-ledger th,.ik-kv b{font-variant-numeric:tabular-nums}
+
+/* Tipografía moderna: equilibrio de titulares y evita huérfanas en párrafos. */
+h1, h2, h3, .ik-h1, .ik-h2, .ik-h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+body { letter-spacing: -0.002em; }

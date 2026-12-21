@@ -1,0 +1,26 @@
+{
+  "name": "inkuby-next",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "cf:build": "node tools/clean-junk.mjs && opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf:deploy": "node tools/clean-junk.mjs && opennextjs-cloudflare build && opennextjs-cloudflare deploy"
+  },
+  "dependencies": {
+    "next": "15.5.29",
+    "pg": "^8.23.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "viem": "^2.58.10"
+  },
+  "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.20",
+    "@tailwindcss/postcss": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "wrangler": "^4.171.0"
+  }
+}

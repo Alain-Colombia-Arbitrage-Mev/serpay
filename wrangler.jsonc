@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "se-pay-next",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "inkuby.com", "custom_domain": true },
+    { "pattern": "www.inkuby.com", "custom_domain": true }
+  ],
+  "vars": {
+    "SITE_URL": "https://inkuby.com",
+    "R2_MARKETING_BASE": "https://pub-6ced3f181a69453faa39a33f1c190a0f.r2.dev"
+  },
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "r2_buckets": [
+    { "binding": "MEDIA", "bucket_name": "inkuby-media" },
+    { "binding": "MARKETING", "bucket_name": "inkuby-marketing" }
+  ],
+  "kv_namespaces": [
+    { "binding": "LEADS", "id": "f4475e4e52e24cbba500b1e69c3d24e9" }
+  ],
+  "observability": { "enabled": true }
+}

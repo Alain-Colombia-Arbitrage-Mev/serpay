@@ -1,0 +1,68 @@
+# Inkyby · front + back en contenedores.
+#
+#   docker compose up -d --build
+#   docker compose logs -f app
+#
+# El contenedor `app` sirve el sitio y la API del portal (route handlers de Next).
+# `db` es PostgreSQL; `migrate` aplica las migraciones una vez al arrancar.
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DATABASE_USERNAME:-inkuby}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-inkuby}
+      POSTGRES_DB: ${DATABASE_NAME:-inkuby}
+    ports:
+      - "${DATABASE_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DATABASE_USERNAME:-inkuby} -d ${DATABASE_NAME:-inkuby}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build: .
+    image: inkuby-app:local
+    command: ["node", "tools/db-migrate.mjs"]
+    environment:
+      DATABASE_HOST: db
+      DATABASE_PORT: 5432
+      DATABASE_NAME: ${DATABASE_NAME:-inkuby}
+      DATABASE_USERNAME: ${DATABASE_USERNAME:-inkuby}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-inkuby}
+      DATABASE_SSL: disable
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    build: .
+    image: inkuby-app:local
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      DATABASE_HOST: db
+      DATABASE_PORT: 5432
+      DATABASE_NAME: ${DATABASE_NAME:-inkuby}
+      DATABASE_USERNAME: ${DATABASE_USERNAME:-inkuby}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-inkuby}
+      DATABASE_SSL: disable
+      SITE_URL: ${SITE_URL:-http://localhost:3000}
+      MASTER_KEY: ${MASTER_KEY:?Define MASTER_KEY (32 bytes en base64)}
+      SESSION_SECRET: ${SESSION_SECRET:?Define SESSION_SECRET}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      NOWPAYMENTS_API_KEY: ${NOWPAYMENTS_API_KEY:-}
+      NOWPAYMENTS_IPN_SECRET: ${NOWPAYMENTS_IPN_SECRET:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      EMAIL_FROM: ${EMAIL_FROM:-inkuby <hola@inkuby.com>}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:
