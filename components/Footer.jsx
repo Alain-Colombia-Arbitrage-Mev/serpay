@@ -25,6 +25,8 @@ export default function Footer() {
             <h4>Plataforma</h4>
             <a href="/proyectos">Proyectos</a>
             <a href="/tecnologia">Tecnología</a>
+            <a href="/safe">Smart wallet</a>
+            <a href="/tesoreria">Tesorería</a>
             <a href="/negocio">Cómo ganamos</a>
             <a href="/registro">Empezar</a>
           </div>
@@ -45,13 +47,16 @@ export default function Footer() {
           </div>
           <div>
             <h4>Legal</h4>
+            <a href="/legal">Estado regulatorio</a>
+            <a href="/legal/terminos">Términos y condiciones</a>
+            <a href="/legal/privacidad">Privacidad</a>
+            <a href="/legal/aml">Política AML/CFT</a>
+            <a href="/legal/kyc-kyb">Reglas KYC y KYB</a>
             <a href="/#riesgos">Aviso de riesgos</a>
-            <a href="/safe">Smart wallet</a>
-            <a href="/tesoreria">Tesorería</a>
           </div>
         </div>
         <p className="ik-foot-legal">
-          inkuby es una plataforma de proyectos y servicios fintech con smart wallets y pagos Bitcoin Lightning. Las comisiones corresponden a ventas confirmadas, fondos liberados y utilidades del proyecto, según las condiciones de cada operación. Participar implica riesgo, baja liquidez y posible pérdida del capital. Los datos de ejemplo son ilustrativos y la información no constituye asesoramiento financiero, legal ni fiscal. inkuby tiene en trámite su registro como Money Services Business (MSB); hasta su aprobación, los servicios de remesas y conversión de dinero se prestan a través de socios regulados.
+          inkuby es una plataforma de proyectos y servicios fintech con smart wallets y pagos Bitcoin Lightning. Las comisiones corresponden a ventas confirmadas, fondos liberados y utilidades del proyecto, según las condiciones de cada operación. Participar implica riesgo, baja liquidez y posible pérdida del capital. Los datos de ejemplo son ilustrativos y la información no constituye asesoramiento financiero, legal ni fiscal. inkuby tiene en trámite su registro como asesor de inversiones (RIA) ante la SEC y como Money Services Business (MSB) ante FinCEN; ninguno ha sido otorgado todavía. Hasta su aprobación, inkuby no presta asesoría de inversiones personalizada y los servicios de remesas y conversión de dinero se prestan a través de socios regulados. Consulta el <a href="/legal">estado regulatorio</a>.
         </p>
         <p className="ik-foot-copy">© 2026 inkuby. Todos los derechos reservados.</p>
       </div>
