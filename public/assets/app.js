@@ -201,7 +201,7 @@ const DEMO_LB=[
     setTimeout(function(){
       const hit=kb.find((r)=>r[0].test(q));
       const p=hit?'':projectAnswer(q);
-      typing.innerHTML=hit?hit[1]:(p||'No tengo una respuesta exacta para eso todavía. Puedo ayudarte con: categorías aceptadas, comisiones (5 %/30 %/8 %), planes de pago (US$5.000/15.000/20.000), requisitos, runway, documentación, tokenización RWA o el registro. También puedes escribir a <b>hola@inkuby.com</b>. Temas: categorías, comisiones y planes, requisitos, runway, RWA, documentos, pagos, registro, donaciones y proyectos.');
+      typing.innerHTML=hit?hit[1]:(p||'No tengo una respuesta exacta para eso todavía. Puedo ayudarte con: categorías aceptadas, comisiones (5 %/30 %/8 %), planes de pago (US$10.000/15.000/20.000), requisitos, runway, documentación, tokenización RWA o el registro. También puedes escribir a <b>hola@inkuby.com</b>. Temas: categorías, comisiones y planes, requisitos, runway, RWA, documentos, pagos, registro, donaciones y proyectos.');
       msgs.scrollTop=msgs.scrollHeight;
     },550);
   }
