@@ -1870,3 +1870,10 @@ body.floats-hidden .comm{display:none!important}
 .ik-example{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--ik-warning-soft);color:var(--ik-warning);border:1px solid #F1DFAF}
 .badge.demo{background:var(--ik-inset);color:var(--ik-soft);border:1px dashed var(--ik-line-strong)}
 nav.crumbs{position:static;background:none;backdrop-filter:none;border:0;z-index:auto}
+
+/* Lanza tu proyecto */
+.lz-split{grid-template-columns:1fr 1fr}
+.lz-split .checks li b{margin-right:2px}
+.rules .lz-rule-wide{grid-column:1/-1;display:flex;flex-direction:column;background:var(--ik-selected);border-color:rgba(23,86,79,.3);font-size:14px}
+.rules .lz-rule-wide b{font-size:16px}
+@media (max-width:960px){.lz-split{grid-template-columns:1fr}}
