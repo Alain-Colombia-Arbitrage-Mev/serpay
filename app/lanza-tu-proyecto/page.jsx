@@ -111,7 +111,7 @@ export default function LanzaTuProyecto() {
     </section>
     {/* REVISIÓN */}
     <section style={{paddingTop: "0"}}>
-      <div className="wrap split" style={{alignItems: "stretch"}}>
+      <div className="wrap split lz-split" style={{alignItems: "stretch"}}>
         <div className="card reveal" style={{padding: "32px"}}>
           <span className="eyebrow">Paso 1 · incluido en los US$15.000</span>
           <h3 style={{fontSize: "26px", fontWeight: "600", letterSpacing: "-.02em", margin: "12px 0 10px"}}>Lo que un inversor serio preguntaría. Antes de que lo pregunte.</h3>
@@ -120,24 +120,19 @@ export default function LanzaTuProyecto() {
           </p>
           <ul className="checks">
             <li>
-              <b style={{color: "var(--ink)"}}>Negocio:</b>
-              {" modelo de ingresos, mercado, competencia y equipo."}
+              <span><b style={{color: "var(--ink)"}}>Negocio:</b>{" modelo de ingresos, mercado, competencia y equipo."}</span>
             </li>
             <li>
-              <b style={{color: "var(--ink)"}}>Runway:</b>
-              {" cuántos meses aguanta la caja y qué pasa si las ventas tardan."}
+              <span><b style={{color: "var(--ink)"}}>Runway:</b>{" cuántos meses aguanta la caja y qué pasa si las ventas tardan."}</span>
             </li>
             <li>
-              <b style={{color: "var(--ink)"}}>Finanzas:</b>
-              {" estados financieros, flujo de caja, uso de fondos y retorno estimado."}
+              <span><b style={{color: "var(--ink)"}}>Finanzas:</b>{" estados financieros, flujo de caja, uso de fondos y retorno estimado."}</span>
             </li>
             <li>
-              <b style={{color: "var(--ink)"}}>Riesgos:</b>
-              {" legales, operativos y de ejecución, con su plan de mitigación."}
+              <span><b style={{color: "var(--ink)"}}>Riesgos:</b>{" legales, operativos y de ejecución, con su plan de mitigación."}</span>
             </li>
             <li>
-              <b style={{color: "var(--ink)"}}>Ronda:</b>
-              {" soft cap, hard cap, plazo y tiempo hasta estar al aire."}
+              <span><b style={{color: "var(--ink)"}}>Ronda:</b>{" soft cap, hard cap, plazo y tiempo hasta estar al aire."}</span>
             </li>
           </ul>
         </div>
@@ -205,7 +200,7 @@ export default function LanzaTuProyecto() {
             <b>Comisiones de siempre</b>
             Si la ronda se abre, aplican las comisiones públicas de inkuby, como la comisión de desembolso.
           </div>
-          <div className="card reveal">
+          <div className="card reveal lz-rule-wide">
             <b>40 % para la comunidad</b>
             De tus US$15.000, US$6.000 se reparten en la comunidad Vox Populi que cuenta tu proyecto, por acciones verificadas. Así quien te recomienda tiene razones para hacerlo bien.
           </div>
@@ -220,19 +215,19 @@ export default function LanzaTuProyecto() {
           <h2>
             Primero la verdad sobre tus números.
             <br />
-            <em>Después, 300.000 inversionistas.</em>
+            <em>Después, 100.000 personas.</em>
           </h2>
           <p className="lead">
             Presenta tu solicitud, revísala y paga el listing fee de US$15.000 en cripto con NOWPayments.
           </p>
           <div className="cta-row">
             <a href="/presentar-proyecto" className="btn btn-lime btn-lg">Presentar mi proyecto →</a>
-            <a href="/proyectos" className="btn btn-ghost btn-lg">Ver proyectos aprobados</a>
+            <a href="/proyectos" className="btn btn-ghost btn-lg">Ver cómo se ve una ficha</a>
           </div>
           <ul className="cta-trust">
-            <li>2 minutos</li>
-            <li>Sin compromiso de aportar</li>
-            <li>Tú eliges canal y frecuencia</li>
+            <li>Informe escrito, se apruebe o no</li>
+            <li>Criterios públicos</li>
+            <li>Pago en cripto con NOWPayments</li>
           </ul>
         </div>
       </div>
