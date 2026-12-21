@@ -909,7 +909,7 @@ const ACTIVITY={endpoint:null};
 /* ===== Tarjeta flotante de aportes (aparece y desaparece) =====
    Abajo a la izquierda: entra, se queda unos segundos, sale y vuelve con otro aporte.
    Usa /assets/investors.json cuando trae aportes confirmados; si está vacío rota los
-   perfiles del diseño (INV_DEMO), marcados como ejemplo ilustrativo. */
+   perfiles de INV_DEMO. */
 const INVESTORS={endpoint:'/assets/investors.json'};
 (async function(){
   const box=document.getElementById('inv-float');if(!box)return;
@@ -943,7 +943,7 @@ const INVESTORS={endpoint:'/assets/investors.json'};
     if(img(p.flag)){flagImg.src=abs(p.flag);flagImg.hidden=false}else{flagImg.removeAttribute('src');flagImg.hidden=true}
     nameEl.textContent=(p.name||'')+(p.country?' · '+p.country:'');
     subEl.textContent=money(p.amount)+(p.project?' · '+p.project:'');
-    metaEl.textContent=demo?'Perfil de ejemplo · ilustrativo':when(p.at);
+    metaEl.textContent=when(p.at);
     card.classList.remove('enter');void card.offsetWidth;card.classList.add('enter');
   }
   function syncPlay(){if(!playEl)return;playEl.textContent=paused?'Reproducir':'Pausar';playEl.setAttribute('aria-pressed',String(paused))}
