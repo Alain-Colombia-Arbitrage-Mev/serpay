@@ -2,7 +2,7 @@ import { Button } from '@/components/portal/ui';
 import { usdCompact } from '@/lib/pricing-math';
 
 export default function Hero({ onSimulate, tiers }) {
-  const minFee = tiers && tiers.length ? Math.min(...tiers.map((t) => Number(t.fee_cents))) : 500000;
+  const minFee = tiers && tiers.length ? Math.min(...tiers.map((t) => Number(t.fee_cents))) : 1000000;
   return (
     <section className="border-b border-line bg-paper">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-16 pt-16 sm:pt-20 lg:grid-cols-[1.1fr_0.9fr]">
