@@ -80,7 +80,7 @@ export default function AdminPricing() {
       setAudit(data.audit || []);
       setNotice('Configuración guardada y registrada en el historial.');
     } catch (err) {
-      setError(err.data?.error === 'porcentaje_invalido' ? 'El porcentaje debe estar entre 0 y 10000 puntos base (0 % – 100 %).' : 'No pudimos guardar.');
+      setError(err.data?.error === 'porcentaje_invalido' ? 'El porcentaje debe estar entre 0 y 10000 puntos base (0 % – 100 %).' : 'No pudimos guardar.');
     } finally {
       setBusy(false);
     }
@@ -140,7 +140,7 @@ export default function AdminPricing() {
 
       <section className="mt-8">
         <h2 className="text-lg font-semibold text-petrol">Porcentaje por categoría</h2>
-        <p className="mt-1 text-sm text-muted">Puntos base sobre el capital levantado (100 bps = 1 %). Vacío = tarifa personalizada.</p>
+        <p className="mt-1 text-sm text-muted">Puntos base sobre el capital levantado (100 bps = 1 %). Vacío = tarifa personalizada.</p>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           {categories.map((c, i) => (
             <Card key={c.id} className="grid grid-cols-[1fr_120px] items-end gap-3 p-4">

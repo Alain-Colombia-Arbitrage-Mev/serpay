@@ -20,14 +20,14 @@ export default function Trading() {
           <em>inkuby no cobra.</em>
         </h1>
         <p className="lead" style={{margin: "0 auto"}}>
-          inkuby Quant opera criptoactivos 24/7 desde una wallet multisig a tu nombre, con un freno automático de pérdidas. El contrato fija el orden del reparto: el resultado hasta un objetivo de 30 % anual es tuyo, e inkuby solo cobra sobre lo que pase de ahí. El objetivo no es una promesa: en un año malo puedes perder capital.
+          inkuby Quant opera criptoactivos 24/7 desde una wallet multisig a tu nombre, con un freno automático de pérdidas. El contrato fija el orden del reparto: el resultado hasta un objetivo de 30 % anual es tuyo, e inkuby solo cobra sobre lo que pase de ahí. El objetivo no es una promesa: en un año malo puedes perder capital.
         </p>
         <div style={{display: "flex", gap: "12px", justifyContent: "center", marginTop: "34px", flexWrap: "wrap"}}>
           <a href="/registro?goal=quant" className="btn btn-lime">Activar inkuby Quant →</a>
           <a href="#reparto" className="btn btn-ghost">Ver cómo se reparte</a>
         </div>
         <p className="fine" style={{marginTop: "22px", color: "var(--amber)"}}>
-          Operación cripto de alto riesgo. El 30 % es un objetivo, no un retorno garantizado: puedes perder parte o todo tu capital.
+          Operación cripto de alto riesgo. El 30 % es un objetivo, no un retorno garantizado: puedes perder parte o todo tu capital.
         </p>
       </div>
     </section>
@@ -73,28 +73,28 @@ export default function Trading() {
             Tú siempre en el primero.
           </h2>
           <p className="lead">
-            El contrato reparte el resultado anual del EA en este orden. Si el año termina por debajo de 30 %, todo es para ti y inkuby no cobra nada.
+            El contrato reparte el resultado anual del EA en este orden. Si el año termina por debajo de 30 %, todo es para ti y inkuby no cobra nada.
           </p>
         </div>
         <div className="tiers">
           <div className="card tier t1 reveal">
             <span className="tn">1</span>
-            <small>Del 0 % al 30 %</small>
-            <b>100 % para ti</b>
-            <p>Todo el rendimiento hasta tu objetivo anual de 30 % va a tu Safe.</p>
+            <small>Del 0 % al 30 %</small>
+            <b>100 % para ti</b>
+            <p>Todo el rendimiento hasta tu objetivo anual de 30 % va a tu Safe.</p>
           </div>
           <div className="card tier t2 reveal">
             <span className="tn">2</span>
-            <small>Del 30 % al 39 %</small>
-            <b>Fee del fondo: 30 % sobre tu 30 %</b>
-            <p>Solo cuando ya recibiste tu 30 %, inkuby cobra 9 puntos: el 30 % de tu 30 %.</p>
+            <small>Del 30 % al 39 %</small>
+            <b>Fee del fondo: 30 % sobre tu 30 %</b>
+            <p>Solo cuando ya recibiste tu 30 %, inkuby cobra 9 puntos: el 30 % de tu 30 %.</p>
           </div>
           <div className="card tier t3 reveal">
             <span className="tn">3</span>
-            <small>Más de 39 % · el excedente</small>
-            <b>50 % inkuby · 50 % bonus comunidad</b>
+            <small>Más de 39 % · el excedente</small>
+            <b>50 % inkuby · 50 % bonus comunidad</b>
             <p>
-              Lo que el EA gane por encima de 39 % se divide en dos: la mitad para inkuby (de ella sale la reserva de riesgo) y la otra mitad como bonus para la comunidad Vox Populi de quien aportó.
+              Lo que el EA gane por encima de 39 % se divide en dos: la mitad para inkuby (de ella sale la reserva de riesgo) y la otra mitad como bonus para la comunidad Vox Populi de quien aportó.
             </p>
           </div>
         </div>
@@ -102,10 +102,10 @@ export default function Trading() {
         <div className="card xs-card reveal" style={{marginTop: "22px"}}>
           <div className="xs-copy">
             <span className="eyebrow">El excedente, explicado</span>
-            <h3>¿Qué pasa con lo que el bot gana por encima de 39 %?</h3>
+            <h3>¿Qué pasa con lo que el bot gana por encima de 39 %?</h3>
             <p>
-              {"Cuando el año supera el 39 %, ya se pagó "}
-              <b>tu 30 %</b>
+              {"Cuando el año supera el 39 %, ya se pagó "}
+              <b>tu 30 %</b>
               {" y el "}
               <b>fee del fondo</b>
               {". Todo lo que quede por encima es el "}
@@ -115,41 +115,41 @@ export default function Trading() {
             <div className="xs-halves">
               <div>
                 <span className="xs-sw co"></span>
-                <b>50 % para inkuby</b>
-                <small>Por la ejecución. De aquí sale la reserva de riesgo (10 % del excedente).</small>
+                <b>50 % para inkuby</b>
+                <small>Por la ejecución. De aquí sale la reserva de riesgo (10 % del excedente).</small>
               </div>
               <div>
                 <span className="xs-sw rd"></span>
-                <b>50 % bonus para la comunidad Vox Populi</b>
-                <small>Para quienes te recomendaron, hasta 5 niveles: 20, 12, 8, 6 y 4 %.</small>
+                <b>50 % bonus para la comunidad Vox Populi</b>
+                <small>Para quienes te recomendaron, hasta 5 niveles: 20, 12, 8, 6 y 4 %.</small>
               </div>
             </div>
             <div className="xs-cases">
               <small>Con US$10.000 aportados:</small>
               <div className="xs-case">
-                <span>Rinde 25 %</span>
+                <span>Rinde 25 %</span>
                 <b>Excedente US$0</b>
                 <em>Todo para ti: US$2.500</em>
               </div>
               <div className="xs-case">
-                <span>Rinde 45 %</span>
+                <span>Rinde 45 %</span>
                 <b>Excedente US$600</b>
                 <em>US$300 inkuby · US$300 comunidad</em>
               </div>
               <div className="xs-case">
-                <span>Rinde 60 %</span>
+                <span>Rinde 60 %</span>
                 <b>Excedente US$2.100</b>
                 <em>US$1.050 inkuby · US$1.050 comunidad</em>
               </div>
             </div>
           </div>
-          <div className="xs" aria-label="Diagrama del reparto de un año con 45 % de rendimiento">
+          <div className="xs" aria-label="Diagrama del reparto de un año con 45 % de rendimiento">
             <div className="xs-axis">
-              <span style={{flex: "5"}} className="top">50 %</span>
-              <span style={{flex: "6"}}>45 %</span>
-              <span style={{flex: "9"}}>39 %</span>
-              <span style={{flex: "30"}}>30 %</span>
-              <span className="zero">0 %</span>
+              <span style={{flex: "5"}} className="top">50 %</span>
+              <span style={{flex: "6"}}>45 %</span>
+              <span style={{flex: "9"}}>39 %</span>
+              <span style={{flex: "30"}}>30 %</span>
+              <span className="zero">0 %</span>
             </div>
             <div className="xs-bar">
               <div className="xs-seg xs-empty" style={{flex: "5"}}></div>
@@ -162,7 +162,7 @@ export default function Trading() {
             </div>
             <div className="xs-lab">
               <div style={{flex: "5"}} className="xs-note">
-                <small>Ejemplo: el bot rinde 45 % en el año</small>
+                <small>Ejemplo: el bot rinde 45 % en el año</small>
               </div>
               <div style={{flex: "6"}}>
                 <b>
@@ -181,15 +181,15 @@ export default function Trading() {
                   {"2 · Fee del fondo "}
                   <span className="mono">US$900</span>
                 </b>
-                <small>30 % sobre tu 30 % = 9 puntos</small>
+                <small>30 % sobre tu 30 % = 9 puntos</small>
               </div>
               <div style={{flex: "30"}}>
                 <b>
-                  {"1 · Tu 30 % "}
+                  {"1 · Tu 30 % "}
                   <span className="mono up">US$3.000</span>
                 </b>
                 <small>
-                  Se paga primero. Si el año queda por debajo de 30 %, todo lo que se gane es tuyo y nadie más cobra.
+                  Se paga primero. Si el año queda por debajo de 30 %, todo lo que se gane es tuyo y nadie más cobra.
                 </small>
               </div>
             </div>
@@ -211,7 +211,7 @@ export default function Trading() {
             <div className="field">
               <label>
                 {"Rendimiento bruto del EA en el año "}
-                <b id="qs-ret-v">45 %</b>
+                <b id="qs-ret-v">45 %</b>
               </label>
               <input type="range" id="qs-ret" min="-15" max="70" step="1" value="45" />
             </div>
@@ -235,7 +235,7 @@ export default function Trading() {
               </span>
             </div>
             <p style={{fontSize: "12px", color: "var(--mute)"}}>
-              Mueve el rendimiento por debajo de 30 % o a negativo: inkuby no cobra y la caída máxima está limitada por el freno automático de −15 %.
+              Mueve el rendimiento por debajo de 30 % o a negativo: inkuby no cobra y la caída máxima está limitada por el freno automático de −15 %.
             </p>
           </div>
           <div className="out">
@@ -344,22 +344,22 @@ export default function Trading() {
         </div>
         <div className="riskgrid2">
           <div className="card reveal">
-            <span className="rn">1 %</span>
+            <span className="rn">1 %</span>
             <b>Riesgo por operación</b>
             <p>
-              Ninguna operación puede arriesgar más del 1 % del capital. Cada orden sale con stop-loss obligatorio.
+              Ninguna operación puede arriesgar más del 1 % del capital. Cada orden sale con stop-loss obligatorio.
             </p>
           </div>
           <div className="card reveal">
-            <span className="rn">3 %</span>
+            <span className="rn">3 %</span>
             <b>Pérdida máxima diaria</b>
-            <p>Si el día acumula −3 %, el EA deja de abrir operaciones hasta el día siguiente.</p>
+            <p>Si el día acumula −3 %, el EA deja de abrir operaciones hasta el día siguiente.</p>
           </div>
           <div className="card reveal">
-            <span className="rn">−15 %</span>
+            <span className="rn">−15 %</span>
             <b>Freno de emergencia</b>
             <p>
-              Si la caída desde el máximo llega a −15 %, el EA cierra posiciones, se detiene y se revisa la estrategia.
+              Si la caída desde el máximo llega a −15 %, el EA cierra posiciones, se detiene y se revisa la estrategia.
             </p>
           </div>
           <div className="card reveal">
@@ -368,17 +368,17 @@ export default function Trading() {
             <p>Nunca más de 3 veces el capital en exposición total, sin excepciones.</p>
           </div>
           <div className="card reveal">
-            <span className="rn">25 %</span>
+            <span className="rn">25 %</span>
             <b>Exposición por activo</b>
             <p>
-              Ningún activo puede concentrar más del 25 % del riesgo. Solo cripto de alta liquidez: BTC, ETH, SOL y similares.
+              Ningún activo puede concentrar más del 25 % del riesgo. Solo cripto de alta liquidez: BTC, ETH, SOL y similares.
             </p>
           </div>
           <div className="card reveal">
-            <span className="rn">10 %</span>
+            <span className="rn">10 %</span>
             <b>Reserva de riesgo</b>
             <p>
-              El 10 % del excedente, tomado de la mitad de inkuby, va a una reserva que amortigua meses negativos de los participantes.
+              El 10 % del excedente, tomado de la mitad de inkuby, va a una reserva que amortigua meses negativos de los participantes.
             </p>
           </div>
           <div className="card reveal">
@@ -439,11 +439,11 @@ export default function Trading() {
           <div className="card step reveal">
             <span className="n">04</span>
             <h3>Reparto anual</h3>
-            <p>Al cierre de cada año el contrato reparte: tu 30 % primero, luego el fee del fondo.</p>
+            <p>Al cierre de cada año el contrato reparte: tu 30 % primero, luego el fee del fondo.</p>
           </div>
         </div>
         <p className="note">
-          El trading de criptoactivos es de alto riesgo y puedes perder todo tu capital. El 30 % anual es un objetivo, no un retorno garantizado. Las cifras del terminal son ilustrativas hasta conectar el historial auditado. Los resultados pasados no garantizan resultados futuros.
+          El trading de criptoactivos es de alto riesgo y puedes perder todo tu capital. El 30 % anual es un objetivo, no un retorno garantizado. Las cifras del terminal son ilustrativas hasta conectar el historial auditado. Los resultados pasados no garantizan resultados futuros.
         </p>
       </div>
     </section>
@@ -465,7 +465,7 @@ export default function Trading() {
             <a href="/safe" className="btn btn-ghost btn-lg">Cómo se protege mi dinero</a>
           </div>
           <ul className="cta-trust">
-            <li>2 minutos</li>
+            <li>Identidad verificada con proveedor KYC</li>
             <li>Sin compromiso de aportar</li>
             <li>Tú eliges canal y frecuencia</li>
           </ul>

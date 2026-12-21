@@ -1,7 +1,7 @@
 // Generado desde se-pay-landing/remesas.html por tools/html2jsx.py
 export const metadata = {
   title: "Remesas — inkuby",
-  description: "Envía dinero desde 1,2 %: una comisión clara y la cotización del mercado, sin recargo.",
+  description: "Envía dinero desde 1,2 %: una comisión clara y la cotización del mercado, sin recargo.",
 };
 
 export default function Remesas() {
@@ -21,7 +21,7 @@ export default function Remesas() {
             <em>Tú pagas menos.</em>
           </h1>
           <p className="lead">
-            Una sola comisión, desde 1,2 %. La cotización es la del mercado, sin recargo, y ves cuánto llega antes de enviar. En minutos, no en días.
+            Una sola comisión, desde 1,2 %. La cotización es la del mercado, sin recargo, y ves cuánto llega antes de enviar. En minutos, no en días.
           </p>
           <ul className="rm-trust">
             <li>
@@ -49,7 +49,7 @@ export default function Remesas() {
               <span>✓</span>
               <div>
                 <b>Bajo la meta de la ONU</b>
-                <small>Menos de 3 % en nuestros principales destinos.</small>
+                <small>Menos de 3 % en nuestros principales destinos.</small>
               </div>
             </li>
           </ul>
@@ -117,7 +117,7 @@ export default function Remesas() {
         </div>
         <div className="rm-cards" id="rm-cards"></div>
         <p className="note">
-          En Colombia, EE. UU., Brasil y Asia cobramos menos del 3 %, la meta de la ONU para el costo de las remesas. El promedio mundial es una referencia del Banco Mundial para envíos de US$200 y varía por país. La cotización mostrada es referencial y se fija al confirmar el envío.
+          En Colombia, EE. UU., Brasil y Asia cobramos menos del 3 %, la meta de la ONU para el costo de las remesas. El promedio mundial es una referencia del Banco Mundial para envíos de US$200 y varía por país. La cotización mostrada es referencial y se fija al confirmar el envío.
         </p>
       </div>
     </section>
@@ -183,7 +183,7 @@ export default function Remesas() {
         <details>
           <summary>¿Cómo puedo pagar el envío?</summary>
           <p>
-            Con transferencia bancaria o con tu saldo de inkuby, al precio publicado. Si pagas con tarjeta, se suma el fee de depósito de 1,5 %.
+            Con transferencia bancaria o con tu saldo de inkuby, al precio publicado. Si pagas con tarjeta, se suma el fee de depósito de 1,5 %.
           </p>
         </details>
         <details>
@@ -218,7 +218,7 @@ export default function Remesas() {
             <a href="#rm-sim" className="btn btn-ghost btn-lg">Calcular otro envío</a>
           </div>
           <ul className="cta-trust">
-            <li>2 minutos</li>
+            <li>Identidad verificada con proveedor KYC</li>
             <li>Sin compromiso de aportar</li>
             <li>Tú eliges canal y frecuencia</li>
           </ul>

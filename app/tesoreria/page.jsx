@@ -125,12 +125,12 @@ export default function Tesoreria() {
             <p>BTC/USD y AVAX/USD. Ningún otro activo, sin excepciones.</p>
           </div>
           <div className="card reveal">
-            <span className="rn">40 %</span>
+            <span className="rn">40 %</span>
             <b>Tope en trading</b>
-            <p>Como máximo el 40 % de la tesorería libre se opera; el resto queda en USDC.</p>
+            <p>Como máximo el 40 % de la tesorería libre se opera; el resto queda en USDC.</p>
           </div>
           <div className="card reveal">
-            <span className="rn">0 %</span>
+            <span className="rn">0 %</span>
             <b>Capital comprometido</b>
             <p>El capital que respalda los pools de crédito y el fondo de protección no se opera nunca.</p>
           </div>
@@ -140,17 +140,17 @@ export default function Tesoreria() {
             <p>Nunca más de 3 veces en exposición total.</p>
           </div>
           <div className="card reveal">
-            <span className="rn">1 %</span>
+            <span className="rn">1 %</span>
             <b>Riesgo por operación</b>
             <p>
-              Cada operación arriesga como máximo el 1 % de lo asignado al trading, con stop-loss obligatorio.
+              Cada operación arriesga como máximo el 1 % de lo asignado al trading, con stop-loss obligatorio.
             </p>
           </div>
           <div className="card reveal">
-            <span className="rn">−15 %</span>
+            <span className="rn">−15 %</span>
             <b>Freno automático</b>
             <p>
-              Si lo asignado al trading cae 15 % desde su máximo, los bots se detienen y se revisa la estrategia.
+              Si lo asignado al trading cae 15 % desde su máximo, los bots se detienen y se revisa la estrategia.
             </p>
           </div>
           <div className="card reveal">
@@ -180,11 +180,11 @@ export default function Tesoreria() {
             Cuéntanos qué te interesa y te escribimos solo para eso, por el canal y con la frecuencia que elijas.
           </p>
           <div className="cta-row">
-            <a href="/registro?goal=explorar" className="btn btn-lime btn-lg">Empezar en 2 minutos →</a>
+            <a href="/registro?goal=explorar" className="btn btn-lime btn-lg">Crear cuenta →</a>
             <a href="/safe" className="btn btn-ghost btn-lg">Cómo protegemos el dinero de clientes</a>
           </div>
           <ul className="cta-trust">
-            <li>2 minutos</li>
+            <li>Identidad verificada con proveedor KYC</li>
             <li>Sin compromiso de aportar</li>
             <li>Tú eliges canal y frecuencia</li>
           </ul>

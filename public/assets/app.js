@@ -851,7 +851,7 @@ const INV_DEMO=[{"name":"Andrés M.","country":"Colombia","amount":2500,"project
     ['/remesas','Remesas','Envía dinero desde 1,2 %'],['/negocio','Cómo ganamos','Modelo de negocio y comisiones'],['/negocio#comisiones','Comisiones por operación','Venta, liberación de fondos y utilidades'],
     ['/vox-populi','Comercialización de proyectos','Ventas atribuidas y campañas'],['/tesoreria','Tesorería','Nuestro dinero, en vivo'],['/tecnologia','Tecnología','Blockchain, contratos y repositorio'],
     ['/safe','Smart wallet','Firmas, límites y recuperación'],['/economia-apps','Ingresos recurrentes','Economía de las apps por suscripción'],['/red','Comunidad','Programa de recomendación'],
-    ['/confianza','Centro de confianza','Regulación, custodia, KYC y cómo reconocer a inkuby'],['/filantropia','Filantropía','Donaciones para Ser Especial · Brasil'],['/registro','Empezar','Crea tu cuenta en 2 minutos']];
+    ['/confianza','Centro de confianza','Regulación, custodia, KYC y cómo reconocer a inkuby'],['/filantropia','Filantropía','Donaciones para Ser Especial · Brasil'],['/registro','Crear cuenta','Crea tu cuenta y verifica tu identidad']];
   const so=document.getElementById('srch'),sb=document.getElementById('srch-btn');
   if(so&&sb){
     const inp=so.querySelector('input'),res=so.querySelector('.ik-search-res');

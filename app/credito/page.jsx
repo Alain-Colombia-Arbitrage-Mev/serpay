@@ -1,7 +1,7 @@
 // Generado desde se-pay-landing/credito.html por tools/html2jsx.py
 export const metadata = {
   title: "Crédito y lending — inkuby",
-  description: "Presta en dos pools: tarjeta inkuby (15 % anual) y empresas de remesas (1,3 % mensual).",
+  description: "Presta en dos pools: tarjeta inkuby (15 % anual) y empresas de remesas (1,3 % mensual).",
 };
 
 export default function Credito() {
@@ -31,11 +31,11 @@ export default function Credito() {
           </div>
           <div className="cr-hero-stats">
             <div>
-              <b>15 %</b>
+              <b>15 %</b>
               <small>anual · pool tarjeta</small>
             </div>
             <div>
-              <b>1,3 %</b>
+              <b>1,3 %</b>
               <small>mensual · pool remesas</small>
             </div>
             <div>
@@ -50,14 +50,14 @@ export default function Credito() {
             <span>▭</span>
             <div>
               <b>Pool tarjeta</b>
-              <small>15 % anual para quien presta</small>
+              <small>15 % anual para quien presta</small>
             </div>
           </div>
           <div className="cr-chip c2">
             <span>⇄</span>
             <div>
               <b>Pool remesas</b>
-              <small>1,3 % mensual para quien presta</small>
+              <small>1,3 % mensual para quien presta</small>
             </div>
           </div>
         </div>
@@ -91,13 +91,13 @@ export default function Credito() {
                 Financia las compras y avances de los titulares de la tarjeta, evaluados en buró de crédito y con garantía.
               </p>
               <div className="cr-rate">
-                <b>15 %</b>
+                <b>15 %</b>
                 <span>anual para ti</span>
               </div>
               <div className="kv">
                 <div>
                   <small>Paga el titular</small>
-                  <b>1,8 % mes</b>
+                  <b>1,8 % mes</b>
                 </div>
                 <div>
                   <small>Plazo típico</small>
@@ -105,7 +105,7 @@ export default function Credito() {
                 </div>
                 <div>
                   <small>Uso del pool</small>
-                  <b>82 %</b>
+                  <b>82 %</b>
                 </div>
               </div>
               <div className="bar">
@@ -127,13 +127,13 @@ export default function Credito() {
                 Liquidez para que empresas de remesas con licencia paguen al instante en cada país mientras reciben el dinero del envío.
               </p>
               <div className="cr-rate">
-                <b>1,3 %</b>
-                <span>mensual para ti · ≈15,6 % anual</span>
+                <b>1,3 %</b>
+                <span>mensual para ti · ≈15,6 % anual</span>
               </div>
               <div className="kv">
                 <div>
                   <small>Paga la empresa</small>
-                  <b>2,7 % mes</b>
+                  <b>2,7 % mes</b>
                 </div>
                 <div>
                   <small>Plazo típico</small>
@@ -141,7 +141,7 @@ export default function Credito() {
                 </div>
                 <div>
                   <small>Uso del pool</small>
-                  <b>76 %</b>
+                  <b>76 %</b>
                 </div>
               </div>
               <div className="bar">
@@ -160,8 +160,8 @@ export default function Credito() {
             <div className="field">
               <label>Pool</label>
               <div className="seg" id="ld-pool" style={{width: "100%"}}>
-                <button data-p="tarjeta" className="on">Tarjeta · 15 % anual</button>
-                <button data-p="remesas">Remesas · 1,3 % mes</button>
+                <button data-p="tarjeta" className="on">Tarjeta · 15 % anual</button>
+                <button data-p="remesas">Remesas · 1,3 % mes</button>
               </div>
             </div>
             <div className="field">
@@ -202,7 +202,7 @@ export default function Credito() {
               <div>
                 <span>1</span>
                 <b>Fondo de protección</b>
-                <small>10 % de cada interés cobrado se guarda para cubrir impagos.</small>
+                <small>10 % de cada interés cobrado se guarda para cubrir impagos.</small>
               </div>
               <div>
                 <span>2</span>
@@ -242,9 +242,9 @@ export default function Credito() {
               <span className="k">%</span>
               <div>
                 <b>El titular paga</b>
-                <small>1,8 % mensual sobre lo usado</small>
+                <small>1,8 % mensual sobre lo usado</small>
               </div>
-              <span className="v">21,6 % anual</span>
+              <span className="v">21,6 % anual</span>
             </div>
             <div className="row hl">
               <span className="k">1</span>
@@ -252,15 +252,15 @@ export default function Credito() {
                 <b>Prestamistas</b>
                 <small>Tu retorno en el pool</small>
               </div>
-              <span className="v" style={{color: "var(--lime)"}}>15 %</span>
+              <span className="v" style={{color: "var(--lime)"}}>15 %</span>
             </div>
             <div className="row">
               <span className="k">2</span>
               <div>
                 <b>Fondo de protección</b>
-                <small>10 % del interés cobrado</small>
+                <small>10 % del interés cobrado</small>
               </div>
-              <span className="v">2,16 %</span>
+              <span className="v">2,16 %</span>
             </div>
             <div className="row">
               <span className="k">3</span>
@@ -268,7 +268,7 @@ export default function Credito() {
                 <b>inkuby</b>
                 <small>Evaluación, cobranza y operación</small>
               </div>
-              <span className="v">4,44 %</span>
+              <span className="v">4,44 %</span>
             </div>
           </div>
           <div className="card fall reveal">
@@ -282,15 +282,15 @@ export default function Credito() {
                 <b>La empresa de remesas paga</b>
                 <small>Mensual sobre el saldo prestado</small>
               </div>
-              <span className="v">2,7 % mes</span>
+              <span className="v">2,7 % mes</span>
             </div>
             <div className="row hl">
               <span className="k">1</span>
               <div>
                 <b>Prestamistas</b>
-                <small>≈ 15,6 % al año</small>
+                <small>≈ 15,6 % al año</small>
               </div>
-              <span className="v" style={{color: "var(--lime)"}}>1,3 % mes</span>
+              <span className="v" style={{color: "var(--lime)"}}>1,3 % mes</span>
             </div>
             <div className="row">
               <span className="k">2</span>
@@ -298,7 +298,7 @@ export default function Credito() {
                 <b>inkuby</b>
                 <small>Originación, evaluación, cobranza y respaldo</small>
               </div>
-              <span className="v">1,4 % mes</span>
+              <span className="v">1,4 % mes</span>
             </div>
           </div>
         </div>
@@ -315,14 +315,14 @@ export default function Credito() {
             con reglas claras.
           </h2>
         </div>
-        <div className="paths" style={{gridTemplateColumns: "repeat(3,1fr)"}}>
+        <div className="paths">
           <div className="card path reveal">
             <span className="ic">▭</span>
             <h3>Solo con la tarjeta</h3>
             <p>
               El crédito se usa exclusivamente con tu tarjeta inkuby, física o virtual, en cualquier comercio.
             </p>
-            <span className="go">1,8 % mensual sobre lo usado</span>
+            <span className="go">1,8 % mensual sobre lo usado</span>
           </div>
           <div className="card path reveal">
             <span className="ic">◎</span>
@@ -404,7 +404,7 @@ export default function Credito() {
             <p>Los préstamos a remesas duran de 7 a 90 días y se pagan con los flujos de los envíos.</p>
           </div>
           <div className="card reveal">
-            <span className="rn">10 %</span>
+            <span className="rn">10 %</span>
             <b>Fondo de protección</b>
             <p>Cubre impagos antes de que afecten a quienes prestan.</p>
           </div>
@@ -414,9 +414,9 @@ export default function Credito() {
             <p>El capital de inkuby absorbe pérdidas antes que los prestamistas.</p>
           </div>
           <div className="card reveal">
-            <span className="rn">0,5 % · 15 %</span>
+            <span className="rn">0,5 % · 15 %</span>
             <b>Diversificación</b>
-            <p>Máximo 0,5 % del pool de la tarjeta por titular y 15 % del pool de remesas por empresa.</p>
+            <p>Máximo 0,5 % del pool de la tarjeta por titular y 15 % del pool de remesas por empresa.</p>
           </div>
           <div className="card reveal">
             <span className="rn">On-chain</span>
@@ -425,7 +425,7 @@ export default function Credito() {
           </div>
         </div>
         <p className="note">
-          El 15 % anual y el 1,3 % mensual son los retornos que inkuby busca pagar y respalda con el fondo de protección y su propio capital. No es un depósito bancario ni está asegurado por ningún gobierno: si las pérdidas superan esas dos capas, podrías recibir menos de lo prestado. El crédito se ofrece a través de socios regulados en cada país, sujeto a la regulación local.
+          El 15 % anual y el 1,3 % mensual son los retornos que inkuby busca pagar y respalda con el fondo de protección y su propio capital. No es un depósito bancario ni está asegurado por ningún gobierno: si las pérdidas superan esas dos capas, podrías recibir menos de lo prestado. El crédito se ofrece a través de socios regulados en cada país, sujeto a la regulación local.
         </p>
       </div>
     </section>
@@ -447,7 +447,7 @@ export default function Credito() {
             <a href="/credito#pedir" className="btn btn-ghost btn-lg">Quiero mi línea de crédito</a>
           </div>
           <ul className="cta-trust">
-            <li>2 minutos</li>
+            <li>Identidad verificada con proveedor KYC</li>
             <li>Sin compromiso de aportar</li>
             <li>Tú eliges canal y frecuencia</li>
           </ul>
