@@ -148,7 +148,7 @@ export async function POST(request) {
   }
   if (a.url && !/^https?:\/\/\S+\.\S+/.test(a.url)) a.url = '';
 
-  // El listing fee se cobra NETO según el plan seleccionado (Starter 5K, Growth 15K, Enterprise 20K).
+  // El listing fee se cobra NETO según el plan seleccionado (Starter 10K, Growth 15K, Enterprise 20K).
   // Los fees de éxito y comisiones se descuentan después, del desembolso efectivo.
   const capitalCents = Math.round(a.hardcap * 100);
   const selectedPlan = planById(String(d.plan_id || ''));

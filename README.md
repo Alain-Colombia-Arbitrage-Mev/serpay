@@ -36,7 +36,7 @@ test/listing.test.mjs            pruebas del cobro del listing fee
 
 Página `/pricing` (enlazada en el menú Programa y en el footer) con:
 
-- Tarjetas Starter/Growth/Enterprise ($5.000/$15.000/$20.000) y rangos sin solapamiento.
+- Tarjetas Starter/Growth/Enterprise ($10.000/$15.000/$20.000) y rangos sin solapamiento.
 - Categorías de proyecto con porcentaje configurable; sin porcentaje aprobado muestran
   «Tarifa personalizada».
 - Infraestructura operativa incluida en cuatro grupos.

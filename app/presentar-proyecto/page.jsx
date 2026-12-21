@@ -5,7 +5,7 @@ import { PlanProvider } from '@/components/portal/plan-context';
 export const metadata = {
   title: 'Presentar proyecto — inkuby',
   description:
-    'Presenta tu proyecto en 3 pasos: evaluación, informe de validación, tokenización y difusión a la red. Fee de ingreso según el capital objetivo (Starter $5.000, Growth $15.000, Enterprise $20.000).',
+    'Presenta tu proyecto en 3 pasos: evaluación, informe de validación, tokenización y difusión a la red. Fee de ingreso según el capital objetivo (Starter $10.000, Growth $15.000, Enterprise $20.000).',
 };
 
 export default function PresentarProyecto() {
