@@ -39,7 +39,7 @@ const sections = [
             [
               'Money Services Business (MSB)',
               'FinCEN (Departamento del Tesoro de EE. UU.)',
-              <>En trámite. <Pend>confirmar estado y número de registro a nombre de INKUBY</Pend></>,
+              'En trámite (solicitud propia de INKUBY).',
               'Las remesas, la conversión de dinero y el crédito se prestan a través de socios regulados en cada país.',
             ],
             [
