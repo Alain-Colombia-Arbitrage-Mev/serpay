@@ -63,7 +63,7 @@ export default function Footer() {
           </div>
         </div>
         <p className="ik-foot-legal">
-          inkuby es una plataforma tecnológica de proyectos y servicios fintech con smart wallets y pagos en cripto. inkuby no custodia los fondos de sus usuarios: los pagos se liquidan de la wallet de quien paga a la wallet del proyecto o del comercio. La verificación de identidad (KYC y KYB) la realizan proveedores especializados. inkuby tiene en trámite su solicitud de registro como asesor de inversiones (RIA) ante la SEC de EE. UU.; mientras no se apruebe no presta asesoría de inversión personalizada. Los servicios de remesas y conversión de dinero se prestan a través de socios regulados en cada jurisdicción.
+          inkuby es una plataforma tecnológica de proyectos y servicios fintech con smart wallets y pagos en cripto. inkuby no custodia los fondos de sus usuarios: los pagos se liquidan de la wallet de quien paga a la wallet del proyecto o del comercio. La verificación de identidad (KYC y KYB) la realizan proveedores especializados. inkuby tiene en trámite su solicitud de registro como asesor de inversiones (RIA) ante la SEC de EE. UU.; mientras no se apruebe no presta asesoría de inversión personalizada. inkuby tiene en trámite su registro como Money Services Business (MSB); hasta su aprobación, los servicios de remesas y conversión de dinero se prestan a través de socios regulados.
         </p>
         <p className="ik-foot-legal">
           Participar en proyectos implica riesgo, baja liquidez y posible pérdida total del capital. Los retornos son estimaciones, no promesas. Los proyectos y cifras marcados como ejemplo son ilustrativos. La información de este sitio no constituye asesoramiento financiero, legal ni fiscal.

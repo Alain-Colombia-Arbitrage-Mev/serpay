@@ -516,7 +516,7 @@ export default function Home() {
           <details open>
             <summary>¿inkuby está regulada?</summary>
             <p>
-              Tenemos en trámite la solicitud de registro como asesor de inversiones (RIA) ante la SEC de EE. UU.; todavía no estamos registrados como RIA y no damos asesoría de inversión personalizada. La verificación de identidad la hacen proveedores de KYC y KYB, y las remesas se prestan con socios regulados. El detalle está en el <a href="/confianza#regulacion" style={{textDecoration: "underline"}}>centro de confianza</a>.
+              Tenemos en trámite la solicitud de registro como asesor de inversiones (RIA) ante la SEC de EE. UU.; todavía no estamos registrados como RIA y no damos asesoría de inversión personalizada. La verificación de identidad la hacen proveedores de KYC y KYB, y el registro como Money Services Business (MSB) también está en trámite; hasta su aprobación, las remesas se prestan con socios regulados. El detalle está en el <a href="/confianza#regulacion" style={{textDecoration: "underline"}}>centro de confianza</a>.
             </p>
           </details>
           <details>
