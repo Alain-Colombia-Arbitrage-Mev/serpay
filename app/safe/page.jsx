@@ -187,7 +187,7 @@ export default function Safe() {
                 </tr>
                 <tr>
                   <td className="up">Respetar el tamaño máximo por operación</td>
-                  <td className="down">Operar después del freno de −15 %</td>
+                  <td className="down">Operar después del freno de −15 %</td>
                 </tr>
               </tbody>
             </table>
@@ -392,11 +392,11 @@ export default function Safe() {
             Cuéntanos qué te interesa y te escribimos solo para eso, por el canal y con la frecuencia que elijas.
           </p>
           <div className="cta-row">
-            <a href="/registro?goal=explorar" className="btn btn-lime btn-lg">Empezar en 2 minutos →</a>
+            <a href="/registro?goal=explorar" className="btn btn-lime btn-lg">Crear cuenta →</a>
             <a href="/trading" className="btn btn-ghost btn-lg">Ver inkuby Quant</a>
           </div>
           <ul className="cta-trust">
-            <li>2 minutos</li>
+            <li>Identidad verificada con proveedor KYC</li>
             <li>Sin compromiso de aportar</li>
             <li>Tú eliges canal y frecuencia</li>
           </ul>

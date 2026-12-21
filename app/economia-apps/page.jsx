@@ -59,7 +59,7 @@ export default function EconomiaApps() {
           <span className="eyebrow">Una suscripción de US$29,99</span>
           <h2>A dónde va cada dólar.</h2>
           <p className="lead">
-            Escenario base: 22 % de comisión promedio de la tienda, 60 % de suscriptores llegados por la comunidad y 20 % de costos de operación.
+            Escenario base: 22 % de comisión promedio de la tienda, 60 % de suscriptores llegados por la comunidad y 20 % de costos de operación.
           </p>
         </div>
         <div className="card reveal" style={{padding: "28px"}}>
@@ -187,7 +187,7 @@ export default function EconomiaApps() {
             </div>
             <div className="field">
               <label>
-                {"Parte del 65 % de inkuby que va a la reserva "}
+                {"Parte del 65 % de inkuby que va a la reserva "}
                 <b id="rw-top-v"></b>
               </label>
               <input type="range" id="rw-top" min="0" max="40" step="1" value="15" />
@@ -206,15 +206,15 @@ export default function EconomiaApps() {
         <div className="rules" style={{marginTop: "22px"}}>
           <div className="card reveal">
             <b>La comunidad no puede quebrar a la empresa</b>
-            Las comisiones salen del ingreso neto real y tienen tope (35 %). Si la reserva se agota, los pagos esperan en cola: se retrasan, nunca se pagan con deuda.
+            Las comisiones salen del ingreso neto real y tienen tope (35 %). Si la reserva se agota, los pagos esperan en cola: se retrasan, nunca se pagan con deuda.
           </div>
           <div className="card reveal">
             <b>El tope de 24 meses casi no se usa</b>
-            Con 6 % de cancelación mensual, un suscriptor dura unos 17 meses en promedio. Solo el 23 % sigue activo al mes 24: desde ahí, todo su ingreso neto queda en el proyecto.
+            Con 6 % de cancelación mensual, un suscriptor dura unos 17 meses en promedio. Solo el 23 % sigue activo al mes 24: desde ahí, todo su ingreso neto queda en el proyecto.
           </div>
           <div className="card reveal">
             <b>La reserva se recarga sola</b>
-            El 12 % de cada ronda arranca la reserva y después inkuby aporta el 15 % de su 65 % hasta cubrir 1,5 veces lo que la comunidad cobra por adelantado. Al llegar a la meta el aporte se detiene; si la reserva baja, vuelve a activarse.
+            El 12 % de cada ronda arranca la reserva y después inkuby aporta el 15 % de su 65 % hasta cubrir 1,5 veces lo que la comunidad cobra por adelantado. Al llegar a la meta el aporte se detiene; si la reserva baja, vuelve a activarse.
           </div>
           <div className="card reveal">
             <b>Sin pago por reclutar</b>
@@ -226,7 +226,7 @@ export default function EconomiaApps() {
           </div>
           <div className="card reveal">
             <b>Riesgo de precio</b>
-            US$29,99 al mes es un precio premium: entre 2 y 5 veces lo que cobran las apps globales más conocidas. Si la cancelación sube a 10 %, la reserva y la utilidad cambian: pruébalo en el simulador.
+            US$29,99 al mes es un precio premium: entre 2 y 5 veces lo que cobran las apps globales más conocidas. Si la cancelación sube a 10 %, la reserva y la utilidad cambian: pruébalo en el simulador.
           </div>
         </div>
       </div>
@@ -248,7 +248,7 @@ export default function EconomiaApps() {
             <a href="/registro?goal=vox" className="btn btn-lime btn-lg">Obtener mi código Vox Populi →</a>
           </div>
           <ul className="cta-trust">
-            <li>2 minutos</li>
+            <li>Identidad verificada con proveedor KYC</li>
             <li>Sin compromiso de aportar</li>
             <li>Tú eliges canal y frecuencia</li>
           </ul>

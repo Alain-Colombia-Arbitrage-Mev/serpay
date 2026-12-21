@@ -20,7 +20,7 @@ export default function VoxPopuli() {
           <em>mueve proyectos.</em>
         </h1>
         <p className="lead" style={{margin: "0 auto"}}>
-          Cada proyecto aprobado paga US$15.000 por su lanzamiento, y el 40 % de ese pago se reparte en la comunidad Vox Populi. Tú y tu equipo ganan por contarlo bien: cada acción se verifica y se paga desde una bolsa en garantía on-chain, hasta 5 niveles de profundidad.
+          Cada proyecto aprobado paga US$15.000 por su lanzamiento, y el 40 % de ese pago se reparte en la comunidad Vox Populi. Tú y tu equipo ganan por contarlo bien: cada acción se verifica y se paga desde una bolsa en garantía on-chain, hasta 5 niveles de profundidad.
         </p>
         <div className="ctas" style={{display: "flex", gap: "12px", justifyContent: "center", marginTop: "34px", flexWrap: "wrap"}}>
           <a href="#campanas" className="btn btn-lime">Ver campañas activas →</a>
@@ -83,7 +83,7 @@ export default function VoxPopuli() {
             <span className="n">02</span>
             <h3>La bolsa de la comunidad queda en garantía</h3>
             <p>
-              El 40 % (US$6.000) se deposita en un contrato on-chain. Está ahí antes de que muevas un dedo.
+              El 40 % (US$6.000) se deposita en un contrato on-chain. Está ahí antes de que muevas un dedo.
             </p>
           </div>
           <div className="card step reveal">
@@ -125,7 +125,7 @@ export default function VoxPopuli() {
               </div>
               <div>
                 <small>Disponible</small>
-                <b>62 %</b>
+                <b>62 %</b>
               </div>
               <div>
                 <small>Cierra en</small>
@@ -164,7 +164,7 @@ export default function VoxPopuli() {
               </div>
               <div>
                 <small>Disponible</small>
-                <b>81 %</b>
+                <b>81 %</b>
               </div>
               <div>
                 <small>Cierra en</small>
@@ -203,7 +203,7 @@ export default function VoxPopuli() {
               </div>
               <div>
                 <small>Disponible</small>
-                <b>47 %</b>
+                <b>47 %</b>
               </div>
               <div>
                 <small>Cierra en</small>
@@ -242,7 +242,7 @@ export default function VoxPopuli() {
           <span className="eyebrow">A dónde va cada dólar</span>
           <h2>De los US$15.000 que paga cada proyecto.</h2>
           <p className="lead">
-            El reparto está fijado en el contrato. El 40 % es de la comunidad: lo que no se usa en una campaña pasa a las siguientes campañas del mismo proyecto, no a inkuby.
+            El reparto está fijado en el contrato. El 40 % es de la comunidad: lo que no se usa en una campaña pasa a las siguientes campañas del mismo proyecto, no a inkuby.
           </p>
         </div>
         <div className="card fall reveal">
@@ -452,7 +452,7 @@ export default function VoxPopuli() {
             <span className="pill">Revisión + lanzamiento</span>
             <div className="big">US$15.000</div>
             <p>
-              Incluye la revisión experta y, si se aprueba, 4 campañas a 100.000 personas. El 40 % se reparte en la comunidad Vox Populi.
+              Incluye la revisión experta y, si se aprueba, 4 campañas a 100.000 personas. El 40 % se reparte en la comunidad Vox Populi.
             </p>
             <a href="/lanza-tu-proyecto" className="btn btn-lime" style={{justifyContent: "center", width: "100%"}}>Ver el programa completo →</a>
             <a href="/lanza-tu-proyecto" className="btn btn-ghost" style={{justifyContent: "center", width: "100%"}}>Revisión y lanzamiento completo</a>
@@ -513,7 +513,7 @@ export default function VoxPopuli() {
             <a href="/vox-populi#para-proyectos" className="btn btn-ghost btn-lg">Tengo un proyecto</a>
           </div>
           <ul className="cta-trust">
-            <li>2 minutos</li>
+            <li>Identidad verificada con proveedor KYC</li>
             <li>Sin compromiso de aportar</li>
             <li>Tú eliges canal y frecuencia</li>
           </ul>

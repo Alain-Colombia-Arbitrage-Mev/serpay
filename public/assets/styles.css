@@ -1877,3 +1877,38 @@ nav.crumbs{position:static;background:none;backdrop-filter:none;border:0;z-index
 .rules .lz-rule-wide{grid-column:1/-1;display:flex;flex-direction:column;background:var(--ik-selected);border-color:rgba(23,86,79,.3);font-size:14px}
 .rules .lz-rule-wide b{font-size:16px}
 @media (max-width:960px){.lz-split{grid-template-columns:1fr}}
+
+/* ===== Pulido UI (dic 2026): héroes limpios, listas, rejillas sin huérfanas, tablas ===== */
+/* El arco decorativo de los héroes cruzaba títulos y botones. */
+.vox-hero::after{display:none}
+.vox-hero{padding-bottom:56px!important;border-bottom:1px solid var(--ik-line)}
+.vox-hero .page-title{text-wrap:balance}
+.vox-hero .lead{text-wrap:pretty}
+
+/* Listas con icono: el texto ya no cae en la columna del icono (se partía palabra por palabra). */
+.checks li{display:block;position:relative;padding-left:34px;line-height:1.55}
+.checks li::before{position:absolute;left:0;top:0}
+
+/* Tablas: la última columna (explicación) puede saltar de línea en escritorio. */
+@media (min-width:961px){.matrix td:last-child,.matrix th:last-child{white-space:normal;min-width:240px}}
+
+/* Rejillas de 3 columnas sin tarjetas huérfanas: base de 6 columnas. */
+@media (min-width:1001px){
+  .streams,.paths{grid-template-columns:repeat(6,1fr)}
+  .streams>*,.paths>*{grid-column:span 2}
+  .streams>:last-child:nth-child(3n+1),.paths>:last-child:nth-child(3n+1){grid-column:1/-1}
+  .streams>:nth-last-child(2):nth-child(3n+1),.streams>:last-child:nth-child(3n+2),
+  .paths>:nth-last-child(2):nth-child(3n+1),.paths>:last-child:nth-child(3n+2){grid-column:span 3}
+}
+@media (min-width:961px){
+  .fees,.rules{grid-template-columns:repeat(6,1fr)}
+  .fees>*,.rules>*{grid-column:span 2}
+  .fees>:last-child:nth-child(3n+1),.rules>:last-child:nth-child(3n+1){grid-column:1/-1}
+  .fees>:nth-last-child(2):nth-child(3n+1),.fees>:last-child:nth-child(3n+2),
+  .rules>:nth-last-child(2):nth-child(3n+1),.rules>:last-child:nth-child(3n+2){grid-column:span 3}
+}
+
+/* Ritmo general */
+.sec-head h2,.ik-h2{text-wrap:balance}
+.card{transition:border-color .2s,box-shadow .2s}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--ik-accent);outline-offset:3px}

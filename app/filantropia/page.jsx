@@ -67,7 +67,7 @@ export default function Filantropia() {
             una donación
           </h2>
           <p className="ik-p" style={{fontSize: "17px", maxWidth: "500px"}}>
-            Ser Especial prepara a personas con discapacidad para entrevistas y acompaña a trabajadores y empresas después de la contratación. Elige un importe y dona en cripto: el 100 % del aporte se transfiere a la asociación.
+            Ser Especial prepara a personas con discapacidad para entrevistas y acompaña a trabajadores y empresas después de la contratación. Elige un importe y dona en cripto: el 100 % del aporte se transfiere a la asociación.
           </p>
           <p style={{marginTop: "22px"}}>
             <a className="ik-link" data-se="site" href="#" target="_blank" rel="noopener">Conocer la asociación ↗</a>

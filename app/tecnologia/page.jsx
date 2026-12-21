@@ -244,7 +244,7 @@ export default function Tecnologia() {
             <div className="node">
               <small>FeeRouter</small>
               <b>Fee de depósito</b>
-              <span>1,5 % a tesorería</span>
+              <span>1,5 % a tesorería</span>
             </div>
             <div className="arrow">→</div>
             <div className="node hl">
@@ -276,13 +276,13 @@ export default function Tecnologia() {
             <div className="node hl">
               <small>Waterfall</small>
               <b>Reparto de ganancias</b>
-              <span>Capital · 8 % · excedente</span>
+              <span>Capital · 8 % · excedente</span>
             </div>
             <div className="arrow">→</div>
             <div className="node">
               <small>Off-ramp</small>
               <b>Tu retiro</b>
-              <span>Fee de retiro 1,5 %</span>
+              <span>Fee de retiro 1,5 %</span>
             </div>
           </div>
         </div>
@@ -379,7 +379,7 @@ export default function Tecnologia() {
               </span>
               <span className="mono">RaiseVault.sol · ejemplo simplificado</span>
             </div>
-            <pre className="mono" dangerouslySetInnerHTML={{__html: "<code><span class=\"k\">function</span> invest(<span class=\"t\">uint256</span> mainId, <span class=\"t\">uint256</span> subId, <span class=\"t\">uint256</span> amount) <span class=\"k\">external</span> {\n  Raise <span class=\"k\">storage</span> r = raises[mainId][subId];\n  <span class=\"k\">require</span>(block.timestamp &lt; r.deadline, <span class=\"s\">\"Ronda cerrada\"</span>);\n  <span class=\"t\">uint256</span> fee = amount * DEPOSIT_FEE_BPS / <span class=\"n\">10_000</span>; <span class=\"c\">// 1,5 %</span>\n  <span class=\"t\">uint256</span> net = amount - fee;\n  <span class=\"k\">require</span>(r.raised + net &lt;= r.hardCap, <span class=\"s\">\"Hard cap alcanzado\"</span>);\n\n  usdc.transferFrom(msg.sender, <span class=\"k\">address</span>(<span class=\"k\">this</span>), amount);\n  paid[mainId][subId][msg.sender] += amount; <span class=\"c\">// incluye el fee</span>\n  r.raised += net;\n  token.mint(msg.sender, mainId, subId, net);\n}\n\n<span class=\"k\">function</span> markLive(<span class=\"t\">uint256</span> mainId, <span class=\"t\">uint256</span> subId) <span class=\"k\">external</span> onlyOperatorAndOracle {\n  Raise <span class=\"k\">storage</span> r = raises[mainId][subId];\n  <span class=\"k\">require</span>(r.closed, <span class=\"s\">\"Ronda abierta\"</span>);\n  r.liveAt = block.timestamp;           <span class=\"c\">// desde aquí puede haber distribuciones</span>\n  <span class=\"k\">emit</span> WentLive(mainId, subId, block.timestamp, r.goLiveBy);\n}\n\n<span class=\"k\">function</span> isDelayed(<span class=\"t\">uint256</span> mainId, <span class=\"t\">uint256</span> subId) <span class=\"k\">public view returns</span> (<span class=\"t\">bool</span>) {\n  Raise <span class=\"k\">storage</span> r = raises[mainId][subId];\n  <span class=\"k\">return</span> r.liveAt == <span class=\"n\">0</span> &amp;&amp; block.timestamp &gt; r.goLiveBy + <span class=\"n\">90 days</span>;\n}\n\n<span class=\"k\">function</span> refund(<span class=\"t\">uint256</span> mainId, <span class=\"t\">uint256</span> subId) <span class=\"k\">external</span> {\n  Raise <span class=\"k\">storage</span> r = raises[mainId][subId];\n  <span class=\"k\">require</span>(block.timestamp &gt;= r.deadline &amp;&amp; r.raised &lt; r.softCap, <span class=\"s\">\"Sin reembolso\"</span>);\n  <span class=\"t\">uint256</span> back = paid[mainId][subId][msg.sender];\n  paid[mainId][subId][msg.sender] = <span class=\"n\">0</span>;\n  token.burn(msg.sender, mainId, subId, token.subBalanceOf(msg.sender, mainId, subId));\n  usdc.transfer(msg.sender, back); <span class=\"c\">// 100 %, fee incluido</span>\n}</code>"}} />
+            <pre className="mono" dangerouslySetInnerHTML={{__html: "<code><span class=\"k\">function</span> invest(<span class=\"t\">uint256</span> mainId, <span class=\"t\">uint256</span> subId, <span class=\"t\">uint256</span> amount) <span class=\"k\">external</span> {\n  Raise <span class=\"k\">storage</span> r = raises[mainId][subId];\n  <span class=\"k\">require</span>(block.timestamp &lt; r.deadline, <span class=\"s\">\"Ronda cerrada\"</span>);\n  <span class=\"t\">uint256</span> fee = amount * DEPOSIT_FEE_BPS / <span class=\"n\">10_000</span>; <span class=\"c\">// 1,5 %</span>\n  <span class=\"t\">uint256</span> net = amount - fee;\n  <span class=\"k\">require</span>(r.raised + net &lt;= r.hardCap, <span class=\"s\">\"Hard cap alcanzado\"</span>);\n\n  usdc.transferFrom(msg.sender, <span class=\"k\">address</span>(<span class=\"k\">this</span>), amount);\n  paid[mainId][subId][msg.sender] += amount; <span class=\"c\">// incluye el fee</span>\n  r.raised += net;\n  token.mint(msg.sender, mainId, subId, net);\n}\n\n<span class=\"k\">function</span> markLive(<span class=\"t\">uint256</span> mainId, <span class=\"t\">uint256</span> subId) <span class=\"k\">external</span> onlyOperatorAndOracle {\n  Raise <span class=\"k\">storage</span> r = raises[mainId][subId];\n  <span class=\"k\">require</span>(r.closed, <span class=\"s\">\"Ronda abierta\"</span>);\n  r.liveAt = block.timestamp;           <span class=\"c\">// desde aquí puede haber distribuciones</span>\n  <span class=\"k\">emit</span> WentLive(mainId, subId, block.timestamp, r.goLiveBy);\n}\n\n<span class=\"k\">function</span> isDelayed(<span class=\"t\">uint256</span> mainId, <span class=\"t\">uint256</span> subId) <span class=\"k\">public view returns</span> (<span class=\"t\">bool</span>) {\n  Raise <span class=\"k\">storage</span> r = raises[mainId][subId];\n  <span class=\"k\">return</span> r.liveAt == <span class=\"n\">0</span> &amp;&amp; block.timestamp &gt; r.goLiveBy + <span class=\"n\">90 days</span>;\n}\n\n<span class=\"k\">function</span> refund(<span class=\"t\">uint256</span> mainId, <span class=\"t\">uint256</span> subId) <span class=\"k\">external</span> {\n  Raise <span class=\"k\">storage</span> r = raises[mainId][subId];\n  <span class=\"k\">require</span>(block.timestamp &gt;= r.deadline &amp;&amp; r.raised &lt; r.softCap, <span class=\"s\">\"Sin reembolso\"</span>);\n  <span class=\"t\">uint256</span> back = paid[mainId][subId][msg.sender];\n  paid[mainId][subId][msg.sender] = <span class=\"n\">0</span>;\n  token.burn(msg.sender, mainId, subId, token.subBalanceOf(msg.sender, mainId, subId));\n  usdc.transfer(msg.sender, back); <span class=\"c\">// 100 %, fee incluido</span>\n}</code>"}} />
           </div>
           <p className="note">
             Código ilustrativo y simplificado. La versión en producción incluye controles de acceso, pausas de emergencia y protección contra reentrada.
@@ -417,8 +417,8 @@ export default function Tecnologia() {
             <div className="arrow">→</div>
             <div className="node hl">
               <small>CommissionSplitter</small>
-              <b>65 % inkuby primero</b>
-              <span>35 % máximo para la comunidad</span>
+              <b>65 % inkuby primero</b>
+              <span>35 % máximo para la comunidad</span>
             </div>
             <div className="arrow">→</div>
             <div className="node">
@@ -433,7 +433,7 @@ export default function Tecnologia() {
             <div className="rules" style={{gridTemplateColumns: "1fr", marginTop: "0"}}>
               <div className="card">
                 <b>Pagos dentro de la app</b>
-                Si la suscripción se paga en USDC o con tarjeta en inkuby, el dinero entra al contrato y se reparte en el mismo bloque: 65 % a inkuby y el resto a los niveles desbloqueados.
+                Si la suscripción se paga en USDC o con tarjeta en inkuby, el dinero entra al contrato y se reparte en el mismo bloque: 65 % a inkuby y el resto a los niveles desbloqueados.
               </div>
               <div className="card">
                 <b>Pagos por el App Store</b>
@@ -441,7 +441,7 @@ export default function Tecnologia() {
               </div>
               <div className="card">
                 <b>Cómo se llena la reserva</b>
-                Sale de la parte de inkuby, nunca de la comunidad ni de los participantes: el 15 % del 65 % de inkuby (≈9,75 % del ingreso neto) va a CommissionReserve hasta que cubre 1,5 veces lo que la comunidad cobra antes de que pague la tienda. Al llegar a esa meta, el aporte se detiene solo, y se reactiva si la reserva baja.
+                Sale de la parte de inkuby, nunca de la comunidad ni de los participantes: el 15 % del 65 % de inkuby (≈9,75 % del ingreso neto) va a CommissionReserve hasta que cubre 1,5 veces lo que la comunidad cobra antes de que pague la tienda. Al llegar a esa meta, el aporte se detiene solo, y se reactiva si la reserva baja.
               </div>
               <div className="card">
                 <b>Si la reserva no alcanza</b>
@@ -449,7 +449,7 @@ export default function Tecnologia() {
               </div>
               <div className="card">
                 <b>A tu wallet o a tu banco</b>
-                Por defecto la comisión llega en USDC a tu wallet en segundos. Si eliges cobro bancario, se convierte y se envía automáticamente a tu cuenta local en menos de 5 minutos por transferencia instantánea, con el fee de retiro de 1,5 %.
+                Por defecto la comisión llega en USDC a tu wallet en segundos. Si eliges cobro bancario, se convierte y se envía automáticamente a tu cuenta local en menos de 5 minutos por transferencia instantánea, con el fee de retiro de 1,5 %.
               </div>
               <div className="card">
                 <b>Reembolsos</b>
@@ -466,7 +466,7 @@ export default function Tecnologia() {
               </span>
               <span className="mono">CommissionSplitter.sol · ejemplo simplificado</span>
             </div>
-            <pre className="mono" dangerouslySetInnerHTML={{__html: "<code><span class=\"t\">uint16</span>[<span class=\"n\">5</span>] LEVEL_BPS = [<span class=\"n\">1800</span>, <span class=\"n\">700</span>, <span class=\"n\">500</span>, <span class=\"n\">300</span>, <span class=\"n\">200</span>]; <span class=\"c\">// 35 %</span>\n\n<span class=\"k\">function</span> payout(<span class=\"t\">address</span> subscriber, <span class=\"t\">uint256</span> netAmount) <span class=\"k\">external</span> onlyTrusted {\n  <span class=\"c\">// 1. inkuby primero: 65 %. Si la reserva está bajo su meta,</span>\n  <span class=\"c\">//    el 15 % de esa parte la recarga automáticamente</span>\n  <span class=\"t\">uint256</span> inkuby = netAmount * <span class=\"n\">6500</span> / <span class=\"n\">10_000</span>;\n  <span class=\"t\">uint256</span> topUp = reserve.belowTarget() ? inkuby * <span class=\"n\">1500</span> / <span class=\"n\">10_000</span> : <span class=\"n\">0</span>;\n  usdc.transfer(<span class=\"k\">address</span>(reserve), topUp);\n  usdc.transfer(treasury, inkuby - topUp);\n\n  <span class=\"c\">// 2. Sube por el árbol de referidos, hasta 5 niveles</span>\n  <span class=\"t\">address</span> up = referrerOf[subscriber];\n  <span class=\"k\">for</span> (<span class=\"t\">uint256</span> i; i &lt; <span class=\"n\">5</span> &amp;&amp; up != <span class=\"k\">address</span>(<span class=\"n\">0</span>); i++) {\n    <span class=\"t\">uint256</span> fee = netAmount * LEVEL_BPS[i] / <span class=\"n\">10_000</span>;\n    <span class=\"k\">if</span> (rankOf(up) &gt; i) {            <span class=\"c\">// nivel desbloqueado</span>\n      fee = _settleDebt(up, fee);        <span class=\"c\">// descuenta reembolsos</span>\n      usdc.transfer(up, fee);            <span class=\"c\">// pago inmediato</span>\n      <span class=\"k\">emit</span> Commission(up, subscriber, i + <span class=\"n\">1</span>, fee);\n    } <span class=\"k\">else</span> {\n      usdc.transfer(treasury, fee);      <span class=\"c\">// sin arrastre</span>\n    }\n    up = referrerOf[up];\n  }\n}</code>"}} />
+            <pre className="mono" dangerouslySetInnerHTML={{__html: "<code><span class=\"t\">uint16</span>[<span class=\"n\">5</span>] LEVEL_BPS = [<span class=\"n\">1800</span>, <span class=\"n\">700</span>, <span class=\"n\">500</span>, <span class=\"n\">300</span>, <span class=\"n\">200</span>]; <span class=\"c\">// 35 %</span>\n\n<span class=\"k\">function</span> payout(<span class=\"t\">address</span> subscriber, <span class=\"t\">uint256</span> netAmount) <span class=\"k\">external</span> onlyTrusted {\n  <span class=\"c\">// 1. inkuby primero: 65 %. Si la reserva está bajo su meta,</span>\n  <span class=\"c\">//    el 15 % de esa parte la recarga automáticamente</span>\n  <span class=\"t\">uint256</span> inkuby = netAmount * <span class=\"n\">6500</span> / <span class=\"n\">10_000</span>;\n  <span class=\"t\">uint256</span> topUp = reserve.belowTarget() ? inkuby * <span class=\"n\">1500</span> / <span class=\"n\">10_000</span> : <span class=\"n\">0</span>;\n  usdc.transfer(<span class=\"k\">address</span>(reserve), topUp);\n  usdc.transfer(treasury, inkuby - topUp);\n\n  <span class=\"c\">// 2. Sube por el árbol de referidos, hasta 5 niveles</span>\n  <span class=\"t\">address</span> up = referrerOf[subscriber];\n  <span class=\"k\">for</span> (<span class=\"t\">uint256</span> i; i &lt; <span class=\"n\">5</span> &amp;&amp; up != <span class=\"k\">address</span>(<span class=\"n\">0</span>); i++) {\n    <span class=\"t\">uint256</span> fee = netAmount * LEVEL_BPS[i] / <span class=\"n\">10_000</span>;\n    <span class=\"k\">if</span> (rankOf(up) &gt; i) {            <span class=\"c\">// nivel desbloqueado</span>\n      fee = _settleDebt(up, fee);        <span class=\"c\">// descuenta reembolsos</span>\n      usdc.transfer(up, fee);            <span class=\"c\">// pago inmediato</span>\n      <span class=\"k\">emit</span> Commission(up, subscriber, i + <span class=\"n\">1</span>, fee);\n    } <span class=\"k\">else</span> {\n      usdc.transfer(treasury, fee);      <span class=\"c\">// sin arrastre</span>\n    }\n    up = referrerOf[up];\n  }\n}</code>"}} />
           </div>
         </div>
       </div>
@@ -494,7 +494,7 @@ export default function Tecnologia() {
           <div>
             <span>3</span>
             <b>Soft cap</b>
-            <p>Si no se alcanza: reembolso del 100 %. Si se alcanza: sigue.</p>
+            <p>Si no se alcanza: reembolso del 100 %. Si se alcanza: sigue.</p>
           </div>
           <div>
             <span>4</span>
@@ -585,11 +585,11 @@ export default function Tecnologia() {
             Cuéntanos qué te interesa y te escribimos solo para eso, por el canal y con la frecuencia que elijas.
           </p>
           <div className="cta-row">
-            <a href="/registro?goal=explorar" className="btn btn-lime btn-lg">Empezar en 2 minutos →</a>
+            <a href="/registro?goal=explorar" className="btn btn-lime btn-lg">Crear cuenta →</a>
             <a href="/safe" className="btn btn-ghost btn-lg">Cómo funciona la multisig</a>
           </div>
           <ul className="cta-trust">
-            <li>2 minutos</li>
+            <li>Identidad verificada con proveedor KYC</li>
             <li>Sin compromiso de aportar</li>
             <li>Tú eliges canal y frecuencia</li>
           </ul>

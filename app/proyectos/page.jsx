@@ -86,7 +86,7 @@ export default function Proyectos() {
             <h3>Soft cap</h3>
             <p className="cx-lead">Lo mínimo que necesita el proyecto para ejecutarse.</p>
             <p>
-              Si no se alcanza antes de la fecha límite, el contrato devuelve el 100 % de lo aportado, incluido el fee de depósito.
+              Si no se alcanza antes de la fecha límite, el contrato devuelve el 100 % de lo aportado, incluido el fee de depósito.
             </p>
             <div className="cx-foot">
               <span className="cx-dot soft"></span>
@@ -140,7 +140,7 @@ export default function Proyectos() {
           <div className="cx-branch">
             <div className="cx-step no">
               <small>No</small>
-              <b>Reembolso del 100 %</b>
+              <b>Reembolso del 100 %</b>
               <span>Incluido el fee de depósito.</span>
             </div>
             <div className="cx-step yes">
@@ -170,7 +170,7 @@ export default function Proyectos() {
             <a href="/proyectos#caps" className="btn btn-ghost btn-lg">Cómo funcionan las rondas</a>
           </div>
           <ul className="cta-trust">
-            <li>2 minutos</li>
+            <li>Identidad verificada con proveedor KYC</li>
             <li>Sin compromiso de aportar</li>
             <li>Tú eliges canal y frecuencia</li>
           </ul>

@@ -56,7 +56,7 @@ const sections = [
             'Estatutos o documento equivalente.',
             'Identificación fiscal (por ejemplo EIN, NIT, RFC o RUT).',
             'Prueba del domicilio de la empresa.',
-            'Beneficiarios finales: toda persona que tenga directa o indirectamente el 25 % o más de la propiedad, y al menos una persona con control efectivo (por ejemplo, el representante legal o el gerente). Cada una pasa por KYC estándar.',
+            'Beneficiarios finales: toda persona que tenga directa o indirectamente el 25 % o más de la propiedad, y al menos una persona con control efectivo (por ejemplo, el representante legal o el gerente). Cada una pasa por KYC estándar.',
             'Representante o firmante autorizado, con su KYC y el documento que le da facultades.',
             'Descripción de la actividad, sitio web y países donde opera.',
             'Licencias o registros, si la actividad está regulada (por ejemplo, empresas de remesas).',

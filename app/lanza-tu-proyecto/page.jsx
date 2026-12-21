@@ -201,7 +201,7 @@ export default function LanzaTuProyecto() {
             Si la ronda se abre, aplican las comisiones públicas de inkuby, como la comisión de desembolso.
           </div>
           <div className="card reveal lz-rule-wide">
-            <b>40 % para la comunidad</b>
+            <b>40 % para la comunidad</b>
             De tus US$15.000, US$6.000 se reparten en la comunidad Vox Populi que cuenta tu proyecto, por acciones verificadas. Así quien te recomienda tiene razones para hacerlo bien.
           </div>
         </div>
