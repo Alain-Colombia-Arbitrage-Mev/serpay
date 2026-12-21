@@ -149,7 +149,7 @@ export default function VoxPopuli() {
                 <b>US$150</b>
               </li>
             </ul>
-            <a href="registro.html?goal=vox" className="btn btn-ghost" style={{justifyContent: "center"}}>Unirme a la campaña</a>
+            <a href="/registro?goal=vox" className="btn btn-ghost" style={{justifyContent: "center"}}>Unirme a la campaña</a>
           </article>
           <article className="card camp reveal">
             <div className="camp-top">
@@ -188,7 +188,7 @@ export default function VoxPopuli() {
                 <b>US$120</b>
               </li>
             </ul>
-            <a href="registro.html?goal=vox" className="btn btn-ghost" style={{justifyContent: "center"}}>Unirme a la campaña</a>
+            <a href="/registro?goal=vox" className="btn btn-ghost" style={{justifyContent: "center"}}>Unirme a la campaña</a>
           </article>
           <article className="card camp reveal">
             <div className="camp-top">
@@ -227,7 +227,7 @@ export default function VoxPopuli() {
                 <b>US$4</b>
               </li>
             </ul>
-            <a href="registro.html?goal=vox" className="btn btn-ghost" style={{justifyContent: "center"}}>Unirme a la campaña</a>
+            <a href="/registro?goal=vox" className="btn btn-ghost" style={{justifyContent: "center"}}>Unirme a la campaña</a>
           </article>
         </div>
         <p className="note">
@@ -509,7 +509,7 @@ export default function VoxPopuli() {
             Para quienes ya hablan de lo que les gusta. Te enviamos las campañas que encajan contigo, cuando las haya.
           </p>
           <div className="cta-row">
-            <a href="registro.html?goal=vox" className="btn btn-lime btn-lg">Unirme a Vox Populi →</a>
+            <a href="/registro?goal=vox" className="btn btn-lime btn-lg">Unirme a Vox Populi →</a>
             <a href="/vox-populi#para-proyectos" className="btn btn-ghost btn-lg">Tengo un proyecto</a>
           </div>
           <ul className="cta-trust">

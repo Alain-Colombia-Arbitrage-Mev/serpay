@@ -15,13 +15,14 @@ export default function Proyectos() {
           {" Proyectos tokenizados"}
         </span>
         <h1 className="page-title">
-          Proyectos reales.
+          Cada proyecto, con su ficha.
           <br />
-          <em>Rondas con reglas claras.</em>
+          <em>Cada ronda, con sus reglas.</em>
         </h1>
         <p className="lead" style={{margin: "0 auto"}}>
-          Cada proyecto tiene su página, su contabilidad on-chain, un mínimo para arrancar (soft cap) y un máximo que no se puede superar (hard cap). Si no llega al mínimo, te devolvemos todo.
+          Cada proyecto tiene su página, su contabilidad on-chain, un mínimo para arrancar (soft cap) y un máximo que no se puede superar (hard cap). Si no llega al mínimo, la ronda se cancela y se devuelven los aportes.
         </p>
+        <p style={{marginTop: "18px"}}><span className="ik-example">ⓘ Los proyectos que ves abajo son ejemplos con cifras ilustrativas</span></p>
       </div>
     </section>
     <section style={{paddingTop: "0"}}>
@@ -36,7 +37,7 @@ export default function Proyectos() {
         <div className="filters catfilters reveal" id="catfilters" role="group" aria-label="Categorías de proyectos">
           <button className="on" data-c="all">Todas</button>
           <button data-c="recomendado">★ Recomendado</button>
-          <button data-c="alto">Alto rendimiento</button>
+          <button data-c="alto">Mayor retorno estimado</button>
           <span className="filters-sep" aria-hidden="true"></span>
           <button data-c="energia">Energía</button>
           <button data-c="logistica">Logística</button>
@@ -165,7 +166,7 @@ export default function Proyectos() {
             No es una táctica: es una regla escrita en el contrato. Déjanos tu contacto y te avisamos antes de que abra o se llene la próxima ronda.
           </p>
           <div className="cta-row">
-            <a href="registro.html?goal=proyectos" className="btn btn-lime btn-lg">Avisarme de las rondas →</a>
+            <a href="/registro?goal=proyectos" className="btn btn-lime btn-lg">Avisarme de las rondas →</a>
             <a href="/proyectos#caps" className="btn btn-ghost btn-lg">Cómo funcionan las rondas</a>
           </div>
           <ul className="cta-trust">

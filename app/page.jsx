@@ -1,7 +1,9 @@
 // Generado desde se-pay-landing/index.html por tools/html2jsx.py
+import TrustStrip from '@/components/TrustStrip';
+
 export const metadata = {
   title: "inkuby — Proyectos con smart wallet",
-  description: "Antes de invertir, conoce el proyecto. Proyectos con smart wallet, contabilidad abierta y comisiones con base, tasa y tope definidos.",
+  description: "Antes de invertir, conoce el proyecto. Fichas con uso de fondos, riesgos y contabilidad abierta. inkuby no custodia tus fondos y verifica la identidad de cada usuario con proveedores KYC.",
 };
 
 export default function Home() {
@@ -20,19 +22,20 @@ export default function Home() {
               <em>conoce el proyecto.</em>
             </h1>
             <p className="ik-p">
-              Empieza por el negocio. Revisa qué quiere financiar, cuándo espera ponerlo en marcha y qué puede salir distinto. En cada ficha encontrarás las cifras y las condiciones para decidir.
+              Cada proyecto publica qué quiere financiar, cuándo espera operar, qué puede salir mal y cada movimiento de su wallet. Decides con esa información a la vista, y el dinero va de tu wallet a la del proyecto sin pasar por nosotros.
             </p>
             <div className="ik-hero-ctas">
               <a href="/proyectos" className="btn btn-lime btn-lg">Explorar proyectos</a>
               <a href="/registro" className="btn btn-outline-light btn-lg">
-                {"Empezar en 2 minutos "}
+                {"Crear cuenta "}
                 <span className="arrow">→</span>
               </a>
             </div>
-            <p className="ik-hero-micro">Sin compromiso de aportar. Tú decides cuándo dar el siguiente paso.</p>
+            <p className="ik-hero-micro">Crear la cuenta no te compromete a aportar.</p>
             <p className="ik-hero-proof">
-              <i>⧉</i>
-              {" Cada pago, con su comprobante."}
+              <i>⛨</i>
+              {" Sin custodia de fondos · Registro RIA ante la SEC en trámite · "}
+              <a href="/confianza" style={{textDecoration: "underline"}}>Ver estado</a>
             </p>
           </div>
           <div className="ik-ledger" role="figure" aria-label="Libro contable de ejemplo">
@@ -99,23 +102,8 @@ export default function Home() {
     </div>
     <section className="ik-sec tight" style={{paddingTop: "34px"}}>
       <div className="wrap">
-        <div className="ik-pillars reveal">
-          <div>
-            <b>Trazable</b>
-            <span>registro del origen, destino y estado de cada operación</span>
-          </div>
-          <div>
-            <b>Tres eventos</b>
-            <span>venta, liberación de fondos y distribución de utilidades</span>
-          </div>
-          <div>
-            <b>Por evento</b>
-            <span>una base de cálculo y beneficiarios identificados</span>
-          </div>
-          <div>
-            <b>Con reglas</b>
-            <span>condiciones económicas visibles antes de participar</span>
-          </div>
+        <div className="reveal">
+          <TrustStrip />
         </div>
       </div>
     </section>
@@ -129,7 +117,7 @@ export default function Home() {
               <br />
               y sus condiciones.
             </h2>
-            <p className="ik-kicker" style={{color: "var(--ik-soft)", marginTop: "14px"}}>Catálogo / proyectos ilustrativos</p>
+            <p style={{marginTop: "14px"}}><span className="ik-example">ⓘ Proyectos de ejemplo · cifras ilustrativas</span></p>
           </div>
           <a href="/proyectos" className="btn btn-ghost">
             {"Ver los "}
@@ -243,7 +231,7 @@ export default function Home() {
             <span className="ic">◈</span>
             <h3>Proyectos con wallet</h3>
             <p>
-              Energía, logística, agro. Participa desde US$100 en activos reales con contabilidad abierta.
+              Energía, logística y agro. Cada ficha muestra uso de fondos, hitos, riesgos y la contabilidad de su wallet.
             </p>
             <span className="go">
               {"Explorar proyectos "}
@@ -446,7 +434,7 @@ export default function Home() {
             <div className="sugg" id="sugg">
               <button>¿Qué categorías aceptan?</button>
               <button>¿Cuánto cuesta presentar un proyecto?</button>
-              <button>¿Qué es el runway?</button>
+              <button>¿inkuby está regulada?</button>
               <button>¿Cómo tokenizan un inmueble?</button>
             </div>
             <form id="chatf">
@@ -525,6 +513,18 @@ export default function Home() {
           decidir con información.
         </h2>
         <div>
+          <details open>
+            <summary>¿inkuby está regulada?</summary>
+            <p>
+              Tenemos en trámite la solicitud de registro como asesor de inversiones (RIA) ante la SEC de EE. UU.; todavía no estamos registrados como RIA y no damos asesoría de inversión personalizada. La verificación de identidad la hacen proveedores de KYC y KYB, y las remesas se prestan con socios regulados. El detalle está en el <a href="/confianza#regulacion" style={{textDecoration: "underline"}}>centro de confianza</a>.
+            </p>
+          </details>
+          <details>
+            <summary>¿inkuby guarda mi dinero?</summary>
+            <p>
+              No. Los pagos van de tu wallet a la wallet del proyecto o del comercio, y cada transacción se puede consultar en la blockchain. inkuby nunca te pedirá tu frase semilla ni tus claves privadas.
+            </p>
+          </details>
           <details>
             <summary>¿Cómo funciona la smart wallet?</summary>
             <p>
@@ -537,7 +537,7 @@ export default function Home() {
               Cada ingreso, gasto y distribución se registra con su comprobante de pago verificable. La ficha de cada proyecto muestra los movimientos y los documentos que los respaldan.
             </p>
           </details>
-          <details open>
+          <details>
             <summary>¿Qué comisiones aplican a cada operación?</summary>
             <p>
               El fee administrativo es de US$9,99 al mes y puede descontarse de las comisiones pendientes por pagar. Las comisiones por venta, liberación de fondos y utilidades se detallan en las condiciones de cada proyecto. Quant tiene un fee de activación y un porcentaje de utilidades facturado al cierre del mes.
@@ -570,18 +570,18 @@ export default function Home() {
         <div className="ik-final reveal">
           <h2 className="ik-h2">Es para quienes quieren ver cada dólar antes de decidir.</h2>
           <p className="ik-p">
-            Si lees la letra pequeña, revisas los números y prefieres verificar antes que creer, aquí vas a estar cómodo. Empieza por lo que te interesa y nosotros hacemos el resto.
+            Si lees la letra pequeña, revisas los números y prefieres verificar antes que creer, aquí vas a estar cómodo. Empieza por revisar cómo operamos y abre tu cuenta cuando estés listo.
           </p>
           <div className="ik-btns" style={{marginTop: "28px"}}>
             <a href="/registro" className="btn btn-lime btn-lg">
-              {"Empezar en 2 minutos "}
+              {"Crear cuenta "}
               <span className="arrow">→</span>
             </a>
-            <a href="/proyectos" className="btn btn-ghost btn-lg">Ver proyectos primero</a>
+            <a href="/confianza" className="btn btn-ghost btn-lg">Revisar cómo operamos</a>
           </div>
           <ul className="ik-checks">
-            <li>2 minutos</li>
             <li>Sin compromiso de aportar</li>
+            <li>Identidad verificada por un proveedor KYC</li>
             <li>Tú eliges canal y frecuencia</li>
           </ul>
         </div>

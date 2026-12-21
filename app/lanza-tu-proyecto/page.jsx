@@ -23,7 +23,7 @@ export default function LanzaTuProyecto() {
           Un solo pago de US$15.000. Nuestro agente experto en negocios, runway y finanzas revisa tu proyecto a fondo y, si lo aprobamos, el programa de lanzamiento completo va incluido: lo mejoramos contigo y lo llevamos a nuestra comunidad con cuatro campañas por email y WhatsApp.
         </p>
         <div style={{display: "flex", gap: "12px", justifyContent: "center", marginTop: "34px", flexWrap: "wrap"}}>
-          <a href="registro.html?goal=financiar" className="btn btn-lime btn-lg">Aplicar con mi proyecto →</a>
+          <a href="/registro?goal=financiar" className="btn btn-lime btn-lg">Aplicar con mi proyecto →</a>
           <a href="#proceso" className="btn btn-ghost btn-lg">Cómo funciona</a>
         </div>
       </div>

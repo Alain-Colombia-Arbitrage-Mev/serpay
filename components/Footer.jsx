@@ -1,15 +1,17 @@
-import Newsletter from './portal/Newsletter';
+import { COMPANY, LEGAL_LINKS } from '@/lib/company';
 
 export default function Footer() {
+  const legal = LEGAL_LINKS.filter((l) => l.href);
+  const entity = [COMPANY.legalName, COMPANY.jurisdiction].filter(Boolean).join(' · ');
   return (
     <footer className="ik-foot">
       <div className="wrap">
         <div className="ik-foot-cta">
           <div className="ik-foot-cta-copy">
-            <p className="ik-foot-cta-k">Project Economics</p>
-            <p className="ik-foot-cta-t">Claridad en cada etapa de tu proyecto.</p>
+            <p className="ik-foot-cta-k">Centro de confianza</p>
+            <p className="ik-foot-cta-t">Qué está regulado, qué está en trámite y cómo se mueve tu dinero.</p>
           </div>
-          <a className="ik-foot-cta-b" href="/pricing">Ver costos e infraestructura →</a>
+          <a className="ik-foot-cta-b" href="/confianza">Ver el centro de confianza →</a>
         </div>
         <div className="ik-foot-top">
           <div>
@@ -19,14 +21,20 @@ export default function Footer() {
               </svg>
               <b>inkuby</b>
             </a>
-            <p>Plataforma tecnológica para el financiamiento de proyectos.</p>
+            <p>Plataforma tecnológica para financiar proyectos con smart wallets y contabilidad abierta.</p>
+            {entity && <p className="ik-foot-entity">{entity}</p>}
+            {COMPANY.address && <p className="ik-foot-entity">{COMPANY.address}</p>}
+            <p className="ik-foot-entity">
+              <a href={'mailto:' + COMPANY.email}>{COMPANY.email}</a>
+            </p>
           </div>
           <div>
             <h4>Plataforma</h4>
             <a href="/proyectos">Proyectos</a>
             <a href="/tecnologia">Tecnología</a>
             <a href="/negocio">Cómo ganamos</a>
-            <a href="/registro">Empezar</a>
+            <a href="/pricing">Costos e infraestructura</a>
+            <a href="/registro">Crear cuenta</a>
           </div>
           <div>
             <h4>Operaciones</h4>
@@ -39,19 +47,26 @@ export default function Footer() {
             <h4>Incubadora</h4>
             <a href="/presentar-proyecto">Presentar mi proyecto</a>
             <a href="/lanza-tu-proyecto">Lanza tu proyecto</a>
-            <a href="/pricing">Economía de proyectos</a>
             <a href="/filantropia">Filantropía</a>
-            <a href="https://github.com/Alain-Colombia-Arbitrage-Mev/serpay" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="https://github.com/Alain-Colombia-Arbitrage-Mev/serpay" target="_blank" rel="noopener">Código en GitHub ↗</a>
           </div>
           <div>
-            <h4>Legal</h4>
+            <h4>Confianza y legal</h4>
+            <a href="/confianza">Centro de confianza</a>
+            <a href="/confianza#regulacion">Estado regulatorio</a>
+            <a href="/confianza#seguridad">Cómo reconocer a inkuby</a>
+            {legal.map((l) => (
+              <a href={l.href} key={l.href}>{l.label}</a>
+            ))}
             <a href="/#riesgos">Aviso de riesgos</a>
-            <a href="/safe">Smart wallet</a>
-            <a href="/tesoreria">Tesorería</a>
+            <a href="/tesoreria">Tesorería en vivo</a>
           </div>
         </div>
         <p className="ik-foot-legal">
-          inkuby es una plataforma de proyectos y servicios fintech con smart wallets y pagos Bitcoin Lightning. Las comisiones corresponden a ventas confirmadas, fondos liberados y utilidades del proyecto, según las condiciones de cada operación. Participar implica riesgo, baja liquidez y posible pérdida del capital. Los datos de ejemplo son ilustrativos y la información no constituye asesoramiento financiero, legal ni fiscal. inkuby tiene en trámite su registro como Money Services Business (MSB); hasta su aprobación, los servicios de remesas y conversión de dinero se prestan a través de socios regulados.
+          inkuby es una plataforma tecnológica de proyectos y servicios fintech con smart wallets y pagos en cripto. inkuby no custodia los fondos de sus usuarios: los pagos se liquidan de la wallet de quien paga a la wallet del proyecto o del comercio. La verificación de identidad (KYC y KYB) la realizan proveedores especializados. inkuby tiene en trámite su solicitud de registro como asesor de inversiones (RIA) ante la SEC de EE. UU.; mientras no se apruebe no presta asesoría de inversión personalizada. Los servicios de remesas y conversión de dinero se prestan a través de socios regulados en cada jurisdicción.
+        </p>
+        <p className="ik-foot-legal">
+          Participar en proyectos implica riesgo, baja liquidez y posible pérdida total del capital. Los retornos son estimaciones, no promesas. Los proyectos y cifras marcados como ejemplo son ilustrativos. La información de este sitio no constituye asesoramiento financiero, legal ni fiscal.
         </p>
         <p className="ik-foot-copy">© 2026 inkuby. Todos los derechos reservados.</p>
       </div>

@@ -81,7 +81,7 @@ export default function Remesas() {
             <b id="rm-get">—</b>
             <span id="rm-get-usd"></span>
           </div>
-          <a href="registro.html?goal=tarjeta" className="btn btn-lime btn-lg" style={{justifyContent: "center", width: "100%"}}>Enviar con inkuby →</a>
+          <a href="/registro?goal=tarjeta" className="btn btn-lime btn-lg" style={{justifyContent: "center", width: "100%"}}>Enviar con inkuby →</a>
           <p className="rm-save" id="rm-save"></p>
         </div>
       </div>
@@ -214,7 +214,7 @@ export default function Remesas() {
             Déjanos tu contacto y te avisamos cuando las remesas estén disponibles en tu país, por el canal que elijas.
           </p>
           <div className="cta-row">
-            <a href="registro.html?goal=tarjeta" className="btn btn-lime btn-lg">Quiero enviar con inkuby →</a>
+            <a href="/registro?goal=tarjeta" className="btn btn-lime btn-lg">Quiero enviar con inkuby →</a>
             <a href="#rm-sim" className="btn btn-ghost btn-lg">Calcular otro envío</a>
           </div>
           <ul className="cta-trust">
