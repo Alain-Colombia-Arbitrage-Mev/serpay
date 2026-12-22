@@ -2,7 +2,7 @@ import Icon from './Icon';
 import { COMMISSION_PENDING_LABEL } from '@/lib/pricing-math';
 
 const META = {
-  'real-estate': { icon: 'building', risk: 'Riesgo bajo' },
+  'real-estate': { icon: 'building', risk: 'Riesgo medio' },
   'productos-digitales': { icon: 'chip', risk: 'Riesgo medio' },
   'productos-financieros': { icon: 'card', risk: 'Riesgo de crash' },
   'colegios': { icon: 'users', risk: 'Educación' },

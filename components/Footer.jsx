@@ -59,7 +59,7 @@ export default function Footer() {
               <a href={l.href} key={l.href}>{l.label}</a>
             ))}
             <a href="/#riesgos">Aviso de riesgos</a>
-            <a href="/tesoreria">Tesorería en vivo</a>
+            <a href="/tesoreria">Tesorería</a>
           </div>
         </div>
         <p className="ik-foot-legal">

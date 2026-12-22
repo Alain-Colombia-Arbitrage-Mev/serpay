@@ -43,7 +43,7 @@ export default function Trading() {
           </div>
           <div>
             <b id="aum">US$1.000.000</b>
-            <span>en operación, verificable en las Safes de los participantes</span>
+            <span>capital de ejemplo del terminal, no es dinero de participantes</span>
           </div>
           <div>
             <b>
@@ -257,7 +257,7 @@ export default function Trading() {
           <h2>
             Lo que gana. Lo que pierde.
             <br />
-            Todo, en tiempo real.
+            Así se verá el terminal.
           </h2>
         </div>
         <div className="card term reveal">
@@ -271,7 +271,7 @@ export default function Trading() {
               {" inkuby Quant · Terminal "}
               <span className="pill" style={{fontWeight: "400"}}>
                 <span className="dot"></span>
-                {" Datos del terminal"}
+                {" Datos ilustrativos"}
               </span>
             </div>
             <div className="seg" id="tview">
@@ -392,7 +392,7 @@ export default function Trading() {
             <span className="rn">24/7</span>
             <b>Monitoreo y pruebas</b>
             <p>
-              Alertas en tiempo real, pruebas de estrés con escenarios históricos (2018, 2020, 2022) y auditoría del historial.
+              Alertas en tiempo real, pruebas de estrés con escenarios históricos (2018, 2020, 2022). La auditoría del historial está pendiente.
             </p>
           </div>
         </div>
@@ -409,12 +409,11 @@ export default function Trading() {
             <span className="eyebrow">Estrategia diseñada por</span>
             <h3 style={{fontSize: "22px", fontWeight: "600", letterSpacing: "-.02em", margin: "6px 0 4px"}}>Julián Velásquez</h3>
             <p style={{fontSize: "14px", color: "var(--mute)", maxWidth: "620px"}}>
-              Trader de criptoactivos y creador de la estrategia de inkuby Quant. Su historial real está auditado por un tercero y publicado para que lo revises antes de decidir.
+              Trader de criptoactivos y creador de la estrategia de inkuby Quant. Su historial se publicará aquí cuando un tercero termine de auditarlo; hasta entonces, las cifras de esta página son ilustrativas.
             </p>
           </div>
           <div style={{display: "grid", gap: "8px"}}>
-            <a href="#" className="btn btn-ghost" style={{height: "42px", fontSize: "13px"}}>Ver historial verificado ↗</a>
-            <a href="#" className="btn btn-ghost" style={{height: "42px", fontSize: "13px"}}>Perfil público del trader ↗</a>
+            <span className="pill">Historial auditado: pendiente</span>
           </div>
         </div>
         <div className="steps" style={{marginTop: "22px"}}>
