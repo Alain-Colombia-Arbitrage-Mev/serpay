@@ -7,6 +7,7 @@ import {Enum} from "@safe-global/safe-contracts/contracts/common/Enum.sol";
 interface ISafeForGuard {
     function nonce() external view returns (uint256);
     function getThreshold() external view returns (uint256);
+    function isOwner(address owner) external view returns (bool);
     function getTransactionHash(
         address to,
         uint256 value,
@@ -36,8 +37,12 @@ contract SignerGuard is BaseGuard {
     IUserRegistry public immutable registry;
 
     error MissingUserSignature(address safe, address user);
+    error UserNoLongerOwner(address safe, address user);
+
+    error InvalidRegistry();
 
     constructor(IUserRegistry registry_) {
+        if (address(registry_).code.length == 0) revert InvalidRegistry();
         registry = registry_;
     }
 
@@ -67,7 +72,15 @@ contract SignerGuard is BaseGuard {
         if (!_signedBy(txHash, signatures, s.getThreshold(), user)) revert MissingUserSignature(safe, user);
     }
 
-    function checkAfterExecution(bytes32, bool) external pure override {}
+    /// @dev Si una transacción saca al usuario de los dueños (swapOwner/removeOwner directos), la
+    ///      guardia seguiría pidiendo la firma de una llave que la Safe ya no acepta: la Safe quedaría
+    ///      bloqueada para siempre y DelayedRecovery no podría rotar la llave. Se revierte para evitarlo;
+    ///      el usuario cambia su llave con DelayedRecovery.changeUser.
+    function checkAfterExecution(bytes32, bool) external view override {
+        address safe = msg.sender;
+        address user = registry.userOf(safe);
+        if (user != address(0) && !ISafeForGuard(safe).isOwner(user)) revert UserNoLongerOwner(safe, user);
+    }
 
     /// @dev Recorre las primeras `threshold` firmas con el mismo formato que Safe.checkNSignatures.
     function _signedBy(bytes32 txHash, bytes memory signatures, uint256 threshold, address who)
