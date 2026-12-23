@@ -1,5 +1,7 @@
 // Generado desde se-pay-landing/proyecto.html por tools/html2jsx.py
 export const metadata = {
+  // La ficha se arma en el navegador con proyectos de ejemplo: no debe aparecer como oferta real.
+  robots: { index: false, follow: true },
   title: "Proyecto — inkuby",
   description: "Ficha del proyecto: ronda, soft cap, hard cap, uso de fondos, hitos, contrato ERC-6960 y contabilidad.",
 };

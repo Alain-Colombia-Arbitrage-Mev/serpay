@@ -382,7 +382,7 @@ export default function Tecnologia() {
             <pre className="mono" dangerouslySetInnerHTML={{__html: "<code><span class=\"k\">function</span> invest(<span class=\"t\">uint256</span> mainId, <span class=\"t\">uint256</span> subId, <span class=\"t\">uint256</span> amount) <span class=\"k\">external</span> {\n  Raise <span class=\"k\">storage</span> r = raises[mainId][subId];\n  <span class=\"k\">require</span>(block.timestamp &lt; r.deadline, <span class=\"s\">\"Ronda cerrada\"</span>);\n  <span class=\"t\">uint256</span> fee = amount * DEPOSIT_FEE_BPS / <span class=\"n\">10_000</span>; <span class=\"c\">// 1,5 %</span>\n  <span class=\"t\">uint256</span> net = amount - fee;\n  <span class=\"k\">require</span>(r.raised + net &lt;= r.hardCap, <span class=\"s\">\"Hard cap alcanzado\"</span>);\n\n  usdc.transferFrom(msg.sender, <span class=\"k\">address</span>(<span class=\"k\">this</span>), amount);\n  paid[mainId][subId][msg.sender] += amount; <span class=\"c\">// incluye el fee</span>\n  r.raised += net;\n  token.mint(msg.sender, mainId, subId, net);\n}\n\n<span class=\"k\">function</span> markLive(<span class=\"t\">uint256</span> mainId, <span class=\"t\">uint256</span> subId) <span class=\"k\">external</span> onlyOperatorAndOracle {\n  Raise <span class=\"k\">storage</span> r = raises[mainId][subId];\n  <span class=\"k\">require</span>(r.closed, <span class=\"s\">\"Ronda abierta\"</span>);\n  r.liveAt = block.timestamp;           <span class=\"c\">// desde aquí puede haber distribuciones</span>\n  <span class=\"k\">emit</span> WentLive(mainId, subId, block.timestamp, r.goLiveBy);\n}\n\n<span class=\"k\">function</span> isDelayed(<span class=\"t\">uint256</span> mainId, <span class=\"t\">uint256</span> subId) <span class=\"k\">public view returns</span> (<span class=\"t\">bool</span>) {\n  Raise <span class=\"k\">storage</span> r = raises[mainId][subId];\n  <span class=\"k\">return</span> r.liveAt == <span class=\"n\">0</span> &amp;&amp; block.timestamp &gt; r.goLiveBy + <span class=\"n\">90 days</span>;\n}\n\n<span class=\"k\">function</span> refund(<span class=\"t\">uint256</span> mainId, <span class=\"t\">uint256</span> subId) <span class=\"k\">external</span> {\n  Raise <span class=\"k\">storage</span> r = raises[mainId][subId];\n  <span class=\"k\">require</span>(block.timestamp &gt;= r.deadline &amp;&amp; r.raised &lt; r.softCap, <span class=\"s\">\"Sin reembolso\"</span>);\n  <span class=\"t\">uint256</span> back = paid[mainId][subId][msg.sender];\n  paid[mainId][subId][msg.sender] = <span class=\"n\">0</span>;\n  token.burn(msg.sender, mainId, subId, token.subBalanceOf(msg.sender, mainId, subId));\n  usdc.transfer(msg.sender, back); <span class=\"c\">// 100 %, fee incluido</span>\n}</code>"}} />
           </div>
           <p className="note">
-            Código ilustrativo y simplificado. La versión en producción incluye controles de acceso, pausas de emergencia y protección contra reentrada.
+            Código ilustrativo y simplificado. La versión de producción incluirá controles de acceso, pausas de emergencia y protección contra reentrada.
           </p>
         </div>
       </div>
@@ -516,7 +516,7 @@ export default function Tecnologia() {
           <div>
             <span>7</span>
             <b>Operación</b>
-            <p>Ingresos y gastos registrados on-chain, auditados cada trimestre.</p>
+            <p>Ingresos y gastos registrados on-chain, a la vista de los participantes.</p>
           </div>
           <div>
             <span>8</span>
@@ -533,7 +533,7 @@ export default function Tecnologia() {
           <span className="eyebrow">Repositorio</span>
           <h2>Código abierto. Revísalo tú mismo.</h2>
           <p className="lead">
-            El código de inkuby es público en GitHub. Los contratos se despliegan en Avalanche C-Chain y se publican con su código fuente verificado, sus pruebas y los informes de auditoría; se suman al repositorio a medida que terminan su auditoría.
+            El código de inkuby es público en GitHub. Los contratos todavía no tienen auditoría externa y no se usarán con fondos reales hasta completarla. Cuando se desplieguen en Avalanche C-Chain, publicaremos su dirección, su código fuente verificado, sus pruebas y el informe de auditoría.
           </p>
           <div style={{display: "flex", gap: "12px", marginTop: "28px", flexWrap: "wrap"}}>
             <a href="https://github.com/Alain-Colombia-Arbitrage-Mev/serpay" target="_blank" rel="noopener" className="btn btn-lime">Ver en GitHub ↗</a>
@@ -542,7 +542,7 @@ export default function Tecnologia() {
           <div className="rules" style={{gridTemplateColumns: "1fr 1fr", marginTop: "26px"}}>
             <div className="card">
               <b>Auditoría externa</b>
-              Informe publicado antes de cada despliegue a producción.
+              Pendiente. Publicaremos el informe antes de cada despliegue a producción.
             </div>
             <div className="card">
               <b>Bug bounty</b>

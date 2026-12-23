@@ -1,7 +1,7 @@
 // Generado desde se-pay-landing/tesoreria.html por tools/html2jsx.py
 export const metadata = {
   title: "Tesorería — inkuby",
-  description: "La tesorería de inkuby en OKX, en vivo: solo BTC/USD y AVAX/USD, con cada posición y resultado a la vista.",
+  description: "Cómo opera inkuby su propia tesorería en OKX: solo BTC/USD y AVAX/USD, con límites de riesgo y sin dinero de clientes.",
 };
 
 export default function Tesoreria() {
@@ -12,7 +12,7 @@ export default function Tesoreria() {
       <div className="wrap" style={{textAlign: "center"}}>
         <span className="pill">
           <span className="dot"></span>
-          {" Tesorería de inkuby · en vivo"}
+          {" Tesorería de inkuby"}
         </span>
         <h1 className="page-title">
           Nuestro dinero también se ve.
