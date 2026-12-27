@@ -3,6 +3,7 @@
 // Navegación principal. Los enlaces son <a> (recarga completa) para que los
 // scripts de página (assets/app.js) se inicialicen igual que en el sitio original.
 import { usePathname } from 'next/navigation';
+import { urbanist } from '@/lib/fonts';
 import { NAV_GROUPS, NAV_SIMPLE } from '@/lib/nav-data';
 
 const LANGS = [
@@ -20,16 +21,17 @@ export default function Nav() {
     return path === '/' ? pathname === '/' : pathname === path || pathname.startsWith(path + '/');
   };
 
+  const isHome = pathname === '/';
   return (
-    <nav className="ik-nav" aria-label="Principal">
+    <nav className={'ik-nav' + (isHome ? ` ik-nav-home ${urbanist.variable}` : '')} aria-label="Principal">
       <div className="ik-bar">
         <a href="/" className="ik-brand" aria-label="inkuby, inicio">
           <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#ik-logo" /></svg>
           <b>inkuby</b>
         </a>
         <div className="ik-links" id="links">
-          {NAV_GROUPS.map((g) => (
-            <div className={'ng' + (g.items.some((i) => !i.href.includes('#') && on(i.href)) ? ' on' : '')} key={g.title}>
+          {NAV_GROUPS.map((g, i) => (
+            <div className={'ng' + ((isHome && i === 0) || g.items.some((it) => !it.href.includes('#') && on(it.href)) ? ' on' : '')} key={g.title}>
               <button type="button" className="ng-btn" aria-haspopup="true" aria-expanded="false">
                 {g.title} <span className="car">▾</span>
               </button>
@@ -44,6 +46,7 @@ export default function Nav() {
               </div>
             </div>
           ))}
+          {isHome && <a href="/filantropia" className="home-link">Filantropía</a>}
           {NAV_SIMPLE.map((l) => (
             <a href={l.href} className={on(l.href) ? 'on' : undefined} key={l.href}>{l.label}</a>
           ))}

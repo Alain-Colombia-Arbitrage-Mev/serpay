@@ -101,7 +101,7 @@ export default function Confianza() {
             <span>ⓘ</span>
             <span>
               Que inkuby no custodie fondos no elimina el riesgo del proyecto: un proyecto puede rendir menos de lo estimado o fracasar. Lee el{' '}
-              <a href="/#riesgos" style={{ textDecoration: 'underline' }}>aviso de riesgos</a>.
+              <a href="/plataforma#riesgos" style={{ textDecoration: 'underline' }}>aviso de riesgos</a>.
             </span>
           </p>
         </div>
