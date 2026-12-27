@@ -1,6 +1,12 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
 import { COMPANY, LEGAL_LINKS } from '@/lib/company';
 
 export default function Footer() {
+  // La portada trae el pie de su propio diseño.
+  const isHome = usePathname() === '/';
+  if (isHome) return null;
   const legal = LEGAL_LINKS.filter((l) => l.href);
   const entity = [COMPANY.legalName, COMPANY.jurisdiction].filter(Boolean).join(' · ');
   return (
@@ -30,6 +36,7 @@ export default function Footer() {
           </div>
           <div>
             <h4>Plataforma</h4>
+            <a href="/plataforma">La plataforma</a>
             <a href="/proyectos">Proyectos</a>
             <a href="/tecnologia">Tecnología</a>
             <a href="/negocio">Cómo ganamos</a>
@@ -41,7 +48,7 @@ export default function Footer() {
             <a href="/negocio#comisiones">Comisiones por operación</a>
             <a href="/vox-populi">Comercialización de proyectos</a>
             <a href="/trading">inkuby Quant</a>
-            <a href="/#agente">Agente inkuby</a>
+            <a href="/plataforma#agente">Agente inkuby</a>
           </div>
           <div>
             <h4>Incubadora</h4>
@@ -58,7 +65,7 @@ export default function Footer() {
             {legal.map((l) => (
               <a href={l.href} key={l.href}>{l.label}</a>
             ))}
-            <a href="/#riesgos">Aviso de riesgos</a>
+            <a href="/plataforma#riesgos">Aviso de riesgos</a>
             <a href="/tesoreria">Tesorería</a>
           </div>
         </div>

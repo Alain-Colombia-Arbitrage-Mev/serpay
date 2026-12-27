@@ -27,6 +27,27 @@ export async function POST(request) {
   if (clean(d.website, 200)) return json({ ok: true });
 
   const cf = await cfRequest(request);
+
+  // Formularios de la portada: piden solo el correo y, si es un proyecto, su descripción.
+  if (d.form === 'incubadora') {
+    const kind = d.kind === 'proyecto' ? 'proyecto' : 'inversionista';
+    const entry = {
+      form: 'incubadora',
+      kind,
+      email: clean(d.email, 120).toLowerCase(),
+      project: kind === 'proyecto' ? clean(d.project, 1500) : null,
+      page: clean(d.page, 80),
+      country: cf.country || null,
+      created_at: new Date().toISOString(),
+    };
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(entry.email) || (kind === 'proyecto' && !entry.project)) {
+      return json({ ok: false, error: 'invalid' }, 422);
+    }
+    const key = `lead:${entry.created_at}:${crypto.randomUUID().slice(0, 8)}`;
+    await env.LEADS.put(key, JSON.stringify(entry), { metadata: { email: entry.email, interest: `incubadora-${kind}`, goal: null } });
+    return json({ ok: true });
+  }
+
   const lead = {
     name: clean(d.name, 80),
     email: clean(d.email, 120).toLowerCase(),

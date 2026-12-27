@@ -1912,3 +1912,19 @@ nav.crumbs{position:static;background:none;backdrop-filter:none;border:0;z-index
 .sec-head h2,.ik-h2{text-wrap:balance}
 .card{transition:border-color .2s,box-shadow .2s}
 .btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--ik-accent);outline-offset:3px}
+
+/* ===== NAV DE LA PORTADA (diseño S0rXl): transparente sobre la foto ===== */
+nav.ik-nav.ik-nav-home{--ik-font:var(--home-font);--ik-petrol:#0D292C;--ik-text:#34585A;position:relative;height:93px;padding:0 12px;background:none;box-shadow:none;font-family:var(--home-font)}
+.ik-nav-home .ik-bar{max-width:none;padding:0 26px}
+.ik-nav-home .ik-brand b{font-size:34px;font-weight:700;letter-spacing:-1px}
+.ik-nav-home .ik-links>a,.ik-nav-home .ik-links .ng-btn{font-weight:600;font-size:16px}
+.ik-nav-home .ik-lang>button,.ik-nav-home .ik-cta{height:44px;font-size:16px;color:#0D292C}
+.ik-nav-home .ik-icon-btn{width:44px;height:44px;background:#34585A}
+@media (min-width:1061px){
+  .ik-nav-home .ik-links>a:not(.home-link),.ik-nav-home .ik-links .car{display:none}
+}
+@media (max-width:1240px){.ik-nav-home .ik-bar{padding:0 14px}}
+@media (max-width:1060px){.ik-nav-home .ik-links{left:12px;right:12px;top:78px;border-radius:20px}}
+.ik-nav-home .ik-links .ng.on .ng-btn::after{display:none}
+@media (min-width:1061px) and (max-width:1240px){.ik-nav-home .ik-links>a,.ik-nav-home .ik-links .ng-btn{font-size:15px}}
+@media (max-width:560px){.ik-nav-home .ik-brand b{font-size:28px}}
