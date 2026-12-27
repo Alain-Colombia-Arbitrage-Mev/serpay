@@ -158,4 +158,85 @@ describe("Protecciones de la Safe: firma del usuario + espera", function () {
         .to.be.revertedWithCustomError(guard, "MissingUserSignature");
     });
   });
+  describe("Refuerzos de seguridad", function () {
+    const proposeApproved = async (amount = 2_000n) => {
+      await recovery.connect(sepay).proposeWithdrawal(await safe.getAddress(), await usdc.getAddress(), amount);
+      const id = (await recovery.requestsCount()) - 1n;
+      await recovery.connect(custodian).approve(id);
+      return id;
+    };
+
+    it("una propuesta lista caduca si nadie la ejecuta en 7 días", async function () {
+      const id = await proposeApproved();
+      await time.increase(H48 + D7 + 1);
+      await expect(recovery.execute(id)).to.be.revertedWithCustomError(recovery, "Expired");
+    });
+
+    it("si el usuario cambia su dirección de retiro, la propuesta vieja ya no se ejecuta", async function () {
+      const id = await proposeApproved();
+      await execSafe([user, sepay], await recovery.getAddress(),
+        recovery.interface.encodeFunctionData("requestWithdrawalAddressChange", [other.address]));
+      await time.increase(H48);
+      await recovery.applyWithdrawalAddressChange(await safe.getAddress());
+      await expect(recovery.execute(id)).to.be.revertedWithCustomError(recovery, "WithdrawalAddressChanged");
+      expect(await usdc.balanceOf(withdrawTo.address)).to.equal(0n);
+    });
+
+    it("no acepta como token la propia Safe, el módulo ni una dirección sin código", async function () {
+      const s = await safe.getAddress();
+      for (const t of [s, await recovery.getAddress(), stranger.address]) {
+        await expect(recovery.connect(sepay).proposeWithdrawal(s, t, 1n))
+          .to.be.revertedWithCustomError(recovery, "InvalidToken");
+      }
+    });
+
+    it("la dirección de retiro no puede ser la propia Safe", async function () {
+      const s = await safe.getAddress();
+      await expect(execSafe([user, sepay], await recovery.getAddress(),
+        recovery.interface.encodeFunctionData("requestWithdrawalAddressChange", [s]))).to.be.reverted;
+      expect((await recovery.configs(s)).pendingWithdrawalTo).to.equal(ZERO);
+    });
+
+    it("sacar al usuario de los dueños por fuera del módulo se revierte (evita bloquear la Safe)", async function () {
+      const s = await safe.getAddress();
+      const owners = await safe.getOwners();
+      const i = owners.indexOf(user.address);
+      const prev = i === 0 ? "0x0000000000000000000000000000000000000001" : owners[i - 1];
+      await expect(execSafe([user, sepay], s,
+        safe.interface.encodeFunctionData("swapOwner", [prev, user.address, newUser.address])))
+        .to.be.revertedWithCustomError(guard, "UserNoLongerOwner");
+      expect(await safe.isOwner(user.address)).to.equal(true);
+    });
+
+    it("el usuario cambia su propia llave al instante con changeUser", async function () {
+      const s = await safe.getAddress();
+      await execSafe([user, sepay], await recovery.getAddress(),
+        recovery.interface.encodeFunctionData("changeUser", [newUser.address]));
+      expect(await safe.isOwner(newUser.address)).to.equal(true);
+      expect(await safe.isOwner(user.address)).to.equal(false);
+      expect(await recovery.userOf(s)).to.equal(newUser.address);
+      await execSafe([newUser, custodian], await usdc.getAddress(), transferData(other.address, 7n));
+      expect(await usdc.balanceOf(other.address)).to.equal(7n);
+    });
+
+    it("SE pay + custodio no pueden usar changeUser", async function () {
+      await expect(execSafe([sepay, custodian], await recovery.getAddress(),
+        recovery.interface.encodeFunctionData("changeUser", [newUser.address])))
+        .to.be.revertedWithCustomError(guard, "MissingUserSignature");
+      await expect(recovery.connect(sepay).changeUser(newUser.address)).to.be.revertedWithCustomError(recovery, "NotRegistered");
+    });
+
+    it("la rotación por llave perdida descarta un cambio de dirección pendiente", async function () {
+      const s = await safe.getAddress();
+      await recovery.connect(sepay).proposeUserRotation(s, newUser.address);
+      await recovery.connect(custodian).approve(0);
+      await time.increase(D7 - H48);
+      await execSafe([user, sepay], await recovery.getAddress(),
+        recovery.interface.encodeFunctionData("requestWithdrawalAddressChange", [other.address]));
+      await time.increase(H48);
+      await recovery.execute(0);
+      expect((await recovery.configs(s)).pendingWithdrawalTo).to.equal(ZERO);
+      await expect(recovery.applyWithdrawalAddressChange(s)).to.be.revertedWithCustomError(recovery, "NotOpen");
+    });
+  });
 });
