@@ -14,6 +14,12 @@ const LANGS = [
   ['ar', '🇸🇦', 'العربية'],
 ];
 
+const SearchIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+  </svg>
+);
+
 export default function Nav() {
   const pathname = usePathname() || '/';
   const on = (href) => {
@@ -30,6 +36,9 @@ export default function Nav() {
           <b>inkuby</b>
         </a>
         <div className="ik-links" id="links">
+          <button type="button" className="ik-m ik-m-search" data-open-search>
+            <SearchIcon />Buscar en inkuby
+          </button>
           {NAV_GROUPS.map((g, i) => (
             <div className={'ng' + ((isHome && i === 0) || g.items.some((it) => !it.href.includes('#') && on(it.href)) ? ' on' : '')} key={g.title}>
               <button type="button" className="ng-btn" aria-haspopup="true" aria-expanded="false">
@@ -50,6 +59,18 @@ export default function Nav() {
           {NAV_SIMPLE.map((l) => (
             <a href={l.href} className={on(l.href) ? 'on' : undefined} key={l.href}>{l.label}</a>
           ))}
+          {/* Solo en móvil: idioma y acciones al pie del menú */}
+          <div className="ik-m ik-m-foot">
+            <div className="ik-m-langs" role="group" aria-label="Idioma">
+              {LANGS.map(([code, , name]) => (
+                <button type="button" data-l={code} lang={code} aria-label={name} aria-current={code === 'es' ? 'true' : undefined} key={code}>
+                  {code.toUpperCase()}
+                </button>
+              ))}
+            </div>
+            <a href="/presentar-proyecto" className="ik-m-cta">Presentar proyecto <span aria-hidden="true">↗</span></a>
+            <a href="/registro" className="ik-m-alt">Crear cuenta</a>
+          </div>
         </div>
         <div className="ik-right">
           <div className="ik-lang" id="lang">
@@ -66,13 +87,11 @@ export default function Nav() {
               ))}
             </ul>
           </div>
-          <a href="/presentar-proyecto" className="ik-cta"><span className="t">Presentar proyecto</span> ↗</a>
+          <a href="/presentar-proyecto" className="ik-cta" aria-label="Presentar proyecto"><span className="s">Presentar<span className="t"> proyecto</span></span> ↗</a>
           <button type="button" className="ik-icon-btn" id="srch-btn" aria-label="Buscar (Ctrl+K)">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
-            </svg>
+            <SearchIcon />
           </button>
-          <button className="ik-icon-btn ik-menu" id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="links">☰</button>
+          <button className="ik-icon-btn ik-menu" id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="links"><i /><i /></button>
         </div>
       </div>
     </nav>

@@ -3,6 +3,7 @@ import FontLoader from '@/components/FontLoader';
 import './tailwind.css';
 import Defs from '@/components/Defs';
 import Nav from '@/components/Nav';
+import SearchBox from '@/components/SearchBox';
 import Footer from '@/components/Footer';
 import Community from '@/components/Community';
 import InvestorsFloat from '@/components/InvestorsFloat';
@@ -51,6 +52,7 @@ export default function RootLayout({ children }) {
         <FontLoader />
         <Defs />
         <Nav />
+        <SearchBox />
         {children}
         <Footer />
         <Community />
